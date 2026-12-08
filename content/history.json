@@ -15,6 +15,14 @@
       "ig_media_id": "17983010555917940",
       "permalink": "https://www.instagram.com/reel/Dgr0-vZKAJW/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-08/blue_green_deploy_reel.mp4"
+    },
+    {
+      "topic_id": "docker-multistage-builds",
+      "date": "2026-12-08",
+      "media_type": "IMAGE",
+      "ig_media_id": "18090016388523278",
+      "permalink": "https://www.instagram.com/p/Dgr4QuyF0e1/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-08/docker_multistage_builds.jpg"
     }
   ]
 }
