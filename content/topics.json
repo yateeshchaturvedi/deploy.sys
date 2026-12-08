@@ -11,7 +11,8 @@
       "Copy only runtime artifacts into a minimal distroless/alpine final image",
       "Cut pull times, CVEs, and registry storage costs in one Dockerfile"
     ],
-    "hashtags": "#DevOps #Docker #Containers #CloudNative #PlatformEngineering #DeploySys"
+    "hashtags": "#DevOps #Docker #Containers #CloudNative #PlatformEngineering #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "k8s-liveness-vs-readiness",
@@ -23,9 +24,10 @@
     "points": [
       "Readiness pulls a pod from Service endpoints without restarting it",
       "Liveness restarts the container only when the process is truly deadlocked",
-      "Never tie liveness checks to external databases — cascade failures follow"
+      "Never tie liveness checks to external databases \u2014 cascade failures follow"
     ],
-    "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys"
+    "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "terraform-remote-state-locking",
@@ -39,7 +41,8 @@
       "Enable state locking so two engineers never mutate infra simultaneously",
       "Run terraform plan on PRs and apply only from protected main pipelines"
     ],
-    "hashtags": "#Terraform #IaC #DevOps #AWS #CloudEngineering #DeploySys"
+    "hashtags": "#Terraform #IaC #DevOps #AWS #CloudEngineering #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "golden-signals-sre",
@@ -47,13 +50,14 @@
     "headline_top": "THE 4 GOLDEN",
     "headline_accent": "SIGNALS OF SRE",
     "subtitle": "Monitor what users actually feel before drowning in metrics",
-    "command": "Latency  •  Traffic  •  Errors  •  Saturation",
+    "command": "Latency  \u2022  Traffic  \u2022  Errors  \u2022  Saturation",
     "points": [
       "Track p95/p99 latency separately for successful vs failed requests",
       "Alert on burn rate of error budgets, not noisy CPU spikes",
       "Watch saturation early (memory, queue depth, connection pools)"
     ],
-    "hashtags": "#SRE #Observability #DevOps #Monitoring #Prometheus #DeploySys"
+    "hashtags": "#SRE #Observability #DevOps #Monitoring #Prometheus #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "kubernetes-resource-requests-limits",
@@ -67,7 +71,8 @@
       "Always set memory request == limit for predictable OOMKill behavior",
       "Profile real p99 usage with VPA/metrics before guessing YAML numbers"
     ],
-    "hashtags": "#Kubernetes #DevOps #CloudNative #Performance #SRE #DeploySys"
+    "hashtags": "#Kubernetes #DevOps #CloudNative #Performance #SRE #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "gitops-pull-vs-push",
@@ -81,7 +86,8 @@
       "No external CI runner needs admin kubeconfig secrets",
       "Automatic drift detection restores manual kubectl hotfixes"
     ],
-    "hashtags": "#GitOps #ArgoCD #Kubernetes #DevOps #CICD #DeploySys"
+    "hashtags": "#GitOps #ArgoCD #Kubernetes #DevOps #CICD #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "canary-deployments-explained",
@@ -95,7 +101,8 @@
       "Automate rollback if 5xx errors or p99 latency cross SLO thresholds",
       "Limit blast radius when unit tests can't catch prod edge cases"
     ],
-    "hashtags": "#DevOps #CanaryDeployment #CICD #SRE #ReleaseEngineering #DeploySys"
+    "hashtags": "#DevOps #CanaryDeployment #CICD #SRE #ReleaseEngineering #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "linux-troubleshooting-5-commands",
@@ -105,11 +112,12 @@
     "subtitle": "Diagnose CPU, memory, disk, and sockets in under 60 seconds",
     "command": "ss -tulpn  |  df -h  |  iostat -xz 1  |  dmesg -T  |  journalctl -xe",
     "points": [
-      "Check disk & inode exhaustion first (df -h / df -i) — silent killers",
+      "Check disk & inode exhaustion first (df -h / df -i) \u2014 silent killers",
       "Use ss -tulpn to verify listening sockets & active port bindings",
       "Inspect dmesg -T for OOM-killer events before restarting services"
     ],
-    "hashtags": "#Linux #DevOps #SRE #SysAdmin #Troubleshooting #DeploySys"
+    "hashtags": "#Linux #DevOps #SRE #SysAdmin #Troubleshooting #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "secrets-management-zero-trust",
@@ -123,7 +131,8 @@
       "Inject app secrets at runtime from Vault / KMS / Cloud Secrets Manager",
       "Enable pre-commit & repo secret scanning to catch accidental leaks"
     ],
-    "hashtags": "#DevSecOps #DevOps #CloudSecurity #OIDC #ZeroTrust #DeploySys"
+    "hashtags": "#DevSecOps #DevOps #CloudSecurity #OIDC #ZeroTrust #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "helm-vs-kustomize",
@@ -137,7 +146,8 @@
       "Use Kustomize for environment overlays (dev/stage/prod) without template syntax",
       "Many teams combine both: render Helm base, patch overlays with Kustomize"
     ],
-    "hashtags": "#Kubernetes #Helm #Kustomize #DevOps #PlatformEngineering #DeploySys"
+    "hashtags": "#Kubernetes #Helm #Kustomize #DevOps #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "cicd-caching-speedup",
@@ -151,7 +161,8 @@
       "Cache dependency lockfiles separately from source code compilation",
       "Parallelize linting, unit tests, and security scans in separate CI jobs"
     ],
-    "hashtags": "#CICD #DevOps #Docker #GitHubActions #DeveloperProductivity #DeploySys"
+    "hashtags": "#CICD #DevOps #Docker #GitHubActions #DeveloperProductivity #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "prometheus-vs-opentelemetry",
@@ -165,7 +176,8 @@
       "Centralize tail sampling, PII scrubbing, and batching in the Collector",
       "Correlate trace_id across logs and metrics during production incidents"
     ],
-    "hashtags": "#OpenTelemetry #Observability #DevOps #SRE #Monitoring #DeploySys"
+    "hashtags": "#OpenTelemetry #Observability #DevOps #SRE #Monitoring #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "db-migrations-expand-contract",
@@ -179,7 +191,8 @@
       "Keep old and new app versions compatible with the schema during rollout",
       "Only drop legacy columns after the new release is 100% stable"
     ],
-    "hashtags": "#Database #DevOps #SystemDesign #BackendEngineering #SRE #DeploySys"
+    "hashtags": "#Database #DevOps #SystemDesign #BackendEngineering #SRE #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "reverse-proxy-vs-load-balancer",
@@ -193,7 +206,8 @@
       "L7 inspects paths, headers, and cookies for canary splits & rate limits",
       "Pair NLB (L4) in front of Envoy/NGINX Ingress (L7) for scale + flexibility"
     ],
-    "hashtags": "#Networking #SystemDesign #DevOps #CloudArchitecture #Nginx #DeploySys"
+    "hashtags": "#Networking #SystemDesign #DevOps #CloudArchitecture #Nginx #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "immutable-infrastructure-principle",
@@ -203,11 +217,12 @@
     "subtitle": "Stop SSH-ing into production servers to fix packages",
     "command": "Packer / Docker Image  ->  Replace Instance  ->  Zero Drift",
     "points": [
-      "Never patch live servers in place — rebuild the artifact and replace",
+      "Never patch live servers in place \u2014 rebuild the artifact and replace",
       "Eliminate configuration drift between staging and production nodes",
       "Auto-scaling groups work reliably only when instances boot identically"
     ],
-    "hashtags": "#DevOps #CloudEngineering #Infrastructure #Terraform #Automation #DeploySys"
+    "hashtags": "#DevOps #CloudEngineering #Infrastructure #Terraform #Automation #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "pod-disruption-budgets",
@@ -219,9 +234,10 @@
     "points": [
       "PDBs stop kubectl drain or cluster autoscalers from killing all replicas at once",
       "Always pair PDBs with topologySpreadConstraints across availability zones",
-      "Never set minAvailable equal to replicas — you will block node maintenance"
+      "Never set minAvailable equal to replicas \u2014 you will block node maintenance"
     ],
-    "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys"
+    "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "hpa-autoscaling-mistakes",
@@ -235,7 +251,8 @@
       "Scale on custom RPS, queue lag (KEDA), or active connections for fast response",
       "Keep scale-down conservative so pods don't thrash between traffic bursts"
     ],
-    "hashtags": "#Kubernetes #Autoscaling #KEDA #DevOps #SRE #DeploySys"
+    "hashtags": "#Kubernetes #Autoscaling #KEDA #DevOps #SRE #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "docker-layer-caching-order",
@@ -249,7 +266,8 @@
       "Always include a .dockerignore so .git, logs, and node_modules stay out of context",
       "Mount BuildKit cache mounts (--mount=type=cache) for pip, npm, and go builds"
     ],
-    "hashtags": "#Docker #DevOps #CICD #Containers #BuildKit #DeploySys"
+    "hashtags": "#Docker #DevOps #CICD #Containers #BuildKit #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "container-rootless-security",
@@ -263,7 +281,8 @@
       "Drop all Linux capabilities by default and mount /tmp via emptyDir if needed",
       "Set allowPrivilegeEscalation: false in Kubernetes Pod Security Standards"
     ],
-    "hashtags": "#DevSecOps #Kubernetes #ContainerSecurity #DevOps #AppSec #DeploySys"
+    "hashtags": "#DevSecOps #Kubernetes #ContainerSecurity #DevOps #AppSec #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "terraform-modules-versioning",
@@ -277,7 +296,8 @@
       "Commit .terraform.lock.hcl so every runner resolves identical provider binaries",
       "Promote tested module tags dev -> staging -> prod rather than branching state"
     ],
-    "hashtags": "#Terraform #IaC #DevOps #PlatformEngineering #CloudInfra #DeploySys"
+    "hashtags": "#Terraform #IaC #DevOps #PlatformEngineering #CloudInfra #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "circuit-breakers-retries",
@@ -291,7 +311,8 @@
       "Add randomized jitter so thousands of clients don't thundering-herd together",
       "Open the circuit breaker fast to return graceful fallbacks and protect threads"
     ],
-    "hashtags": "#SystemDesign #SRE #Resilience #Microservices #DevOps #DeploySys"
+    "hashtags": "#SystemDesign #SRE #Resilience #Microservices #DevOps #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "graceful-shutdown-sigterm",
@@ -305,7 +326,8 @@
       "Add a short preStop sleep (5s) so ingress stops sending new connections first",
       "Finish active HTTP/gRPC requests and flush queues before terminationGracePeriodSeconds"
     ],
-    "hashtags": "#Kubernetes #BackendEngineering #SRE #ZeroDowntime #DevOps #DeploySys"
+    "hashtags": "#Kubernetes #BackendEngineering #SRE #ZeroDowntime #DevOps #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "dns-ttl-cache-gotchas",
@@ -319,7 +341,8 @@
       "Watch JVM, Node, and Go HTTP pools that cache resolved IPs beyond DNS TTL",
       "Keep the old target healthy until resolver caches drain globally"
     ],
-    "hashtags": "#Networking #DNS #DevOps #SRE #CloudInfrastructure #DeploySys"
+    "hashtags": "#Networking #DNS #DevOps #SRE #CloudInfrastructure #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "tls-cert-automation",
@@ -333,7 +356,8 @@
       "Use cert-manager or AWS ACM so short-lived certs renew automatically",
       "Alert at 14 days remaining via Blackbox Exporter as a safety net"
     ],
-    "hashtags": "#DevSecOps #TLS #Kubernetes #SRE #CloudSecurity #DeploySys"
+    "hashtags": "#DevSecOps #TLS #Kubernetes #SRE #CloudSecurity #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "structured-json-logging",
@@ -347,7 +371,8 @@
       "Attach request_id and trace_id at ingress and propagate across async workers",
       "Redact tokens, passwords, and PII at the logger middleware before stdout"
     ],
-    "hashtags": "#Observability #Logging #DevOps #SRE #OpenTelemetry #DeploySys"
+    "hashtags": "#Observability #Logging #DevOps #SRE #OpenTelemetry #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "slo-error-budgets-guide",
@@ -361,7 +386,8 @@
       "Measure SLIs as close to the user experience as possible (API success + latency)",
       "Avoid promising 99.999% when dependencies only guarantee 99.9%"
     ],
-    "hashtags": "#SRE #DevOps #Reliability #SLO #PlatformEngineering #DeploySys"
+    "hashtags": "#SRE #DevOps #Reliability #SLO #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "blameless-postmortems",
@@ -375,7 +401,8 @@
       "Capture exact timelines and alerts fired while context is still fresh",
       "Assign every remediation item an owner and due date in the sprint backlog"
     ],
-    "hashtags": "#SRE #DevOps #EngineeringCulture #IncidentManagement #Leadership #DeploySys"
+    "hashtags": "#SRE #DevOps #EngineeringCulture #IncidentManagement #Leadership #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "ci-sbom-supply-chain",
@@ -389,7 +416,8 @@
       "Generate an SBOM on every CI build so zero-day CVEs are searchable in seconds",
       "Verify Cosign signatures at cluster admission with Kyverno or OPA Gatekeeper"
     ],
-    "hashtags": "#DevSecOps #SupplyChainSecurity #Docker #Kubernetes #Sigstore #DeploySys"
+    "hashtags": "#DevSecOps #SupplyChainSecurity #Docker #Kubernetes #Sigstore #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "finops-cloud-waste-cuts",
@@ -403,7 +431,8 @@
       "Auto-stop non-prod EKS/RDS clusters outside working hours and weekends",
       "Right-size over-provisioned instances first, then lock Savings Plans"
     ],
-    "hashtags": "#FinOps #AWS #CloudCost #DevOps #CloudEngineering #DeploySys"
+    "hashtags": "#FinOps #AWS #CloudCost #DevOps #CloudEngineering #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "kafka-dlq-poison-pills",
@@ -417,7 +446,8 @@
       "Preserve original headers, error stack, and offset metadata on DLQ messages",
       "Build a safe replay tool so engineers can reprocess fixed payloads cleanly"
     ],
-    "hashtags": "#Kafka #DistributedSystems #SystemDesign #DevOps #Backend #DeploySys"
+    "hashtags": "#Kafka #DistributedSystems #SystemDesign #DevOps #Backend #DeploySys",
+    "media_type": "REELS"
   },
   {
     "id": "redis-cache-stampede",
@@ -431,7 +461,8 @@
       "Use singleflight/distributed locks so only 1 request rebuilds a missing hot key",
       "Serve slightly stale cached values while refreshing asynchronously in the background"
     ],
-    "hashtags": "#SystemDesign #Redis #Caching #SRE #BackendEngineering #DeploySys"
+    "hashtags": "#SystemDesign #Redis #Caching #SRE #BackendEngineering #DeploySys",
+    "media_type": "IMAGE"
   },
   {
     "id": "dr-rpo-rto-testing",
@@ -445,6 +476,7 @@
       "Automate weekly backup restores into an isolated sandbox with data validation",
       "Store immutable backups in a separate cloud account to survive credential compromise"
     ],
-    "hashtags": "#DisasterRecovery #SRE #DevOps #CloudArchitecture #Reliability #DeploySys"
+    "hashtags": "#DisasterRecovery #SRE #DevOps #CloudArchitecture #Reliability #DeploySys",
+    "media_type": "REELS"
   }
 ]

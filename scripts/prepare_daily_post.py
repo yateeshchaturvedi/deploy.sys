@@ -16,6 +16,8 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from render_devops_post import render_post_card
 from upload_to_github import stage_and_push_image
 
+VALID_FORMATS = {"auto", "image", "reel"}
+
 
 def load_topics(topics_path: Path) -> list[dict[str, Any]]:
     return json.loads(topics_path.read_text(encoding="utf-8"))
@@ -55,21 +57,41 @@ def prepare_daily_post(
     *,
     post_date: str | None = None,
     push: bool = True,
+    output_format: str = "auto",
 ) -> dict[str, Any]:
+    fmt_choice = output_format.lower()
+    if fmt_choice not in VALID_FORMATS:
+        raise ValueError(f"Unsupported format {output_format!r}; expected one of {sorted(VALID_FORMATS)}")
+
     day = post_date or date.today().isoformat()
     topics = load_topics(repo_root / "content" / "topics.json")
     history = load_history(repo_root / "content" / "history.json")
     topic = pick_next_topic(topics, history)
 
-    slug = str(topic["id"]).replace("-", "_")
-    out_img = repo_root / "media" / day / f"{slug}.jpg"
-    render_post_card(topic, out_img)
+    if fmt_choice == "reel":
+        media_type = "REELS"
+    elif fmt_choice == "image":
+        media_type = "IMAGE"
+    else:
+        media_type = str(topic.get("media_type", "IMAGE")).upper()
 
-    raw_url = stage_and_push_image(out_img, repo_root, post_date=day, push=push)
+    slug = str(topic["id"]).replace("-", "_")
+    if media_type == "REELS":
+        from render_devops_reel import render_topic_reel
+
+        out_media = repo_root / "media" / day / f"{slug}_reel.mp4"
+        render_topic_reel(topic, out_media)
+    else:
+        media_type = "IMAGE"
+        out_media = repo_root / "media" / day / f"{slug}.jpg"
+        render_post_card(topic, out_media)
+
+    raw_url = stage_and_push_image(out_media, repo_root, post_date=day, push=push)
     return {
         "topic_id": topic["id"],
         "date": day,
-        "local_path": str(out_img),
+        "media_type": media_type,
+        "local_path": str(out_media),
         "raw_url": raw_url,
         "caption": build_caption(topic),
     }
@@ -104,9 +126,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Prepare or record daily DevOps Instagram posts.")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    prep = sub.add_parser("prepare", help="Render next topic card and stage/push to GitHub")
+    prep = sub.add_parser("prepare", help="Render next topic card or Reel and stage/push to GitHub")
     prep.add_argument("--date", help="Override YYYY-MM-DD folder")
     prep.add_argument("--no-push", action="store_true", help="Commit locally without pushing")
+    prep.add_argument(
+        "--format",
+        choices=sorted(VALID_FORMATS),
+        default="auto",
+        help="Media format: auto (use topic media_type), image, or reel",
+    )
 
     rec = sub.add_parser("record", help="Record a published post in content/history.json")
     rec.add_argument("--topic-id", required=True)
@@ -118,7 +146,12 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "prepare":
-        payload = prepare_daily_post(REPO_ROOT, post_date=args.date, push=not args.no_push)
+        payload = prepare_daily_post(
+            REPO_ROOT,
+            post_date=args.date,
+            push=not args.no_push,
+            output_format=args.format,
+        )
         print(json.dumps(payload, indent=2))
     elif args.cmd == "record":
         record_posted(

@@ -29,10 +29,14 @@ class DailyPipelineTests(unittest.TestCase):
         posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
         remaining = [t for t in topics if t["id"] not in posted_ids]
         self.assertGreaterEqual(len(remaining), 30)
+        self.assertTrue(any(t.get("media_type") == "REELS" for t in remaining))
+        self.assertTrue(any(t.get("media_type") == "IMAGE" for t in remaining))
 
         font_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=66)
+        font_reel_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=76)
         dummy_draw = ImageDraw.Draw(Image.new("RGB", (1080, 1080)))
         for topic in topics:
+            self.assertIn(topic.get("media_type"), {"IMAGE", "REELS"})
             self.assertEqual(len(topic["points"]), 3, f"Topic {topic['id']} must have 3 points")
             self.assertLessEqual(
                 dummy_draw.textlength(topic["headline_top"], font=font_h1),
@@ -43,6 +47,16 @@ class DailyPipelineTests(unittest.TestCase):
                 dummy_draw.textlength(topic["headline_accent"], font=font_h1),
                 944,
                 f"headline_accent too wide for {topic['id']}",
+            )
+            self.assertLessEqual(
+                dummy_draw.textlength(topic["headline_top"], font=font_reel_h1),
+                960,
+                f"Reel headline_top too wide for {topic['id']}",
+            )
+            self.assertLessEqual(
+                dummy_draw.textlength(topic["headline_accent"], font=font_reel_h1),
+                960,
+                f"Reel headline_accent too wide for {topic['id']}",
             )
 
     def test_pick_next_topic_skips_already_posted(self) -> None:
@@ -103,6 +117,34 @@ class DailyPipelineTests(unittest.TestCase):
             hist = json.loads(hist_path.read_text(encoding="utf-8"))
             self.assertEqual(len(hist["posted"]), 1)
             self.assertEqual(hist["posted"][0]["topic_id"], "docker-multistage-builds")
+
+    def test_prepare_reel_end_to_end_without_push(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            repo.mkdir()
+            (repo / "content").mkdir()
+            shutil.copy2(REPO_ROOT / "content" / "topics.json", repo / "content" / "topics.json")
+            (repo / "content" / "history.json").write_text(
+                '{"posted": [{"topic_id": "docker-multistage-builds"}]}\n',
+                encoding="utf-8",
+            )
+
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+            subprocess.run(
+                ["git", "remote", "add", "origin", "https://github.com/octocat/deploy.sys.git"],
+                cwd=repo,
+                check=True,
+            )
+
+            result = prepare_daily_post(repo, post_date="2026-12-09", push=False, output_format="reel")
+            self.assertEqual(result["topic_id"], "k8s-liveness-vs-readiness")
+            self.assertEqual(result["media_type"], "REELS")
+            self.assertTrue(result["raw_url"].endswith("/k8s_liveness_vs_readiness_reel.mp4"))
+            vid = Path(result["local_path"])
+            self.assertTrue(vid.is_file())
+            self.assertGreater(vid.stat().st_size, 500_000)
 
 
 if __name__ == "__main__":

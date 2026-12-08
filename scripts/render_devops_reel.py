@@ -1,14 +1,15 @@
-"""Render a 1080x1920 (9:16) Instagram-compliant DevOps Reel on Blue-Green deployments."""
+"""Render 1080x1920 (9:16) Instagram-compliant DevOps Reels (Blue-Green demo or any topic JSON)."""
 
 from __future__ import annotations
 
 import argparse
-import math
+import json
 import subprocess
 import sys
 import tempfile
 import wave
 from pathlib import Path
+from typing import Any
 
 import imageio_ffmpeg
 import numpy as np
@@ -42,9 +43,9 @@ def _load_font(filename: str, size: int) -> ImageFont.FreeTypeFont:
 
 class FontSet:
     def __init__(self) -> None:
-        self.h1 = _load_font("segoeuib.ttf", 82)
+        self.h1 = _load_font("segoeuib.ttf", 76)
         self.h2 = _load_font("segoeuib.ttf", 54)
-        self.h3 = _load_font("segoeuib.ttf", 38)
+        self.h3 = _load_font("segoeuib.ttf", 36)
         self.body = _load_font("segoeui.ttf", 34)
         self.body_bold = _load_font("segoeuib.ttf", 34)
         self.small = _load_font("segoeui.ttf", 28)
@@ -71,13 +72,34 @@ def lerp_color(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> 
     return tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
 
 
+def wrap_text(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    max_width: int,
+) -> list[str]:
+    words = text.split()
+    if not words:
+        return []
+    lines: list[str] = []
+    current = words[0]
+    for word in words[1:]:
+        candidate = f"{current} {word}"
+        if draw.textlength(candidate, font=font) <= max_width:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    lines.append(current)
+    return lines
+
+
 def build_base_background() -> Image.Image:
     """Create the static dark-slate gradient and faint grid backdrop."""
     y_grad = np.linspace(0.0, 1.0, HEIGHT, dtype=np.float32)[:, None, None]
     arr = BG_TOP * (1.0 - y_grad) + BG_BOT * y_grad
     arr = np.broadcast_to(arr, (HEIGHT, WIDTH, 3)).copy()
 
-    # Soft radial corner glows
     yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH]
     cyan_glow = np.exp(-(((xx - 160) / 520.0) ** 2 + ((yy - 320) / 520.0) ** 2))
     emerald_glow = np.exp(-(((xx - 920) / 520.0) ** 2 + ((yy - 1420) / 560.0) ** 2))
@@ -88,7 +110,6 @@ def build_base_background() -> Image.Image:
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
     draw = ImageDraw.Draw(img)
 
-    # Subtle tech grid
     grid_color = (26, 39, 68)
     for gx in range(0, WIDTH, 90):
         draw.line([(gx, 0), (gx, HEIGHT)], fill=grid_color, width=1)
@@ -144,7 +165,6 @@ def draw_chrome(draw: ImageDraw.ImageDraw, fonts: FontSet, t: float) -> None:
     """Draw persistent top badge, progress bar, and safe-zone handle."""
     draw_pill(draw, WIDTH // 2, 130, "@deploy.sys  •  DEVOPS REEL", fonts.badge, CYAN_DIM, CYAN)
 
-    # Progress bar near bottom safe area
     bar_x0, bar_x1, bar_y = 90, WIDTH - 90, 1555
     draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 8], radius=4, fill=(30, 41, 59))
     prog = max(0.02, min(1.0, t / DURATION_SEC))
@@ -154,6 +174,137 @@ def draw_chrome(draw: ImageDraw.ImageDraw, fonts: FontSet, t: float) -> None:
 
     draw_centered_text(draw, 1585, "@deploy.sys  •  Ship reliably every day", fonts.small, MUTED)
 
+
+# ---------------------------------------------------------------------------
+# Generic topic-driven 4-act Reel renderer (used for daily scheduled Reels)
+# ---------------------------------------------------------------------------
+
+def render_topic_act_1(draw: ImageDraw.ImageDraw, fonts: FontSet, topic: dict[str, Any], local_t: float) -> None:
+    """0.0s - 3.0s: Topic hook & headline."""
+    enter = ease_out_cubic(local_t / 0.55)
+    y_off = int((1.0 - enter) * 45)
+
+    draw_pill(draw, WIDTH // 2, 340 + y_off, str(topic["pillar"]).upper(), fonts.badge, CYAN, WHITE, fill=(14, 52, 78))
+    draw_centered_text(draw, 470 + y_off, str(topic["headline_top"]), fonts.h1, WHITE)
+    draw_centered_text(draw, 565 + y_off, str(topic["headline_accent"]), fonts.h1, CYAN)
+
+    sub_lines = wrap_text(draw, str(topic["subtitle"]), fonts.body, WIDTH - 180)
+    for idx, line in enumerate(sub_lines[:3]):
+        draw_centered_text(draw, 705 + y_off + idx * 48, line, fonts.body, MUTED)
+
+    # Bottom visual prompt card
+    prompt_p = ease_out_cubic(max(0.0, (local_t - 0.5) / 0.5))
+    if prompt_p > 0:
+        cy0 = 980 + int((1.0 - prompt_p) * 35)
+        draw.rounded_rectangle([140, cy0, WIDTH - 140, cy0 + 210], radius=24, fill=SLATE_CARD, outline=CYAN_DIM, width=2)
+        draw_centered_text(draw, cy0 + 48, "12-SECOND DEVOPS BREAKDOWN", fonts.badge, EMERALD)
+        draw_centered_text(draw, cy0 + 106, "Command  ->  3 Prod Rules  ->  Checklist", fonts.body_bold, WHITE)
+
+
+def render_topic_act_2(draw: ImageDraw.ImageDraw, fonts: FontSet, topic: dict[str, Any], local_t: float) -> None:
+    """3.0s - 6.0s: Animated terminal command & verification."""
+    enter = ease_out_cubic(local_t / 0.45)
+    y_off = int((1.0 - enter) * 35)
+
+    draw_pill(draw, WIDTH // 2, 290 + y_off, "STEP 01  •  THE PATTERN", fonts.badge, CYAN, WHITE, fill=(14, 52, 78))
+    draw_centered_text(draw, 395 + y_off, str(topic["headline_top"]), fonts.h2, WHITE)
+    draw_centered_text(draw, 465 + y_off, str(topic["headline_accent"]), fonts.h2, CYAN)
+
+    card_top = 600 + int((1.0 - ease_out_cubic(max(0.0, (local_t - 0.15) / 0.45))) * 40)
+    card_bot = card_top + 560
+    draw.rounded_rectangle([72, card_top, WIDTH - 72, card_bot], radius=24, fill=(11, 18, 34), outline=SLATE_BORDER, width=2)
+    for idx, col in enumerate(((248, 113, 113), (251, 191, 36), (52, 211, 153))):
+        draw.ellipse([108 + idx * 32, card_top + 28, 124 + idx * 32, card_top + 44], fill=col)
+    draw.text((225, card_top + 22), "deploy.sys  •  prod-runbook", font=fonts.small, fill=MUTED)
+    draw.line([(72, card_top + 72), (WIDTH - 72, card_top + 72)], fill=SLATE_BORDER, width=2)
+
+    cmd_full = f"$ {topic['command']}"
+    typed_len = int(min(len(cmd_full), max(0.0, (local_t - 0.25) / 0.95) * len(cmd_full)))
+    cursor = "_" if (int(local_t * 6) % 2 == 0 and typed_len < len(cmd_full)) else ""
+    cmd_lines = wrap_text(draw, cmd_full[:typed_len] + cursor, fonts.mono_bold, WIDTH - 216)
+    for idx, line in enumerate(cmd_lines[:4]):
+        draw.text((108, card_top + 115 + idx * 46), line, font=fonts.mono_bold, fill=CYAN)
+
+    status_y = card_top + 145 + max(1, len(cmd_lines[:4])) * 46 + 24
+    if local_t >= 1.35:
+        draw.text((108, status_y), "> applying production guardrail...", font=fonts.mono, fill=MUTED)
+    if local_t >= 1.95:
+        draw.text((108, status_y + 58), "[OK] verified & zero-drift ready", font=fonts.mono_bold, fill=EMERALD)
+
+
+def render_topic_act_3(draw: ImageDraw.ImageDraw, fonts: FontSet, topic: dict[str, Any], local_t: float) -> None:
+    """6.0s - 9.5s: 3 staggered animated engineering rules."""
+    enter = ease_out_cubic(local_t / 0.4)
+    y_off = int((1.0 - enter) * 30)
+
+    draw_pill(draw, WIDTH // 2, 270 + y_off, "3 KEY TAKEAWAYS", fonts.badge, EMERALD, WHITE, fill=(6, 78, 59))
+    draw_centered_text(draw, 370 + y_off, "WHAT TO DO", fonts.h1, WHITE)
+    draw_centered_text(draw, 460 + y_off, "IN PRODUCTION", fonts.h1, EMERALD)
+
+    accents = [CYAN, EMERALD, AMBER]
+    points = list(topic["points"])[:3]
+    for idx, point in enumerate(points):
+        start_t = 0.15 + idx * 0.5
+        p = ease_out_cubic((local_t - start_t) / 0.45)
+        if p <= 0:
+            continue
+        slide_x = int((1.0 - p) * 60)
+        accent = accents[idx % len(accents)]
+        cy0 = 610 + idx * 245
+        cy1 = cy0 + 215
+        draw.rounded_rectangle([72 + slide_x, cy0, WIDTH - 72 + slide_x, cy1], radius=24, fill=SLATE_CARD, outline=accent, width=2)
+
+        ccx, ccy = 144 + slide_x, (cy0 + cy1) // 2
+        draw.ellipse([ccx - 34, ccy - 34, ccx + 34, ccy + 34], fill=SLATE_CARD_ALT, outline=accent, width=3)
+        num_str = str(idx + 1)
+        nb = draw.textbbox((0, 0), num_str, font=fonts.h3)
+        draw.text((ccx - (nb[2] - nb[0]) // 2, ccy - (nb[3] - nb[1]) // 2 - nb[1]), num_str, font=fonts.h3, fill=accent)
+
+        wrapped = wrap_text(draw, str(point), fonts.body, WIDTH - 300)
+        line_h = 44
+        block_h = len(wrapped[:3]) * line_h
+        start_ty = (cy0 + cy1) // 2 - block_h // 2 - 4
+        for li, line in enumerate(wrapped[:3]):
+            draw.text((206 + slide_x, start_ty + li * line_h), line, font=fonts.body, fill=WHITE)
+
+
+def render_topic_act_4(draw: ImageDraw.ImageDraw, fonts: FontSet, topic: dict[str, Any], local_t: float) -> None:
+    """9.5s - 12.0s: Recap CTA & save prompt."""
+    enter = ease_out_cubic(local_t / 0.45)
+    y_off = int((1.0 - enter) * 35)
+
+    draw_pill(draw, WIDTH // 2, 340 + y_off, str(topic["pillar"]).upper(), fonts.badge, EMERALD, WHITE, fill=(6, 78, 59))
+    draw_centered_text(draw, 465 + y_off, "SAVE THIS FOR", fonts.h1, WHITE)
+    draw_centered_text(draw, 560 + y_off, "YOUR NEXT DEPLOY", fonts.h1, CYAN)
+
+    card_y0 = 720 + y_off
+    draw.rounded_rectangle([96, card_y0, WIDTH - 96, card_y0 + 340], radius=28, fill=SLATE_CARD, outline=CYAN, width=3)
+    draw_checkmark(draw, WIDTH // 2, card_y0 + 82, 54, EMERALD)
+    draw_centered_text(draw, card_y0 + 148, f"{topic['headline_top']} {topic['headline_accent']}", fonts.h3, WHITE)
+    draw_centered_text(draw, card_y0 + 218, "Follow @deploy.sys for daily DevOps tips", fonts.body, MUTED)
+
+
+def render_topic_frame(base_bg: Image.Image, fonts: FontSet, topic: dict[str, Any], frame_idx: int) -> Image.Image:
+    t = frame_idx / FPS
+    img = base_bg.copy()
+    draw = ImageDraw.Draw(img)
+
+    if t < 3.0:
+        render_topic_act_1(draw, fonts, topic, t)
+    elif t < 6.0:
+        render_topic_act_2(draw, fonts, topic, t - 3.0)
+    elif t < 9.5:
+        render_topic_act_3(draw, fonts, topic, t - 6.0)
+    else:
+        render_topic_act_4(draw, fonts, topic, t - 9.5)
+
+    draw_chrome(draw, fonts, t)
+    return img
+
+
+# ---------------------------------------------------------------------------
+# Specialized Blue-Green demo Reel renderer
+# ---------------------------------------------------------------------------
 
 def render_act_1(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> None:
     """0.0s - 3.0s: Hook + Terminal rollout."""
@@ -165,11 +316,9 @@ def render_act_1(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
     draw_centered_text(draw, 485 + y_off, "DOWNTIME.", fonts.h1, CYAN)
     draw_centered_text(draw, 605 + y_off, "How Blue-Green deploys keep prod 100% online", fonts.body, MUTED)
 
-    # Terminal window
     card_top = 740 + int((1.0 - ease_out_cubic(max(0.0, (local_t - 0.25) / 0.5))) * 50)
     card_bot = card_top + 520
     draw.rounded_rectangle([72, card_top, WIDTH - 72, card_bot], radius=24, fill=(11, 18, 34), outline=SLATE_BORDER, width=2)
-    # Window dots
     for idx, col in enumerate(((248, 113, 113), (251, 191, 36), (52, 211, 153))):
         draw.ellipse([108 + idx * 32, card_top + 28, 124 + idx * 32, card_top + 44], fill=col)
     draw.text((225, card_top + 22), "prod-cluster  •  bash", font=fonts.small, fill=MUTED)
@@ -210,18 +359,14 @@ def draw_env_card(
     draw.rounded_rectangle([x0, y0, x1, y1], radius=24, fill=SLATE_CARD, outline=border, width=3 if is_active else 2)
     draw.text((x0 + 28, y0 + 28), title, font=fonts.h3, fill=accent)
     draw.text((x0 + 28, y0 + 80), version, font=fonts.small, fill=MUTED)
-
-    # Traffic badge
     draw.text((x0 + 28, y0 + 145), f"{pct}% TRAFFIC", font=fonts.metric, fill=WHITE)
 
-    # Progress bar inside card
     bx0, bx1, by = x0 + 28, x1 - 28, y0 + 225
     draw.rounded_rectangle([bx0, by, bx1, by + 16], radius=8, fill=(30, 41, 59))
     if pct > 0:
         fill_x1 = max(bx0 + 16, int(bx0 + (bx1 - bx0) * (pct / 100.0)))
         draw.rounded_rectangle([bx0, by, fill_x1, by + 16], radius=8, fill=accent)
 
-    # 4 pod status boxes
     pod_y = y0 + 275
     pod_w = (x1 - x0 - 56 - 24) // 4
     for i in range(4):
@@ -233,7 +378,6 @@ def draw_env_card(
 
 
 def render_act_2(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> None:
-    """3.0s - 6.0s: Dual environment architecture (Blue 100%, Green warming up)."""
     enter = ease_out_cubic(local_t / 0.45)
     y_off = int((1.0 - enter) * 35)
 
@@ -241,18 +385,15 @@ def render_act_2(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
     draw_centered_text(draw, 355 + y_off, "SPIN UP GREEN", fonts.h1, WHITE)
     draw_centered_text(draw, 445 + y_off, "BESIDE BLUE", fonts.h1, EMERALD)
 
-    # Router box
     rx0, rx1, ry0, ry1 = 220, WIDTH - 220, 590, 725
     draw.rounded_rectangle([rx0, ry0, rx1, ry1], radius=22, fill=SLATE_CARD, outline=CYAN, width=3)
     draw_centered_text(draw, ry0 + 24, "INGRESS LOAD BALANCER", fonts.body_bold, WHITE)
     draw_centered_text(draw, ry0 + 72, "api.deploy.sys  ->  Routing to BLUE", fonts.small, CYAN)
 
-    # Routing lines
     blue_cx, green_cx = 294, 786
     draw.line([(WIDTH // 2 - 40, ry1), (blue_cx, 835)], fill=CYAN, width=6)
     draw.line([(WIDTH // 2 + 40, ry1), (green_cx, 835)], fill=SLATE_BORDER, width=3)
 
-    # Animated packet dot traveling toward BLUE
     dot_p = (local_t * 1.4) % 1.0
     dx = int((WIDTH // 2 - 40) + (blue_cx - (WIDTH // 2 - 40)) * dot_p)
     dy = int(ry1 + (835 - ry1) * dot_p)
@@ -262,12 +403,10 @@ def render_act_2(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
     green_status = "/healthz: 200 OK" if ready_pods == 4 else f"Booting pods ({ready_pods}/4)..."
     draw_env_card(draw, fonts, 72, 845, 516, 1280, "BLUE", "Release v2.0 (Live)", 100, "Serving Prod", CYAN, 4)
     draw_env_card(draw, fonts, 564, 845, 1008, 1280, "GREEN", "Release v2.1 (New)", 0, green_status, EMERALD, ready_pods)
-
     draw_centered_text(draw, 1345, "Users stay on Blue while Green passes smoke tests", fonts.body, MUTED)
 
 
 def render_act_3(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> None:
-    """6.0s - 9.0s: Atomic traffic cutover 100% -> Green."""
     enter = ease_out_cubic(local_t / 0.4)
     y_off = int((1.0 - enter) * 30)
 
@@ -279,7 +418,6 @@ def render_act_3(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
     green_pct = int(round(shift * 100))
     blue_pct = 100 - green_pct
 
-    # Router box
     rx0, rx1, ry0, ry1 = 200, WIDTH - 200, 585, 720
     route_col = lerp_color(CYAN, EMERALD, shift)
     draw.rounded_rectangle([rx0, ry0, rx1, ry1], radius=22, fill=SLATE_CARD, outline=route_col, width=3)
@@ -291,7 +429,6 @@ def render_act_3(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
     draw.line([(WIDTH // 2 - 40, ry1), (blue_cx, 825)], fill=lerp_color(CYAN, SLATE_BORDER, shift), width=max(2, int(6 - 4 * shift)))
     draw.line([(WIDTH // 2 + 40, ry1), (green_cx, 825)], fill=lerp_color(SLATE_BORDER, EMERALD, shift), width=max(2, int(2 + 5 * shift)))
 
-    # Animated packet traveling to Green
     dot_p = (local_t * 1.6) % 1.0
     dx = int((WIDTH // 2 + 40) + (green_cx - (WIDTH // 2 + 40)) * dot_p)
     dy = int(ry1 + (825 - ry1) * dot_p)
@@ -306,20 +443,14 @@ def render_act_3(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
         "Serving 100% Prod" if green_pct == 100 else "Receiving Traffic", EMERALD, 4,
     )
 
-    # Telemetry strip
     draw.rounded_rectangle([72, 1290, WIDTH - 72, 1445], radius=22, fill=SLATE_CARD_ALT, outline=SLATE_BORDER, width=2)
-    metrics = [
-        (240, "0", "DROPPED REQ", EMERALD),
-        (540, "18ms", "P99 LATENCY", CYAN),
-        (840, "< 1s", "ROLLBACK", WHITE),
-    ]
+    metrics = [(240, "0", "DROPPED REQ", EMERALD), (540, "18ms", "P99 LATENCY", CYAN), (840, "< 1s", "ROLLBACK", WHITE)]
     for mx, val, lbl, col in metrics:
         draw_centered_text(draw, 1315, val, fonts.metric, col, cx=mx)
         draw_centered_text(draw, 1388, lbl, fonts.badge, MUTED, cx=mx)
 
 
 def render_act_4(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> None:
-    """9.0s - 12.0s: 3-Rule Prod Checklist + CTA."""
     enter = ease_out_cubic(local_t / 0.45)
     y_off = int((1.0 - enter) * 35)
 
@@ -340,7 +471,6 @@ def render_act_4(draw: ImageDraw.ImageDraw, fonts: FontSet, local_t: float) -> N
         cy0 = 620 + idx * 215
         cy1 = cy0 + 180
         draw.rounded_rectangle([72 + slide_x, cy0, WIDTH - 72 + slide_x, cy1], radius=24, fill=SLATE_CARD, outline=accent, width=2)
-        # Check circle
         ccx, ccy = 142 + slide_x, cy0 + 90
         draw.ellipse([ccx - 32, ccy - 32, ccx + 32, ccy + 32], fill=(15, 23, 42), outline=accent, width=3)
         draw_checkmark(draw, ccx, ccy, 34, accent)
@@ -378,7 +508,6 @@ def synthesize_audio(wav_path: Path) -> None:
     n_samples = int(sr * DURATION_SEC)
     t = np.linspace(0.0, DURATION_SEC, n_samples, endpoint=False, dtype=np.float64)
 
-    # Warm ambient chord progression across the 4 acts (Am9 -> Fmaj7 -> Cmaj7 -> G6)
     chords = [
         (220.00, 261.63, 329.63, 493.88),
         (174.61, 220.00, 261.63, 329.63),
@@ -393,7 +522,6 @@ def synthesize_audio(wav_path: Path) -> None:
         chord_wave = sum(np.sin(2.0 * np.pi * f * t[mask]) for f in freqs) / len(freqs)
         signal[mask] += chord_wave * env * 0.16
 
-    # Soft 120 BPM percussive tick every 0.5s
     for beat_idx in range(int(DURATION_SEC * 2)):
         bt = beat_idx * 0.5
         mask = (t >= bt) & (t < bt + 0.12)
@@ -401,14 +529,12 @@ def synthesize_audio(wav_path: Path) -> None:
         tick = np.sin(2.0 * np.pi * 110.0 * dt) * np.exp(-dt * 38.0)
         signal[mask] += tick * 0.18
 
-    # Subtle transition chime at act starts (0, 3, 6, 9s)
     for act_t in (0.0, 3.0, 6.0, 9.0):
         mask = (t >= act_t) & (t < act_t + 0.45)
         dt = t[mask] - act_t
         chime = np.sin(2.0 * np.pi * 659.25 * dt) * np.exp(-dt * 9.0)
         signal[mask] += chime * 0.12
 
-    # Overall fade-in and fade-out
     fade_len = int(0.4 * sr)
     signal[:fade_len] *= np.linspace(0.0, 1.0, fade_len)
     signal[-fade_len:] *= np.linspace(1.0, 0.0, fade_len)
@@ -423,13 +549,16 @@ def synthesize_audio(wav_path: Path) -> None:
         wf.writeframes(stereo.tobytes())
 
 
-def render_reel(output_path: Path, preview_dir: Path | None = None) -> None:
+def _encode_frames(
+    output_path: Path,
+    frame_fn: Any,
+    *,
+    preview_dir: Path | None = None,
+) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    base_bg = build_base_background()
-    fonts = FontSet()
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
-    preview_frames = {45: "act1.png", 135: "act2.png", 225: "act3.png", 315: "act4.png"}
+    preview_frames = {45: "act1.png", 135: "act2.png", 240: "act3.png", 320: "act4.png"}
     if preview_dir is not None:
         preview_dir.mkdir(parents=True, exist_ok=True)
 
@@ -494,7 +623,7 @@ def render_reel(output_path: Path, preview_dir: Path | None = None) -> None:
         assert proc.stdin is not None
         try:
             for idx in range(TOTAL_FRAMES):
-                frame = render_frame(base_bg, fonts, idx)
+                frame = frame_fn(idx)
                 if preview_dir is not None and idx in preview_frames:
                     frame.save(preview_dir / preview_frames[idx])
                 proc.stdin.write(frame.tobytes())
@@ -502,22 +631,53 @@ def render_reel(output_path: Path, preview_dir: Path | None = None) -> None:
             proc.stdin.close()
 
         stderr = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+        if proc.stderr is not None:
+            proc.stderr.close()
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"ffmpeg failed with exit code {ret}:\n{stderr}")
+    return output_path
+
+
+def render_reel(output_path: Path, preview_dir: Path | None = None) -> Path:
+    """Render the specialized Blue-Green demo Reel."""
+    base_bg = build_base_background()
+    fonts = FontSet()
+    return _encode_frames(
+        output_path,
+        lambda idx: render_frame(base_bg, fonts, idx),
+        preview_dir=preview_dir,
+    )
+
+
+def render_topic_reel(topic: dict[str, Any], output_path: Path, preview_dir: Path | None = None) -> Path:
+    """Render any DevOps topic dict from content/topics.json into a 9:16 Reel MP4."""
+    base_bg = build_base_background()
+    fonts = FontSet()
+    return _encode_frames(
+        output_path,
+        lambda idx: render_topic_frame(base_bg, fonts, topic, idx),
+        preview_dir=preview_dir,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render a DevOps Blue-Green Instagram Reel MP4.")
+    parser = argparse.ArgumentParser(description="Render a DevOps Instagram Reel MP4.")
     parser.add_argument(
         "--output",
         type=Path,
         default=Path("media/2026-12-08/blue_green_deploy_reel.mp4"),
         help="Output MP4 path",
     )
+    parser.add_argument("--spec-json", type=Path, help="Optional topic JSON file to render")
     parser.add_argument("--preview-dir", type=Path, help="Optional folder to save 4 act preview PNGs")
     args = parser.parse_args(argv)
-    render_reel(args.output, preview_dir=args.preview_dir)
+
+    if args.spec_json is not None:
+        topic = json.loads(args.spec_json.read_text(encoding="utf-8"))
+        render_topic_reel(topic, args.output, preview_dir=args.preview_dir)
+    else:
+        render_reel(args.output, preview_dir=args.preview_dir)
     print(f"Rendered Reel to {args.output.resolve()} ({args.output.stat().st_size} bytes)")
     return 0
 

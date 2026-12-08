@@ -11,7 +11,9 @@ This repository hosts post media under `media/YYYY-MM-DD/` and serves files via
 ### Usage
 
 ```powershell
-python scripts/upload_to_github.py path/to/image_or_video.mp4
+.venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format auto   # uses topic media_type (REELS or IMAGE)
+.venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format reel   # force 9:16 animated Reel MP4
+.venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format image  # force 1:1 card JPG
 ```
 
 ### Render a DevOps Reel
