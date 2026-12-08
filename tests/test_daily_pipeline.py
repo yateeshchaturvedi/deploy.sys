@@ -10,16 +10,41 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from prepare_daily_post import build_caption, pick_next_topic, prepare_daily_post, record_posted
+from prepare_daily_post import build_caption, load_history, pick_next_topic, prepare_daily_post, record_posted
 from render_devops_post import render_post_card
 
 
 class DailyPipelineTests(unittest.TestCase):
+    def test_topics_queue_covers_at_least_30_upcoming_days(self) -> None:
+        topics = json.loads((REPO_ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
+        history = load_history(REPO_ROOT / "content" / "history.json")
+        ids = [t["id"] for t in topics]
+        self.assertEqual(len(ids), len(set(ids)), "Duplicate topic IDs found in topics.json")
+
+        posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
+        remaining = [t for t in topics if t["id"] not in posted_ids]
+        self.assertGreaterEqual(len(remaining), 30)
+
+        font_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=66)
+        dummy_draw = ImageDraw.Draw(Image.new("RGB", (1080, 1080)))
+        for topic in topics:
+            self.assertEqual(len(topic["points"]), 3, f"Topic {topic['id']} must have 3 points")
+            self.assertLessEqual(
+                dummy_draw.textlength(topic["headline_top"], font=font_h1),
+                944,
+                f"headline_top too wide for {topic['id']}",
+            )
+            self.assertLessEqual(
+                dummy_draw.textlength(topic["headline_accent"], font=font_h1),
+                944,
+                f"headline_accent too wide for {topic['id']}",
+            )
+
     def test_pick_next_topic_skips_already_posted(self) -> None:
         topics = [{"id": "a"}, {"id": "b"}, {"id": "c"}]
         history = {"posted": [{"topic_id": "a"}]}

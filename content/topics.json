@@ -208,5 +208,243 @@
       "Auto-scaling groups work reliably only when instances boot identically"
     ],
     "hashtags": "#DevOps #CloudEngineering #Infrastructure #Terraform #Automation #DeploySys"
+  },
+  {
+    "id": "pod-disruption-budgets",
+    "pillar": "KUBERNETES",
+    "headline_top": "PROTECT PODS ON",
+    "headline_accent": "NODE DRAINS",
+    "subtitle": "Configure PodDisruptionBudgets before cluster upgrades wipe traffic",
+    "command": "PodDisruptionBudget: minAvailable: 2  (or maxUnavailable: 1)",
+    "points": [
+      "PDBs stop kubectl drain or cluster autoscalers from killing all replicas at once",
+      "Always pair PDBs with topologySpreadConstraints across availability zones",
+      "Never set minAvailable equal to replicas — you will block node maintenance"
+    ],
+    "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys"
+  },
+  {
+    "id": "hpa-autoscaling-mistakes",
+    "pillar": "KUBERNETES",
+    "headline_top": "WHY K8S HPA",
+    "headline_accent": "SCALES TOO SLOW",
+    "subtitle": "Avoid laggy scale-outs and thrashing with tuned stabilization windows",
+    "command": "behavior.scaleUp.stabilizationWindowSeconds: 15  |  scaleDown: 300",
+    "points": [
+      "CPU-based HPA fails when traffic spikes on I/O, queues, or DB wait time",
+      "Scale on custom RPS, queue lag (KEDA), or active connections for fast response",
+      "Keep scale-down conservative so pods don't thrash between traffic bursts"
+    ],
+    "hashtags": "#Kubernetes #Autoscaling #KEDA #DevOps #SRE #DeploySys"
+  },
+  {
+    "id": "docker-layer-caching-order",
+    "pillar": "CONTAINERS",
+    "headline_top": "FIX SLOW DOCKER",
+    "headline_accent": "CACHE BUSTING",
+    "subtitle": "Order Dockerfile layers from rarest edits to most frequent changes",
+    "command": "COPY package*.json ./ -> RUN npm ci -> COPY . .",
+    "points": [
+      "Copying the full repo before installing dependencies invalidates cache every commit",
+      "Always include a .dockerignore so .git, logs, and node_modules stay out of context",
+      "Mount BuildKit cache mounts (--mount=type=cache) for pip, npm, and go builds"
+    ],
+    "hashtags": "#Docker #DevOps #CICD #Containers #BuildKit #DeploySys"
+  },
+  {
+    "id": "container-rootless-security",
+    "pillar": "DEVSECOPS",
+    "headline_top": "NEVER RUN PODS",
+    "headline_accent": "AS ROOT USER",
+    "subtitle": "Enforce non-root users and read-only root filesystems by default",
+    "command": "runAsNonRoot: true  |  readOnlyRootFilesystem: true  |  drop: [ALL]",
+    "points": [
+      "A container escape as UID 0 gives an attacker much broader host blast radius",
+      "Drop all Linux capabilities by default and mount /tmp via emptyDir if needed",
+      "Set allowPrivilegeEscalation: false in Kubernetes Pod Security Standards"
+    ],
+    "hashtags": "#DevSecOps #Kubernetes #ContainerSecurity #DevOps #AppSec #DeploySys"
+  },
+  {
+    "id": "terraform-modules-versioning",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "PIN TERRAFORM",
+    "headline_accent": "MODULE VERSIONS",
+    "subtitle": "Prevent surprise breaking infra changes on Monday morning applies",
+    "command": "module \"vpc\" { source = \"...\"  version = \"~> 5.8.0\" }",
+    "points": [
+      "Unpinned git main module refs can silently alter production infra mid-week",
+      "Commit .terraform.lock.hcl so every runner resolves identical provider binaries",
+      "Promote tested module tags dev -> staging -> prod rather than branching state"
+    ],
+    "hashtags": "#Terraform #IaC #DevOps #PlatformEngineering #CloudInfra #DeploySys"
+  },
+  {
+    "id": "circuit-breakers-retries",
+    "pillar": "RESILIENCE",
+    "headline_top": "STOP RETRY",
+    "headline_accent": "STORMS IN PROD",
+    "subtitle": "Pair exponential backoff with jitter and strict circuit breakers",
+    "command": "delay = min(cap, base * 2^attempt) * random(0.5, 1.0)",
+    "points": [
+      "Immediate blind retries multiply traffic 10x right when a downstream DB is dying",
+      "Add randomized jitter so thousands of clients don't thundering-herd together",
+      "Open the circuit breaker fast to return graceful fallbacks and protect threads"
+    ],
+    "hashtags": "#SystemDesign #SRE #Resilience #Microservices #DevOps #DeploySys"
+  },
+  {
+    "id": "graceful-shutdown-sigterm",
+    "pillar": "RELIABILITY",
+    "headline_top": "HANDLE SIGTERM",
+    "headline_accent": "BEFORE SIGKILL",
+    "subtitle": "Zero-502 deploys require draining in-flight requests cleanly",
+    "command": "SIGTERM -> Fail /readyz -> Drain Requests -> Close DB -> Exit 0",
+    "points": [
+      "Kubernetes removes the pod IP from kube-proxy asynchronously after SIGTERM",
+      "Add a short preStop sleep (5s) so ingress stops sending new connections first",
+      "Finish active HTTP/gRPC requests and flush queues before terminationGracePeriodSeconds"
+    ],
+    "hashtags": "#Kubernetes #BackendEngineering #SRE #ZeroDowntime #DevOps #DeploySys"
+  },
+  {
+    "id": "dns-ttl-cache-gotchas",
+    "pillar": "NETWORKING",
+    "headline_top": "WHY DNS SWITCHES",
+    "headline_accent": "STILL HIT OLD IP",
+    "subtitle": "Plan TTL lowering ahead of every cutover and respect client caching",
+    "command": "dig +nocmd api.deploy.sys A +noall +answer  |  Lower TTL -> 60s",
+    "points": [
+      "Drop DNS record TTL from 3600s to 60s at least 24 hours before migrating endpoints",
+      "Watch JVM, Node, and Go HTTP pools that cache resolved IPs beyond DNS TTL",
+      "Keep the old target healthy until resolver caches drain globally"
+    ],
+    "hashtags": "#Networking #DNS #DevOps #SRE #CloudInfrastructure #DeploySys"
+  },
+  {
+    "id": "tls-cert-automation",
+    "pillar": "DEVSECOPS",
+    "headline_top": "END EXPIRED SSL",
+    "headline_accent": "OUTAGES FOREVER",
+    "subtitle": "Automate certificate issuance and rotation with ACME and cert-manager",
+    "command": "cert-manager Issuer  ->  Auto Renew at 2/3 Lifetime",
+    "points": [
+      "Manual calendar reminders for TLS renewals always break eventually at 2 AM",
+      "Use cert-manager or AWS ACM so short-lived certs renew automatically",
+      "Alert at 14 days remaining via Blackbox Exporter as a safety net"
+    ],
+    "hashtags": "#DevSecOps #TLS #Kubernetes #SRE #CloudSecurity #DeploySys"
+  },
+  {
+    "id": "structured-json-logging",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "STOP GREPPING",
+    "headline_accent": "RAW TEXT LOGS",
+    "subtitle": "Emit structured JSON logs with correlation IDs on every request",
+    "command": "{\"ts\":\"...\",\"level\":\"error\",\"trace_id\":\"9f3a\",\"status\":502}",
+    "points": [
+      "Consistent JSON fields let Loki/ELK filter by user_id, route, or status in ms",
+      "Attach request_id and trace_id at ingress and propagate across async workers",
+      "Redact tokens, passwords, and PII at the logger middleware before stdout"
+    ],
+    "hashtags": "#Observability #Logging #DevOps #SRE #OpenTelemetry #DeploySys"
+  },
+  {
+    "id": "slo-error-budgets-guide",
+    "pillar": "SRE",
+    "headline_top": "USE ERROR",
+    "headline_accent": "BUDGETS WISELY",
+    "subtitle": "Balance feature velocity against reliability with data, not politics",
+    "command": "99.9% SLO  =  43.2 mins allowed downtime per 30-day window",
+    "points": [
+      "When error budget is healthy, ship features fast; when depleted, freeze & harden",
+      "Measure SLIs as close to the user experience as possible (API success + latency)",
+      "Avoid promising 99.999% when dependencies only guarantee 99.9%"
+    ],
+    "hashtags": "#SRE #DevOps #Reliability #SLO #PlatformEngineering #DeploySys"
+  },
+  {
+    "id": "blameless-postmortems",
+    "pillar": "SRE CULTURE",
+    "headline_top": "FIX THE SYSTEM,",
+    "headline_accent": "NOT THE ENGINEER",
+    "subtitle": "Blameless postmortems turn outages into lasting safeguards",
+    "command": "Timeline  ->  Contributing Factors  ->  Owned Action Items",
+    "points": [
+      "If one human typo can take down prod, the missing guardrail is the bug",
+      "Capture exact timelines and alerts fired while context is still fresh",
+      "Assign every remediation item an owner and due date in the sprint backlog"
+    ],
+    "hashtags": "#SRE #DevOps #EngineeringCulture #IncidentManagement #Leadership #DeploySys"
+  },
+  {
+    "id": "ci-sbom-supply-chain",
+    "pillar": "DEVSECOPS",
+    "headline_top": "SIGN IMAGES &",
+    "headline_accent": "GENERATE SBOMS",
+    "subtitle": "Verify artifact provenance from git commit to Kubernetes admission",
+    "command": "syft image:tag -o spdx-json  &&  cosign sign image@sha256:...",
+    "points": [
+      "Pin container images by immutable sha256 digest instead of mutable :latest tags",
+      "Generate an SBOM on every CI build so zero-day CVEs are searchable in seconds",
+      "Verify Cosign signatures at cluster admission with Kyverno or OPA Gatekeeper"
+    ],
+    "hashtags": "#DevSecOps #SupplyChainSecurity #Docker #Kubernetes #Sigstore #DeploySys"
+  },
+  {
+    "id": "finops-cloud-waste-cuts",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "CUT 30% CLOUD",
+    "headline_accent": "SPEND IN 15 MINS",
+    "subtitle": "Find zombie resources before resizing production compute",
+    "command": "Unattached EBS  |  Idle NAT GWs  |  Old Snapshots  |  Dev Schedules",
+    "points": [
+      "Delete orphaned EBS volumes, unassociated Elastic IPs, and stale snapshots",
+      "Auto-stop non-prod EKS/RDS clusters outside working hours and weekends",
+      "Right-size over-provisioned instances first, then lock Savings Plans"
+    ],
+    "hashtags": "#FinOps #AWS #CloudCost #DevOps #CloudEngineering #DeploySys"
+  },
+  {
+    "id": "kafka-dlq-poison-pills",
+    "pillar": "DISTRIBUTED SYSTEMS",
+    "headline_top": "ISOLATE POISON",
+    "headline_accent": "PILLS WITH DLQS",
+    "subtitle": "Keep one malformed event from stalling an entire consumer group",
+    "command": "Main Topic  ->  Retry x3  ->  Dead Letter Queue (DLQ) + Alert",
+    "points": [
+      "Without a Dead Letter Queue, a single unparseable payload blocks the partition",
+      "Preserve original headers, error stack, and offset metadata on DLQ messages",
+      "Build a safe replay tool so engineers can reprocess fixed payloads cleanly"
+    ],
+    "hashtags": "#Kafka #DistributedSystems #SystemDesign #DevOps #Backend #DeploySys"
+  },
+  {
+    "id": "redis-cache-stampede",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "PREVENT CACHE",
+    "headline_accent": "STAMPEDES",
+    "subtitle": "Protect your database when hot cache keys expire simultaneously",
+    "command": "Singleflight / Mutex Lock  +  Jittered TTL  +  Stale-While-Revalidate",
+    "points": [
+      "Add randomized jitter to TTLs so bulk-loaded keys don't expire at once",
+      "Use singleflight/distributed locks so only 1 request rebuilds a missing hot key",
+      "Serve slightly stale cached values while refreshing asynchronously in the background"
+    ],
+    "hashtags": "#SystemDesign #Redis #Caching #SRE #BackendEngineering #DeploySys"
+  },
+  {
+    "id": "dr-rpo-rto-testing",
+    "pillar": "RELIABILITY",
+    "headline_top": "UNTESTED BACKUPS",
+    "headline_accent": "ARE BROKEN",
+    "subtitle": "Run scheduled restore drills to prove your real RPO and RTO",
+    "command": "Snapshot -> Restore to Isolated VPC -> Verify Checksums -> Time RTO",
+    "points": [
+      "RPO is how much data you can lose; RTO is how fast you must be back online",
+      "Automate weekly backup restores into an isolated sandbox with data validation",
+      "Store immutable backups in a separate cloud account to survive credential compromise"
+    ],
+    "hashtags": "#DisasterRecovery #SRE #DevOps #CloudArchitecture #Reliability #DeploySys"
   }
 ]
