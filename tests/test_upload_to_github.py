@@ -73,6 +73,35 @@ class UploadToGitHubTests(unittest.TestCase):
             )
             self.assertTrue((repo / "media" / "2026-12-08" / "cicd_post.jpg").is_file())
 
+    def test_stage_video_commits_locally_and_returns_raw_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+            subprocess.run(
+                ["git", "remote", "add", "origin", "https://github.com/octocat/instapost.git"],
+                cwd=repo,
+                check=True,
+            )
+
+            sample_vid = tmp_path / "deploy reel.mp4"
+            sample_vid.write_bytes(b"\x00\x00\x00\x18ftypmp42")
+
+            url = stage_and_push_image(
+                sample_vid,
+                repo,
+                post_date="2026-12-08",
+                push=False,
+            )
+            self.assertEqual(
+                url,
+                "https://raw.githubusercontent.com/octocat/instapost/main/media/2026-12-08/deploy_reel.mp4",
+            )
+            self.assertTrue((repo / "media" / "2026-12-08" / "deploy_reel.mp4").is_file())
+
     def test_rejects_unsupported_extension(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

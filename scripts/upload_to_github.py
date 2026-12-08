@@ -11,7 +11,9 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
-SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".ico"}
+SUPPORTED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".ico"}
+SUPPORTED_VIDEO_EXTENSIONS = {".mp4", ".mov"}
+SUPPORTED_EXTENSIONS = SUPPORTED_IMAGE_EXTENSIONS | SUPPORTED_VIDEO_EXTENSIONS
 _HTTPS_REMOTE_RE = re.compile(
     r"^https?://(?:[^@/]+@)?github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$"
 )
@@ -63,13 +65,13 @@ def stage_and_push_image(
     remote: str = "origin",
     push: bool = True,
 ) -> str:
-    """Copy image_path into media/<date>/, commit, optionally push, and return its raw URL."""
+    """Copy image or video into media/<date>/, commit, optionally push, and return its raw URL."""
     src = image_path.resolve()
     if not src.is_file():
-        raise FileNotFoundError(f"Image file not found: {src}")
+        raise FileNotFoundError(f"Media file not found: {src}")
     if src.suffix.lower() not in SUPPORTED_EXTENSIONS:
         raise ValueError(
-            f"Unsupported image extension {src.suffix!r}; "
+            f"Unsupported media extension {src.suffix!r}; "
             f"expected one of {sorted(SUPPORTED_EXTENSIONS)}"
         )
 
@@ -85,7 +87,7 @@ def stage_and_push_image(
 
     staged = _run_git(repo_root, "diff", "--cached", "--name-only")
     if staged:
-        _run_git(repo_root, "commit", "-m", f"Add post image {rel_posix}")
+        _run_git(repo_root, "commit", "-m", f"Add post media {rel_posix}")
 
     branch = _run_git(repo_root, "rev-parse", "--abbrev-ref", "HEAD")
     remote_url = _run_git(repo_root, "remote", "get-url", remote)
