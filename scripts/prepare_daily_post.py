@@ -1,0 +1,138 @@
+"""Select the next unposted DevOps topic, render its card, push to GitHub, and record history."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
+sys.path.insert(0, str(SCRIPT_DIR))
+
+from render_devops_post import render_post_card
+from upload_to_github import stage_and_push_image
+
+
+def load_topics(topics_path: Path) -> list[dict[str, Any]]:
+    return json.loads(topics_path.read_text(encoding="utf-8"))
+
+
+def load_history(history_path: Path) -> dict[str, Any]:
+    if not history_path.exists():
+        return {"posted": []}
+    return json.loads(history_path.read_text(encoding="utf-8"))
+
+
+def pick_next_topic(topics: list[dict[str, Any]], history: dict[str, Any]) -> dict[str, Any]:
+    posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
+    for topic in topics:
+        if topic.get("id") not in posted_ids:
+            return topic
+    # All topics used once: cycle back to the oldest entry cleanly
+    if not topics:
+        raise ValueError("No topics available in content/topics.json")
+    return topics[len(history.get("posted", [])) % len(topics)]
+
+
+def build_caption(topic: dict[str, Any]) -> str:
+    points = "\n".join(f"→ {pt}" for pt in topic["points"])
+    return (
+        f"{topic['headline_top'].title()} {topic['headline_accent'].lower()} 🚀\n\n"
+        f"{topic['subtitle']}.\n\n"
+        f"{points}\n\n"
+        f"💻 Quick reference:\n{topic['command']}\n\n"
+        f"Save this post for your next deploy and drop your go-to tip below 👇\n\n"
+        f"{topic['hashtags']}"
+    )
+
+
+def prepare_daily_post(
+    repo_root: Path,
+    *,
+    post_date: str | None = None,
+    push: bool = True,
+) -> dict[str, Any]:
+    day = post_date or date.today().isoformat()
+    topics = load_topics(repo_root / "content" / "topics.json")
+    history = load_history(repo_root / "content" / "history.json")
+    topic = pick_next_topic(topics, history)
+
+    slug = str(topic["id"]).replace("-", "_")
+    out_img = repo_root / "media" / day / f"{slug}.jpg"
+    render_post_card(topic, out_img)
+
+    raw_url = stage_and_push_image(out_img, repo_root, post_date=day, push=push)
+    return {
+        "topic_id": topic["id"],
+        "date": day,
+        "local_path": str(out_img),
+        "raw_url": raw_url,
+        "caption": build_caption(topic),
+    }
+
+
+def record_posted(
+    history_path: Path,
+    *,
+    topic_id: str,
+    post_date: str,
+    ig_media_id: str,
+    permalink: str,
+    media_url: str,
+    media_type: str = "IMAGE",
+) -> None:
+    history = load_history(history_path)
+    history.setdefault("posted", []).append(
+        {
+            "topic_id": topic_id,
+            "date": post_date,
+            "media_type": media_type,
+            "ig_media_id": ig_media_id,
+            "permalink": permalink,
+            "media_url": media_url,
+        }
+    )
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    history_path.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Prepare or record daily DevOps Instagram posts.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    prep = sub.add_parser("prepare", help="Render next topic card and stage/push to GitHub")
+    prep.add_argument("--date", help="Override YYYY-MM-DD folder")
+    prep.add_argument("--no-push", action="store_true", help="Commit locally without pushing")
+
+    rec = sub.add_parser("record", help="Record a published post in content/history.json")
+    rec.add_argument("--topic-id", required=True)
+    rec.add_argument("--date", default=date.today().isoformat())
+    rec.add_argument("--ig-media-id", required=True)
+    rec.add_argument("--permalink", required=True)
+    rec.add_argument("--media-url", required=True)
+    rec.add_argument("--media-type", default="IMAGE")
+
+    args = parser.parse_args(argv)
+    if args.cmd == "prepare":
+        payload = prepare_daily_post(REPO_ROOT, post_date=args.date, push=not args.no_push)
+        print(json.dumps(payload, indent=2))
+    elif args.cmd == "record":
+        record_posted(
+            REPO_ROOT / "content" / "history.json",
+            topic_id=args.topic_id,
+            post_date=args.date,
+            ig_media_id=args.ig_media_id,
+            permalink=args.permalink,
+            media_url=args.media_url,
+            media_type=args.media_type,
+        )
+        print("Recorded post in content/history.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

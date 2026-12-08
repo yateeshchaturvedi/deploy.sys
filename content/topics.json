@@ -1,0 +1,212 @@
+[
+  {
+    "id": "docker-multistage-builds",
+    "pillar": "CONTAINERS",
+    "headline_top": "SHRINK DOCKER",
+    "headline_accent": "IMAGES BY 80%",
+    "subtitle": "Use multi-stage builds to ship lean, secure containers",
+    "command": "FROM node:22-alpine AS builder ... -> FROM gcr.io/distroless/nodejs22",
+    "points": [
+      "Compile & bundle dependencies in a dedicated builder stage",
+      "Copy only runtime artifacts into a minimal distroless/alpine final image",
+      "Cut pull times, CVEs, and registry storage costs in one Dockerfile"
+    ],
+    "hashtags": "#DevOps #Docker #Containers #CloudNative #PlatformEngineering #DeploySys"
+  },
+  {
+    "id": "k8s-liveness-vs-readiness",
+    "pillar": "KUBERNETES",
+    "headline_top": "LIVENESS VS",
+    "headline_accent": "READINESS PROBES",
+    "subtitle": "Stop killing healthy pods under startup or downstream load",
+    "command": "readinessProbe: /readyz  |  livenessProbe: /healthz",
+    "points": [
+      "Readiness pulls a pod from Service endpoints without restarting it",
+      "Liveness restarts the container only when the process is truly deadlocked",
+      "Never tie liveness checks to external databases — cascade failures follow"
+    ],
+    "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys"
+  },
+  {
+    "id": "terraform-remote-state-locking",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "NEVER RUN",
+    "headline_accent": "LOCAL TF STATE",
+    "subtitle": "Remote state + locking prevents concurrent apply corruption",
+    "command": "backend \"s3\" { bucket = \"tf-state\" use_lockfile = true }",
+    "points": [
+      "Store terraform.tfstate in an encrypted, versioned remote backend",
+      "Enable state locking so two engineers never mutate infra simultaneously",
+      "Run terraform plan on PRs and apply only from protected main pipelines"
+    ],
+    "hashtags": "#Terraform #IaC #DevOps #AWS #CloudEngineering #DeploySys"
+  },
+  {
+    "id": "golden-signals-sre",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "THE 4 GOLDEN",
+    "headline_accent": "SIGNALS OF SRE",
+    "subtitle": "Monitor what users actually feel before drowning in metrics",
+    "command": "Latency  •  Traffic  •  Errors  •  Saturation",
+    "points": [
+      "Track p95/p99 latency separately for successful vs failed requests",
+      "Alert on burn rate of error budgets, not noisy CPU spikes",
+      "Watch saturation early (memory, queue depth, connection pools)"
+    ],
+    "hashtags": "#SRE #Observability #DevOps #Monitoring #Prometheus #DeploySys"
+  },
+  {
+    "id": "kubernetes-resource-requests-limits",
+    "pillar": "KUBERNETES",
+    "headline_top": "CPU LIMITS CAN",
+    "headline_accent": "THROTTLE PODS",
+    "subtitle": "Understand requests vs limits before sizing cluster workloads",
+    "command": "requests: { cpu: 250m, memory: 512Mi }  |  limits: { memory: 512Mi }",
+    "points": [
+      "Set CPU requests accurately for scheduler placement; avoid tight CPU limits",
+      "Always set memory request == limit for predictable OOMKill behavior",
+      "Profile real p99 usage with VPA/metrics before guessing YAML numbers"
+    ],
+    "hashtags": "#Kubernetes #DevOps #CloudNative #Performance #SRE #DeploySys"
+  },
+  {
+    "id": "gitops-pull-vs-push",
+    "pillar": "GITOPS",
+    "headline_top": "WHY TEAMS PICK",
+    "headline_accent": "PULL-BASED GITOPS",
+    "subtitle": "Keep cluster credentials inside the cluster with Argo CD / Flux",
+    "command": "Git Repo (Desired State)  <--  In-Cluster Controller Sync",
+    "points": [
+      "CI builds & pushes immutable images; GitOps controller reconciles state",
+      "No external CI runner needs admin kubeconfig secrets",
+      "Automatic drift detection restores manual kubectl hotfixes"
+    ],
+    "hashtags": "#GitOps #ArgoCD #Kubernetes #DevOps #CICD #DeploySys"
+  },
+  {
+    "id": "canary-deployments-explained",
+    "pillar": "RELEASE ENGINEERING",
+    "headline_top": "CANARY RELEASES",
+    "headline_accent": "EXPLAINED",
+    "subtitle": "Test new code on 5% of real traffic before going 100%",
+    "command": "5% Canary  ->  Check Error Rate  ->  25%  ->  100%",
+    "points": [
+      "Route a tiny slice of production traffic to the new release first",
+      "Automate rollback if 5xx errors or p99 latency cross SLO thresholds",
+      "Limit blast radius when unit tests can't catch prod edge cases"
+    ],
+    "hashtags": "#DevOps #CanaryDeployment #CICD #SRE #ReleaseEngineering #DeploySys"
+  },
+  {
+    "id": "linux-troubleshooting-5-commands",
+    "pillar": "LINUX & SRE",
+    "headline_top": "5 COMMANDS FOR",
+    "headline_accent": "INCIDENT TRIAGE",
+    "subtitle": "Diagnose CPU, memory, disk, and sockets in under 60 seconds",
+    "command": "ss -tulpn  |  df -h  |  iostat -xz 1  |  dmesg -T  |  journalctl -xe",
+    "points": [
+      "Check disk & inode exhaustion first (df -h / df -i) — silent killers",
+      "Use ss -tulpn to verify listening sockets & active port bindings",
+      "Inspect dmesg -T for OOM-killer events before restarting services"
+    ],
+    "hashtags": "#Linux #DevOps #SRE #SysAdmin #Troubleshooting #DeploySys"
+  },
+  {
+    "id": "secrets-management-zero-trust",
+    "pillar": "DEVSECOPS",
+    "headline_top": "STOP PUTTING",
+    "headline_accent": "KEYS IN CI ENV",
+    "subtitle": "Use OIDC short-lived tokens instead of static cloud secrets",
+    "command": "GitHub Actions OIDC  ->  STS AssumeRole (15m TTL)",
+    "points": [
+      "Replace long-lived AWS/GCP keys with federated OIDC workload identity",
+      "Inject app secrets at runtime from Vault / KMS / Cloud Secrets Manager",
+      "Enable pre-commit & repo secret scanning to catch accidental leaks"
+    ],
+    "hashtags": "#DevSecOps #DevOps #CloudSecurity #OIDC #ZeroTrust #DeploySys"
+  },
+  {
+    "id": "helm-vs-kustomize",
+    "pillar": "KUBERNETES",
+    "headline_top": "HELM CHARTS VS",
+    "headline_accent": "KUSTOMIZE",
+    "subtitle": "Pick the right Kubernetes manifest strategy for your team",
+    "command": "Helm: Packaged Apps & Versioning  |  Kustomize: Clean Overlay Patches",
+    "points": [
+      "Use Helm for third-party packages and reusable internal service templates",
+      "Use Kustomize for environment overlays (dev/stage/prod) without template syntax",
+      "Many teams combine both: render Helm base, patch overlays with Kustomize"
+    ],
+    "hashtags": "#Kubernetes #Helm #Kustomize #DevOps #PlatformEngineering #DeploySys"
+  },
+  {
+    "id": "cicd-caching-speedup",
+    "pillar": "CI/CD",
+    "headline_top": "CUT CI BUILD",
+    "headline_accent": "TIMES IN HALF",
+    "subtitle": "Fast feedback loops keep engineers shipping in flow state",
+    "command": "docker buildx --cache-from=type=gha --cache-to=type=gha,mode=max",
+    "points": [
+      "Order Dockerfile instructions from least-frequently to most-frequently changed",
+      "Cache dependency lockfiles separately from source code compilation",
+      "Parallelize linting, unit tests, and security scans in separate CI jobs"
+    ],
+    "hashtags": "#CICD #DevOps #Docker #GitHubActions #DeveloperProductivity #DeploySys"
+  },
+  {
+    "id": "prometheus-vs-opentelemetry",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "OPENTELEMETRY",
+    "headline_accent": "COLLECTOR GUIDE",
+    "subtitle": "One vendor-neutral pipeline for logs, metrics, and traces",
+    "command": "App (OTLP)  ->  OTel Collector  ->  Prometheus / Tempo / Loki",
+    "points": [
+      "Instrument services once with OTel SDKs instead of vendor lock-in agents",
+      "Centralize tail sampling, PII scrubbing, and batching in the Collector",
+      "Correlate trace_id across logs and metrics during production incidents"
+    ],
+    "hashtags": "#OpenTelemetry #Observability #DevOps #SRE #Monitoring #DeploySys"
+  },
+  {
+    "id": "db-migrations-expand-contract",
+    "pillar": "RELIABILITY",
+    "headline_top": "ZERO-DOWNTIME",
+    "headline_accent": "DB MIGRATIONS",
+    "subtitle": "The Expand-and-Contract pattern saves production rollbacks",
+    "command": "1. Expand (Add)  ->  2. Dual-Write  ->  3. Backfill  ->  4. Contract",
+    "points": [
+      "Never rename or drop a live column in the same deploy as app code",
+      "Keep old and new app versions compatible with the schema during rollout",
+      "Only drop legacy columns after the new release is 100% stable"
+    ],
+    "hashtags": "#Database #DevOps #SystemDesign #BackendEngineering #SRE #DeploySys"
+  },
+  {
+    "id": "reverse-proxy-vs-load-balancer",
+    "pillar": "NETWORKING",
+    "headline_top": "L4 VS L7 LOAD",
+    "headline_accent": "BALANCING",
+    "subtitle": "Know when to terminate TLS vs pass raw TCP packets",
+    "command": "L4 (TCP/UDP, Ultra-Low Latency)  |  L7 (HTTP/gRPC, Smart Routing)",
+    "points": [
+      "L4 routes fast by IP/port without inspecting HTTP headers or decrypting TLS",
+      "L7 inspects paths, headers, and cookies for canary splits & rate limits",
+      "Pair NLB (L4) in front of Envoy/NGINX Ingress (L7) for scale + flexibility"
+    ],
+    "hashtags": "#Networking #SystemDesign #DevOps #CloudArchitecture #Nginx #DeploySys"
+  },
+  {
+    "id": "immutable-infrastructure-principle",
+    "pillar": "ARCHITECTURE",
+    "headline_top": "PETS VS CATTLE:",
+    "headline_accent": "IMMUTABLE INFRA",
+    "subtitle": "Stop SSH-ing into production servers to fix packages",
+    "command": "Packer / Docker Image  ->  Replace Instance  ->  Zero Drift",
+    "points": [
+      "Never patch live servers in place — rebuild the artifact and replace",
+      "Eliminate configuration drift between staging and production nodes",
+      "Auto-scaling groups work reliably only when instances boot identically"
+    ],
+    "hashtags": "#DevOps #CloudEngineering #Infrastructure #Terraform #Automation #DeploySys"
+  }
+]
