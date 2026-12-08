@@ -42,7 +42,7 @@
       "Run terraform plan on PRs and apply only from protected main pipelines"
     ],
     "hashtags": "#Terraform #IaC #DevOps #AWS #CloudEngineering #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "golden-signals-sre",
@@ -72,7 +72,7 @@
       "Profile real p99 usage with VPA/metrics before guessing YAML numbers"
     ],
     "hashtags": "#Kubernetes #DevOps #CloudNative #Performance #SRE #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "gitops-pull-vs-push",
@@ -102,7 +102,7 @@
       "Limit blast radius when unit tests can't catch prod edge cases"
     ],
     "hashtags": "#DevOps #CanaryDeployment #CICD #SRE #ReleaseEngineering #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "linux-troubleshooting-5-commands",
@@ -132,7 +132,7 @@
       "Enable pre-commit & repo secret scanning to catch accidental leaks"
     ],
     "hashtags": "#DevSecOps #DevOps #CloudSecurity #OIDC #ZeroTrust #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "helm-vs-kustomize",
@@ -162,7 +162,7 @@
       "Parallelize linting, unit tests, and security scans in separate CI jobs"
     ],
     "hashtags": "#CICD #DevOps #Docker #GitHubActions #DeveloperProductivity #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "prometheus-vs-opentelemetry",
@@ -192,7 +192,7 @@
       "Only drop legacy columns after the new release is 100% stable"
     ],
     "hashtags": "#Database #DevOps #SystemDesign #BackendEngineering #SRE #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "reverse-proxy-vs-load-balancer",
@@ -222,7 +222,7 @@
       "Auto-scaling groups work reliably only when instances boot identically"
     ],
     "hashtags": "#DevOps #CloudEngineering #Infrastructure #Terraform #Automation #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "pod-disruption-budgets",
@@ -252,7 +252,7 @@
       "Keep scale-down conservative so pods don't thrash between traffic bursts"
     ],
     "hashtags": "#Kubernetes #Autoscaling #KEDA #DevOps #SRE #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "docker-layer-caching-order",
@@ -282,7 +282,7 @@
       "Set allowPrivilegeEscalation: false in Kubernetes Pod Security Standards"
     ],
     "hashtags": "#DevSecOps #Kubernetes #ContainerSecurity #DevOps #AppSec #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "terraform-modules-versioning",
@@ -312,7 +312,7 @@
       "Open the circuit breaker fast to return graceful fallbacks and protect threads"
     ],
     "hashtags": "#SystemDesign #SRE #Resilience #Microservices #DevOps #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "graceful-shutdown-sigterm",
@@ -342,7 +342,7 @@
       "Keep the old target healthy until resolver caches drain globally"
     ],
     "hashtags": "#Networking #DNS #DevOps #SRE #CloudInfrastructure #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "tls-cert-automation",
@@ -372,7 +372,7 @@
       "Redact tokens, passwords, and PII at the logger middleware before stdout"
     ],
     "hashtags": "#Observability #Logging #DevOps #SRE #OpenTelemetry #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "slo-error-budgets-guide",
@@ -402,7 +402,7 @@
       "Assign every remediation item an owner and due date in the sprint backlog"
     ],
     "hashtags": "#SRE #DevOps #EngineeringCulture #IncidentManagement #Leadership #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "ci-sbom-supply-chain",
@@ -432,7 +432,7 @@
       "Right-size over-provisioned instances first, then lock Savings Plans"
     ],
     "hashtags": "#FinOps #AWS #CloudCost #DevOps #CloudEngineering #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "kafka-dlq-poison-pills",
@@ -462,7 +462,7 @@
       "Serve slightly stale cached values while refreshing asynchronously in the background"
     ],
     "hashtags": "#SystemDesign #Redis #Caching #SRE #BackendEngineering #DeploySys",
-    "media_type": "IMAGE"
+    "media_type": "REELS"
   },
   {
     "id": "dr-rpo-rto-testing",

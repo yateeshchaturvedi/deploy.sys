@@ -29,8 +29,7 @@ class DailyPipelineTests(unittest.TestCase):
         posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
         remaining = [t for t in topics if t["id"] not in posted_ids]
         self.assertGreaterEqual(len(remaining), 30)
-        self.assertTrue(any(t.get("media_type") == "REELS" for t in remaining))
-        self.assertTrue(any(t.get("media_type") == "IMAGE" for t in remaining))
+        self.assertTrue(all(t.get("media_type") == "REELS" for t in remaining))
 
         font_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=66)
         font_reel_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=76)
