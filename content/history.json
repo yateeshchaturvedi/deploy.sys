@@ -23,6 +23,15 @@
       "ig_media_id": "18090016388523278",
       "permalink": "https://www.instagram.com/p/Dgr4QuyF0e1/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-08/docker_multistage_builds.jpg"
+    },
+    {
+      "topic_id": "k8s-liveness-vs-readiness",
+      "date": "2026-12-09",
+      "media_type": "REELS",
+      "ig_media_id": "17954596542357910",
+      "permalink": "https://www.instagram.com/reel/DguUlvut6Ai/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-09/k8s_liveness_vs_readiness_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-liveness-vs-readiness"
     }
   ]
 }
