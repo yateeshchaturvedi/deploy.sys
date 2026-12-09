@@ -11,7 +11,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from upload_to_github import build_raw_url, parse_github_remote, stage_and_push_image
+from upload_to_github import build_raw_url, parse_github_remote, resolve_github_raw_url, stage_and_push_image
 
 
 class UploadToGitHubTests(unittest.TestCase):
@@ -101,6 +101,24 @@ class UploadToGitHubTests(unittest.TestCase):
                 "https://raw.githubusercontent.com/octocat/instapost/main/media/2026-12-08/deploy_reel.mp4",
             )
             self.assertTrue((repo / "media" / "2026-12-08" / "deploy_reel.mp4").is_file())
+
+    def test_resolve_github_raw_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(
+                ["git", "remote", "add", "origin", "https://github.com/octocat/instapost.git"],
+                cwd=repo,
+                check=True,
+            )
+            media = repo / "media" / "2026-12-09" / "cover.jpg"
+            media.parent.mkdir(parents=True)
+            media.write_bytes(b"jpg")
+            self.assertEqual(
+                resolve_github_raw_url(media, repo),
+                "https://raw.githubusercontent.com/octocat/instapost/main/media/2026-12-09/cover.jpg",
+            )
 
     def test_rejects_unsupported_extension(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

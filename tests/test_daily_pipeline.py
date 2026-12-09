@@ -343,6 +343,64 @@ class DailyPipelineTests(unittest.TestCase):
             self.assertEqual(res["word_count"], 401)
             self.assertEqual(res["site_url"], f"https://devopstick.cloudplatformlabs.dev/reel/{topic_id}")
 
+    def test_publish_topic_to_site_auto_resolves_next_topic_and_cover_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            (repo / "content" / "explanations").mkdir(parents=True)
+            shutil.copy2(REPO_ROOT / "content" / "topics.json", repo / "content" / "topics.json")
+            (repo / "content" / "history.json").write_text(
+                '{"posted": [{"topic_id": "docker-multistage-builds"}]}\n',
+                encoding="utf-8",
+            )
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(
+                ["git", "remote", "add", "origin", "https://github.com/octocat/deploy.sys.git"],
+                cwd=repo,
+                check=True,
+            )
+
+            topic_id = "k8s-liveness-vs-readiness"
+            html_body = "<p>" + " ".join(["probe"] * 400) + "</p>"
+            (repo / "content" / "explanations" / f"{topic_id}.html").write_text(html_body, encoding="utf-8")
+            cover = repo / "media" / "2026-12-09" / "k8s_liveness_vs_readiness_cover.jpg"
+            cover.parent.mkdir(parents=True)
+            cover.write_bytes(b"jpg")
+
+            creds_file = Path(tmp) / "credentials.env"
+            creds_file.write_text("ADMIN_USERNAME=u\nADMIN_PASSWORD=p\n", encoding="utf-8")
+
+            fake_client = types.ModuleType("devopstick_client")
+            fake_client.DEFAULT_API_BASE = "https://news-blog-api-mzxq.onrender.com/api"
+            fake_client.DEFAULT_SITE_URL = "https://devopstick.cloudplatformlabs.dev"
+            fake_client.DEFAULT_CREDENTIALS_PATH = creds_file
+            fake_client.load_credentials = MagicMock(return_value=("admin", "secret"))
+            fake_client.validate_explanation_html = MagicMock(return_value=400)
+            fake_client.login = MagicMock(return_value="jwt-token")
+            fake_client.build_reel_topic_payload = MagicMock(
+                return_value={"slug": topic_id, "title": "Liveness vs Readiness"}
+            )
+            fake_client.upsert_reel_topic = MagicMock(return_value={"id": 1, "slug": topic_id})
+            canonical = f"https://devopstick.cloudplatformlabs.dev/reel/{topic_id}"
+            fake_client.verify_public_page = MagicMock(return_value=canonical)
+
+            buf = StringIO()
+            with patch.dict(sys.modules, {"devopstick_client": fake_client}), patch.object(
+                pdp, "REPO_ROOT", repo
+            ), redirect_stdout(buf):
+                rc = cli_main(["publish-site", "--creds-path", str(creds_file)])
+
+            self.assertEqual(rc, 0)
+            expected_cover_url = (
+                "https://raw.githubusercontent.com/octocat/deploy.sys/main/"
+                "media/2026-12-09/k8s_liveness_vs_readiness_cover.jpg"
+            )
+            fake_client.build_reel_topic_payload.assert_called_once()
+            self.assertEqual(fake_client.build_reel_topic_payload.call_args.args[2], expected_cover_url)
+            printed = json.loads(buf.getvalue())
+            self.assertEqual(printed["topic_id"], topic_id)
+            self.assertEqual(printed["cover_url"], expected_cover_url)
+            self.assertEqual(printed["site_url"], canonical)
+
 
 if __name__ == "__main__":
     unittest.main()

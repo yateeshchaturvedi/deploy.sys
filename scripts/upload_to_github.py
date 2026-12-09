@@ -57,6 +57,25 @@ def _sanitize_filename(name: str) -> str:
     return f"{safe_stem}{suffix}"
 
 
+def _get_github_target(repo_root: Path, remote: str = "origin") -> tuple[str, str, str]:
+    """Return (owner, repo, branch) for repo_root's GitHub remote."""
+    try:
+        branch = _run_git(repo_root, "symbolic-ref", "--short", "HEAD")
+    except subprocess.CalledProcessError:
+        branch = _run_git(repo_root, "rev-parse", "--abbrev-ref", "HEAD")
+    remote_url = _run_git(repo_root, "remote", "get-url", remote)
+    owner, repo = parse_github_remote(remote_url)
+    return owner, repo, branch
+
+
+def resolve_github_raw_url(file_path: Path, repo_root: Path, *, remote: str = "origin") -> str:
+    """Compute the public GitHub raw URL for a file inside repo_root."""
+    resolved_root = repo_root.resolve()
+    rel_posix = file_path.resolve().relative_to(resolved_root).as_posix()
+    owner, repo, branch = _get_github_target(resolved_root, remote)
+    return build_raw_url(owner, repo, branch, rel_posix)
+
+
 def stage_and_push_image(
     image_path: Path,
     repo_root: Path,
@@ -89,9 +108,7 @@ def stage_and_push_image(
     if staged:
         _run_git(repo_root, "commit", "-m", f"Add post media {rel_posix}")
 
-    branch = _run_git(repo_root, "rev-parse", "--abbrev-ref", "HEAD")
-    remote_url = _run_git(repo_root, "remote", "get-url", remote)
-    owner, repo = parse_github_remote(remote_url)
+    owner, repo, branch = _get_github_target(repo_root, remote)
 
     if push:
         _run_git(repo_root, "push", "-u", remote, branch)

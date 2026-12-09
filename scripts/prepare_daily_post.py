@@ -14,7 +14,7 @@ REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from render_devops_post import render_post_card
-from upload_to_github import stage_and_push_image
+from upload_to_github import resolve_github_raw_url, stage_and_push_image
 
 VALID_FORMATS = {"auto", "image", "reel"}
 
@@ -111,11 +111,43 @@ def prepare_daily_post(
     return result
 
 
+def _resolve_cover_url(
+    repo_root: Path,
+    topic: dict[str, Any],
+    *,
+    post_date: str | None = None,
+) -> str | None:
+    """Resolve the public GitHub raw URL for a prepared topic cover/image card if present."""
+    if not (repo_root / ".git").exists():
+        return None
+
+    media_root = repo_root / "media"
+    if not media_root.is_dir():
+        return None
+
+    slug = str(topic["id"]).replace("-", "_")
+    filenames = (f"{slug}_cover.jpg", f"{slug}.jpg")
+    day_dir = media_root / (post_date or date.today().isoformat())
+    search_dirs = [day_dir]
+    if post_date is None:
+        search_dirs.extend(
+            sorted((p for p in media_root.iterdir() if p.is_dir() and p != day_dir), reverse=True)
+        )
+
+    for folder in search_dirs:
+        for name in filenames:
+            candidate = folder / name
+            if candidate.is_file():
+                return resolve_github_raw_url(candidate, repo_root)
+    return None
+
+
 def publish_topic_to_site(
     repo_root: Path,
     *,
-    topic_id: str,
+    topic_id: str | None = None,
     cover_url: str | None = None,
+    post_date: str | None = None,
     creds_path: Path | None = None,
     api_base: str | None = None,
     site_base_url: str | None = None,
@@ -134,31 +166,42 @@ def publish_topic_to_site(
     )
 
     topics = load_topics(repo_root / "content" / "topics.json")
-    topic = next((t for t in topics if t.get("id") == topic_id), None)
-    if topic is None:
-        raise ValueError(f"Topic ID {topic_id!r} not found in content/topics.json")
+    if topic_id is None:
+        history = load_history(repo_root / "content" / "history.json")
+        topic = pick_next_topic(topics, history)
+        resolved_topic_id = str(topic["id"])
+    else:
+        topic = next((t for t in topics if t.get("id") == topic_id), None)
+        if topic is None:
+            raise ValueError(f"Topic ID {topic_id!r} not found in content/topics.json")
+        resolved_topic_id = topic_id
 
-    explanation_path = repo_root / "content" / "explanations" / f"{topic_id}.html"
+    explanation_path = repo_root / "content" / "explanations" / f"{resolved_topic_id}.html"
     if not explanation_path.is_file():
         raise FileNotFoundError(f"Explanation HTML not found: {explanation_path}")
     explanation_html = explanation_path.read_text(encoding="utf-8")
     word_count = validate_explanation_html(explanation_html, min_words=350, max_words=800)
+
+    resolved_cover_url = (
+        cover_url if cover_url is not None else _resolve_cover_url(repo_root, topic, post_date=post_date)
+    )
 
     resolved_creds = creds_path if creds_path is not None else DEFAULT_CREDENTIALS_PATH
     username, password = load_credentials(resolved_creds)
 
     resolved_api_base = api_base or DEFAULT_API_BASE
     token = login(resolved_api_base, username, password)
-    payload = build_reel_topic_payload(topic, explanation_html, cover_url)
+    payload = build_reel_topic_payload(topic, explanation_html, resolved_cover_url)
     upserted = upsert_reel_topic(resolved_api_base, token, payload)
 
-    slug = str(upserted.get("slug") or payload.get("slug") or topic["id"])
+    slug = str(upserted.get("slug") or payload.get("slug") or resolved_topic_id)
     resolved_site_url = site_base_url or DEFAULT_SITE_URL
     public_url = verify_public_page(resolved_site_url, slug)
 
     return {
-        "topic_id": topic["id"],
+        "topic_id": resolved_topic_id,
         "slug": slug,
+        "cover_url": resolved_cover_url,
         "site_url": public_url,
         "word_count": word_count,
         "caption": build_caption(topic, site_url=public_url),
@@ -207,8 +250,21 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     pub = sub.add_parser("publish-site", help="Publish topic explanation to DevOpstick and verify live URL")
-    pub.add_argument("--topic-id", required=True, help="Topic ID from content/topics.json")
-    pub.add_argument("--cover-url", default=None, help="Public cover image URL")
+    pub.add_argument(
+        "--topic-id",
+        default=None,
+        help="Topic ID from content/topics.json (defaults to next unposted topic)",
+    )
+    pub.add_argument(
+        "--cover-url",
+        default=None,
+        help="Public cover image URL (auto-resolved from media/ when omitted)",
+    )
+    pub.add_argument(
+        "--date",
+        default=None,
+        help="Optional YYYY-MM-DD media folder when auto-resolving cover image",
+    )
     pub.add_argument("--creds-path", type=Path, default=None, help="Override DevOpstick credentials.env path")
 
     rec = sub.add_parser("record", help="Record a published post in content/history.json")
@@ -234,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
             REPO_ROOT,
             topic_id=args.topic_id,
             cover_url=args.cover_url,
+            post_date=args.date,
             creds_path=args.creds_path,
         )
         print(json.dumps(payload, indent=2))
