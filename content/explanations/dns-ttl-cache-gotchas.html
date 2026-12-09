@@ -1,0 +1,48 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Teams routinely schedule a database or load-balancer cutover, update the DNS <code>A</code> or <code>CNAME</code> record, and immediately shut down the old endpoint—only to watch half of production traffic keep hitting the decommissioned IP for hours. Users see sporadic timeouts, webhook deliveries fail, and internal microservices split across old and new clusters simultaneously.</p>
+<p>DNS does not push invalidations when you update Route 53 or Cloudflare. Every recursive resolver, corporate ISP cache, Kubernetes CoreDNS pod, and application runtime holds onto previously resolved IP addresses until its cached timer expires—or indefinitely if the client runtime ignores DNS TTL altogether.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>When a DNS record carries a Time-to-Live (TTL) of <code>3600</code> seconds, any recursive resolver that queried the record five minutes before your cutover is legally permitted to serve that stale IP for the remaining 55 minutes. Worse, some non-compliant enterprise resolvers enforce minimum TTL floors (such as 300 seconds) even when you set TTL to 5 seconds.</p>
+<p>Inside your own applications, two additional traps bypass DNS TTL completely. First, long-lived HTTP/2, gRPC, or database TCP connections pinned to an IP never trigger a fresh DNS lookup until the socket closes. Second, several runtimes cache DNS aggressively: older JVM configurations defaulted <code>networkaddress.cache.ttl</code> to infinite when a SecurityManager existed, NGINX caches static <code>proxy_pass</code> hostnames at startup unless a <code>resolver</code> directive is set, and Go's standard HTTP client reuses pooled connections across old IPs until idle timeouts expire.</p>
+<blockquote>A DNS cutover starts 24 hours before you change the IP—when you lower the TTL.</blockquote>
+
+<h2>Production Command Walkthrough</h2>
+<p>Lower the record TTL well ahead of the migration window (at least one full previous TTL cycle earlier) and verify authoritative propagation from multiple resolvers before touching traffic:</p>
+<pre><code># 1. Check current authoritative TTL and record value before migration
+dig +nocmd api.deploy.sys A +noall +answer
+
+# 2. Query authoritative nameserver directly to confirm new record propagation
+dig @ns-123.awsdns-45.com api.deploy.sys A +noall +answer
+
+# 3. Verify public recursive resolvers (Cloudflare 1.1.1.1 and Google 8.8.8.8)
+dig @1.1.1.1 api.deploy.sys A +noall +answer
+dig @8.8.8.8 api.deploy.sys A +noall +answer</code></pre>
+<p>For NGINX reverse proxies pointing at dynamic cloud load balancers (such as AWS ALB IPs that rotate frequently), force periodic re-resolution using variables and a <code>resolver</code> block:</p>
+<pre><code>http {
+  resolver 169.254.169.253 valid=30s ipv6=off;
+  server {
+    location /api/ {
+      set $upstream_api "https://internal-api.deploy.sys";
+      proxy_pass $upstream_api;
+    }
+  }
+}</code></pre>
+<p>In Java services, explicitly cap JVM DNS caching via <code>-Dsun.net.inetaddr.ttl=30</code> and set maximum connection lifetimes on HTTP and database pools so clients open fresh sockets against new IPs.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Lowering TTL five minutes before the cutover:</strong> Resolvers already holding the old 3600s record will ignore the new 60s TTL until their old timer expires.</li>
+  <li><strong>Decommissioning the old target immediately:</strong> Even with a 60s TTL, stale resolvers and persistent keep-alive pools continue sending requests for minutes or hours; drain and monitor old access logs first.</li>
+  <li><strong>Hardcoding hostnames in NGINX <code>proxy_pass</code>:</strong> NGINX resolves literal hostnames only once at config reload, silently breaking when ALB IPs rotate.</li>
+  <li><strong>Forgetting CoreDNS <code>nodelocaldns</code> or OS <code>nscd</code> caches:</strong> Node-level DNS caches introduce extra TTL layers inside Kubernetes clusters.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Lower DNS TTL from <code>3600s</code> to <code>60s</code> at least 24 hours prior to cutover.</li>
+  <li>Verify HTTP clients, JVM flags, and NGINX configs respect short DNS TTLs and cap connection max-age.</li>
+  <li>Keep both old and new backends serving healthy responses throughout the drain window.</li>
+  <li>Watch access logs and metrics on the old endpoint until request rate drops to zero before tearing it down.</li>
+  <li>Restore normal TTL (e.g., <code>300s</code>–<code>900s</code>) after migration stabilizes to reduce lookup latency.</li>
+</ul>

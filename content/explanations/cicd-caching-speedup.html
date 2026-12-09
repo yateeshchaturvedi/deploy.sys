@@ -1,0 +1,51 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A 25-minute CI pipeline silently destroys engineering velocity and incident response speed. When a critical hotfix requires 20 minutes just to re-download npm packages, compile Go/Rust binaries, and rebuild base OS layers from scratch, engineers batch risky changes into huge PRs or skip slow security checks just to unblock deploys.</p>
+<p>Even teams that enable CI caching often miss the mark: copying the entire repository (<code>COPY . .</code>) before running dependency installation busts the Docker layer cache on every single README edit, forcing cold builds 100% of the time.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Fast CI pipelines combine <strong>content-addressable layer ordering</strong>, <strong>remote BuildKit cache backends</strong>, and <strong>dependency lockfile separation</strong>:</p>
+<ul>
+  <li><strong>Dockerfile layer invalidation:</strong> Docker/BuildKit hashes each instruction and its referenced files. Once one layer changes, every subsequent layer must re-execute. Placing OS packages and lockfiles (<code>package-lock.json</code>, <code>go.mod</code>, <code>requirements.txt</code>) before application source code ensures dependency layers stay cached across 95% of commits.</li>
+  <li><strong>BuildKit remote cache (<code>type=gha</code> / <code>type=registry</code>):</strong> Ephemeral CI runners start with an empty local disk on every job. Exporting BuildKit intermediate layer metadata and blobs with <code>mode=max</code> lets any fresh runner pull cached builder stages over the network.</li>
+  <li><strong>Job fan-out:</strong> Splitting linting, unit tests, container builds, and Trivy/Syft scans into parallel DAG jobs bounds total wall-clock time to the slowest single stage instead of their sum.</li>
+</ul>
+
+<blockquote>Cache dependencies by lockfile hash, order Docker layers by change frequency, and run independent checks in parallel.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Structure your Dockerfile and GitHub Actions Buildx step so dependency installs stay warm even when source files change:</p>
+<pre><code># Dockerfile (ordered rarest to most frequent changes)
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
+COPY src/ ./src/
+COPY tsconfig.json ./
+RUN npm run build</code></pre>
+<pre><code># GitHub Actions Buildx step with GHA remote cache
+- name: Build and push image
+  uses: docker/build-push-action@v6
+  with:
+    context: .
+    push: true
+    tags: ghcr.io/acme/api:${{ github.sha }}
+    cache-from: type=gha
+    cache-to: type=gha,mode=max</code></pre>
+<p>Inspect why a build missed cache locally with plain BuildKit progress logs:</p>
+<pre><code>DOCKER_BUILDKIT=1 docker build --progress=plain .</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Missing <code>.dockerignore</code>:</strong> Without excluding <code>.git</code>, <code>node_modules</code>, and local test logs, <code>COPY . .</code> sends gigabytes to the daemon and busts cache on unrelated git metadata edits.</li>
+  <li><strong>Using <code>mode=min</code> on multi-stage caches:</strong> By default, BuildKit only exports cache layers from the final runtime stage, skipping the heavy builder stage where compilation actually happens. Always pass <code>mode=max</code>.</li>
+  <li><strong>Unbounded cache thrashing on GitHub Actions:</strong> Exporting huge caches from every feature branch can hit the 10 GB repo cache eviction limit and evict <code>main</code> caches unless scoped carefully.</li>
+  <li><strong>Running unit tests inside the final Dockerfile build:</strong> Mixing test execution into image builds prevents parallelization and slows releases.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Add a strict <code>.dockerignore</code> excluding <code>.git</code>, build outputs, and local virtualenvs.</li>
+  <li>Confirm lockfiles are copied and installed before copying application source code.</li>
+  <li>Set <code>cache-to: ...,mode=max</code> for multi-stage Docker builds on ephemeral CI runners.</li>
+  <li>Parallelize lint, unit tests, SAST, and image build jobs in your CI workflow DAG.</li>
+</ol>

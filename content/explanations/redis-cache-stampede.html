@@ -1,0 +1,65 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A caching layer makes an API look effortlessly fast—until a popular key expires at peak traffic. Imagine a homepage feature flag, product catalog item, or trending feed cached in Redis with a 60-second TTL under 10,000 requests per second. At second 60.001, Redis returns <code>nil</code> to hundreds of concurrent application workers within the exact same millisecond. Every single worker simultaneously executes the expensive SQL join or upstream API call to recompute the missing value.</p>
+<p>That sudden burst—a <strong>cache stampede</strong> (or thundering herd)—drives database CPU to 100%, exhausts connection pools, and stalls unrelated queries. Even if the database normally takes 200ms per query, 500 concurrent rebuilds slow it down to 10 seconds, causing every worker to time out before anyone writes the refreshed key back to Redis.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Preventing cache stampedes relies on three complementary mechanisms: <strong>TTL jitter</strong>, <strong>request coalescing (singleflight/mutex locks)</strong>, and <strong>stale-while-revalidate</strong>. Adding random jitter to TTLs (e.g., <code>300s + random(0, 60s)</code>) prevents keys loaded during a batch job or deploy warm-up from expiring simultaneously.</p>
+<p>For single ultra-hot keys, singleflight (in-process) and Redis distributed locks (cross-pod) ensure only <em>one</em> request queries the database on a cache miss while peers either wait briefly for the populated value or receive a slightly stale cached copy. With stale-while-revalidate, Redis stores the payload with a logical soft-expiry timestamp inside the value and a much longer hard TTL; the first reader past soft-expiry triggers one background refresh while everyone else continues getting instant sub-millisecond reads.</p>
+<blockquote>Never let N concurrent cache misses trigger N identical database rebuilds.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Combine logical soft-expiration with a Redis <code>SET NX PX</code> lock and jittered hard TTL so hot keys refresh cleanly in the background without blocking user requests:</p>
+<pre><code>import json, random, time
+
+def get_with_stampede_protection(redis_client, key: str, fetch_fn, soft_ttl=60, hard_ttl=300):
+    raw = redis_client.get(key)
+    now = time.time()
+
+    if raw:
+        entry = json.loads(raw)
+        if now &lt; entry["refresh_at"]:
+            return entry["data"]
+        # Soft-expired: try acquiring non-blocking refresh lock across all pods
+        if redis_client.set(f"lock:{key}", "1", nx=True, px=5000):
+            try:
+                fresh = fetch_fn()
+                store_entry(redis_client, key, fresh, soft_ttl, hard_ttl)
+                return fresh
+            finally:
+                redis_client.delete(f"lock:{key}")
+        # Another pod is refreshing; serve stale data immediately
+        return entry["data"]
+
+    # Cold miss: serialize rebuilds with lock + short backoff wait
+    if redis_client.set(f"lock:{key}", "1", nx=True, px=5000):
+        try:
+            fresh = fetch_fn()
+            store_entry(redis_client, key, fresh, soft_ttl, hard_ttl)
+            return fresh
+        finally:
+            redis_client.delete(f"lock:{key}")
+    time.sleep(0.05)
+    retry = redis_client.get(key)
+    return json.loads(retry)["data"] if retry else fetch_fn()
+
+def store_entry(redis_client, key, data, soft_ttl, hard_ttl):
+    jitter = random.randint(0, int(soft_ttl * 0.2))
+    payload = json.dumps({"data": data, "refresh_at": time.time() + soft_ttl + jitter})
+    redis_client.set(key, payload, ex=hard_ttl + jitter)</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Caching nothing on DB "not found" results (cache penetration):</strong> Attackers or buggy clients requesting nonexistent IDs bypass the cache on every call; cache negative <code>null</code> tombstones with a short 30-second TTL.</li>
+  <li><strong>Holding a lock longer than its TTL:</strong> If a slow DB query takes 7 seconds while the Redis lock expires in 5 seconds, a second worker grabs the lock and <code>finally: delete()</code> deletes the second worker's lock; use unique lock tokens with a Lua compare-and-delete script.</li>
+  <li><strong>Uniform TTLs after bulk cache warm-up:</strong> Loading 50,000 keys at 00:00 with identical <code>EX 3600</code> guarantees a synchronized cliff at 01:00.</li>
+  <li><strong>Failing open to the database when Redis blips:</strong> Pair fallback DB queries with circuit breakers and rate limits so a Redis restart does not flatten Postgres.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Add 10–20% randomized jitter to all Redis TTLs, especially after bulk warm-up jobs.</li>
+  <li>Implement in-process <code>singleflight</code> or Redis <code>SET NX PX</code> locking on hot-path keys.</li>
+  <li>Use soft-expiry + stale-while-revalidate for high-QPS endpoints where slight staleness is acceptable.</li>
+  <li>Cache negative/empty lookups briefly (15–30s) to block cache penetration scans.</li>
+  <li>Load-test cache flush scenarios in staging while monitoring DB active connections and CPU.</li>
+</ul>

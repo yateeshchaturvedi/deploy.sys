@@ -1,0 +1,44 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Cloud bills rarely explode because of one intentional production scale-up; they bleed quietly through forgotten zombie infrastructure. Every deleted Kubernetes PersistentVolumeClaim with a <code>Retain</code> reclaim policy leaves behind an orphaned EBS volume billing every hour. Every torn-down staging environment leaves unattached Elastic IPs, idle NAT Gateways burning $32/month plus data-processing fees, and years of automated RDS or volume snapshots.</p>
+<p>Meanwhile, non-production EKS clusters, dev databases, and preview environments stay provisioned 168 hours a week even though engineers only use them roughly 45–50 hours a week. Teams rush straight into buying multi-year Savings Plans or shrinking production instances—locking in commitments over wasted capacity before trimming obvious fat.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Effective FinOps follows a strict three-phase sequence: <strong>Eliminate</strong> unused waste, <strong>Right-size</strong> active compute based on real utilization, and only then <strong>Commit</strong> via Savings Plans or Reserved Instances. Deleting unattached storage and scheduling off-hours shutdowns delivers immediate 25–35% savings with zero risk to production availability or latency.</p>
+<p>Under the hood, cloud billing distinguishes between provisioned resources (EBS gigabytes, NAT Gateway hours, running EC2 instances) and actual traffic. An idle NAT Gateway in three availability zones costs over $100/month before transferring a single packet, and old gp2 EBS volumes cost 20% more per GB than gp3 while delivering worse baseline IOPS.</p>
+<blockquote>Never buy a Savings Plan to discount an instance that should have been turned off at 7 PM.</blockquote>
+
+<h2>Production Command Walkthrough</h2>
+<p>Run read-only discovery commands across your AWS account first to quantify orphaned storage, idle network gateways, and unassociated IPs before automating cleanup:</p>
+<pre><code># 1. Find unattached EBS volumes (status = available)
+aws ec2 describe-volumes \
+  --filters Name=status,Values=available \
+  --query "Volumes[*].[VolumeId,Size,VolumeType,CreateTime]" \
+  --output table
+
+# 2. Find unassociated Elastic IPs (billed hourly when idle)
+aws ec2 describe-addresses \
+  --query "Addresses[?AssociationId==null].[PublicIp,AllocationId]" \
+  --output table
+
+# 3. Identify gp2 volumes eligible for instant zero-downtime gp3 migration (20% cheaper)
+aws ec2 describe-volumes \
+  --filters Name=volume-type,Values=gp2 \
+  --query "Volumes[*].[VolumeId,Size]" --output table</code></pre>
+<p>Next, enforce mandatory cost-allocation tags via Terraform/OPA (<code>env</code>, <code>owner</code>, <code>cost-center</code>) and schedule non-prod compute shutdowns (e.g., AWS Instance Scheduler or Kubernetes Karpenter/cron scaling dev nodegroups to zero from 20:00 to 08:00 weekdays and all weekend—cutting non-prod runtime by ~70%).</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Deleting unattached EBS volumes without snapshotting first:</strong> A volume detached during maintenance might hold unmigrated data; take a final tagged snapshot with a 30-day retention policy before deletion.</li>
+  <li><strong>Leaving cross-AZ traffic unchecked:</strong> Chatty microservices or Kafka consumers talking across Availability Zones quietly rack up $0.02/GB round-trip fees that rival compute costs.</li>
+  <li><strong>Ignoring S3 lifecycle rules and incomplete multipart uploads:</strong> Failed CI or backup uploads stay hidden in bucket storage forever unless an AbortIncompleteMultipartUpload rule cleans them up after 7 days.</li>
+  <li><strong>Purchasing Reserved Instances before right-sizing:</strong> Locking into <code>m6i.2xlarge</code> commitments traps you when metrics later show <code>m6i.large</code> handles p99 traffic cleanly.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Audit and snapshot-then-delete unattached EBS volumes, unassociated Elastic IPs, and idle load balancers.</li>
+  <li>Migrate eligible <code>gp2</code> EBS volumes to <code>gp3</code> and set S3 lifecycle expiration + Intelligent-Tiering.</li>
+  <li>Schedule non-production EKS, RDS, and EC2 environments to stop evenings and weekends.</li>
+  <li>Enforce mandatory <code>owner</code> and <code>env</code> tags in Terraform CI checks and enable AWS Budget anomaly alerts.</li>
+  <li>Right-size compute from 30-day p95 CPU/memory metrics before purchasing Compute Savings Plans.</li>
+</ul>

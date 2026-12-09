@@ -1,0 +1,57 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Traditional push-based CD pipelines store cluster-admin <code>kubeconfig</code> tokens inside external CI runners like GitHub Actions or Jenkins and execute <code>kubectl apply</code> from outside the firewall. That creates two huge operational hazards: a single compromised CI plugin or third-party runner leaks full cluster admin credentials, and CI has zero visibility into configuration drift after the job finishes.</p>
+<p>During a midnight outage, someone runs <code>kubectl edit</code> or scales replicas manually in production. Days later, the cluster still diverges silently from Git until the next unrelated deploy either overwrites the hotfix unexpectedly or fails because live cluster state no longer matches the repository.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Pull-based GitOps flips the control plane inside-out by running a reconciliation controller (such as Argo CD or Flux) <strong>inside</strong> the Kubernetes cluster:</p>
+<ul>
+  <li><strong>CI stops at the registry:</strong> CI builds, tests, scans, and pushes an immutable container image (pinned by digest or tag), then commits the updated manifest reference to a Git repository. CI never touches the Kubernetes API server.</li>
+  <li><strong>In-cluster reconciliation loop:</strong> The GitOps agent polls Git (or receives webhooks), renders Helm/Kustomize manifests locally, diffs the desired manifests against live Kubernetes API objects, and applies changes via its in-cluster <code>ServiceAccount</code>.</li>
+  <li><strong>Continuous drift healing:</strong> Because the controller continuously watches both Git and cluster state via Kubernetes informers, unauthorized manual <code>kubectl</code> mutations are immediately flagged as <code>OutOfSync</code> and optionally auto-reverted.</li>
+</ul>
+
+<blockquote>In pull-based GitOps, Git is the single source of truth, CI builds immutable artifacts, and the cluster pulls its own desired state.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Define an Argo CD <code>Application</code> with automated sync, pruning of deleted resources, and self-healing against manual drift:</p>
+<pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: checkout-api
+  namespace: argocd
+spec:
+  project: production
+  source:
+    repoURL: https://github.com/acme/gitops-manifests.git
+    targetRevision: main
+    path: apps/checkout-api/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: checkout
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true</code></pre>
+<p>Inspect live sync status, compare diffs against Git, or temporarily pause auto-sync during an emergency maintenance window using the CLI:</p>
+<pre><code>argocd app get checkout-api
+argocd app diff checkout-api
+argocd app set checkout-api --sync-policy none</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using the same repo for app code and manifests:</strong> CI commits back to the app repo trigger infinite CI build loops unless path filters or separate config repos are enforced.</li>
+  <li><strong>Leaving <code>selfHeal: true</code> undocumented for on-call:</strong> Engineers trying an emergency manual scale-up watch Argo CD revert their change in seconds unless they know how to patch Git or pause auto-sync first.</li>
+  <li><strong>Committing plaintext secrets to Git:</strong> GitOps repositories must store SealedSecrets, SOPS-encrypted files, or <code>ExternalSecret</code> references—never raw Kubernetes <code>Secret</code> values.</li>
+  <li><strong>Enabling <code>prune: true</code> carelessly:</strong> Deleting a namespace or PVC manifest in Git with pruning enabled can wipe persistent storage unless <code>argocd.argoproj.io/sync-options: Prune=false</code> protects stateful resources.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Remove external cluster-admin <code>kubeconfig</code> secrets from CI runners.</li>
+  <li>Protect the GitOps repository <code>main</code> branch with required PR reviews and signed commits.</li>
+  <li>Annotate stateful PVCs and databases with <code>Prune=false</code> safeguards.</li>
+  <li>Verify secrets are managed via External Secrets Operator, Vault, or SOPS before syncing.</li>
+</ol>

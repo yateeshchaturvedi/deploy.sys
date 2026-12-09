@@ -1,0 +1,50 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Running a destructive schema migration like <code>ALTER TABLE users RENAME COLUMN name TO full_name</code> or <code>DROP COLUMN legacy_id</code> in the same deployment as new application code guarantees downtime during rolling updates. For several minutes, old pods running the previous release and new pods running the updated release query the exact same database simultaneously.</p>
+<p>During that overlap window, old pods crash with <code>column "name" does not exist</code>, or worse, a failing deploy cannot roll back because the dropped column already erased data needed by the previous version. Adding <code>NOT NULL</code> without defaults or rewriting large tables under an <code>ACCESS EXCLUSIVE</code> lock freezes every read and write behind the migration.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>The <strong>Expand-and-Contract</strong> (parallel change) pattern decouples schema evolution from code cutovers across four backward-compatible phases so old and new application versions always work against the same database:</p>
+<ul>
+  <li><strong>1. Expand:</strong> Add the new column or table as nullable (or with a fast metadata-only default) without touching or locking existing columns. Deploy code that can read from either column.</li>
+  <li><strong>2. Dual-Write:</strong> Update the application (or lightweight trigger) to write to <em>both</em> the old and new columns on every insert/update, while still reading safely with fallback.</li>
+  <li><strong>3. Backfill:</strong> Run an idempotent, throttled background job in small primary-key batches (e.g., 1,000 rows with a brief sleep) to copy historical rows into the new column without saturating replication lag or IOPS.</li>
+  <li><strong>4. Contract:</strong> Switch reads exclusively to the new column, add <code>NOT NULL</code> validation using <code>NOT VALID</code> + <code>VALIDATE CONSTRAINT</code> in Postgres, stop dual-writing, and finally drop the legacy column only after rollback risk is zero.</li>
+</ul>
+
+<blockquote>Never break backward compatibility between database schema version N+1 and application code version N during a rollout.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>In PostgreSQL, set strict lock and statement timeouts on every migration session so a blocked DDL statement aborts cleanly instead of queuing production traffic behind an <code>ACCESS EXCLUSIVE</code> lock:</p>
+<pre><code>-- Phase 1: Expand safely with lock timeouts
+SET lock_timeout = '2s';
+SET statement_timeout = '10s';
+
+ALTER TABLE users ADD COLUMN full_name TEXT;
+CREATE INDEX CONCURRENTLY idx_users_full_name ON users (full_name);
+
+-- Phase 4: Add NOT NULL safely without full-table write lock
+ALTER TABLE users
+  ADD CONSTRAINT users_full_name_not_null
+  CHECK (full_name IS NOT NULL) NOT VALID;
+
+ALTER TABLE users VALIDATE CONSTRAINT users_full_name_not_null;</code></pre>
+<p>Backfill historical rows incrementally outside the deploy critical path:</p>
+<pre><code>UPDATE users
+SET full_name = name
+WHERE id BETWEEN 100001 AND 101000 AND full_name IS NULL;</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Running <code>CREATE INDEX</code> without <code>CONCURRENTLY</code>:</strong> Standard index creation blocks all writes on the table for the entire build duration.</li>
+  <li><strong>Executing huge single-transaction backfills:</strong> Updating 50 million rows in one transaction causes massive WAL spikes, replica lag, and dead-tuple bloat.</li>
+  <li><strong>Forgetting <code>lock_timeout</code>:</strong> Even a fast metadata DDL waits behind a long-running analytics query and blocks every subsequent <code>SELECT</code> in the lock queue.</li>
+  <li><strong>Dropping the old column too early:</strong> Wait at least one full release cycle (or 24–72 hours) so a code rollback never needs a database restore.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Verify every migration in the current release is backward-compatible with the currently running app version.</li>
+  <li>Enforce <code>lock_timeout</code> and <code>CONCURRENTLY</code> on all DDL and index migrations.</li>
+  <li>Separate schema migrations from heavy row backfills and monitor replica lag during backfill batches.</li>
+  <li>Schedule the Contract (drop) migration as its own later PR after verifying production stability.</li>
+</ol>

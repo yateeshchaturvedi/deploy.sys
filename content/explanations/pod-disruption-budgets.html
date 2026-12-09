@@ -1,0 +1,53 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Managed Kubernetes upgrades, spot instance reclamations, and Cluster Autoscaler consolidations routinely drain nodes in parallel. Without a <code>PodDisruptionBudget</code> (PDB), <code>kubectl drain</code> or the node controller can evict every replica of a critical API or Kafka consumer simultaneously, causing an immediate hard outage even when your Deployment specifies five replicas.</p>
+<p>Equally dangerous is setting a PDB backward: configuring <code>minAvailable: 3</code> on a 3-replica Deployment blocks every voluntary eviction permanently. Cluster upgrades stall for hours, security-patched nodes cannot drain, and Cluster Autoscaler leaves empty-ish nodes running forever.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>A <code>PodDisruptionBudget</code> acts as an admission-time safety guardrail on the Kubernetes <strong>Eviction API</strong> (<code>pods/eviction</code>) during <em>voluntary</em> disruptions (node drains, autoscaler scale-down, Karpenter consolidation):</p>
+<ul>
+  <li><strong>Disruption accounting:</strong> The PDB controller continuously watches pods matching <code>spec.selector</code> and compares current healthy/ready pods against <code>minAvailable</code> or <code>maxUnavailable</code>, computing <code>disruptionsAllowed</code>.</li>
+  <li><strong>Eviction enforcement:</strong> When <code>kubectl drain</code> or an autoscaler calls the Eviction subresource, the API server checks <code>disruptionsAllowed</code>. If it is <code>0</code>, the eviction returns <code>429 Too Many Requests</code> until another healthy replica finishes starting elsewhere.</li>
+  <li><strong>Involuntary vs. voluntary scope:</strong> PDBs do <em>not</em> prevent involuntary crashes like hardware failures, kernel panics, or OOMKills—that is why you must pair PDBs with multi-AZ spreading.</li>
+</ul>
+
+<blockquote>A PodDisruptionBudget ensures voluntary maintenance never takes down all your healthy pods at once—without blocking upgrades indefinitely.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Pair <code>maxUnavailable: 1</code> (or percentage-based budgets for autoscaling workloads) with <code>topologySpreadConstraints</code> so losing an entire Availability Zone still leaves healthy capacity:</p>
+<pre><code>apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: checkout-api-pdb
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: checkout-api</code></pre>
+<pre><code># In Deployment spec.template.spec: spread pods across AZs
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector:
+      matchLabels:
+        app: checkout-api</code></pre>
+<p>Inspect live PDB budgets and verify whether any service is currently blocking node drains:</p>
+<pre><code>kubectl get pdb -A
+kubectl describe pdb checkout-api-pdb</code></pre>
+<p>Look for <code>ALLOWED DISRUPTIONS &gt;= 1</code> under normal steady state; if it shows <code>0</code>, node upgrades will stall.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Setting <code>minAvailable: 100%</code> or <code>minAvailable == replicas</code>:</strong> Zero disruptions are ever allowed, paralyzing node upgrades and autoscaler node consolidation.</li>
+  <li><strong>Using fixed <code>minAvailable</code> with HPA:</strong> If HPA scales a service down to 2 replicas during off-peak hours while the PDB demands <code>minAvailable: 2</code>, maintenance freezes every night. Prefer <code>maxUnavailable: 1</code> or <code>25%</code>.</li>
+  <li><strong>Creating a PDB for a single-replica pod:</strong> With 1 replica and <code>minAvailable: 1</code>, drains hang; with <code>maxUnavailable: 1</code>, the single pod gets evicted with downtime. Run at least 2–3 replicas for stateful or critical workloads.</li>
+  <li><strong>Ignoring unready pods:</strong> If one pod is already broken in <code>CrashLoopBackOff</code>, a PDB with <code>maxUnavailable: 1</code> holds all remaining drains until the broken pod recovers.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Create a <code>PodDisruptionBudget</code> for every critical multi-replica Deployment and StatefulSet.</li>
+  <li>Use <code>maxUnavailable: 1</code> (or percentage) so HPA scale-downs never deadlock drains.</li>
+  <li>Confirm <code>ALLOWED DISRUPTIONS</code> is at least 1 in <code>kubectl get pdb</code> during steady state.</li>
+  <li>Combine PDBs with <code>topologySpreadConstraints</code> across zones to survive involuntary AZ failures.</li>
+</ol>

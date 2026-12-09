@@ -1,0 +1,68 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Teams routinely attach a default CPU-based Horizontal Pod Autoscaler (<code>targetCPUUtilizationPercentage: 70%</code>) and expect Kubernetes to handle sudden flash traffic. When a marketing campaign hits, API latency spikes and queues back up within seconds—yet HPA barely adds a pod for several minutes, or fails to scale at all because workers are blocked waiting on database I/O or external APIs while CPU sits at 25%.</p>
+<p>Once HPA finally scales up, a noisy workload often swings the opposite direction: CPU drops briefly between bursts, HPA scales pods back down immediately, and active connections drop or cold-start thrashing loops continuously.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Understanding HPA's control loop explains why default settings feel sluggish or erratic:</p>
+<ul>
+  <li><strong>Polling and aggregation delay:</strong> By default, <code>kube-controller-manager</code> queries the Metrics API every <strong>15 seconds</strong> (<code>--horizontal-pod-autoscaler-sync-period</code>), while Metrics Server itself scrapes kubelet/cAdvisor on a 15–60s cycle. Add pod scheduling, image pulling, and readiness probe warmup, and reactive CPU scaling often lags real traffic spikes by 90–180 seconds.</li>
+  <li><strong>Proportional replica formula:</strong> HPA calculates <code>desiredReplicas = ceil(currentReplicas * (currentMetric / targetMetric))</code>, ignoring small changes inside a +/-10% tolerance band to limit noise.</li>
+  <li><strong><code>behavior</code> stabilization windows:</strong> Autoscaling <code>v2</code> exposes independent <code>scaleUp</code> and <code>scaleDown</code> policies. Scale-down defaults to a <strong>300-second stabilization window</strong> (picking the highest recommendation over the last 5 minutes) to prevent thrashing, while scale-up can react aggressively within seconds.</li>
+  <li><strong>Custom/external metrics &amp; KEDA:</strong> Scaling on RPS, active HTTP connections, or Kafka consumer lag scales directly with demand—even when CPU isn't the bottleneck.</li>
+</ul>
+
+<blockquote>Scale up fast on real demand signals (RPS, queue lag, concurrency) and scale down slowly using stabilization windows.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure an <code>autoscaling/v2</code> HPA with fast scale-up policies and conservative scale-down protection:</p>
+<pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: orders-api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: orders-api
+  minReplicas: 4
+  maxReplicas: 40
+  metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: http_requests_per_second
+        target:
+          type: AverageValue
+          averageValue: "150"
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 15
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Percent
+          value: 20
+          periodSeconds: 60</code></pre>
+<p>Inspect live metric targets, scaling events, and stabilization blocks with:</p>
+<pre><code>kubectl get hpa orders-api-hpa
+kubectl describe hpa orders-api-hpa</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Scaling purely on CPU for I/O-bound services:</strong> Waiting on Postgres, Redis, or upstream LLMs leaves CPU low while request concurrency saturates—use RPS, in-flight requests, or KEDA queue lag instead.</li>
+  <li><strong>Mixing HPA CPU targets with VPA CPU updates:</strong> Running HPA and Vertical Pod Autoscaler on the same CPU metric creates feedback loops where both fight over replica count vs pod size.</li>
+  <li><strong>Missing <code>requests.cpu</code> on containers:</strong> Percentage-based CPU HPA refuses to compute (<code>unknown</code>) if any container in the pod omits <code>resources.requests.cpu</code>.</li>
+  <li><strong>Ignoring downstream saturation:</strong> Scaling API pods from 4 to 40 works only if your database connection pool (PgBouncer/RDS Proxy) and node autoscaler capacity can absorb 10x connections.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Choose a scaling metric that tracks actual workload saturation (RPS, queue depth, or CPU for compute-bound jobs).</li>
+  <li>Verify every container defines accurate <code>resources.requests</code> and fast readiness probes.</li>
+  <li>Set aggressive <code>scaleUp</code> policies and at least a 300s <code>scaleDown</code> stabilization window.</li>
+  <li>Load-test a synthetic spike in staging to confirm both HPA and Cluster Autoscaler/Karpenter react within SLO limits.</li>
+</ol>

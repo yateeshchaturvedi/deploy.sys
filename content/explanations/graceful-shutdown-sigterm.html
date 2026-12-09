@@ -1,0 +1,65 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Rolling deployments and spot-node scale-ins happen dozens of times a day in Kubernetes, yet many teams still see bursts of HTTP <code>502 Bad Gateway</code> errors on every deploy. The culprit is almost always an uncoordinated race between pod termination and load-balancer endpoint removal.</p>
+<p>When Kubernetes terminates a pod, it sends <code>SIGTERM</code> to the container's PID 1 process while asynchronously updating Endpoints/EndpointSlices across kube-proxy, CoreDNS, and ingress controllers. If your application exits immediately upon receiving <code>SIGTERM</code>—or worse, ignores <code>SIGTERM</code> until Kubernetes sends a hard <code>SIGKILL</code> thirty seconds later—ingress proxies keep routing fresh requests to a dead socket or sever active requests mid-flight.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Understanding the exact Kubernetes termination sequence explains why graceful shutdown requires both infrastructure hooks and application signal handling:</p>
+<ol>
+  <li>Pod enters <code>Terminating</code> state; Kubernetes stops counting it as ready.</li>
+  <li>In parallel, kubelet runs any configured <code>preStop</code> hook, and the control plane removes the pod IP from Service endpoints and ingress upstreams.</li>
+  <li>Once <code>preStop</code> finishes, kubelet sends <code>SIGTERM</code> to PID 1 inside the container.</li>
+  <li>After <code>terminationGracePeriodSeconds</code> (default <code>30s</code>) expires from the start of step 1, kubelet sends <code>SIGKILL</code> to any surviving process.</li>
+</ol>
+<p>Because endpoint propagation takes one to three seconds across nodes, a short <code>preStop</code> sleep keeps the container alive and accepting lingering connections until ingress stops sending new traffic. Only then should the server close its listener, wait for in-flight requests to finish, flush database and queue clients, and exit with status <code>0</code>.</p>
+<blockquote><code>preStop</code> absorbs the network propagation race; your <code>SIGTERM</code> handler drains active work.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Configure both the pod lifecycle spec and an application signal handler so nothing runs as a shell wrapper that swallows signals:</p>
+<pre><code># Kubernetes Deployment pod spec
+spec:
+  terminationGracePeriodSeconds: 45
+  containers:
+    - name: api
+      image: registry.example.com/api:2.4.0
+      # Use exec form in Dockerfile (CMD ["./server"]) so PID 1 receives SIGTERM
+      lifecycle:
+        preStop:
+          exec:
+            command: ["/bin/sh", "-c", "sleep 5"]</code></pre>
+<p>In the application (shown here in Node.js; Go's <code>http.Server.Shutdown</code> and Python Uvicorn follow the same pattern), fail readiness on <code>SIGTERM</code>, stop accepting new connections, and close pools only after active requests finish:</p>
+<pre><code>let shuttingDown = false;
+app.get('/readyz', (_req, res) =&gt; {
+  res.status(shuttingDown ? 503 : 200).send(shuttingDown ? 'draining' : 'ok');
+});
+
+async function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  server.close(async () =&gt; {
+    await dbPool.end();
+    await redis.quit();
+    process.exit(0);
+  });
+  // Hard fallback before kubelet SIGKILL
+  setTimeout(() =&gt; process.exit(1), 35000).unref();
+}
+
+process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
+process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Shell-form Dockerfile <code>CMD</code>:</strong> Writing <code>CMD node server.js</code> launches <code>/bin/sh -c</code> as PID 1, which often fails to forward <code>SIGTERM</code> to child processes.</li>
+  <li><strong>Setting <code>preStop</code> longer than <code>terminationGracePeriodSeconds</code>:</strong> Remember both hooks share the same grace budget; a 35s sleep on a 30s grace period triggers immediate <code>SIGKILL</code>.</li>
+  <li><strong>Closing DB pools before HTTP drain completes:</strong> Active requests fail with connection-closed errors if pools terminate while handlers are still executing queries.</li>
+  <li><strong>Using HTTP keep-alive without idle timeouts:</strong> Long-lived connections from proxies keep draining sockets open unless the server sets <code>keepAliveTimeout</code> cleanly.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Verify Dockerfile uses JSON exec form (<code>CMD ["..."]</code>) or an init shim like <code>tini</code>.</li>
+  <li>Add a 5-second <code>preStop</code> sleep and ensure <code>terminationGracePeriodSeconds</code> exceeds <code>preStop</code> + max request timeout.</li>
+  <li>Flip <code>/readyz</code> to <code>503</code> immediately on <code>SIGTERM</code> and drain in-flight HTTP/gRPC calls.</li>
+  <li>Close database, Kafka, and Redis connections only after the server drain callback runs.</li>
+  <li>Load-test a rolling deployment with <code>hey</code> or <code>k6</code> and confirm zero <code>502</code> responses.</li>
+</ul>

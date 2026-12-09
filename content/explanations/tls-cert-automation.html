@@ -1,0 +1,73 @@
+<h2>Why This Breaks in Prod</h2>
+<p>An expired TLS certificate causes instant, total downtime across browsers, mobile apps, webhooks, and service-to-service APIs. Unlike a subtle bug that degrades one endpoint, TLS termination happens before any HTTP request is even parsed, so health checks fail, payment callbacks drop, and customer trust evaporates overnight.</p>
+<p>Manual renewal workflows—calendar reminders, spreadsheets, or a senior engineer SSH-ing into an ingress host to run a script—always fail eventually. Team turnover, rotated email aliases, forgotten staging subdomains, or an expired credit card on a certificate vendor turn a routine renewal into a 2 AM Sev-1 outage.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Modern TLS automation eliminates manual renewals using the ACME protocol (RFC 8555) or cloud-managed certificate authorities like AWS Certificate Manager (ACM). In Kubernetes, <code>cert-manager</code> watches Ingress and Gateway resources annotated with a <code>ClusterIssuer</code>. When a certificate approaches two-thirds of its 90-day lifetime (around day 60), <code>cert-manager</code> automatically creates a new keypair and submits an ACME challenge to Let's Encrypt or an internal PKI.</p>
+<p>For public domains, ACME proves domain ownership via an <code>HTTP-01</code> challenge (serving a token at <code>/.well-known/acme-challenge/</code>) or a <code>DNS-01</code> challenge (creating a temporary <code>TXT</code> record, which also supports wildcard certificates and private internal services). Once verified, the signed certificate updates the Kubernetes Secret, and the ingress controller hot-reloads the new chain with zero dropped connections.</p>
+<blockquote>Treat certificate renewals like garbage collection: automated, continuous, and monitored at a safety threshold.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Configure a <code>ClusterIssuer</code> using <code>DNS-01</code> or <code>HTTP-01</code>, bind it to an Ingress, and deploy a synthetic expiry probe so you still get alerted weeks before any automation failure becomes critical:</p>
+<pre><code># cluster-issuer.yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    email: sre-alerts@example.com
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+    solvers:
+      - http01:
+          ingress:
+            class: nginx</code></pre>
+<p>Annotate the application Ingress so <code>cert-manager</code> provisions and rotates the TLS secret automatically:</p>
+<pre><code>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.example.com
+      secretName: api-example-tls
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api-svc
+                port:
+                  number: 80</code></pre>
+<p>Add a Prometheus alert using Blackbox Exporter so if automatic renewal ever stalls (due to DNS permission drift or rate limits), on-call has 14 full days to intervene:</p>
+<pre><code>- alert: TLSCertExpiringSoon
+  expr: (probe_ssl_earliest_cert_expiry - time()) / 86400 &lt; 14
+  for: 1h
+  labels:
+    severity: warning</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Testing against the production Let's Encrypt endpoint:</strong> Repeated misconfigured challenges hit the strict 5-failures-per-hour rate limit; always validate first against <code>letsencrypt-staging</code>.</li>
+  <li><strong>Using <code>HTTP-01</code> behind WAF or auth redirects:</strong> Cloudflare rules or forced HTTPS/SSO redirects that block <code>/.well-known/acme-challenge/</code> silently break renewals.</li>
+  <li><strong>Restarting pods instead of hot-reloading TLS Secrets:</strong> Applications mounting TLS secrets as volumes without watching inotify events keep serving the old certificate until restarted.</li>
+  <li><strong>Ignoring internal mTLS/webhook certificates:</strong> Teams automate public ingress certs while forgetting Redis, Postgres, or internal webhook CA expirations.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Provision public certificates via <code>cert-manager</code>, AWS ACM, or GCP Managed Certs—never manual uploads.</li>
+  <li>Test new <code>ClusterIssuer</code> setups against ACME staging before switching to production.</li>
+  <li>Verify WAF/redirect rules allow <code>/.well-known/acme-challenge/</code> or use <code>DNS-01</code> via scoped IAM roles.</li>
+  <li>Configure Prometheus Blackbox Exporter alerts for <code>&lt; 14 days</code> remaining on all public and internal endpoints.</li>
+  <li>Verify zero-downtime hot reload when rotating the TLS Secret in staging.</li>
+</ul>

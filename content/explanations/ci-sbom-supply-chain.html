@@ -1,0 +1,59 @@
+<h2>Why This Breaks in Prod</h2>
+<p>When a critical zero-day vulnerability drops—like Log4Shell or a compromised npm maintainer package—security teams immediately ask one urgent question: which running production containers ship that dependency? Organizations without Software Bills of Materials (SBOMs) scramble for days rebuilding old Git tags, shelling into live pods, and grepping lockfiles while attackers actively scan public endpoints.</p>
+<p>Equally dangerous is trusting mutable container tags such as <code>:latest</code> or <code>:1.4</code> without cryptographic signatures. If an attacker compromises a CI runner, hijacks registry credentials, or swaps a tag mid-deployment, Kubernetes happily pulls and executes tampered binaries across every production node.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Securing the container supply chain closes the loop between source code, CI build, registry storage, and cluster admission. First, CI generates an SBOM (using tools like <code>syft</code> in SPDX or CycloneDX format) capturing every OS package, language library, and transitive dependency inside the built image. Second, instead of deploying mutable tags, CI references the immutable OCI manifest digest (<code>image@sha256:...</code>), which uniquely identifies the exact layer bytes.</p>
+<p>Third, Sigstore's <code>cosign</code> signs the image digest using short-lived OIDC keyless credentials (anchored in the Rekor transparency log) or KMS keys, and attaches the SBOM as a signed attestation. Finally, a Kubernetes admission controller—such as Kyverno or Sigstore Policy Controller—verifies the cryptographic signature and blocks any unsigned or unverified image before a single pod can schedule.</p>
+<blockquote>A tag is a mutable sticky note; a signed SHA-256 digest is cryptographic proof of provenance.</blockquote>
+
+<h2>Production Command Walkthrough</h2>
+<p>In CI, build the image, extract the immutable digest, generate an SPDX SBOM, and sign both the image and SBOM attestation with <code>cosign</code>:</p>
+<pre><code># 1. Generate searchable SPDX JSON SBOM from the built image
+syft registry.example.com/api@sha256:9f86d081... -o spdx-json &gt; sbom.spdx.json
+
+# 2. Scan SBOM offline with Grype (instant CVE lookup without re-pulling layers)
+grype sbom:./sbom.spdx.json --fail-on high
+
+# 3. Sign image digest &amp; attach signed SBOM attestation using CI OIDC identity
+cosign sign --yes registry.example.com/api@sha256:9f86d081...
+cosign attest --yes --predicate sbom.spdx.json --type spdxjson \
+  registry.example.com/api@sha256:9f86d081...</code></pre>
+<p>Enforce signature verification at Kubernetes admission with Kyverno so manually pushed or tampered images are rejected at deploy time:</p>
+<pre><code>apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-prod-image-signatures
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: check-cosign-signature
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["production"]
+      verifyImages:
+        - imageReferences: ["registry.example.com/*"]
+          attestors:
+            - entries:
+                - keyless:
+                    subject: "https://github.com/my-org/*"
+                    issuer: "https://token.actions.githubusercontent.com"</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Signing a mutable tag instead of the <code>@sha256</code> digest:</strong> Cosign resolves tags to digests, but if Deployment manifests still reference <code>:v1.2</code>, Kubernetes can pull a later unsigned overwrite unless Kyverno enables <code>mutateDigest: true</code>.</li>
+  <li><strong>Generating SBOMs from source lockfiles only:</strong> Source scans miss vulnerable OS libraries (like OpenSSL, glibc, or curl) baked into the container base image; scan the final OCI artifact.</li>
+  <li><strong>Enabling <code>Enforce</code> mode before testing system namespaces:</strong> Always exclude <code>kube-system</code> or start in <code>Audit</code> mode first so third-party CNI/CSI add-ons are not blocked during cluster upgrades.</li>
+  <li><strong>Storing SBOMs only in ephemeral CI artifacts:</strong> Push attestations to the OCI registry alongside the image so security teams can query historical releases months later.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Generate SPDX or CycloneDX SBOMs on every CI container build using <code>syft</code>.</li>
+  <li>Gate deploys on high/critical CVEs and archive SBOM attestations in the registry.</li>
+  <li>Sign image digests with <code>cosign</code> via keyless OIDC or KMS—never long-lived private keys in repo secrets.</li>
+  <li>Deploy Kyverno or OPA Gatekeeper in <code>Audit</code> mode first, then switch production namespaces to <code>Enforce</code>.</li>
+  <li>Reference immutable <code>@sha256</code> digests in production Helm/Kustomize manifests.</li>
+</ul>

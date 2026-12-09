@@ -1,0 +1,55 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Choosing the wrong manifest strategy creates endless friction at scale. Teams that force every internal microservice into complex Helm Go-templates end up debugging unreadable <code>{{- if .Values.ingress.enabled }}</code> indentation bugs, while teams that fork third-party YAML directly into Kustomize struggle every time an upstream controller like Ingress-NGINX or cert-manager ships a security upgrade.</p>
+<p>In production, trouble hits when someone overrides a single nested field incorrectly—wiping out an entire container <code>env</code> list in Kustomize strategic merge or forgetting that Helm's <code>helm upgrade</code> tracks release secrets inside the cluster and fails if a prior deploy left a release stuck in <code>pending-upgrade</code>.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Helm and Kustomize solve fundamentally different parts of the Kubernetes configuration problem:</p>
+<ul>
+  <li><strong>Helm (Templating + Package Manager):</strong> Renders parameterized Go templates against <code>values.yaml</code> files to produce Kubernetes YAML, then optionally manages release lifecycle history (stored as compressed Secrets in the namespace) with hooks, dependencies, and atomic rollbacks.</li>
+  <li><strong>Kustomize (Template-Free Overlay Patching):</strong> Reads valid, plain YAML bases and applies declarative patches (Strategic Merge Patches or JSON 6902 patches), ConfigMap/Secret hash generators, and namespace/image transformers without template syntax.</li>
+  <li><strong>The hybrid pattern:</strong> Render upstream Helm charts into plain YAML—or use Kustomize's <code>helmCharts</code> inflation / Argo CD multi-source rendering—and apply environment-specific patches cleanly with Kustomize overlays.</li>
+</ul>
+
+<blockquote>Use Helm when distributing reusable versioned packages; use Kustomize when customizing clean YAML manifests across dev, staging, and prod overlays.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>A clean Kustomize production overlay pins immutable image digests, sets production replica counts, and triggers rolling restarts automatically via hashed ConfigMaps:</p>
+<pre><code># overlays/prod/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: payments-prod
+resources:
+  - ../../base
+patches:
+  - path: replica-patch.yaml
+images:
+  - name: ghcr.io/acme/payments
+    newTag: v2.4.1
+configMapGenerator:
+  - name: payments-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=info</code></pre>
+<p>Validate exact rendered output and catch breaking schema or diff surprises before applying to any cluster:</p>
+<pre><code># Preview Kustomize output and server-side diff
+kubectl kustomize overlays/prod | kubectl diff -f -
+
+# Preview Helm upgrade diff safely with helm-diff plugin
+helm template cert-manager jetstack/cert-manager --version v1.16.2 -f values-prod.yaml &gt; rendered.yaml
+helm upgrade --install --atomic --timeout 5m payments ./chart -f values-prod.yaml</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Writing overly clever Helm helpers:</strong> Deeply nested <code>_helpers.tpl</code> macros make code reviews guesswork; if every team needs 200 values flags, split the chart or simplify the interface.</li>
+  <li><strong>Missing <code>--atomic</code> on Helm CI deploys:</strong> Without <code>--atomic</code> or GitOps reconciliation, a broken Helm upgrade leaves half-updated pods running until manually rolled back.</li>
+  <li><strong>Accidental list replacement in Kustomize:</strong> JSON patches or non-keyed array overrides can erase default sidecars or volume mounts unless strategic merge keys (<code>name</code>) match cleanly.</li>
+  <li><strong>Unpinned Helm chart versions:</strong> Omitting <code>--version</code> pulls unexpected major chart upgrades mid-pipeline.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Pin exact Helm chart versions and container image tags/digests in Git.</li>
+  <li>Run <code>kubectl kustomize</code> or <code>helm template</code> plus <code>kubeconform</code> schema validation in CI on every PR.</li>
+  <li>Verify <code>kubectl diff</code> shows only expected resource changes before merging to production.</li>
+  <li>Keep environment differences isolated to small, readable overlay files or per-env values files.</li>
+</ol>

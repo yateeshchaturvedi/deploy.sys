@@ -1,0 +1,48 @@
+<h2>Why This Breaks in Prod</h2>
+<p>When Terraform runs with default local state (<code>terraform.tfstate</code> on an engineer's laptop), two people applying changes to the same environment overwrite each other's reality. Worse, local state files routinely contain sensitive resource attributes in plaintext—RDS master passwords, private keys, and API tokens—sitting unencrypted on developer disks or accidentally committed to Git.</p>
+<p>Even with a shared S3 bucket, omitting state locking lets a CI job and a manual hotfix run <code>terraform apply</code> concurrently. Both processes read the same state snapshot, compute conflicting diffs, create duplicate cloud resources, and write back a corrupted state file where half your production fleet becomes untracked or orphaned.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Terraform relies on <code>terraform.tfstate</code> as the authoritative mapping between HCL resource blocks and real cloud provider IDs. A remote backend moves this JSON document out of local storage into a centralized, versioned, and encrypted store, while a lock mechanism guarantees mutual exclusion during mutations:</p>
+<ul>
+  <li><strong>Lock acquisition:</strong> Before <code>plan</code> (unless <code>-lock=false</code>) or <code>apply</code> begins, Terraform writes a lock record containing a unique Lock ID, operator identity, timestamp, and operation type.</li>
+  <li><strong>Native S3 locking vs. DynamoDB:</strong> Modern Terraform (1.10+) supports <code>use_lockfile = true</code> directly in the <code>s3</code> backend, using conditional S3 object writes (<code>If-None-Match</code>) to create a <code>.tflock</code> file without provisioning a separate DynamoDB table.</li>
+  <li><strong>Object versioning:</strong> S3 bucket versioning keeps immutable snapshots of every state write so you can roll back a botched state edit cleanly.</li>
+</ul>
+
+<blockquote>Treat Terraform state as production database data: encrypt it at rest, version every write, lock every mutation, and never edit it by hand without a backup.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure an S3 backend with encryption and native lockfile enforcement in your root module, using bucket policies to deny unencrypted uploads and public access:</p>
+<pre><code>terraform {
+  required_version = "&gt;= 1.10.0"
+
+  backend "s3" {
+    bucket       = "acme-prod-tf-state"
+    key          = "network/vpc/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}</code></pre>
+<p>In CI/CD, run speculative plans on pull requests and serialized applies only from protected <code>main</code> branches:</p>
+<pre><code>terraform init -input=false
+terraform plan -out=tfplan -lock-timeout=5m
+terraform apply -input=false -auto-approve tfplan</code></pre>
+<p>If a runner crashes mid-apply and leaves a stale lock, verify no pipeline is actually running before inspecting or breaking the lock with <code>terraform force-unlock &lt;LOCK_ID&gt;</code>.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>-lock=false</code> to bypass contention:</strong> Disabling locks hides active runs and causes race conditions that leave orphaned IAM roles or partial VPC edits.</li>
+  <li><strong>One monolithic state file:</strong> Putting networking, Kubernetes clusters, and all microservices in one state turns every minor app change into a high-blast-radius plan. Split state by lifecycle and ownership boundary.</li>
+  <li><strong>Allowing local <code>apply</code> from laptops:</strong> Engineers running outdated local branches revert recent production changes merged by other teams.</li>
+  <li><strong>Skipping bucket versioning:</strong> Without versioning, a truncated or corrupted state upload is nearly impossible to reconstruct accurately.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Verify the state bucket enforces SSE-KMS encryption, TLS-only transport, public access block, and object versioning.</li>
+  <li>Confirm <code>use_lockfile = true</code> (or DynamoDB locking on older Terraform versions) is enabled in every environment.</li>
+  <li>Restrict write IAM permissions on production state prefixes to the CI/CD OIDC role.</li>
+  <li>Add <code>*.tfstate</code> and <code>*.tfstate.*</code> to <code>.gitignore</code> and enable secret scanning.</li>
+</ol>

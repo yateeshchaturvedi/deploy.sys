@@ -1,0 +1,55 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Mutable servers—instances patched in place over SSH via Ansible runs, ad-hoc <code>apt upgrade</code>, or manual config edits—inevitably rot into fragile "snowflake" hosts. Two nodes that started identical six months ago now run slightly different OpenSSL builds, lingering cron jobs, and hotfixed <code>sysctl</code> settings that exist nowhere in Git.</p>
+<p>Everything looks fine until an Auto Scaling Group scales out under Black Friday traffic—and newly launched instances fail to boot or crash immediately because they pull from an updated upstream repo or lack a manual fix someone applied over SSH three months earlier. Rolling back a bad OS or package patch in place is equally painful and error-prone.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Immutable infrastructure applies the <strong>cattle, not pets</strong> principle from containers down to virtual machines and AMIs:</p>
+<ul>
+  <li><strong>Build once into a golden artifact:</strong> Tools like Packer or Dockerfiles bake OS patches, runtime binaries, hardened kernel configs, and monitoring agents into a versioned, read-only artifact (AMI, container image, or VM snapshot) during CI—not during instance boot.</li>
+  <li><strong>Verify before traffic:</strong> The exact same artifact image passes integration tests in staging before its digest or AMI ID is promoted to production.</li>
+  <li><strong>Replace, never mutate:</strong> Deploying a kernel security patch or config change provisions fresh instances from the new artifact, waits for health checks to pass, shifts load balancer traffic, and terminates old instances cleanly. Zero SSH access is needed in production.</li>
+</ul>
+
+<blockquote>If an engineer has to SSH into a production server to make a fix stick, your deployment pipeline has a missing automation step.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Build a hardened, repeatable golden AMI with HashiCorp Packer, then reference the exact immutable AMI ID via Terraform launch templates and instance refresh:</p>
+<pre><code># packer/app-node.pkr.hcl
+source "amazon-ebs" "ubuntu" {
+  ami_name      = "acme-api-{{timestamp}}"
+  instance_type = "t3.medium"
+  region        = "us-east-1"
+  source_ami_filter {
+    filters = { name = "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*" }
+    owners      = ["099720109477"]
+    most_recent = true
+  }
+  ssh_username = "ubuntu"
+}
+
+build {
+  sources = ["source.amazon-ebs.ubuntu"]
+  provisioner "shell" {
+    script = "scripts/harden-and-install.sh"
+  }
+}</code></pre>
+<pre><code># Trigger zero-downtime replacement rollouts in AWS Auto Scaling
+aws autoscaling start-instance-refresh \
+  --auto-scaling-group-name acme-api-prod \
+  --preferences '{"MinHealthyPercentage": 90, "InstanceWarmup": 120}'</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Storing mutable state on local instance disks:</strong> Uploads, SQLite files, or unshipped logs on root EBS volumes vanish when instances are replaced. Offload all persistent state to S3, RDS, EFS, or centralized log shippers.</li>
+  <li><strong>Heavy user-data boot scripts:</strong> Running <code>apt-get install</code> or downloading artifacts from GitHub inside EC2 user-data reintroduces slow boots and third-party availability failures during scale-out.</li>
+  <li><strong>Leaving SSH port 22 open by default:</strong> Replace bastion SSH habits with read-only observability, AWS SSM Session Manager (audited, break-glass only), and automated replacement.</li>
+  <li><strong>Mutable image tags like <code>:latest</code>:</strong> Always reference AMI IDs or container <code>@sha256:</code> digests so every node boots bit-for-bit identical software.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Externalize all application state, sessions, and logs off local instance storage.</li>
+  <li>Bake OS updates, dependencies, and agents into versioned Packer AMIs or container images in CI.</li>
+  <li>Disable direct production SSH writes and enforce changes strictly through image rebuild + rollout.</li>
+  <li>Test rollback by redeploying the previous known-good AMI ID or image digest in staging.</li>
+</ol>

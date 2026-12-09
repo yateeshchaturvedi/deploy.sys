@@ -1,0 +1,68 @@
+<h2>Why This Breaks in Prod</h2>
+<p>During a messy distributed incident, teams frequently find out their metrics, logs, and traces live in disconnected silos with incompatible agent libraries. Prometheus shows a <code>5xx</code> spike on the API gateway, but engineers waste 20 minutes manually matching timestamps across CloudWatch logs and proprietary APM dashboards because nothing shares a common <code>trace_id</code>.</p>
+<p>Another real production failure happens when every application pod exports telemetry directly to SaaS backends: noisy health-check traces blow up ingestion bills, sensitive customer emails leak into span attributes, and switching observability vendors requires rewriting instrumentation across dozens of repositories.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Prometheus and OpenTelemetry (OTel) are complementary rather than mutually exclusive. Understanding where each sits prevents costly rewrites:</p>
+<ul>
+  <li><strong>OpenTelemetry SDKs (Instrumentation):</strong> Provide a single vendor-neutral API and SDK inside your services to emit metrics, traces, and logs in standard <strong>OTLP</strong> (OpenTelemetry Protocol) format over gRPC or HTTP, propagating W3C <code>traceparent</code> headers across HTTP and message queues.</li>
+  <li><strong>OTel Collector (Pipeline):</strong> Acts as a centralized telemetry router (DaemonSet or Gateway Deployment) with three stages: <em>Receivers</em> (OTLP, Prometheus scrape), <em>Processors</em> (batching, memory limiters, PII attribute redaction, tail-based sampling), and <em>Exporters</em> (Prometheus remote-write, Tempo/Jaeger, Loki).</li>
+  <li><strong>Prometheus (Metrics TSDB &amp; Alerting):</strong> Excels at storing time-series metrics, evaluating PromQL queries, and triggering Alertmanager rules—ingesting metrics either by scraping <code>/metrics</code> or receiving OTLP/remote-write from the Collector.</li>
+</ul>
+
+<blockquote>Instrument apps once with OpenTelemetry, route through the OTel Collector for filtering and sampling, and store metrics in Prometheus alongside traces and logs.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure an OTel Collector pipeline that enforces memory bounds, scrubs sensitive headers, batches telemetry, and fans out metrics to Prometheus and traces to Tempo:</p>
+<pre><code>receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+  attributes/scrub:
+    actions:
+      - key: http.request.header.authorization
+        action: delete
+  batch:
+    timeout: 5s
+    send_batch_size: 1024
+
+exporters:
+  prometheusremotewrite:
+    endpoint: http://prometheus:9090/api/v1/write
+  otlp/tempo:
+    endpoint: tempo:4317
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [prometheusremotewrite]
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes/scrub, batch]
+      exporters: [otlp/tempo]</code></pre>
+<p>Test collector health and verify exported Prometheus metrics directly:</p>
+<pre><code>curl -s http://localhost:8888/metrics | grep otelcol_exporter_sent</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Omitting <code>memory_limiter</code> processor:</strong> A traffic surge can OOMKill the Collector before batching flushes, dropping critical incident telemetry right when you need it.</li>
+  <li><strong>Head-sampling blindly at 1% in apps:</strong> Random 1% head sampling drops 99% of slow or failing traces; use Collector tail-based sampling to keep 100% of error and high-latency traces.</li>
+  <li><strong>Letting OTel metric names clash with Prometheus conventions:</strong> Enable resource-to-telemetry labels carefully and watch unit suffixes (<code>_seconds</code>, <code>_total</code>).</li>
+  <li><strong>Forgetting W3C context propagation on async queues:</strong> Inject <code>traceparent</code> into Kafka or SQS headers so consumer spans link back to the API request.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Standardize services on OTel SDKs emitting OTLP with W3C trace context propagation.</li>
+  <li>Place <code>memory_limiter</code> first and <code>batch</code> last in every Collector processor chain.</li>
+  <li>Scrub authorization tokens, cookies, and PII attributes inside the Collector before export.</li>
+  <li>Include <code>trace_id</code> in structured JSON logs to jump directly from logs to traces and metrics.</li>
+</ol>

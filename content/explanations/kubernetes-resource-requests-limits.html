@@ -1,0 +1,48 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Setting arbitrary CPU limits on Kubernetes pods is one of the most common hidden causes of high tail latency. Teams set <code>limits.cpu: 500m</code> expecting protection against noisy neighbors, only to watch p99 latency jump from 20ms to 400ms even when the underlying node is 70% idle.</p>
+<p>Memory misconfiguration breaks differently and more violently: setting <code>requests.memory</code> lower than <code>limits.memory</code> lets the scheduler pack too many pods onto one node. When workloads spike together, the node runs out of physical RAM and the Linux kernel OOM-killer terminates running containers mid-request.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Kubernetes treats CPU and memory asymmetrically because CPU is compressible while memory is incompressible:</p>
+<ul>
+  <li><strong>Requests drive scheduling and CPU shares:</strong> <code>kube-scheduler</code> places a pod only on nodes with unallocated capacity &gt;= the sum of its container requests. For CPU, Kubernetes translates <code>requests.cpu</code> into Linux cgroup CPU shares (weights), guaranteeing that under contention your pod gets at least its proportional share of CPU cycles.</li>
+  <li><strong>CPU limits enforce hard CFS quotas:</strong> <code>limits.cpu</code> sets a Linux CFS bandwidth quota per 100ms period (e.g., <code>200m</code> = 20ms of CPU time every 100ms). If a multi-threaded Go, Node, or JVM service uses four threads in parallel for 5ms, it burns its 20ms quota immediately and gets frozen for the remaining 95ms—even on an idle 32-core host.</li>
+  <li><strong>Memory limits trigger OOMKills:</strong> Exceeding <code>limits.memory</code> kills the container with exit code <code>137</code>. Setting <code>requests.memory == limits.memory</code> gives the pod a <code>Guaranteed</code> or predictable cgroup ceiling so node overcommit doesn't evict healthy pods.</li>
+</ul>
+
+<blockquote>Set CPU requests accurately and avoid tight CPU limits on latency-sensitive services; always set memory request equal to memory limit.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure predictable memory sizing and burst-friendly CPU allocation in your Deployment manifest:</p>
+<pre><code>resources:
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+  limits:
+    memory: "512Mi"</code></pre>
+<p>Check whether existing pods are suffering from CFS CPU throttling by inspecting cgroup statistics or Prometheus metrics:</p>
+<pre><code># Inside a cgroup v2 container, inspect nr_throttled and throttled_usec
+kubectl exec -it deploy/api -- cat /sys/fs/cgroup/cpu.stat
+
+# PromQL: percentage of CFS periods throttled per container
+sum by (pod) (rate(container_cpu_cfs_throttled_periods_total[5m]))
+/
+sum by (pod) (rate(container_cpu_cfs_periods_total[5m]))</code></pre>
+<p>Also inspect QoS classes across pods (<code>Guaranteed</code>, <code>Burstable</code>, <code>BestEffort</code>) with:</p>
+<pre><code>kubectl get pods -o custom-columns=NAME:.metadata.name,QOS:.status.qosClass</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Ignoring runtime thread counts:</strong> When CPU limits are set, configure <code>GOMAXPROCS</code> or JVM active processors properly so runtimes don't spawn 64 threads inside a 1-core quota.</li>
+  <li><strong>Using <code>BestEffort</code> pods in production:</strong> Pods without requests or limits are the very first victims evicted when a node experiences memory or disk pressure.</li>
+  <li><strong>Guessing YAML numbers once and forgetting them:</strong> Use Vertical Pod Autoscaler (VPA) in <code>Off</code> recommendation mode or historical p99 metrics to right-size requests continuously.</li>
+  <li><strong>Forgetting JVM/native heap overhead:</strong> A 512Mi container limit needs heap capped around 350–380Mi to leave room for metaspace, thread stacks, and off-heap buffers.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Set <code>requests.memory</code> equal to <code>limits.memory</code> for critical production services.</li>
+  <li>Remove arbitrary <code>limits.cpu</code> unless multi-tenant billing or strict isolation requires hard capping.</li>
+  <li>Verify <code>container_cpu_cfs_throttled_periods_total</code> stays below 5% under load tests.</li>
+  <li>Configure <code>LimitRange</code> defaults in namespaces so no workload deploys unrequested.</li>
+</ol>

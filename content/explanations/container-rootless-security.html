@@ -1,0 +1,66 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Containers share the host Linux kernel, which means a process running as UID <code>0</code> inside a container carries the same numeric root identity if it escapes namespace isolation. When an application vulnerability—such as command injection, deserialization, or a compromised third-party dependency—gives an attacker shell access inside a root container, they can exploit kernel bugs, abuse overly permissive volume mounts, or modify binaries inside the container filesystem to persist malware.</p>
+<p>Even without an attacker, root containers cause subtle operational failures. A misconfigured process can overwrite configuration files, bind privileged ports unexpectedly, or write root-owned files onto shared network volumes, breaking sidecar containers and backup agents that expect unprivileged ownership.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>By default, Docker and Kubernetes run containers with UID <code>0</code> unless the image defines a non-root <code>USER</code> or the pod specifies a <code>securityContext</code>. Linux containers rely on namespaces, cgroups, and capabilities to restrict root, yet default container runtimes still retain dangerous capabilities such as <code>NET_RAW</code> or allow binaries with <code>setuid</code> bits to escalate privileges inside the container.</p>
+<p>Hardening a workload requires three layers of defense. First, <code>runAsNonRoot: true</code> forces the kubelet to reject any image whose effective UID is <code>0</code> before the container starts. Second, dropping all Linux capabilities via <code>drop: ["ALL"]</code> removes privileged kernel operations like raw socket spoofing or kernel module loading. Third, <code>readOnlyRootFilesystem: true</code> mounts the container root filesystem read-only so an attacker cannot drop payloads or tamper with application binaries at runtime.</p>
+<blockquote>Treat container namespaces as defense-in-depth, never as a hypervisor boundary.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Start in the Dockerfile by creating a dedicated unprivileged user with a fixed numeric UID, because Kubernetes cannot verify named users when validating <code>runAsNonRoot</code>:</p>
+<pre><code>FROM node:22-alpine
+RUN addgroup -g 10001 -S appgroup &amp;&amp; adduser -u 10001 -S appuser -G appgroup
+WORKDIR /app
+COPY --chown=10001:10001 dist ./dist
+USER 10001:10001
+EXPOSE 8080
+CMD ["node", "dist/server.js"]</code></pre>
+<p>Then enforce Pod Security Standards (Restricted profile) in your Kubernetes Deployment manifest, mounting writable ephemeral storage only for directories the runtime genuinely needs:</p>
+<pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-api
+spec:
+  template:
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: registry.example.com/payments-api:1.14.2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+      volumes:
+        - name: tmp-dir
+          emptyDir:
+            sizeLimit: 128Mi</code></pre>
+<p>Notice that the app listens on port <code>8080</code> instead of <code>80</code>, avoiding any need for <code>NET_BIND_SERVICE</code> while keeping load balancer targets clean.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using a named <code>USER appuser</code> without numeric UID:</strong> Kubelet cannot resolve <code>/etc/passwd</code> before launching the container and fails with <code>CreateContainerConfigError</code> when <code>runAsNonRoot: true</code> is enabled.</li>
+  <li><strong>Forgetting writable scratch directories:</strong> Libraries like JVM, Python bytecode caches, NGINX PID files, or Node temp uploads crash under <code>readOnlyRootFilesystem: true</code> unless <code>/tmp</code> or <code>/var/run</code> uses an <code>emptyDir</code>.</li>
+  <li><strong>Leaving <code>allowPrivilegeEscalation</code> unset:</strong> It defaults to <code>true</code> in Kubernetes, allowing <code>setuid</code> binaries inside the image to regain privileges.</li>
+  <li><strong>Mounting <code>/var/run/docker.sock</code>:</strong> Passing the container runtime socket into a pod grants full host root equivalence regardless of UID.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Set numeric <code>USER</code> (e.g., <code>10001</code>) in every production Dockerfile.</li>
+  <li>Enable <code>runAsNonRoot: true</code> and <code>allowPrivilegeEscalation: false</code>.</li>
+  <li>Drop <code>ALL</code> Linux capabilities and enable <code>seccompProfile: RuntimeDefault</code>.</li>
+  <li>Set <code>readOnlyRootFilesystem: true</code> and back writable paths with bounded <code>emptyDir</code> mounts.</li>
+  <li>Enforce the Kubernetes <code>restricted</code> Pod Security Admission label on production namespaces.</li>
+</ul>

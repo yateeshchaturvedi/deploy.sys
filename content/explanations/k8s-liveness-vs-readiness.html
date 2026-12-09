@@ -1,0 +1,55 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Teams frequently configure <code>livenessProbe</code> and <code>readinessProbe</code> to hit the exact same <code>/health</code> endpoint that runs a deep dependency check against PostgreSQL or Redis. When the database hits a brief network blip or connection pool spike, every pod fails its liveness check simultaneously. Kubelet responds by sending <code>SIGTERM</code> and restarting the entire deployment at once.</p>
+<p>Instead of shedding load gracefully, your cluster enters a self-inflicted <strong>CrashLoopBackOff</strong> storm. Cold-starting pods flood the recovering database with fresh TLS handshakes, migration checks, and cache warmups, turning a two-second transient blip into a thirty-minute outage.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Kubelet executes probes independently inside the node agent, but their actions target completely different control loops:</p>
+<ul>
+  <li><strong>Readiness probe (<code>/readyz</code>):</strong> Controls traffic routing. When readiness fails, the pod's <code>Ready</code> condition flips to <code>False</code>. The Endpoints/EndpointSlice controller removes the pod IP from the Kubernetes <code>Service</code>, and kube-proxy or your ingress controller stops forwarding new requests. The container keeps running so in-flight work can finish or recover.</li>
+  <li><strong>Liveness probe (<code>/healthz</code>):</strong> Controls process lifecycle. When liveness fails <code>failureThreshold</code> consecutive times, kubelet kills and restarts the container. It exists strictly to recover from unrecoverable deadlocks, event-loop freezes, or wedged thread pools.</li>
+  <li><strong>Startup probe (<code>/startupz</code>):</strong> Disables liveness and readiness checks until the application finishes slow initialization, preventing premature kills during JVM warmup or large ML model loads.</li>
+</ul>
+
+<blockquote>Rule of thumb: Readiness asks "Can this pod serve traffic right now?" Liveness asks "Is this process permanently broken and in need of a restart?"</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Separate your HTTP handlers cleanly in application code. Have <code>/healthz</code> return <code>200 OK</code> as long as the HTTP server and main event loop respond, while <code>/readyz</code> verifies critical local prerequisites and warm caches without triggering cascading restarts:</p>
+<pre><code>startupProbe:
+  httpGet:
+    path: /startupz
+    port: 8080
+  failureThreshold: 30
+  periodSeconds: 5
+readinessProbe:
+  httpGet:
+    path: /readyz
+    port: 8080
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 2
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  periodSeconds: 10
+  timeoutSeconds: 2
+  failureThreshold: 3</code></pre>
+<p>Verify live probe transitions and failure reasons on a running cluster with:</p>
+<pre><code>kubectl describe pod api-7d9f6c8b4-xk2pq | grep -A 8 -E "Liveness|Readiness|Warning"
+kubectl get endpointslices -l kubernetes.io/service-name=api -o wide</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Database checks inside liveness:</strong> A shared database hiccup kills every replica simultaneously instead of letting pods wait out recovery.</li>
+  <li><strong>Short <code>timeoutSeconds</code> defaults:</strong> The default timeout is <code>1s</code>. Under garbage collection pauses or CPU throttling, a legitimate pod can time out and get killed unnecessarily.</li>
+  <li><strong>Missing <code>startupProbe</code>:</strong> Raising <code>initialDelaySeconds</code> on liveness to cover slow boots delays deadlock detection later; use <code>startupProbe</code> instead.</li>
+  <li><strong>Ignoring HTTP connection pools on unready pods:</strong> Keep-alive connections from upstream proxies can linger briefly after endpoint removal unless graceful shutdown drains them.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Confirm <code>/healthz</code> checks process responsiveness only, with zero external network calls.</li>
+  <li>Confirm <code>/readyz</code> flips to <code>503</code> immediately on <code>SIGTERM</code> so endpoints drain during rolling updates.</li>
+  <li>Pair slow-starting workloads with a <code>startupProbe</code> sized to worst-case cold start time.</li>
+  <li>Test a simulated dependency outage in staging and verify pods become <code>NotReady</code> without incrementing restart counts.</li>
+</ol>

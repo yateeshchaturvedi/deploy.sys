@@ -1,0 +1,57 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Standard rolling updates replace pods blindly based on readiness probes alone. If a release passes <code>/readyz</code> but introduces a subtle memory leak, a broken serialization bug on rare checkout payloads, or a 3x latency regression on cold cache keys, Kubernetes happily rolls that broken build to 100% of your fleet in minutes.</p>
+<p>Teams also confuse canary releases with simple replica math. If you run two pods and spin up one canary pod via a raw Kubernetes Deployment, 33% of live customers hit the new code immediately—not 5%—because standard kube-proxy endpoints distribute traffic uniformly by pod count.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>True canary deployments decouple <strong>traffic weighting</strong> from <strong>pod replica count</strong> using an L7 proxy, ingress controller, or service mesh alongside an automated progressive delivery controller such as Argo Rollouts or Flagger:</p>
+<ul>
+  <li><strong>Weighted traffic splitting:</strong> The ingress or mesh (NGINX, Envoy, Istio, Gateway API <code>HTTPRoute</code>) sends 5% of incoming requests to the canary service and 95% to the stable baseline, regardless of how many pods back each pool.</li>
+  <li><strong>Automated metric analysis:</strong> At each step, the controller queries Prometheus, Datadog, or CloudWatch to compare the canary's HTTP <code>5xx</code> rate and <code>p99</code> latency against strict SLO thresholds or the baseline cohort.</li>
+  <li><strong>Progressive promotion or instant abort:</strong> Only when every metric check passes across the observation window does traffic advance (e.g., 5% to 25% to 50% to 100%). Any threshold breach shifts weight back to 0% immediately without waiting for human intervention.</li>
+</ul>
+
+<blockquote>Canaries shrink blast radius by testing production edge cases on a tiny, measurable fraction of real traffic with automated rollback gates.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure an Argo Rollouts canary strategy integrated with Gateway API or NGINX traffic routing and an automated <code>AnalysisTemplate</code>:</p>
+<pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: payments-api
+spec:
+  replicas: 10
+  strategy:
+    canary:
+      canaryService: payments-canary
+      stableService: payments-stable
+      trafficRouting:
+        nginx:
+          stableIngress: payments-ingress
+      steps:
+        - setWeight: 5
+        - pause: { duration: 5m }
+        - analysis:
+            templates:
+              - templateName: success-rate-and-p99
+        - setWeight: 25
+        - pause: { duration: 10m }
+        - setWeight: 100</code></pre>
+<p>Monitor progression, live weights, and metric gate results directly from the CLI:</p>
+<pre><code>kubectl argo rollouts get rollout payments-api --watch
+kubectl argo rollouts abort payments-api</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Low-traffic canary blindness:</strong> Sending 5% of 2 requests per second yields only 6 requests per minute—statistically too noisy for error-rate math. Use synthetic shadow probes or longer bake windows on low-QPS services.</li>
+  <li><strong>Non-backward-compatible schemas:</strong> If the canary writes a database format the stable 95% pods cannot read, rolling back breaks the stable fleet too. Always pair canaries with expand-and-contract migrations.</li>
+  <li><strong>Comparing canary to stale history instead of live baseline:</strong> Global traffic shifts (like an upstream partner outage) can unfairly abort healthy canaries unless both cohorts are compared side by side.</li>
+  <li><strong>Ignoring sticky sessions or async consumers:</strong> Queue workers pulling from Kafka don't use HTTP weights; control worker canary blast radius by dedicating a smaller consumer deployment.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Confirm L7 traffic splitting works independently of pod replica counts.</li>
+  <li>Verify database and API contracts remain backward-compatible with the prior stable version.</li>
+  <li>Define objective pass/fail queries (error ratio and p99 latency) in your <code>AnalysisTemplate</code>.</li>
+  <li>Practice running an abort command and verify traffic returns to 100% stable within seconds.</li>
+</ol>

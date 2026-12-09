@@ -1,0 +1,64 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Slow CI pipelines rarely fail loudly, yet they silently tax every hotfix and incident response. When a Dockerfile copies the entire repository before installing dependencies, a single-line change in application code or documentation invalidates the dependency installation layer. Instead of taking fifteen seconds, every build downloads hundreds of megabytes from npm, PyPI, or Maven Central and recompiles native extensions from scratch.</p>
+<p>During a production incident, a ten-minute container rebuild delays rollback or patch verification across staging and production. Worse, teams that exclude <code>.dockerignore</code> inadvertently send gigabytes of <code>.git</code> history, local logs, and <code>node_modules</code> to the Docker daemon on every run, saturating CI runner disk I/O and blowing past remote cache eviction limits.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Docker and OCI builders evaluate instructions sequentially from top to bottom. For each instruction, BuildKit computes a cache key from the parent layer digest, the instruction string, and—for <code>COPY</code> or <code>ADD</code>—the cryptographic checksums and metadata of every copied file. The moment any layer produces a cache miss, BuildKit marks that layer and every subsequent layer in the stage as dirty and re-executes them.</p>
+<p>Ordering layers from least-frequently changed to most-frequently changed keeps the expensive dependency layers cached while isolating volatile source edits near the bottom of the Dockerfile. Separating manifest files (<code>package.json</code>, <code>package-lock.json</code>, <code>requirements.txt</code>, or <code>go.mod</code>) from source directories ensures dependency resolution runs only when lockfiles actually change.</p>
+<blockquote>A cache hit is only as durable as the earliest instruction that changes on every commit.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Combine strict layer ordering with a tight <code>.dockerignore</code> and BuildKit cache mounts so even lockfile updates reuse downloaded package tarballs across builds:</p>
+<pre><code># syntax=docker/dockerfile:1.7
+FROM node:22-alpine AS builder
+WORKDIR /app
+
+# 1. Copy only dependency manifests first
+COPY package.json package-lock.json ./
+
+# 2. Reuse npm cache across builds even when lockfile changes
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --ignore-scripts
+
+# 3. Copy application source last so code edits never bust npm ci
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+FROM gcr.io/distroless/nodejs22-debian12
+WORKDIR /app
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+CMD ["dist/server.js"]</code></pre>
+<p>Pair that Dockerfile with a minimal <code>.dockerignore</code> and CI cache flags:</p>
+<pre><code># .dockerignore
+.git
+node_modules
+dist
+*.log
+.env*
+
+# CI build with remote registry or GitHub Actions cache
+docker buildx build \
+  --cache-from=type=gha \
+  --cache-to=type=gha,mode=max \
+  -t registry.example.com/api:$GITHUB_SHA .</code></pre>
+<p>Notice <code>mode=max</code> on <code>--cache-to</code>: without it, BuildKit only exports layers from the final stage and discards intermediate builder layers like <code>npm ci</code>.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>COPY . .</code> too early:</strong> Editing <code>README.md</code> or a test file triggers a full dependency reinstall if the whole context enters before <code>RUN npm ci</code>.</li>
+  <li><strong>Missing <code>.dockerignore</code>:</strong> Copying local <code>node_modules</code> or <code>.git</code> changes file timestamps and bloats the build context sent to BuildKit.</li>
+  <li><strong>Default <code>mode=min</code> cache export:</strong> Multi-stage builds lose intermediate stage caches in ephemeral CI runners unless <code>mode=max</code> is configured.</li>
+  <li><strong>Unpinned <code>apt-get update</code> in separate layers:</strong> Splitting <code>apt-get update</code> and <code>apt-get install</code> across two <code>RUN</code> lines serves stale package indexes when packages update upstream.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Verify <code>.dockerignore</code> excludes <code>.git</code>, local artifacts, and secret files.</li>
+  <li>Confirm lockfiles are copied and installed before application source files.</li>
+  <li>Enable BuildKit cache mounts (<code>--mount=type=cache</code>) for package managers.</li>
+  <li>Configure <code>--cache-to=type=...,mode=max</code> for ephemeral CI runners.</li>
+  <li>Test a one-line edit in <code>src/</code> and verify dependency layers report <code>CACHED</code>.</li>
+</ul>

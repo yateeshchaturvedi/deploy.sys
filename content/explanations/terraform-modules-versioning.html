@@ -1,0 +1,60 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Unpinned Terraform modules turn routine infrastructure plans into unpredictable lottery tickets. If a production root module references a Git branch like <code>?ref=main</code> or omits a version constraint on a registry module, a harmless refactor merged by another team on Friday afternoon silently changes your Monday morning <code>terraform apply</code>. Worse, an unpinned provider upgrade can change default arguments on IAM policies, RDS parameter groups, or security group rules, triggering unexpected resource replacements or downtime.</p>
+<p>When emergency rollback is required during an incident, teams without pinned module tags and committed lockfiles cannot reproduce the exact binary and module graph that built production originally, turning a five-minute revert into hours of dependency debugging.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>During <code>terraform init</code>, Terraform resolves two distinct dependency trees: module sources and provider plugins. Registry modules accept semantic version constraints (such as <code>~&gt; 5.8.0</code>, which allows patch updates <code>5.8.x</code> while blocking minor breaking changes in <code>5.9.0</code>), whereas Git-sourced modules rely on immutable Git tags or full commit SHAs via <code>?ref=v2.4.1</code>.</p>
+<p>For provider plugins, Terraform writes exact cryptographic hashes and resolved versions into <code>.terraform.lock.hcl</code>. Committing this lockfile guarantees that every engineer laptop and CI runner downloads the exact same provider binaries verified against SHA-256 checksums, rather than drifting based on when <code>terraform init -upgrade</code> was last run.</p>
+<blockquote>Never let production infrastructure track a moving branch; promote immutable tags through environments instead.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Pin both registry modules and internal Git modules explicitly, lock provider version ranges in <code>versions.tf</code>, and commit <code>.terraform.lock.hcl</code> with cross-platform checksums:</p>
+<pre><code># versions.tf
+terraform {
+  required_version = "~&gt; 1.9.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~&gt; 5.60.0"
+    }
+  }
+}
+
+# main.tf
+module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "~&gt; 5.8.0"
+
+  name = "prod-core-vpc"
+  cidr = "10.20.0.0/16"
+}
+
+module "eks_platform" {
+  source = "git::https://github.com/org/tf-modules.git//eks?ref=v3.4.2"
+
+  cluster_name = "prod-us-east-1"
+}</code></pre>
+<p>When updating providers from macOS or Windows for Linux CI runners, include multiple target platforms in the lockfile so CI does not fail signature verification:</p>
+<pre><code>terraform providers lock \
+  -platform=linux_amd64 \
+  -platform=linux_arm64 \
+  -platform=darwin_arm64</code></pre>
+<p>Promote module versions sequentially: bump the version tag in a pull request targeting <code>envs/dev</code>, verify <code>terraform plan</code> cleanly, merge, and then open separate PRs for <code>envs/staging</code> and <code>envs/prod</code>.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>?ref=main</code> or omitting <code>version</code>:</strong> Every <code>terraform init -upgrade</code> silently pulls untested upstream commits into production plans.</li>
+  <li><strong>Git-ignoring <code>.terraform.lock.hcl</code>:</strong> Runners resolve different provider patch releases, introducing inconsistent schema validation or resource drift.</li>
+  <li><strong>Overly loose constraints like <code>&gt;= 5.0</code>:</strong> Major bumps inside <code>&gt;=</code> ranges frequently deprecate attributes or alter resource defaults.</li>
+  <li><strong>Locking only local OS hashes:</strong> Running <code>terraform init</code> on an M-series Mac without <code>linux_amd64</code> hashes breaks CI pipelines running strict <code>-lockfile=readonly</code>.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Pin all registry modules with pessimistic constraints (<code>~&gt; X.Y.Z</code>) or exact versions.</li>
+  <li>Pin Git modules to immutable release tags or commit SHAs, never branch names.</li>
+  <li>Commit <code>.terraform.lock.hcl</code> populated with <code>linux_amd64</code> and developer OS hashes.</li>
+  <li>Run CI with <code>terraform init -lockfile=readonly</code> so pipelines reject unapproved provider drift.</li>
+  <li>Promote module version bumps across <code>dev</code>, <code>staging</code>, and <code>prod</code> in separate reviewed PRs.</li>
+</ul>

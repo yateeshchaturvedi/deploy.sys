@@ -40,13 +40,19 @@ def pick_next_topic(topics: list[dict[str, Any]], history: dict[str, Any]) -> di
     return topics[len(history.get("posted", [])) % len(topics)]
 
 
-def build_caption(topic: dict[str, Any]) -> str:
+def build_caption(topic: dict[str, Any], site_url: str | None = None) -> str:
     points = "\n".join(f"→ {pt}" for pt in topic["points"])
+    site_section = (
+        f"\n\nFull deep-dive & code breakdown:\n{site_url.strip()}"
+        if site_url and site_url.strip()
+        else ""
+    )
     return (
         f"{topic['headline_top'].title()} {topic['headline_accent'].lower()} 🚀\n\n"
         f"{topic['subtitle']}.\n\n"
         f"{points}\n\n"
-        f"💻 Quick reference:\n{topic['command']}\n\n"
+        f"💻 Quick reference:\n{topic['command']}"
+        f"{site_section}\n\n"
         f"Save this post for your next deploy and drop your go-to tip below 👇\n\n"
         f"{topic['hashtags']}"
     )
@@ -76,24 +82,86 @@ def prepare_daily_post(
         media_type = str(topic.get("media_type", "IMAGE")).upper()
 
     slug = str(topic["id"]).replace("-", "_")
+    cover_media: Path | None = None
     if media_type == "REELS":
         from render_devops_reel import render_topic_reel
 
         out_media = repo_root / "media" / day / f"{slug}_reel.mp4"
         render_topic_reel(topic, out_media)
+        cover_media = repo_root / "media" / day / f"{slug}_cover.jpg"
+        render_post_card(topic, cover_media)
     else:
         media_type = "IMAGE"
         out_media = repo_root / "media" / day / f"{slug}.jpg"
         render_post_card(topic, out_media)
 
     raw_url = stage_and_push_image(out_media, repo_root, post_date=day, push=push)
-    return {
+    result: dict[str, Any] = {
         "topic_id": topic["id"],
         "date": day,
         "media_type": media_type,
         "local_path": str(out_media),
         "raw_url": raw_url,
         "caption": build_caption(topic),
+    }
+    if cover_media is not None:
+        cover_raw_url = stage_and_push_image(cover_media, repo_root, post_date=day, push=push)
+        result["cover_local_path"] = str(cover_media)
+        result["cover_raw_url"] = cover_raw_url
+    return result
+
+
+def publish_topic_to_site(
+    repo_root: Path,
+    *,
+    topic_id: str,
+    cover_url: str | None = None,
+    creds_path: Path | None = None,
+    api_base: str | None = None,
+    site_base_url: str | None = None,
+) -> dict[str, Any]:
+    """Validate explanation HTML, publish/update the topic on DevOpstick, and verify its public URL."""
+    from devopstick_client import (
+        DEFAULT_API_BASE,
+        DEFAULT_CREDENTIALS_PATH,
+        DEFAULT_SITE_URL,
+        build_reel_topic_payload,
+        load_credentials,
+        login,
+        upsert_reel_topic,
+        validate_explanation_html,
+        verify_public_page,
+    )
+
+    topics = load_topics(repo_root / "content" / "topics.json")
+    topic = next((t for t in topics if t.get("id") == topic_id), None)
+    if topic is None:
+        raise ValueError(f"Topic ID {topic_id!r} not found in content/topics.json")
+
+    explanation_path = repo_root / "content" / "explanations" / f"{topic_id}.html"
+    if not explanation_path.is_file():
+        raise FileNotFoundError(f"Explanation HTML not found: {explanation_path}")
+    explanation_html = explanation_path.read_text(encoding="utf-8")
+    word_count = validate_explanation_html(explanation_html, min_words=350, max_words=800)
+
+    resolved_creds = creds_path if creds_path is not None else DEFAULT_CREDENTIALS_PATH
+    username, password = load_credentials(resolved_creds)
+
+    resolved_api_base = api_base or DEFAULT_API_BASE
+    token = login(resolved_api_base, username, password)
+    payload = build_reel_topic_payload(topic, explanation_html, cover_url)
+    upserted = upsert_reel_topic(resolved_api_base, token, payload)
+
+    slug = str(upserted.get("slug") or payload.get("slug") or topic["id"])
+    resolved_site_url = site_base_url or DEFAULT_SITE_URL
+    public_url = verify_public_page(resolved_site_url, slug)
+
+    return {
+        "topic_id": topic["id"],
+        "slug": slug,
+        "site_url": public_url,
+        "word_count": word_count,
+        "caption": build_caption(topic, site_url=public_url),
     }
 
 
@@ -106,18 +174,20 @@ def record_posted(
     permalink: str,
     media_url: str,
     media_type: str = "IMAGE",
+    site_url: str | None = None,
 ) -> None:
     history = load_history(history_path)
-    history.setdefault("posted", []).append(
-        {
-            "topic_id": topic_id,
-            "date": post_date,
-            "media_type": media_type,
-            "ig_media_id": ig_media_id,
-            "permalink": permalink,
-            "media_url": media_url,
-        }
-    )
+    entry: dict[str, Any] = {
+        "topic_id": topic_id,
+        "date": post_date,
+        "media_type": media_type,
+        "ig_media_id": ig_media_id,
+        "permalink": permalink,
+        "media_url": media_url,
+    }
+    if site_url:
+        entry["site_url"] = site_url
+    history.setdefault("posted", []).append(entry)
     history_path.parent.mkdir(parents=True, exist_ok=True)
     history_path.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
 
@@ -136,6 +206,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Media format: auto (use topic media_type), image, or reel",
     )
 
+    pub = sub.add_parser("publish-site", help="Publish topic explanation to DevOpstick and verify live URL")
+    pub.add_argument("--topic-id", required=True, help="Topic ID from content/topics.json")
+    pub.add_argument("--cover-url", default=None, help="Public cover image URL")
+    pub.add_argument("--creds-path", type=Path, default=None, help="Override DevOpstick credentials.env path")
+
     rec = sub.add_parser("record", help="Record a published post in content/history.json")
     rec.add_argument("--topic-id", required=True)
     rec.add_argument("--date", default=date.today().isoformat())
@@ -143,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     rec.add_argument("--permalink", required=True)
     rec.add_argument("--media-url", required=True)
     rec.add_argument("--media-type", default="IMAGE")
+    rec.add_argument("--site-url", default=None, help="Canonical DevOpstick article URL")
 
     args = parser.parse_args(argv)
     if args.cmd == "prepare":
@@ -151,6 +227,14 @@ def main(argv: list[str] | None = None) -> int:
             post_date=args.date,
             push=not args.no_push,
             output_format=args.format,
+        )
+        print(json.dumps(payload, indent=2))
+    elif args.cmd == "publish-site":
+        payload = publish_topic_to_site(
+            REPO_ROOT,
+            topic_id=args.topic_id,
+            cover_url=args.cover_url,
+            creds_path=args.creds_path,
         )
         print(json.dumps(payload, indent=2))
     elif args.cmd == "record":
@@ -162,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
             permalink=args.permalink,
             media_url=args.media_url,
             media_type=args.media_type,
+            site_url=args.site_url,
         )
         print("Recorded post in content/history.json")
     return 0

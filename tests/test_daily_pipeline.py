@@ -7,15 +7,28 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from prepare_daily_post import build_caption, load_history, pick_next_topic, prepare_daily_post, record_posted
+import prepare_daily_post as pdp
+from prepare_daily_post import (
+    build_caption,
+    load_history,
+    main as cli_main,
+    pick_next_topic,
+    prepare_daily_post,
+    publish_topic_to_site,
+    record_posted,
+)
 from render_devops_post import render_post_card
 
 
@@ -78,6 +91,16 @@ class DailyPipelineTests(unittest.TestCase):
         cap = build_caption(topics[0])
         self.assertIn("#DeploySys", cap)
         self.assertIn(topics[0]["points"][0], cap)
+        self.assertNotIn("Full deep-dive", cap)
+
+    def test_build_caption_with_site_url_stays_under_limit(self) -> None:
+        topics = json.loads((REPO_ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
+        for topic in topics:
+            url = f"https://devopstick.cloudplatformlabs.dev/reel/{topic['id']}"
+            cap = build_caption(topic, site_url=url)
+            self.assertIn(url, cap)
+            self.assertIn("Full deep-dive & code breakdown:", cap)
+            self.assertLessEqual(len(cap), 2200)
 
     def test_prepare_and_record_end_to_end_without_push(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -103,6 +126,8 @@ class DailyPipelineTests(unittest.TestCase):
                 "https://raw.githubusercontent.com/octocat/deploy.sys/main/media/2026-12-09/docker_multistage_builds.jpg",
             )
             self.assertTrue(Path(result["local_path"]).is_file())
+            self.assertNotIn("cover_local_path", result)
+            self.assertNotIn("cover_raw_url", result)
 
             hist_path = repo / "content" / "history.json"
             record_posted(
@@ -112,10 +137,15 @@ class DailyPipelineTests(unittest.TestCase):
                 ig_media_id="999",
                 permalink="https://www.instagram.com/p/test/",
                 media_url=result["raw_url"],
+                site_url="https://devopstick.cloudplatformlabs.dev/reel/docker-multistage-builds",
             )
             hist = json.loads(hist_path.read_text(encoding="utf-8"))
             self.assertEqual(len(hist["posted"]), 1)
             self.assertEqual(hist["posted"][0]["topic_id"], "docker-multistage-builds")
+            self.assertEqual(
+                hist["posted"][0]["site_url"],
+                "https://devopstick.cloudplatformlabs.dev/reel/docker-multistage-builds",
+            )
 
     def test_prepare_reel_end_to_end_without_push(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -141,9 +171,177 @@ class DailyPipelineTests(unittest.TestCase):
             self.assertEqual(result["topic_id"], "k8s-liveness-vs-readiness")
             self.assertEqual(result["media_type"], "REELS")
             self.assertTrue(result["raw_url"].endswith("/k8s_liveness_vs_readiness_reel.mp4"))
+            self.assertTrue(result["cover_raw_url"].endswith("/k8s_liveness_vs_readiness_cover.jpg"))
             vid = Path(result["local_path"])
             self.assertTrue(vid.is_file())
             self.assertGreater(vid.stat().st_size, 500_000)
+
+            cover = Path(result["cover_local_path"])
+            self.assertTrue(cover.is_file())
+            with Image.open(cover) as im:
+                self.assertEqual(im.size, (1080, 1080))
+                self.assertEqual(im.format, "JPEG")
+
+    def test_publish_topic_to_site_and_cli_mocked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            (repo / "content" / "explanations").mkdir(parents=True)
+            shutil.copy2(REPO_ROOT / "content" / "topics.json", repo / "content" / "topics.json")
+            creds_file = Path(tmp) / "credentials.env"
+            creds_file.write_text("ADMIN_USERNAME=u\nADMIN_PASSWORD=p\n", encoding="utf-8")
+
+            topic_id = "k8s-liveness-vs-readiness"
+            html_body = "<p>" + " ".join(["probe"] * 420) + "</p>"
+            (repo / "content" / "explanations" / f"{topic_id}.html").write_text(html_body, encoding="utf-8")
+
+            fake_client = types.ModuleType("devopstick_client")
+            fake_client.DEFAULT_API_BASE = "https://news-blog-api-mzxq.onrender.com/api"
+            fake_client.DEFAULT_SITE_URL = "https://devopstick.cloudplatformlabs.dev"
+            fake_client.DEFAULT_CREDENTIALS_PATH = creds_file
+            fake_client.load_credentials = MagicMock(return_value=("admin", "secret"))
+            fake_client.validate_explanation_html = MagicMock(return_value=420)
+            fake_client.login = MagicMock(return_value="jwt-token")
+            fake_client.build_reel_topic_payload = MagicMock(
+                return_value={"slug": topic_id, "title": "Liveness vs Readiness"}
+            )
+            fake_client.upsert_reel_topic = MagicMock(return_value={"id": 1, "slug": topic_id})
+            canonical = f"https://devopstick.cloudplatformlabs.dev/reel/{topic_id}"
+            fake_client.verify_public_page = MagicMock(return_value=canonical)
+
+            cover_url = "https://raw.githubusercontent.com/octocat/deploy.sys/main/media/2026-12-09/cover.jpg"
+            with patch.dict(sys.modules, {"devopstick_client": fake_client}):
+                res = publish_topic_to_site(
+                    repo,
+                    topic_id=topic_id,
+                    cover_url=cover_url,
+                    creds_path=creds_file,
+                )
+
+            self.assertEqual(res["topic_id"], topic_id)
+            self.assertEqual(res["slug"], topic_id)
+            self.assertEqual(res["site_url"], canonical)
+            self.assertEqual(res["word_count"], 420)
+            self.assertIn(canonical, res["caption"])
+            self.assertLessEqual(len(res["caption"]), 2200)
+
+            fake_client.validate_explanation_html.assert_called_once_with(html_body, min_words=350, max_words=800)
+            fake_client.load_credentials.assert_called_once_with(creds_file)
+            fake_client.login.assert_called_once_with(fake_client.DEFAULT_API_BASE, "admin", "secret")
+            fake_client.upsert_reel_topic.assert_called_once()
+            fake_client.verify_public_page.assert_called_once_with(fake_client.DEFAULT_SITE_URL, topic_id)
+
+            buf = StringIO()
+            with patch.dict(sys.modules, {"devopstick_client": fake_client}), patch.object(
+                pdp, "REPO_ROOT", repo
+            ), redirect_stdout(buf):
+                rc = cli_main(
+                    [
+                        "publish-site",
+                        "--topic-id",
+                        topic_id,
+                        "--cover-url",
+                        cover_url,
+                        "--creds-path",
+                        str(creds_file),
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            printed = json.loads(buf.getvalue())
+            self.assertEqual(printed["site_url"], canonical)
+            self.assertEqual(printed["word_count"], 420)
+
+    def test_publish_topic_to_site_missing_topic_or_html(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            (repo / "content" / "explanations").mkdir(parents=True)
+            shutil.copy2(REPO_ROOT / "content" / "topics.json", repo / "content" / "topics.json")
+            fake_client = types.ModuleType("devopstick_client")
+            for name in (
+                "DEFAULT_API_BASE",
+                "DEFAULT_SITE_URL",
+                "DEFAULT_CREDENTIALS_PATH",
+                "load_credentials",
+                "validate_explanation_html",
+                "login",
+                "build_reel_topic_payload",
+                "upsert_reel_topic",
+                "verify_public_page",
+            ):
+                setattr(fake_client, name, MagicMock())
+
+            with patch.dict(sys.modules, {"devopstick_client": fake_client}):
+                with self.assertRaises(ValueError):
+                    publish_topic_to_site(repo, topic_id="nonexistent-topic")
+                with self.assertRaises(FileNotFoundError):
+                    publish_topic_to_site(repo, topic_id="k8s-liveness-vs-readiness")
+
+    def test_record_cli_persists_site_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            (repo / "content").mkdir(parents=True)
+            (repo / "content" / "history.json").write_text('{"posted": []}\n', encoding="utf-8")
+
+            with patch.object(pdp, "REPO_ROOT", repo), redirect_stdout(StringIO()):
+                rc = cli_main(
+                    [
+                        "record",
+                        "--topic-id",
+                        "k8s-liveness-vs-readiness",
+                        "--date",
+                        "2026-12-09",
+                        "--ig-media-id",
+                        "12345",
+                        "--permalink",
+                        "https://www.instagram.com/reel/abc/",
+                        "--media-url",
+                        "https://raw.githubusercontent.com/octocat/deploy.sys/main/media/2026-12-09/reel.mp4",
+                        "--media-type",
+                        "REELS",
+                        "--site-url",
+                        "https://devopstick.cloudplatformlabs.dev/reel/k8s-liveness-vs-readiness",
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            hist = json.loads((repo / "content" / "history.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                hist["posted"][0]["site_url"],
+                "https://devopstick.cloudplatformlabs.dev/reel/k8s-liveness-vs-readiness",
+            )
+
+    def test_publish_topic_to_site_with_real_client_validation(self) -> None:
+        import devopstick_client
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            (repo / "content" / "explanations").mkdir(parents=True)
+            shutil.copy2(REPO_ROOT / "content" / "topics.json", repo / "content" / "topics.json")
+            creds_file = Path(tmp) / "credentials.env"
+            creds_file.write_text("ADMIN_USERNAME=tester\nADMIN_PASSWORD=secretpw\n", encoding="utf-8")
+
+            topic_id = "k8s-liveness-vs-readiness"
+            html_body = "<h2>Overview</h2><p>" + " ".join(["kubernetes"] * 400) + "</p>"
+            (repo / "content" / "explanations" / f"{topic_id}.html").write_text(html_body, encoding="utf-8")
+
+            with patch.object(devopstick_client, "login", return_value="jwt-real") as mock_login, patch.object(
+                devopstick_client, "upsert_reel_topic", return_value={"id": 42, "slug": topic_id}
+            ) as mock_upsert, patch.object(
+                devopstick_client,
+                "verify_public_page",
+                return_value=f"https://devopstick.cloudplatformlabs.dev/reel/{topic_id}",
+            ):
+                res = publish_topic_to_site(
+                    repo,
+                    topic_id=topic_id,
+                    cover_url="https://raw.githubusercontent.com/octocat/deploy.sys/main/media/2026-12-09/cover.jpg",
+                    creds_path=creds_file,
+                )
+
+            mock_login.assert_called_once_with(devopstick_client.DEFAULT_API_BASE, "tester", "secretpw")
+            sent_payload = mock_upsert.call_args.args[2]
+            self.assertEqual(sent_payload["slug"], topic_id)
+            self.assertEqual(sent_payload["tag"], "KUBERNETES")
+            self.assertEqual(res["word_count"], 401)
+            self.assertEqual(res["site_url"], f"https://devopstick.cloudplatformlabs.dev/reel/{topic_id}")
 
 
 if __name__ == "__main__":

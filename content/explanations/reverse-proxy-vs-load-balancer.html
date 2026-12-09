@@ -1,0 +1,51 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Routing high-throughput TLS traffic or WebSocket connections through the wrong load-balancing layer quickly turns into either a CPU bottleneck or a blind-routing outage. Teams that terminate TLS and run heavy regex path matching on a single undersized L7 proxy choke on handshake CPU during traffic bursts, while teams relying solely on L4 TCP balancing realize too late they cannot route <code>/api/v2</code> separately, inject rate limits, or preserve HTTP client IP headers cleanly.</p>
+<p>In Kubernetes, misconfiguring <code>externalTrafficPolicy: Cluster</code> behind an L4 load balancer also creates asymmetric cross-AZ hops and masks the real client source IP behind node SNAT.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Modern cloud architectures layer <strong>L4 (Transport)</strong> and <strong>L7 (Application)</strong> components because they operate at distinct OSI layers:</p>
+<ul>
+  <li><strong>L4 Load Balancer (e.g., AWS NLB, IPVS):</strong> Inspects only IP addresses and TCP/UDP ports. It forwards packets directly at kernel/hardware speed without terminating TLS or buffering HTTP payloads. It handles millions of packets per second with sub-millisecond overhead and preserves client source IPs, but cannot read URL paths, cookies, or HTTP headers.</li>
+  <li><strong>L7 Reverse Proxy / Load Balancer (e.g., Envoy, NGINX, AWS ALB):</strong> Terminates client TCP and TLS connections, parses HTTP/1.1, HTTP/2, or gRPC frames, and opens separate upstream backend connections. Because it inspects full requests, it supports path/header routing, canary splits, WAF rules, JWT verification, and connection multiplexing.</li>
+  <li><strong>Combined pattern:</strong> Place an L4 NLB at the edge to absorb massive TCP bursts and route across Availability Zones into an auto-scaled pool of L7 Envoy or NGINX Ingress pods.</li>
+</ul>
+
+<blockquote>Use L4 for ultra-fast packet forwarding across AZs; use L7 reverse proxies where HTTP/gRPC inspection, TLS termination, or smart routing is required.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure an NGINX L7 reverse proxy upstream behind an L4 load balancer with Proxy Protocol or forwarded headers, keepalive connection pooling, and tight upstream timeouts:</p>
+<pre><code>upstream api_backend {
+    server 10.0.12.15:8080 max_fails=3 fail_timeout=10s;
+    server 10.0.13.22:8080 max_fails=3 fail_timeout=10s;
+    keepalive 64;
+}
+
+server {
+    listen 443 ssl http2;
+    location /api/ {
+        proxy_pass http://api_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 15s;
+    }
+}</code></pre>
+<p>Trace TLS termination, SNI, and HTTP hops end-to-end when debugging 502s or header stripping:</p>
+<pre><code>curl -svI --resolve api.example.com:443:203.0.113.10 https://api.example.com/api/health</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Closing upstream TCP connections per request:</strong> Omitting <code>proxy_http_version 1.1</code> and <code>Connection ""</code> forces NGINX to open a new TCP connection for every backend call, exhausting ephemeral ports (<code>TIME_WAIT</code>) under load.</li>
+  <li><strong>Keep-alive timeout mismatch:</strong> If the backend closes idle sockets at 60s while the L7 proxy keeps pooling until 65s, the proxy sends requests onto closing sockets and returns random <code>502 Bad Gateway</code> errors. Set backend idle timeout higher than proxy timeout.</li>
+  <li><strong>Missing <code>X-Forwarded-Proto</code> / Proxy Protocol trust:</strong> Without trusted proxy CIDRs, backends redirect HTTPS clients into infinite <code>301</code> loops or trust spoofed client headers.</li>
+  <li><strong>L4 sticky-connection blindness with HTTP/2:</strong> One long-lived HTTP/2 client multiplexes thousands of requests over a single TCP socket, bypassing L4 round-robin unless an L7 proxy re-balances per stream.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Enable upstream keepalive pools and verify backend <code>keepalive_timeout</code> exceeds the L7 proxy's pool timeout.</li>
+  <li>Restrict trusted <code>X-Forwarded-For</code> / Proxy Protocol CIDRs to your load balancer subnets only.</li>
+  <li>Set explicit connect, read, and send timeouts so stalled backends don't exhaust proxy worker connections.</li>
+  <li>Verify L7 proxies auto-scale horizontally alongside traffic spikes to prevent TLS handshake CPU bottlenecks.</li>
+</ol>

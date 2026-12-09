@@ -1,0 +1,49 @@
+<h2>Why This Breaks in Prod</h2>
+<p>After a painful outage, teams often fall into one of two traps: either they rush back to feature work and repeat the exact same failure three months later, or they hold finger-pointing reviews that punish the engineer who ran the migration or merged the PR. Both responses damage production reliability.</p>
+<p>When engineers fear blame, they hide near-misses, hesitate before deploying fixes during incidents, and pad incident summaries with vague language. Worse, blaming "human error" tricks leadership into thinking a reminder email or firing someone solved the problem—leaving the underlying fragile script, missing confirmation prompt, or broken staging parity intact to trip the next person on call.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Blameless postmortems start from a core systems assumption: every engineer arrives intending to do good work, and if a single human mistake can take down production, the system lacked adequate guardrails. Instead of searching for a single "root cause," effective reviews map out <strong>contributing factors</strong> across tooling, alerts, documentation, and automation.</p>
+<p>A structured postmortem captures four concrete artifacts while incident context is still fresh: an objective UTC timeline (when failure began, when alerts fired, when mitigation landed), customer impact metrics (duration, failed requests, error budget consumed), what went well alongside what went poorly, and prioritized action items with named owners and target completion dates.</p>
+<blockquote>Human error is never a root cause; it is a symptom of missing automation or unsafe defaults.</blockquote>
+
+<h2>Production Template Walkthrough</h2>
+<p>Keep your postmortem document lightweight, factual, and tied directly to your sprint tracker so fixes actually ship:</p>
+<pre><code># Incident Postmortem: INC-2026-041 (Checkout 502 Outage)
+- Date / Duration: 2026-12-08 02:14 - 02:38 UTC (24 mins)
+- Severity / Impact: Sev-1 | 18,400 failed requests | 55% monthly error budget spent
+- Incident Commander: @sre-lead | Comms: @eng-mgr
+
+## Timeline (UTC)
+- 02:11 - Terraform apply ran against prod-rds module
+- 02:14 - Primary RDS instance rebooted; Checkout API 5xx jumped to 62%
+- 02:16 - PagerDuty fired CheckoutErrorBudgetFastBurn alert
+- 02:23 - On-call identified pending parameter group change &amp; scaled read replicas
+- 02:38 - RDS failover completed; 5xx returned below 0.1%
+
+## Contributing Factors
+1. Terraform plan showed "modify in-place (reboot required)" buried in 400 lines of output.
+2. CI pipeline lacked an automated check blocking destructive/rebooting RDS changes.
+3. App DB pool lacked fast reconnect jitter, extending recovery by 9 minutes.
+
+## Action Items (Tracked in Jira)
+- [P0] Add conftest OPA policy blocking RDS reboot changes without label (@platform, due Dec 12)
+- [P1] Configure connection pool maxLifetime + reconnect backoff (@backend, due Dec 18)</code></pre>
+<p>Every action item gets a priority, a single owner, and a ticket in the active backlog—never an unowned bullet list sitting in a wiki.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Writing "engineer should be more careful" as a fix:</strong> Reminders decay within weeks; replace willpower with CI checks, read-only defaults, and automated rollbacks.</li>
+  <li><strong>Waiting two weeks to schedule the review:</strong> Slack threads scroll away and memories blur; draft the timeline within 24–48 hours while metrics and logs are fresh.</li>
+  <li><strong>Creating 25 unprioritized action items:</strong> Long wishlists never get finished; ship 2–4 high-leverage preventive safeguards instead.</li>
+  <li><strong>Skipping near-miss reviews:</strong> Incidents caught at 1% canary or resolved in three minutes often expose the exact same missing guardrails before a Sev-1 hits.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Establish an explicit trigger policy (e.g., any Sev-1/Sev-2 or &gt; 20% error budget burn requires a review).</li>
+  <li>Capture exact UTC timestamps, graphs, and Slack decisions before archiving incident channels.</li>
+  <li>Replace "who made the mistake" questions with "how did our tooling allow this to reach prod?"</li>
+  <li>Limit action items to concrete engineering tasks with owners, Jira links, and due dates.</li>
+  <li>Share postmortem summaries openly across engineering so other teams adopt the safeguards.</li>
+</ul>

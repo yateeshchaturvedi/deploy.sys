@@ -1,0 +1,48 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Without Service Level Objectives (SLOs) and error budgets, reliability becomes a tug-of-war between product teams pushing for faster releases and platform teams demanding release freezes after every minor hiccup. Teams either chase an unrealistic "100% uptime" goal—stalling innovation behind heavy change advisory boards—or ignore creeping reliability degradation until customers cancel contracts.</p>
+<p>Even worse, teams frequently monitor the wrong signals, alerting on raw CPU utilization or pod restarts while missing the user experience entirely. An API can show 20% CPU and green health checks while returning HTTP <code>500</code> errors to 4% of checkout requests due to a misconfigured feature flag.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>The SRE framework separates reliability into three layers: Service Level Indicators (<strong>SLIs</strong>), Service Level Objectives (<strong>SLOs</strong>), and <strong>Error Budgets</strong>. An SLI is a precise ratio of good events over valid events measured as close to the user as possible—typically request availability (non-5xx responses) and request latency (percentage of requests served under <code>300ms</code>).</p>
+<p>An SLO sets the target percentage over a rolling window, such as <code>99.9%</code> availability over 30 days. The inverse of that target is your error budget: <code>100% - 99.9% = 0.1%</code>, which equals roughly <code>43.2 minutes</code> of complete outage (or <code>0.1%</code> failed requests across the month). As long as error budget remains, engineering ships features rapidly. If a bad deploy burns through the budget too quickly, the agreed policy triggers an automatic shift toward reliability work and deployment freezes until stability recovers.</p>
+<blockquote>Error budgets turn reliability vs. velocity debates from office politics into shared math.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Define SLIs with clear numerator/denominator queries and alert on <strong>burn rate</strong>—how fast you are consuming your 30-day budget—rather than noisy single-minute error spikes. Here is a Prometheus multi-window burn-rate rule for a <code>99.9%</code> availability SLO (<code>0.001</code> error budget):</p>
+<pre><code># Alert when burning budget 14.4x faster than sustainable (exhausts 30d budget in 2 days)
+groups:
+  - name: slo-checkout-api
+    rules:
+      - alert: CheckoutErrorBudgetFastBurn
+        expr: |
+          (
+            sum(rate(http_requests_total{service="checkout",status=~"5.."}[1h]))
+            /
+            sum(rate(http_requests_total{service="checkout"}[1h]))
+          ) &gt; (14.4 * 0.001)
+          and
+          (
+            sum(rate(http_requests_total{service="checkout",status=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{service="checkout"}[5m]))
+          ) &gt; (14.4 * 0.001)
+        labels:
+          severity: page</code></pre>
+<p>Requiring both the <code>1h</code> and <code>5m</code> windows to exceed the threshold eliminates false pages when an issue was already fixed 10 minutes ago while still paging within minutes of a real outage.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Setting an SLO stricter than upstream dependencies:</strong> Promising <code>99.99%</code> uptime (4.3 minutes/month) when your managed database or payment gateway only guarantees <code>99.9%</code> is mathematically impossible without active multi-region failover.</li>
+  <li><strong>Measuring SLIs inside the container only:</strong> Ingress TLS errors, DNS failures, and load-balancer <code>502</code> responses never reach application metrics; measure at the edge/gateway too.</li>
+  <li><strong>Having an error budget with no policy teeth:</strong> If leadership overrides release freezes whenever budgets hit zero, the SLO becomes meaningless dashboard decoration.</li>
+  <li><strong>Including <code>4xx</code> client errors in availability SLIs:</strong> User typos or expired auth tokens should not consume engineering's reliability budget.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Define user-facing availability and latency SLIs measured at the API gateway or load balancer.</li>
+  <li>Verify SLO targets are realistic relative to third-party and database SLAs.</li>
+  <li>Implement multi-window burn-rate alerts instead of raw CPU or single-spike thresholds.</li>
+  <li>Document a leadership-approved error budget policy defining when feature deploys pause for hardening.</li>
+  <li>Review remaining error budget weekly alongside product and platform leads.</li>
+</ul>

@@ -1,0 +1,50 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Unstructured text logs like <code>[ERROR] Failed payment for user 48192 after 340ms</code> look readable during local development, yet turn into a nightmare during production incidents. When dozens of pods interleave multi-line stack traces with free-form strings, engineers waste critical outage minutes writing brittle <code>grep</code> and regex pipelines while failing to answer simple questions: which customer IDs failed, which upstream route spiked latency, or which Kubernetes pod handled the request.</p>
+<p>Worse, naive string logging often prints raw authorization headers, session cookies, or customer emails directly to stdout, turning log aggregation platforms like Elasticsearch, Loki, or Datadog into a compliance and security breach waiting to happen.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Structured logging emits each log event as a single-line JSON object written to <code>stdout</code> or <code>stderr</code>. Log shippers such as Fluent Bit, Vector, or the OpenTelemetry Collector parse those JSON lines cleanly without fragile regex grok patterns, indexing high-value fields (<code>level</code>, <code>service</code>, <code>status</code>, <code>latency_ms</code>) while keeping high-cardinality identifiers (<code>trace_id</code>, <code>request_id</code>, <code>user_id</code>) queryable in seconds.</p>
+<p>By injecting a correlation ID (<code>request_id</code> or W3C <code>trace_id</code>) in ingress middleware and storing it in async request context (Node <code>AsyncLocalStorage</code>, Go <code>context.Context</code>, or Python <code>contextvars</code>), every downstream database query, cache lookup, and background worker log automatically carries the exact same trace identifier—letting you reconstruct an entire distributed request path in one query.</p>
+<blockquote>Logs are event records for machines first and humans second; format them so queries never rely on regex guesses.</blockquote>
+
+<h2>Production Config Walkthrough</h2>
+<p>Standardize a lightweight JSON logger middleware (shown here with <code>pino</code> in Node.js) that enforces consistent field names, injects trace correlation IDs, and redacts sensitive keys before serialization:</p>
+<pre><code>import pino from 'pino';
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+const reqContext = new AsyncLocalStorage();
+
+export const logger = pino({
+  level: process.env.LOG_LEVEL || 'info',
+  timestamp: pino.stdTimeFunctions.isoTime,
+  // Redact secrets before anything reaches stdout
+  redact: {
+    paths: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.token'],
+    censor: '[REDACTED]',
+  },
+  mixin() {
+    const ctx = reqContext.getStore();
+    return ctx ? { request_id: ctx.requestId, trace_id: ctx.traceId } : {};
+  },
+});</code></pre>
+<p>Every request produces compact, single-line JSON ready for Loki/LogQL or Elasticsearch:</p>
+<pre><code>{"level":"error","time":"2026-12-09T09:14:22.418Z","service":"checkout-api","request_id":"req_88a1c","trace_id":"9f3a7c12","route":"/v1/charge","status":502,"duration_ms":342,"msg":"upstream gateway timeout"}</code></pre>
+<p>During an incident, querying Loki takes one deterministic filter instead of regex guesswork:</p>
+<pre><code>{app="checkout-api"} | json | status &gt;= 500 | trace_id="9f3a7c12"</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Logging multi-line stack traces as plain text:</strong> Unescaped newlines split one exception into twenty broken log records, breaking JSON parsers in Fluent Bit and Vector.</li>
+  <li><strong>Changing field types dynamically:</strong> Emitting <code>latency: "340ms"</code> in one service and <code>latency: 340</code> in another causes Elasticsearch mapping conflicts that silently drop logs.</li>
+  <li><strong>Logging full request/response bodies in production:</strong> Massive payloads blow up log ingestion bills and leak PII or payment card metadata.</li>
+  <li><strong>Writing logs to local container files:</strong> Kubernetes ephemeral storage disappears on pod eviction; always write single-line JSON to <code>stdout</code>.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ul>
+  <li>Emit single-line JSON logs to <code>stdout</code>/<code>stderr</code> using a battle-tested logger (Pino, Zap, Structlog).</li>
+  <li>Standardize core schema keys: <code>time</code>, <code>level</code>, <code>service</code>, <code>trace_id</code>, <code>request_id</code>, <code>status</code>, <code>duration_ms</code>.</li>
+  <li>Propagate <code>traceparent</code> / <code>X-Request-Id</code> headers across HTTP, gRPC, and queue consumers.</li>
+  <li>Configure centralized redaction rules for tokens, passwords, cookies, and PII fields.</li>
+  <li>Verify log shipper parsing in staging so zero malformed JSON lines hit dead-letter queues.</li>
+</ul>

@@ -1,0 +1,49 @@
+<h2>Why This Breaks in Prod</h2>
+<p>During a production incident on a Linux host or node, panicking engineers often jump straight to restarting systemd services or rebooting the VM. Rebooting erases ephemeral socket tables, active process state, and kernel ring buffer clues—guaranteed to make the next occurrence just as mysterious while prolonging recovery.</p>
+<p>Even worse, blind restarts fail completely when the root cause is an environmental ceiling: 100% full <code>/var/log</code> partitions, exhausted filesystem inodes from millions of tiny temp files, a blocked TCP port, or the kernel OOM-killer silently reaping your worker process.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>A fast 60-second triage walks systematically from storage and kernel events down to network sockets and service logs, isolating where the bottleneck sits before touching any process:</p>
+<ul>
+  <li><strong><code>df -h</code> and <code>df -i</code>:</strong> Reports mounted filesystem block usage and inode exhaustion. A disk showing 40% free blocks can still reject all writes with <code>ENOSPC</code> if inodes hit 100%.</li>
+  <li><strong><code>dmesg -T</code>:</strong> Prints the kernel ring buffer with human-readable timestamps. Reveals hardware I/O errors, network link flaps, and exact <code>Out of memory: Killed process</code> lines with RSS memory totals.</li>
+  <li><strong><code>ss -tulpn</code>:</strong> Queries kernel netlink sockets directly (faster than legacy <code>netstat</code>) to show every listening TCP/UDP socket, bound IP, port, and owning PID.</li>
+  <li><strong><code>iostat -xz 1</code>:</strong> Samples block device utilization, queue depth (<code>aqu-sz</code>), and <code>await</code> latency every second to prove whether slow APIs are actually waiting on saturated EBS or NVMe disks.</li>
+  <li><strong><code>journalctl -xe</code>:</strong> Tails structured systemd journal logs with failure explanations and exit codes.</li>
+</ul>
+
+<blockquote>Never restart a failing Linux service before checking disk space, kernel OOM logs, listening sockets, and service journal output.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Run this five-command triage sequence over SSH or inside a node debug shell to pinpoint host failures in under a minute:</p>
+<pre><code># 1. Check both block capacity and inode exhaustion
+df -h &amp;&amp; df -i
+
+# 2. Check kernel OOM kills and hardware/driver faults with timestamps
+dmesg -T | grep -iE "oom|killed process|i/o error|ext4" | tail -n 20
+
+# 3. Verify which process owns target ports and check bind addresses
+ss -tulpn | grep -E "8080|5432|LISTEN"
+
+# 4. Watch live disk latency and saturation (await &gt; 20ms or %util ~100%)
+iostat -xz 1 5
+
+# 5. Inspect recent unit crashes and exit status
+journalctl -u api.service -xe --no-pager -n 50</code></pre>
+<p>Watch closely for <code>127.0.0.1:8080</code> vs <code>0.0.0.0:8080</code> in <code>ss -tulpn</code>—binding to loopback explains why local <code>curl</code> works while load balancer health checks fail.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Deleting an open log file to free disk space:</strong> Running <code>rm /var/log/app.log</code> removes the directory entry, but the kernel holds the disk blocks allocated until the process closes the file descriptor. Truncate safely with <code>truncate -s 0 /var/log/app.log</code> or fix log rotation.</li>
+  <li><strong>Confusing high load average with high CPU:</strong> Load average includes processes in uninterruptible sleep (<code>D</code> state) waiting on disk or NFS I/O; confirm with <code>iostat -xz 1</code>.</li>
+  <li><strong>Forgetting <code>-T</code> on <code>dmesg</code>:</strong> Raw boot-offset seconds make correlating kernel OOMs with deployment timestamps error-prone.</li>
+  <li><strong>Skipping <code>df -i</code>:</strong> Millions of orphaned session or cache files exhaust inodes long before gigabytes fill up.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Install <code>sysstat</code> (<code>iostat</code>) and <code>iproute2</code> (<code>ss</code>) in base host/debug images ahead of incidents.</li>
+  <li>Configure <code>logrotate</code> or systemd <code>SystemMaxUse</code> so logs cannot fill root or <code>/var</code> filesystems.</li>
+  <li>Alert on disk usage above 80% and inode usage above 80%.</li>
+  <li>Ship <code>dmesg</code> OOM events and systemd unit failures to centralized observability.</li>
+</ol>

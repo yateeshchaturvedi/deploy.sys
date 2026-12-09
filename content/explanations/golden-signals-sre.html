@@ -1,0 +1,52 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Many teams build dashboards packed with hundreds of host-level gauges—CPU steal, context switches, disk interrupts—yet still hear about outages from angry customers on social media. An API can sit at 15% CPU utilization while returning 100% HTTP <code>500</code> errors because a TLS certificate expired or a database connection pool deadlocked.</p>
+<p>Conversely, paging engineers on every transient CPU spike trains the on-call rotation to ignore alerts. When real customer pain hits, critical pages drown in alert fatigue.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>The Google SRE <strong>Four Golden Signals</strong> measure system health from the outside in, focusing on user-facing symptoms first and resource exhaustion second:</p>
+<ul>
+  <li><strong>Latency:</strong> The time required to service a request. Always measure <em>successful</em> request latency separately from <em>failed</em> request latency, because fast <code>500</code> errors pull down your average and hide severe slowdowns. Track percentiles (<code>p95</code>, <code>p99</code>) using histograms, never averages.</li>
+  <li><strong>Traffic:</strong> Demand placed on the service—HTTP requests per second, gRPC calls, or messages consumed per second. Traffic gives context to every other signal.</li>
+  <li><strong>Errors:</strong> Rate of failed requests, either explicit (HTTP <code>5xx</code>, gRPC non-OK) or implicit (HTTP <code>200</code> returning stale or empty payloads, or responses slower than your SLO threshold).</li>
+  <li><strong>Saturation:</strong> How full your constrained resources are—thread pools, DB connections, memory working set, or queue depth. Saturation predicts imminent degradation before errors spike.</li>
+</ul>
+
+<blockquote>Page on user-impacting symptoms (error budget burn and latency SLO breaches); use saturation metrics for capacity planning and warning alerts.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Using Prometheus metrics from an HTTP service, compute golden signal SLIs with PromQL rather than raw gauges:</p>
+<pre><code># 1. Error ratio (5m window)
+sum(rate(http_requests_total{status=~"5.."}[5m]))
+/
+sum(rate(http_requests_total[5m]))
+
+# 2. p99 Latency for successful (2xx) requests only
+histogram_quantile(
+  0.99,
+  sum by (le) (rate(http_request_duration_seconds_bucket{status=~"2.."}[5m]))
+)
+
+# 3. DB connection pool saturation ratio
+db_pool_connections_in_use / db_pool_max_connections</code></pre>
+<p>For alerting, pair fast and slow multi-window burn rates so you page immediately on sharp outages without waking engineers for harmless one-minute blips:</p>
+<pre><code># Alert when 1h and 5m error burn rates both exceed 14.4x SLO budget
+expr: |
+  job:http_error_rate:ratio_rate1h &gt; (14.4 * 0.001)
+  and
+  job:http_error_rate:ratio_rate5m &gt; (14.4 * 0.001)</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Averaging percentiles across pods:</strong> Taking <code>avg(p99_latency)</code> produces mathematically meaningless numbers; always aggregate histogram <code>_bucket</code> counters with <code>sum by (le)</code> first.</li>
+  <li><strong>Tracking only HTTP <code>5xx</code>:</strong> Silently dropped queue jobs or client-side timeouts never emit <code>500</code>s at your API gateway unless measured end-to-end.</li>
+  <li><strong>High-cardinality labels:</strong> Putting <code>user_id</code> or raw URLs with UUIDs into metric labels explodes Prometheus memory and crashes your TSDB.</li>
+  <li><strong>Ignoring saturation until 100%:</strong> Queuing latency grows non-linearly once utilization crosses roughly 75–80% on shared pools.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Expose request count, duration histograms, and pool saturation metrics on every critical service.</li>
+  <li>Split latency dashboards and alerts by response status class (<code>2xx</code> vs <code>5xx</code>).</li>
+  <li>Define explicit error-rate and latency SLOs before wiring PagerDuty routes.</li>
+  <li>Verify label cardinality stays bounded (route templates, status classes, service names only).</li>
+</ol>
