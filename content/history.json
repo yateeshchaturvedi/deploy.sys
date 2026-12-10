@@ -41,6 +41,87 @@
       "permalink": "https://www.instagram.com/reel/DgwSq6-hQtJ/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/terraform_remote_state_locking_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-remote-state-locking"
+    },
+    {
+      "topic_id": "golden-signals-sre",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18137683666667447",
+      "permalink": "https://www.instagram.com/reel/DgwXz-DB3_g/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/golden_signals_sre_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/golden-signals-sre"
+    },
+    {
+      "topic_id": "kubernetes-resource-requests-limits",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18206387377379160",
+      "permalink": "https://www.instagram.com/reel/DgwXxoRtusG/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/kubernetes_resource_requests_limits_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/kubernetes-resource-requests-limits"
+    },
+    {
+      "topic_id": "gitops-pull-vs-push",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18106816778547503",
+      "permalink": "https://www.instagram.com/reel/DgwX1S6t3QL/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/gitops_pull_vs_push_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/gitops-pull-vs-push"
+    },
+    {
+      "topic_id": "canary-deployments-explained",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18115836692623444",
+      "permalink": "https://www.instagram.com/reel/DgwX3tazcNy/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/canary_deployments_explained_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/canary-deployments-explained"
+    },
+    {
+      "topic_id": "linux-troubleshooting-5-commands",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18192216223412732",
+      "permalink": "https://www.instagram.com/reel/DgwXyFqNvch/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/linux_troubleshooting_5_commands_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-troubleshooting-5-commands"
+    },
+    {
+      "topic_id": "secrets-management-zero-trust",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18165378145441112",
+      "permalink": "https://www.instagram.com/reel/DgwXyjhxMau/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/secrets_management_zero_trust_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/secrets-management-zero-trust"
+    },
+    {
+      "topic_id": "helm-vs-kustomize",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18097737413678064",
+      "permalink": "https://www.instagram.com/reel/DgwXzviBAEm/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/helm_vs_kustomize_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/helm-vs-kustomize"
+    },
+    {
+      "topic_id": "cicd-caching-speedup",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18135980554691053",
+      "permalink": "https://www.instagram.com/reel/DgwX3bdhB6K/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/cicd_caching_speedup_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/cicd-caching-speedup"
+    },
+    {
+      "topic_id": "db-migrations-expand-contract",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "17982344658158610",
+      "permalink": "https://www.instagram.com/reel/DgwX0UKxCHL/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/db_migrations_expand_contract_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/db-migrations-expand-contract"
     }
   ]
 }
