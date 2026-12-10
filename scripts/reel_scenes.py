@@ -785,7 +785,15 @@ def render_code_terminal(
         vy0 = term_y1 + 32
         vy1 = vy0 + 148
         draw.rounded_rectangle([SAFE_LEFT, vy0, SAFE_RIGHT, vy1], radius=20, fill=SLATE_CARD, outline=EMERALD if local_t > dur * 0.6 else SLATE_BORDER, width=2)
-        draw.text((SAFE_LEFT + 28, vy0 + 22), fit_text(draw, f"$ {verify_cmd}", fonts.mono_bold, CONTENT_W - 56), font=fonts.mono_bold, fill=CYAN)
+        cmd_str = f"$ {verify_cmd}"
+        max_cmd_w = CONTENT_W - 56
+        if draw.textlength(cmd_str, font=fonts.mono_bold) <= max_cmd_w:
+            cmd_font = fonts.mono_bold
+        elif draw.textlength(cmd_str, font=fonts.mono) <= max_cmd_w:
+            cmd_font = fonts.mono
+        else:
+            cmd_font = fonts.mono_sm
+        draw.text((SAFE_LEFT + 28, vy0 + 22), fit_text(draw, cmd_str, cmd_font, max_cmd_w), font=cmd_font, fill=CYAN)
         if verify_out and local_t > dur * 0.55:
             draw.text((SAFE_LEFT + 28, vy0 + 80), fit_text(draw, verify_out, fonts.mono, CONTENT_W - 56), font=fonts.mono, fill=EMERALD)
 
@@ -845,8 +853,8 @@ def render_decision_matrix(
                 ry = my0 + 22 + idx * 48
                 t_col = card_a_accent if idx == 0 else card_b_accent
                 draw.text((SAFE_LEFT + 30, ry), tag, font=fonts.mono_bold, fill=t_col)
-                draw.text((SAFE_LEFT + 135, ry), fit_text(draw, key, fonts.mono, 260), font=fonts.mono, fill=MUTED)
-                draw.text((SAFE_LEFT + 415, ry), fit_text(draw, val, fonts.mono_bold, CONTENT_W - 445), font=fonts.mono_bold, fill=t_col)
+                draw.text((SAFE_LEFT + 145, ry), fit_text(draw, key, fonts.mono, 330), font=fonts.mono, fill=MUTED)
+                draw.text((SAFE_LEFT + 495, ry), fit_text(draw, val, fonts.mono_bold, CONTENT_W - 525), font=fonts.mono_bold, fill=t_col)
             b_bot = my0 + mh
 
     cta_p = ease_out_cubic((local_t - 1.0) / 0.5)

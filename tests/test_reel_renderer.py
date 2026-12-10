@@ -40,21 +40,40 @@ class ReelRendererTests(unittest.TestCase):
         self.assertGreater(len(durations), 3, "Durations should vary with topic depth, not stay fixed")
 
     def test_all_storyboards_render_midpoints_without_errors(self) -> None:
+        import reel_scenes
+
         topics = json.loads((REPO_ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
         base_bg = build_base_background()
         fonts = FontSet()
 
-        for topic in topics:
-            if topic["id"] not in STORYBOARD_BUILDERS:
-                continue
-            sb = build_storyboard(topic, repo_root=REPO_ROOT)
-            starts = sb.scene_starts
-            bounds = starts + [sb.total_duration]
-            for idx in range(len(starts)):
-                mid_t = (bounds[idx] + bounds[idx + 1]) / 2.0
-                frame = sb.render_frame(base_bg, fonts, mid_t)
-                self.assertEqual(frame.size, (WIDTH, HEIGHT))
-                self.assertEqual(frame.mode, "RGB")
+        orig_fit = reel_scenes.fit_text
+        truncated: list[tuple[str, str]] = []
+        current_tid = ""
+
+        def spy_fit(draw, text, font, max_width):  # type: ignore[no-untyped-def]
+            res = orig_fit(draw, text, font, max_width)
+            if res != text:
+                truncated.append((current_tid, text))
+            return res
+
+        reel_scenes.fit_text = spy_fit
+        try:
+            for topic in topics:
+                if topic["id"] not in STORYBOARD_BUILDERS:
+                    continue
+                current_tid = topic["id"]
+                sb = build_storyboard(topic, repo_root=REPO_ROOT)
+                starts = sb.scene_starts
+                bounds = starts + [sb.total_duration]
+                for idx in range(len(starts)):
+                    mid_t = (bounds[idx] + bounds[idx + 1]) / 2.0
+                    frame = sb.render_frame(base_bg, fonts, mid_t)
+                    self.assertEqual(frame.size, (WIDTH, HEIGHT))
+                    self.assertEqual(frame.mode, "RGB")
+        finally:
+            reel_scenes.fit_text = orig_fit
+
+        self.assertEqual(truncated, [], f"Unexpected text truncation: {truncated}")
 
     def test_fallback_storyboard_and_duration_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
