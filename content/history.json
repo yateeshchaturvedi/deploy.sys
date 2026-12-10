@@ -122,6 +122,15 @@
       "permalink": "https://www.instagram.com/reel/DgwX0UKxCHL/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/db_migrations_expand_contract_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/db-migrations-expand-contract"
+    },
+    {
+      "topic_id": "prometheus-vs-opentelemetry",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "18065520764547929",
+      "permalink": "https://www.instagram.com/reel/DgwjNrIJh5B/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/prometheus_vs_opentelemetry_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/prometheus-vs-opentelemetry"
     }
   ]
 }
