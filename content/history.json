@@ -32,6 +32,15 @@
       "permalink": "https://www.instagram.com/reel/DguUlvut6Ai/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-09/k8s_liveness_vs_readiness_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-liveness-vs-readiness"
+    },
+    {
+      "topic_id": "terraform-remote-state-locking",
+      "date": "2026-12-10",
+      "media_type": "REELS",
+      "ig_media_id": "17980561019938012",
+      "permalink": "https://www.instagram.com/reel/DgwSq6-hQtJ/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/terraform_remote_state_locking_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-remote-state-locking"
     }
   ]
 }
