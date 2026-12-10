@@ -64,6 +64,7 @@ def prepare_daily_post(
     post_date: str | None = None,
     push: bool = True,
     output_format: str = "auto",
+    duration: float | None = None,
 ) -> dict[str, Any]:
     fmt_choice = output_format.lower()
     if fmt_choice not in VALID_FORMATS:
@@ -87,7 +88,7 @@ def prepare_daily_post(
         from render_devops_reel import render_topic_reel
 
         out_media = repo_root / "media" / day / f"{slug}_reel.mp4"
-        render_topic_reel(topic, out_media)
+        render_topic_reel(topic, out_media, duration=duration, repo_root=repo_root)
         cover_media = repo_root / "media" / day / f"{slug}_cover.jpg"
         render_post_card(topic, cover_media)
     else:
@@ -248,6 +249,12 @@ def main(argv: list[str] | None = None) -> int:
         default="auto",
         help="Media format: auto (use topic media_type), image, or reel",
     )
+    prep.add_argument(
+        "--duration",
+        type=float,
+        default=None,
+        help="Optional target Reel duration in seconds (defaults to topic storyboard duration)",
+    )
 
     pub = sub.add_parser("publish-site", help="Publish topic explanation to DevOpstick and verify live URL")
     pub.add_argument(
@@ -283,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
             post_date=args.date,
             push=not args.no_push,
             output_format=args.format,
+            duration=args.duration,
         )
         print(json.dumps(payload, indent=2))
     elif args.cmd == "publish-site":
