@@ -11,15 +11,16 @@ This repository hosts post media under `media/YYYY-MM-DD/` and serves files via
 ### Usage
 
 ```powershell
+.venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format auto --count 5 --no-push  # render next 5 unposted topics locally
 .venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format auto   # uses topic media_type (REELS or IMAGE)
 .venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format reel   # force 9:16 animated Reel MP4 + 1:1 cover card JPG
 .venv\Scripts\python.exe scripts/prepare_daily_post.py prepare --format image  # force 1:1 card JPG
-.venv\Scripts\python.exe scripts/prepare_daily_post.py publish-site
+.venv\Scripts\python.exe scripts/prepare_daily_post.py publish-site --count 5
 .venv\Scripts\python.exe scripts/prepare_daily_post.py publish-site --topic-id <id> --cover-url <cover_raw_url>
 .venv\Scripts\python.exe scripts/prepare_daily_post.py record --topic-id <id> --ig-media-id <id> --permalink <url> --media-url <raw_url> --media-type REELS --site-url <site_url>
 ```
 
-For `REELS` topics, `prepare` renders both `<slug>_reel.mp4` (`raw_url`) and a 1080x1080 `<slug>_cover.jpg` (`cover_raw_url`). `publish-site` (with no arguments, it auto-selects the next unposted topic and resolves its cover URL from `media/`) validates `content/explanations/<topic_id>.html` (350–800 words), upserts the topic on DevOpstick, verifies the public `/reel/<slug>` page returns HTTP 200, and outputs JSON containing the updated Instagram `caption` with `site_url`.
+For `REELS` topics, `prepare` renders both `<slug>_reel.mp4` (`raw_url`, variable concept-driven 25s+ duration) and a 1080x1080 `<slug>_cover.jpg` (`cover_raw_url`). Passing `--count 5` prepares or publishes the next 5 unposted topics in one batch (`publish-site --count 5` authenticates once and returns per-topic status + `caption` with `site_url`).
 
 ### Render a DevOps Reel
 

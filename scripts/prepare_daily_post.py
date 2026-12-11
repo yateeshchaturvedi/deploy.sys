@@ -29,15 +29,46 @@ def load_history(history_path: Path) -> dict[str, Any]:
     return json.loads(history_path.read_text(encoding="utf-8"))
 
 
-def pick_next_topic(topics: list[dict[str, Any]], history: dict[str, Any]) -> dict[str, Any]:
-    posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
-    for topic in topics:
-        if topic.get("id") not in posted_ids:
-            return topic
-    # All topics used once: cycle back to the oldest entry cleanly
+def pick_next_topics(
+    topics: list[dict[str, Any]],
+    history: dict[str, Any],
+    count: int = 1,
+) -> list[dict[str, Any]]:
+    """Select the next `count` unposted topics in queue order (cycling cleanly if needed)."""
+    if count < 1:
+        raise ValueError(f"count must be >= 1, got {count}")
     if not topics:
         raise ValueError("No topics available in content/topics.json")
-    return topics[len(history.get("posted", [])) % len(topics)]
+
+    posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
+    selected: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for topic in topics:
+        tid = str(topic.get("id"))
+        if tid not in posted_ids and tid not in seen_ids:
+            selected.append(topic)
+            seen_ids.add(tid)
+            if len(selected) == count:
+                return selected
+
+    # Fewer than `count` unposted topics left: cycle cleanly without repeating within one batch if possible
+    start_idx = len(history.get("posted", [])) % len(topics)
+    for offset in range(len(topics)):
+        if len(selected) >= count:
+            break
+        candidate = topics[(start_idx + offset) % len(topics)]
+        tid = str(candidate.get("id"))
+        if tid not in seen_ids:
+            selected.append(candidate)
+            seen_ids.add(tid)
+
+    while len(selected) < count:
+        selected.append(topics[(start_idx + len(selected)) % len(topics)])
+    return selected
+
+
+def pick_next_topic(topics: list[dict[str, Any]], history: dict[str, Any]) -> dict[str, Any]:
+    return pick_next_topics(topics, history, count=1)[0]
 
 
 def build_caption(topic: dict[str, Any], site_url: str | None = None) -> str:
@@ -58,23 +89,16 @@ def build_caption(topic: dict[str, Any], site_url: str | None = None) -> str:
     )
 
 
-def prepare_daily_post(
+def _prepare_single_topic(
     repo_root: Path,
+    topic: dict[str, Any],
     *,
-    post_date: str | None = None,
-    push: bool = True,
-    output_format: str = "auto",
-    duration: float | None = None,
+    day: str,
+    push: bool,
+    fmt_choice: str,
+    duration: float | None,
 ) -> dict[str, Any]:
-    fmt_choice = output_format.lower()
-    if fmt_choice not in VALID_FORMATS:
-        raise ValueError(f"Unsupported format {output_format!r}; expected one of {sorted(VALID_FORMATS)}")
-
-    day = post_date or date.today().isoformat()
-    topics = load_topics(repo_root / "content" / "topics.json")
-    history = load_history(repo_root / "content" / "history.json")
-    topic = pick_next_topic(topics, history)
-
+    """Render and commit media for one topic dict."""
     if fmt_choice == "reel":
         media_type = "REELS"
     elif fmt_choice == "image":
@@ -112,6 +136,77 @@ def prepare_daily_post(
     return result
 
 
+def prepare_daily_post(
+    repo_root: Path,
+    *,
+    post_date: str | None = None,
+    push: bool = True,
+    output_format: str = "auto",
+    duration: float | None = None,
+    topic_id: str | None = None,
+) -> dict[str, Any]:
+    fmt_choice = output_format.lower()
+    if fmt_choice not in VALID_FORMATS:
+        raise ValueError(f"Unsupported format {output_format!r}; expected one of {sorted(VALID_FORMATS)}")
+
+    day = post_date or date.today().isoformat()
+    topics = load_topics(repo_root / "content" / "topics.json")
+    if topic_id is not None:
+        topic = next((t for t in topics if t.get("id") == topic_id), None)
+        if topic is None:
+            raise ValueError(f"Topic ID {topic_id!r} not found in content/topics.json")
+    else:
+        history = load_history(repo_root / "content" / "history.json")
+        topic = pick_next_topic(topics, history)
+
+    return _prepare_single_topic(
+        repo_root,
+        topic,
+        day=day,
+        push=push,
+        fmt_choice=fmt_choice,
+        duration=duration,
+    )
+
+
+def prepare_daily_batch(
+    repo_root: Path,
+    *,
+    count: int = 5,
+    post_date: str | None = None,
+    push: bool = True,
+    output_format: str = "auto",
+    duration: float | None = None,
+) -> list[dict[str, Any]]:
+    """Render and stage the next `count` unposted topics, pushing once at the end if requested."""
+    fmt_choice = output_format.lower()
+    if fmt_choice not in VALID_FORMATS:
+        raise ValueError(f"Unsupported format {output_format!r}; expected one of {sorted(VALID_FORMATS)}")
+
+    day = post_date or date.today().isoformat()
+    topics = load_topics(repo_root / "content" / "topics.json")
+    history = load_history(repo_root / "content" / "history.json")
+    selected = pick_next_topics(topics, history, count=count)
+
+    results = [
+        _prepare_single_topic(
+            repo_root,
+            topic,
+            day=day,
+            push=False,
+            fmt_choice=fmt_choice,
+            duration=duration,
+        )
+        for topic in selected
+    ]
+    if push and results:
+        from upload_to_github import _get_github_target, _run_git
+
+        _, _, branch = _get_github_target(repo_root, "origin")
+        _run_git(repo_root, "push", "-u", "origin", branch)
+    return results
+
+
 def _resolve_cover_url(
     repo_root: Path,
     topic: dict[str, Any],
@@ -143,17 +238,18 @@ def _resolve_cover_url(
     return None
 
 
-def publish_topic_to_site(
+def _publish_single_topic_to_site(
     repo_root: Path,
+    topic: dict[str, Any],
     *,
-    topic_id: str | None = None,
     cover_url: str | None = None,
     post_date: str | None = None,
+    token: str | None = None,
     creds_path: Path | None = None,
     api_base: str | None = None,
     site_base_url: str | None = None,
 ) -> dict[str, Any]:
-    """Validate explanation HTML, publish/update the topic on DevOpstick, and verify its public URL."""
+    """Validate explanation HTML, publish/update one topic on DevOpstick, and verify its URL."""
     from devopstick_client import (
         DEFAULT_API_BASE,
         DEFAULT_CREDENTIALS_PATH,
@@ -166,17 +262,7 @@ def publish_topic_to_site(
         verify_public_page,
     )
 
-    topics = load_topics(repo_root / "content" / "topics.json")
-    if topic_id is None:
-        history = load_history(repo_root / "content" / "history.json")
-        topic = pick_next_topic(topics, history)
-        resolved_topic_id = str(topic["id"])
-    else:
-        topic = next((t for t in topics if t.get("id") == topic_id), None)
-        if topic is None:
-            raise ValueError(f"Topic ID {topic_id!r} not found in content/topics.json")
-        resolved_topic_id = topic_id
-
+    resolved_topic_id = str(topic["id"])
     explanation_path = repo_root / "content" / "explanations" / f"{resolved_topic_id}.html"
     if not explanation_path.is_file():
         raise FileNotFoundError(f"Explanation HTML not found: {explanation_path}")
@@ -187,11 +273,12 @@ def publish_topic_to_site(
         cover_url if cover_url is not None else _resolve_cover_url(repo_root, topic, post_date=post_date)
     )
 
-    resolved_creds = creds_path if creds_path is not None else DEFAULT_CREDENTIALS_PATH
-    username, password = load_credentials(resolved_creds)
-
     resolved_api_base = api_base or DEFAULT_API_BASE
-    token = login(resolved_api_base, username, password)
+    if token is None:
+        resolved_creds = creds_path if creds_path is not None else DEFAULT_CREDENTIALS_PATH
+        username, password = load_credentials(resolved_creds)
+        token = login(resolved_api_base, username, password)
+
     payload = build_reel_topic_payload(topic, explanation_html, resolved_cover_url)
     upserted = upsert_reel_topic(resolved_api_base, token, payload)
 
@@ -207,6 +294,83 @@ def publish_topic_to_site(
         "word_count": word_count,
         "caption": build_caption(topic, site_url=public_url),
     }
+
+
+def publish_topic_to_site(
+    repo_root: Path,
+    *,
+    topic_id: str | None = None,
+    cover_url: str | None = None,
+    post_date: str | None = None,
+    creds_path: Path | None = None,
+    api_base: str | None = None,
+    site_base_url: str | None = None,
+) -> dict[str, Any]:
+    """Validate explanation HTML, publish/update the topic on DevOpstick, and verify its public URL."""
+    topics = load_topics(repo_root / "content" / "topics.json")
+    if topic_id is None:
+        history = load_history(repo_root / "content" / "history.json")
+        topic = pick_next_topic(topics, history)
+    else:
+        topic = next((t for t in topics if t.get("id") == topic_id), None)
+        if topic is None:
+            raise ValueError(f"Topic ID {topic_id!r} not found in content/topics.json")
+
+    return _publish_single_topic_to_site(
+        repo_root,
+        topic,
+        cover_url=cover_url,
+        post_date=post_date,
+        creds_path=creds_path,
+        api_base=api_base,
+        site_base_url=site_base_url,
+    )
+
+
+def publish_batch_to_site(
+    repo_root: Path,
+    *,
+    count: int = 5,
+    post_date: str | None = None,
+    creds_path: Path | None = None,
+    api_base: str | None = None,
+    site_base_url: str | None = None,
+) -> list[dict[str, Any]]:
+    """Validate and publish the next `count` unposted topics to DevOpstick using one login."""
+    from devopstick_client import (
+        DEFAULT_API_BASE,
+        DEFAULT_CREDENTIALS_PATH,
+        load_credentials,
+        login,
+    )
+
+    topics = load_topics(repo_root / "content" / "topics.json")
+    history = load_history(repo_root / "content" / "history.json")
+    selected = pick_next_topics(topics, history, count=count)
+
+    resolved_creds = creds_path if creds_path is not None else DEFAULT_CREDENTIALS_PATH
+    username, password = load_credentials(resolved_creds)
+    resolved_api_base = api_base or DEFAULT_API_BASE
+    token = login(resolved_api_base, username, password)
+
+    results: list[dict[str, Any]] = []
+    for topic in selected:
+        tid = str(topic["id"])
+        try:
+            res = _publish_single_topic_to_site(
+                repo_root,
+                topic,
+                post_date=post_date,
+                token=token,
+                creds_path=resolved_creds,
+                api_base=resolved_api_base,
+                site_base_url=site_base_url,
+            )
+            res["status"] = "ok"
+            results.append(res)
+        except Exception as exc:
+            results.append({"topic_id": tid, "status": "error", "error": str(exc)})
+    return results
 
 
 def record_posted(
@@ -255,6 +419,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional target Reel duration in seconds (defaults to topic storyboard duration)",
     )
+    prep.add_argument(
+        "--topic-id",
+        default=None,
+        help="Optional specific topic ID from content/topics.json",
+    )
+    prep.add_argument(
+        "--count",
+        type=int,
+        default=1,
+        help="Number of unposted topics to prepare (default: 1)",
+    )
 
     pub = sub.add_parser("publish-site", help="Publish topic explanation to DevOpstick and verify live URL")
     pub.add_argument(
@@ -273,6 +448,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional YYYY-MM-DD media folder when auto-resolving cover image",
     )
     pub.add_argument("--creds-path", type=Path, default=None, help="Override DevOpstick credentials.env path")
+    pub.add_argument(
+        "--count",
+        type=int,
+        default=1,
+        help="Number of unposted topics to publish to DevOpstick (default: 1)",
+    )
 
     rec = sub.add_parser("record", help="Record a published post in content/history.json")
     rec.add_argument("--topic-id", required=True)
@@ -285,23 +466,46 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "prepare":
-        payload = prepare_daily_post(
-            REPO_ROOT,
-            post_date=args.date,
-            push=not args.no_push,
-            output_format=args.format,
-            duration=args.duration,
-        )
-        print(json.dumps(payload, indent=2))
+        if args.count > 1 and args.topic_id is None:
+            items = prepare_daily_batch(
+                REPO_ROOT,
+                count=args.count,
+                post_date=args.date,
+                push=not args.no_push,
+                output_format=args.format,
+                duration=args.duration,
+            )
+            print(json.dumps({"count": len(items), "items": items}, indent=2))
+        else:
+            payload = prepare_daily_post(
+                REPO_ROOT,
+                post_date=args.date,
+                push=not args.no_push,
+                output_format=args.format,
+                duration=args.duration,
+                topic_id=args.topic_id,
+            )
+            print(json.dumps(payload, indent=2))
     elif args.cmd == "publish-site":
-        payload = publish_topic_to_site(
-            REPO_ROOT,
-            topic_id=args.topic_id,
-            cover_url=args.cover_url,
-            post_date=args.date,
-            creds_path=args.creds_path,
-        )
-        print(json.dumps(payload, indent=2))
+        if args.count > 1 and args.topic_id is None:
+            items = publish_batch_to_site(
+                REPO_ROOT,
+                count=args.count,
+                post_date=args.date,
+                creds_path=args.creds_path,
+            )
+            print(json.dumps({"count": len(items), "items": items}, indent=2))
+            if items and all(item.get("status") == "error" for item in items):
+                return 1
+        else:
+            payload = publish_topic_to_site(
+                REPO_ROOT,
+                topic_id=args.topic_id,
+                cover_url=args.cover_url,
+                post_date=args.date,
+                creds_path=args.creds_path,
+            )
+            print(json.dumps(payload, indent=2))
     elif args.cmd == "record":
         record_posted(
             REPO_ROOT / "content" / "history.json",

@@ -25,7 +25,10 @@ from prepare_daily_post import (
     load_history,
     main as cli_main,
     pick_next_topic,
+    pick_next_topics,
+    prepare_daily_batch,
     prepare_daily_post,
+    publish_batch_to_site,
     publish_topic_to_site,
     record_posted,
 )
@@ -400,6 +403,85 @@ class DailyPipelineTests(unittest.TestCase):
             self.assertEqual(printed["topic_id"], topic_id)
             self.assertEqual(printed["cover_url"], expected_cover_url)
             self.assertEqual(printed["site_url"], canonical)
+
+    def test_pick_next_topics_returns_batch_and_wraps_cleanly(self) -> None:
+        topics = [{"id": "a"}, {"id": "b"}, {"id": "c"}, {"id": "d"}]
+        history = {"posted": [{"topic_id": "a"}]}
+        picked = pick_next_topics(topics, history, count=3)
+        self.assertEqual([t["id"] for t in picked], ["b", "c", "d"])
+
+        wrapped = pick_next_topics(topics, {"posted": [{"topic_id": "a"}, {"topic_id": "b"}]}, count=3)
+        self.assertEqual([t["id"] for t in wrapped], ["c", "d", "a"])
+
+    def test_prepare_and_publish_batch_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "instapost"
+            (repo / "content" / "explanations").mkdir(parents=True)
+            all_topics = json.loads((REPO_ROOT / "content" / "topics.json").read_text(encoding="utf-8"))[:3]
+            (repo / "content" / "topics.json").write_text(json.dumps(all_topics), encoding="utf-8")
+            (repo / "content" / "history.json").write_text('{"posted": []}\n', encoding="utf-8")
+            for t in all_topics:
+                (repo / "content" / "explanations" / f"{t['id']}.html").write_text(
+                    "<p>" + " ".join(["devops"] * 400) + "</p>",
+                    encoding="utf-8",
+                )
+
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+            subprocess.run(
+                ["git", "remote", "add", "origin", "https://github.com/octocat/deploy.sys.git"],
+                cwd=repo,
+                check=True,
+            )
+
+            def fake_render_reel(topic, out_path, **_kwargs):
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_bytes(b"mp4bytes")
+                return out_path
+
+            fake_reel_mod = types.ModuleType("render_devops_reel")
+            fake_reel_mod.render_topic_reel = fake_render_reel
+
+            buf = StringIO()
+            with patch.dict(sys.modules, {"render_devops_reel": fake_reel_mod}), patch.object(
+                pdp, "REPO_ROOT", repo
+            ), redirect_stdout(buf):
+                rc = cli_main(["prepare", "--no-push", "--count", "2", "--date", "2026-12-11"])
+            self.assertEqual(rc, 0)
+            prep_out = json.loads(buf.getvalue())
+            self.assertEqual(prep_out["count"], 2)
+            self.assertEqual([i["topic_id"] for i in prep_out["items"]], [all_topics[0]["id"], all_topics[1]["id"]])
+
+            creds_file = Path(tmp) / "credentials.env"
+            creds_file.write_text("ADMIN_USERNAME=u\nADMIN_PASSWORD=p\n", encoding="utf-8")
+            fake_client = types.ModuleType("devopstick_client")
+            fake_client.DEFAULT_API_BASE = "https://news-blog-api-mzxq.onrender.com/api"
+            fake_client.DEFAULT_SITE_URL = "https://devopstick.cloudplatformlabs.dev"
+            fake_client.DEFAULT_CREDENTIALS_PATH = creds_file
+            fake_client.load_credentials = MagicMock(return_value=("admin", "secret"))
+            fake_client.validate_explanation_html = MagicMock(return_value=400)
+            fake_client.login = MagicMock(return_value="jwt-token")
+            fake_client.build_reel_topic_payload = lambda t, _h, cover: {"slug": t["id"], "cover_image_url": cover}
+            fake_client.upsert_reel_topic = MagicMock(
+                side_effect=[
+                    {"id": 1, "slug": all_topics[0]["id"]},
+                    RuntimeError("HTTP 403 WAF"),
+                    {"id": 3, "slug": all_topics[2]["id"]},
+                ]
+            )
+            fake_client.verify_public_page = lambda base, slug: f"{base}/reel/{slug}"
+
+            pub_buf = StringIO()
+            with patch.dict(sys.modules, {"devopstick_client": fake_client}), patch.object(
+                pdp, "REPO_ROOT", repo
+            ), redirect_stdout(pub_buf):
+                rc2 = cli_main(["publish-site", "--count", "3", "--creds-path", str(creds_file)])
+            self.assertEqual(rc2, 0)
+            pub_out = json.loads(pub_buf.getvalue())
+            self.assertEqual(pub_out["count"], 3)
+            self.assertEqual([i["status"] for i in pub_out["items"]], ["ok", "error", "ok"])
+            fake_client.login.assert_called_once()
 
 
 if __name__ == "__main__":
