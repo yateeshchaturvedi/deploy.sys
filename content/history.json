@@ -131,6 +131,42 @@
       "permalink": "https://www.instagram.com/reel/DgwjNrIJh5B/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-10/prometheus_vs_opentelemetry_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/prometheus-vs-opentelemetry"
+    },
+    {
+      "topic_id": "immutable-infrastructure-principle",
+      "date": "2026-12-11",
+      "media_type": "REELS",
+      "ig_media_id": "17909727522391868",
+      "permalink": "https://www.instagram.com/reel/DgzEHVlBcVo/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-11/immutable_infrastructure_principle_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/immutable-infrastructure-principle"
+    },
+    {
+      "topic_id": "pod-disruption-budgets",
+      "date": "2026-12-11",
+      "media_type": "REELS",
+      "ig_media_id": "18103597910476943",
+      "permalink": "https://www.instagram.com/reel/DgzEDBbzk7K/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-11/pod_disruption_budgets_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/pod-disruption-budgets"
+    },
+    {
+      "topic_id": "hpa-autoscaling-mistakes",
+      "date": "2026-12-11",
+      "media_type": "REELS",
+      "ig_media_id": "18148254008500243",
+      "permalink": "https://www.instagram.com/reel/DgzEItHunji/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-11/hpa_autoscaling_mistakes_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/hpa-autoscaling-mistakes"
+    },
+    {
+      "topic_id": "docker-layer-caching-order",
+      "date": "2026-12-11",
+      "media_type": "REELS",
+      "ig_media_id": "18140423992765620",
+      "permalink": "https://www.instagram.com/reel/DgzEHXqCwIJ/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-11/docker_layer_caching_order_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/docker-layer-caching-order"
     }
   ]
 }
