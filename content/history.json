@@ -167,6 +167,42 @@
       "permalink": "https://www.instagram.com/reel/DgzEHXqCwIJ/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-11/docker_layer_caching_order_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/docker-layer-caching-order"
+    },
+    {
+      "topic_id": "container-rootless-security",
+      "date": "2026-12-12",
+      "media_type": "REELS",
+      "ig_media_id": "18132476969299125",
+      "permalink": "https://www.instagram.com/reel/Dg2v0o8RFUN/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-12/container_rootless_security_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/container-rootless-security"
+    },
+    {
+      "topic_id": "terraform-modules-versioning",
+      "date": "2026-12-12",
+      "media_type": "REELS",
+      "ig_media_id": "18003187311051182",
+      "permalink": "https://www.instagram.com/reel/Dg2vzNtRrcB/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-12/terraform_modules_versioning_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-modules-versioning"
+    },
+    {
+      "topic_id": "circuit-breakers-retries",
+      "date": "2026-12-12",
+      "media_type": "REELS",
+      "ig_media_id": "18003807488820717",
+      "permalink": "https://www.instagram.com/reel/Dg2vzlLyMkd/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-12/circuit_breakers_retries_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/circuit-breakers-retries"
+    },
+    {
+      "topic_id": "graceful-shutdown-sigterm",
+      "date": "2026-12-12",
+      "media_type": "REELS",
+      "ig_media_id": "17992201521094317",
+      "permalink": "https://www.instagram.com/reel/Dg2v0A6ow_K/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-12/graceful_shutdown_sigterm_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/graceful-shutdown-sigterm"
     }
   ]
 }
