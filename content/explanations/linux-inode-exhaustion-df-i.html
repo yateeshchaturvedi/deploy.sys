@@ -1,0 +1,42 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Your deployment pipeline or application suddenly fails with <code>ENOSPC: No space left on device</code>, halting database writes and pod scheduling. You run <code>df -h</code> expecting a full volume—only to find 40% free gigabytes remaining on the disk.</p>
+<p>Teams waste precious outage time resizing EBS volumes or deleting large binaries when the real problem is not byte capacity, but <strong>inode exhaustion</strong> from millions of tiny files.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Every file, directory, and symlink on ext4 or XFS requires a metadata record called an <strong>inode</strong> (storing permissions, ownership, timestamps, and block pointers). Filesystems allocate a finite pool of inodes at format time (often one inode per 16 KB on ext4).</p>
+<ul>
+  <li><strong>Tiny-file explosion:</strong> Millions of 100-byte PHP/session files, uncleaned <code>/tmp</code> artifacts, build caches, or failed cron mail spools consume 100% of available inodes while using barely a few gigabytes of actual disk blocks.</li>
+  <li><strong>Hard failure at 100% <code>IUse%</code>:</strong> Once <code>df -i</code> reaches 100%, the kernel refuses to create any new file—even a 0-byte lockfile or temporary socket—returning <code>No space left on device</code>.</li>
+</ul>
+
+<blockquote>When <code>df -h</code> shows free space but apps fail with <code>No space left on device</code>, run <code>df -i</code> immediately to catch inode exhaustion.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Verify inode utilization across mounted filesystems, pinpoint which directory tree holds millions of entries, and prune stale files safely:</p>
+<pre><code># 1. Check inode counts and IUse% per mount
+df -i
+
+# 2. Count files per directory on the same filesystem without crossing mounts
+sudo find /var -xdev -printf '%h\n' | sort | uniq -c | sort -rn | head -n 15
+
+# 3. Safely purge old session/temp files in batches (avoid ARG_MAX errors)
+sudo find /var/lib/php/sessions -xdev -type f -mtime +7 -delete</code></pre>
+<p>Automate recurring temp directory cleanup with <code>systemd-tmpfiles</code> so small files never accumulate silently again:</p>
+<pre><code># /etc/tmpfiles.d/app-cache.conf
+e /var/cache/app-sessions - - - 7d</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Running <code>rm /tmp/*</code> on millions of files:</strong> Shell glob expansion fails with <code>Argument list too long</code>; use <code>find ... -delete</code> or <code>xargs</code> instead.</li>
+  <li><strong>Resizing the EBS volume blindly without checking filesystem behavior:</strong> While growing ext4 adds proportional inodes, resizing won't stop a runaway cron script from filling the new pool days later.</li>
+  <li><strong>Storing millions of small cache objects on local POSIX disk:</strong> Object stores (S3) or Redis handle high object counts far better than ext4 directory trees.</li>
+  <li><strong>Monitoring only disk byte percentage:</strong> Node alerts set solely on <code>node_filesystem_avail_bytes</code> stay green right through an inode outage.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Alert on <code>node_filesystem_files_free / node_filesystem_files</code> (&lt; 15% free inodes) alongside byte usage.</li>
+  <li>Enforce TTL cleanup via <code>systemd-tmpfiles</code> or cron jobs on cache, spool, and session directories.</li>
+  <li>Configure local MTAs/cron to discard or ship output rather than piling dead mails into <code>/var/spool</code>.</li>
+  <li>Move high-churn small-object workloads off root POSIX volumes into Redis or S3.</li>
+</ol>

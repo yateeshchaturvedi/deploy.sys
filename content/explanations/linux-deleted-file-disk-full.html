@@ -1,0 +1,45 @@
+<h2>Why This Breaks in Prod</h2>
+<p>An alert fires for <code>/var/log</code> at 99% disk utilization, so an engineer SSHs onto the host, runs <code>rm -rf /var/log/app.log</code> to buy breathing room, and re-runs <code>df -h</code>—only to see disk usage still pinned at 100%. Minutes later, PostgreSQL crashes or the node drops out of the cluster.</p>
+<p>Running <code>rm</code> removes the directory entry, but it does not reclaim the disk blocks if a running daemon still holds an open file descriptor to that log file.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>On POSIX filesystems (ext4, XFS), a file's data blocks are governed by reference counts: directory hard links plus open file descriptors (FDs) held by live processes.</p>
+<ul>
+  <li><strong>Unlinking vs. freeing:</strong> When you execute <code>rm app.log</code>, the kernel decrements the directory link count to zero, hiding the file from <code>ls</code> and <code>du -sh</code>. However, because NGINX, Java, or Docker still holds an open FD pointing to that inode, the kernel keeps allocating writes to those hidden blocks until the process closes the FD or restarts.</li>
+  <li><strong>Truncating in place:</strong> Writing zero bytes to the open file (<code>: &gt; file</code> or <code>truncate -s 0</code>) frees data blocks immediately while preserving the inode and open FD.</li>
+</ul>
+
+<blockquote><code>rm</code> only deletes a filename; disk blocks stay locked until every process holding that file descriptor closes it or truncates it.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Locate unlinked files still held open by live processes using <code>lsof +L1</code>, inspect the matching file descriptor under <code>/proc</code>, and either truncate it safely or signal the daemon to reopen logs:</p>
+<pre><code># 1. List deleted files (link count &lt; 1) still consuming disk space
+sudo lsof +L1 | sort -k7 -nr | head -n 20
+
+# 2. Truncate an active deleted FD without restarting the process
+sudo sh -c ': &gt; /proc/4812/fd/14'
+
+# 3. Or send USR1 to NGINX/log daemons so they rotate and close old FDs
+sudo kill -USR1 $(cat /var/run/nginx.pid)</code></pre>
+<p>Prevent recurrence by configuring <code>logrotate</code> with <code>copytruncate</code> or daemon reload hooks, and capping container JSON log sizes:</p>
+<pre><code># /etc/docker/daemon.json
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "50m", "max-file": "3" }
+}</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Comparing <code>du -sh</code> to <code>df -h</code> and panicking:</strong> <code>du</code> traverses visible filenames while <code>df</code> reports kernel filesystem blocks—deleted-but-open files explain the gap every time.</li>
+  <li><strong>Using <code>rm</code> on active application logs:</strong> Even after truncation, if the process wrote with <code>O_APPEND</code>, verify whether logrotate uses <code>create</code> + <code>postrotate</code> reload or <code>copytruncate</code>.</li>
+  <li><strong>Rebooting a stateful host unnecessarily:</strong> Truncating <code>/proc/&lt;pid&gt;/fd/&lt;num&gt;</code> or issuing <code>SIGUSR1</code> recovers disk instantly with zero downtime.</li>
+  <li><strong>Unbounded Docker container logs:</strong> Without <code>max-size</code> in <code>daemon.json</code>, noisy containers silently consume the entire root volume.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Configure <code>logrotate</code> with explicit reload signals (<code>USR1</code>/<code>HUP</code>) or <code>copytruncate</code> for all host daemons.</li>
+  <li>Enforce container log rotation caps (<code>max-size</code>, <code>max-file</code>) on every VM and Kubernetes node.</li>
+  <li>Use <code>truncate -s 0</code> instead of <code>rm</code> when emergency-clearing active log files.</li>
+  <li>Monitor filesystem usage alongside open unlinked descriptor growth in node runbooks.</li>
+</ol>

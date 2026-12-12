@@ -1,0 +1,49 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Every platform team eventually extracts messy root-level Terraform resources into clean reusable modules. If you simply wrap an existing VPC, subnet, or EKS node group inside a <code>module {}</code> block, Terraform sees a brand-new address and plans to destroy live production infrastructure and recreate it from scratch.</p>
+<p>The old fix—running manual <code>terraform state mv</code> commands from a laptop—bypasses code review, breaks teammates' branches, and creates race conditions across CI pipelines.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Introduced in Terraform 1.1, declarative <code>moved {}</code> blocks record address refactors directly inside version-controlled HCL files:</p>
+<ul>
+  <li><strong>Plan-time state migration:</strong> When Terraform plans a configuration containing a <code>moved</code> block, it maps the existing state object from <code>from</code> to <code>to</code> automatically before computing diffs—reporting <code>0 to add, 0 to change, 0 to destroy</code>.</li>
+  <li><strong>Safe across environments:</strong> Because the <code>moved</code> block lives in Git, staging, QA, and production each migrate their own remote state cleanly as the PR promotes through CI.</li>
+</ul>
+
+<blockquote>Commit declarative <code>moved {}</code> blocks in HCL so CI migrates module paths safely with zero resource destruction.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Move standalone resources into a new module cleanly by declaring <code>moved {}</code> blocks alongside the refactored module call:</p>
+<pre><code>module "network" {
+  source = "./modules/vpc"
+  cidr   = "10.20.0.0/16"
+}
+
+moved {
+  from = aws_vpc.main
+  to   = module.network.aws_vpc.this
+}
+
+moved {
+  from = aws_subnet.private["us-east-1a"]
+  to   = module.network.aws_subnet.private["us-east-1a"]
+}</code></pre>
+<p>Confirm the plan recognizes every move without replacing a single resource before merging:</p>
+<pre><code>terraform plan
+# Output: # aws_vpc.main has moved to module.network.aws_vpc.this
+# Plan: 0 to add, 0 to change, 0 to destroy.</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Removing <code>moved {}</code> blocks too early:</strong> Wait until every environment (dev, staging, prod) sharing that Git repo has applied the refactor before deleting the <code>moved</code> block.</li>
+  <li><strong>Mixing <code>count</code> to <code>for_each</code> without explicit index moves:</strong> Moving <code>aws_subnet.pub[0]</code> to <code>aws_subnet.pub["us-east-1a"]</code> requires one explicit <code>moved</code> block per index.</li>
+  <li><strong>Running local <code>terraform state mv</code> against shared CI state:</strong> Local state edits skip PR review and fail immediately if remote state locking or CI-only credentials are enforced.</li>
+  <li><strong>Refactoring across separate state files:</strong> <code>moved</code> blocks work within a single state file (or Terraform 1.8+ cross-state plugins); splitting states requires <code>import {}</code> / <code>removed {}</code> blocks.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Replace all ad-hoc <code>terraform state mv</code> runbooks with declarative <code>moved {}</code> blocks in PRs.</li>
+  <li>Verify <code>terraform plan</code> outputs <code>has moved to</code> and <code>0 to destroy</code> in every environment.</li>
+  <li>Keep <code>moved {}</code> blocks committed until all downstream workspaces have applied the PR.</li>
+  <li>Pair module refactors with <code>prevent_destroy = true</code> on stateful resources as a second safety net.</li>
+</ol>

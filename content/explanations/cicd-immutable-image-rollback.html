@@ -1,0 +1,44 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A bad release hits production and error rates jump to 15%. Someone runs <code>git revert</code> and pushes to <code>main</code>—only to watch the CI pipeline spend 14 minutes running unit tests, installing dependencies, rebuilding Docker layers, and scanning images while customers stay offline.</p>
+<p>In a Sev-1 incident, rebuilding code from source to roll back is an anti-pattern: the known-good artifact already exists in your container registry and can be restored in seconds.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Immutable release pipelines decouple <strong>building</strong> from <strong>promoting</strong>:</p>
+<ul>
+  <li><strong>Digest-addressed artifacts:</strong> Every CI build tags the tested container with its unique Git SHA and captures its immutable <code>@sha256</code> manifest digest in ECR/GHCR.</li>
+  <li><strong>Instant pointer rollback:</strong> Rolling back means changing the deployment manifest (or running <code>kubectl rollout undo</code> / Argo CD sync) to point right back to the previous verified image digest—skipping compilation, npm/pip installs, and test suites completely.</li>
+</ul>
+
+<blockquote>Never wait 15 minutes for CI to recompile a <code>git revert</code> during an outage—re-point production to the previous immutable image digest in 30 seconds.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Tag and promote immutable digests during normal CI, and use instant Kubernetes or GitOps rollback commands when an incident fires:</p>
+<pre><code># 1. Option A: Instant Kubernetes Deployment rollback (keeps revisionHistoryLimit)
+kubectl rollout history deployment/orders-api
+kubectl rollout undo deployment/orders-api --to-revision=41
+
+# 2. Option B: Pin exact prior immutable digest directly (or revert tag in GitOps repo)
+kubectl set image deployment/orders-api \
+  api=ghcr.io/acme/orders-api@sha256:9f2c8b4e11a7c3d90e2b54f1a20e4a6d8c9b0f1e2d3c4b5a6f7e8d9c0b1a2f3e
+
+# 3. Verify rollout completes with healthy pods
+kubectl rollout status deployment/orders-api --timeout=60s</code></pre>
+<p>Ensure Deployments retain enough revision history (<code>revisionHistoryLimit: 10</code>) and registries keep recent production tags exempt from aggressive lifecycle pruning:</p>
+<pre><code>spec:
+  revisionHistoryLimit: 10</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Deploying mutable <code>:latest</code> or <code>:prod</code> tags:</strong> Overwriting the same tag destroys your ability to roll back cleanly because the previous binary was overwritten.</li>
+  <li><strong>Forward-only database migrations breaking rollbacks:</strong> Dropping a column or renaming a table in the same deploy prevents the old image from running; always use expand-and-contract migrations.</li>
+  <li><strong>ECR lifecycle policies deleting recent prod images:</strong> Retain at least the last 20–30 deployed production digests so rollbacks never fail with <code>ImagePullBackOff</code>.</li>
+  <li><strong>Fixing with <code>kubectl rollout undo</code> while GitOps (Argo CD) auto-syncs:</strong> With GitOps, revert the image tag/digest commit in the environment config repo (skipping build CI) so Argo CD doesn't overwrite your rollback.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Tag every production container with immutable Git SHAs or <code>@sha256</code> digests—never <code>:latest</code>.</li>
+  <li>Retain at least 10 Kubernetes Deployment revisions and 30 recent prod registry images.</li>
+  <li>Decouple schema-breaking DB drops from app releases using expand-and-contract migrations.</li>
+  <li>Document the 30-second rollback command (GitOps image revert or <code>rollout undo</code>) in every service runbook.</li>
+</ol>

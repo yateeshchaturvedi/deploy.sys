@@ -1,0 +1,47 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Both container <code>OOMKilled</code> (Exit Code 137) and Kubernetes node-pressure eviction kill running Pods abruptly during traffic spikes, so teams often treat them as the same problem. Raising a container's memory limit when the real culprit was node-level disk or memory eviction actually makes cluster stability worse.</p>
+<p>Understanding which subsystem killed the Pod—the Linux kernel cgroup OOM killer or the kubelet eviction manager—tells you immediately whether to fix application memory leaks or node capacity and disk housekeeping.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Memory enforcement in Kubernetes happens at two distinct layers:</p>
+<ul>
+  <li><strong>Container cgroup OOMKill (<code>Reason: OOMKilled</code>, Exit 137):</strong> The Linux kernel assigns each container a hard memory ceiling from <code>resources.limits.memory</code>. When RSS plus page cache/tmpfs exceeds that limit, the kernel immediately sends <code>SIGKILL</code> to the offending process inside that cgroup without touching neighboring Pods.</li>
+  <li><strong>Kubelet Node Eviction (<code>Status: Evicted</code>):</strong> The kubelet monitors total node health against thresholds like <code>memory.available&lt;100Mi</code>, <code>nodefs.available&lt;10%</code>, or <code>imagefs.available&lt;15%</code>. When overcommitted BestEffort/Burstable Pods or runaway container logs exhaust the host, kubelet proactively evicts Pods—starting with Pods exceeding their requests most.</li>
+</ul>
+
+<blockquote><code>OOMKilled (137)</code> means the container crossed its own cgroup limit; <code>Evicted</code> means the entire node ran out of RAM or ephemeral disk.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Inspect Pod status, termination reason, and node conditions to separate container limits from node starvation:</p>
+<pre><code># 1. Check whether the Pod shows OOMKilled or Evicted
+kubectl describe pod api-server-6c4f8d79b-q9w2z | grep -E "Status:|Reason:|Exit Code:|Message:"
+
+# 2. Check node Pressure conditions (MemoryPressure / DiskPressure)
+kubectl describe nodes | grep -E "Name:|MemoryPressure|DiskPressure"
+
+# 3. Find leftover Evicted Pods cluttering namespaces
+kubectl get pods -A --field-selector=status.phase=Failed | grep Evicted</code></pre>
+<p>Protect critical services with Guaranteed QoS (<code>requests == limits</code>) and explicit <code>ephemeral-storage</code> bounds so one noisy neighbor writing debug logs cannot trigger <code>DiskPressure</code> across the node:</p>
+<pre><code>resources:
+  requests:
+    memory: "512Mi"
+    ephemeral-storage: "1Gi"
+  limits:
+    memory: "512Mi"
+    ephemeral-storage: "2Gi"</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Setting low memory requests with huge limits:</strong> Scheduling 20 Burstable Pods onto one node lets aggregate spikes starve the host and trigger kubelet <code>MemoryPressure</code> evictions.</li>
+  <li><strong>Ignoring JVM / Go / Node heap flags:</strong> JVM processes unaware of cgroup limits try to allocate based on host RAM and trip Exit 137 repeatedly; enable <code>-XX:MaxRAMPercentage=75.0</code> or <code>GOMEMLIMIT</code>.</li>
+  <li><strong>Unbounded <code>emptyDir</code> or container stdout logs:</strong> Filling node root disk triggers <code>DiskPressure</code> evictions for completely unrelated healthy Pods on that machine.</li>
+  <li><strong>Leaving thousands of <code>Evicted</code> Pods uncleaned:</strong> Evicted Pod metadata lingers in etcd and clutters dashboards until purged or garbage-collected.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Set memory <code>requests == limits</code> for latency-sensitive production workloads (Guaranteed QoS).</li>
+  <li>Configure runtime memory caps (<code>GOMEMLIMIT</code>, <code>MaxRAMPercentage</code>, <code>--max-old-space-size</code>) below container limits.</li>
+  <li>Add <code>ephemeral-storage</code> requests/limits and log rotation on nodes.</li>
+  <li>Alert on <code>kube_pod_container_status_terminated_reason{reason="OOMKilled"}</code> and node pressure conditions separately.</li>
+</ol>

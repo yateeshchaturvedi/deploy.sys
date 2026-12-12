@@ -478,5 +478,380 @@
     ],
     "hashtags": "#DisasterRecovery #SRE #DevOps #CloudArchitecture #Reliability #DeploySys",
     "media_type": "REELS"
+  },
+  {
+    "id": "k8s-crashloopbackoff-empty-logs",
+    "pillar": "KUBERNETES",
+    "headline_top": "CRASHLOOP POD",
+    "headline_accent": "WITH EMPTY LOGS",
+    "subtitle": "Debug containers that exit before flushing stdout",
+    "command": "kubectl logs pod -p  |  kubectl describe pod  |  kubectl debug",
+    "points": [
+      "Always inspect the previous crashed container with kubectl logs --previous",
+      "Check Exit Code 137 (OOMKilled) vs 127/126 (missing binary or permissions)",
+      "Attach an ephemeral debug copy with --copy-to and override entrypoint"
+    ],
+    "hashtags": "#Kubernetes #K8s #DevOps #SRE #Troubleshooting #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "k8s-pod-pending-empty-nodes",
+    "pillar": "KUBERNETES",
+    "headline_top": "POD PENDING ON",
+    "headline_accent": "EMPTY NODES",
+    "subtitle": "Uncover taints, affinity, PVCs, and pod CIDR limits",
+    "command": "kubectl describe pod <name>  ->  Events: FailedScheduling",
+    "points": [
+      "Read FailedScheduling events to spot taints, nodeSelectors, or topology skew",
+      "Verify PersistentVolumeClaims are Bound and in the same Availability Zone",
+      "Check VPC pod IP exhaustion or Karpenter/Cluster Autoscaler Provisioner caps"
+    ],
+    "hashtags": "#Kubernetes #K8s #DevOps #CloudNative #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "k8s-pod-stuck-terminating",
+    "pillar": "KUBERNETES",
+    "headline_top": "POD STUCK IN",
+    "headline_accent": "TERMINATING",
+    "subtitle": "Unblock finalizers, volume detaches, and SIGTERM hangs",
+    "command": "kubectl get pod -o jsonpath='{.metadata.finalizers}'",
+    "points": [
+      "Check metadata.finalizers before forcing deletion — orphaned volumes leak",
+      "Inspect kubelet and CSI driver logs for stuck EBS/disk unmount or node loss",
+      "Avoid --force --grace-period=0 unless you confirm the node/process is dead"
+    ],
+    "hashtags": "#Kubernetes #K8s #DevOps #SRE #Troubleshooting #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "k8s-service-clusterip-timeout",
+    "pillar": "KUBERNETES",
+    "headline_top": "HEALTHY PODS",
+    "headline_accent": "SERVICE TIMEOUT",
+    "subtitle": "Trace missing Endpoints, targetPort, and NetworkPolicy",
+    "command": "kubectl get endpointslices -l kubernetes.io/service-name=api",
+    "points": [
+      "Verify EndpointSlices exist — selector typos or failing readiness leave 0 IPs",
+      "Confirm Service targetPort matches the container's actual listening port",
+      "Audit NetworkPolicy ingress/egress rules and kube-proxy node sync health"
+    ],
+    "hashtags": "#Kubernetes #Networking #DevOps #SRE #CloudNative #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "k8s-oomkill-vs-node-eviction",
+    "pillar": "KUBERNETES",
+    "headline_top": "OOMKILLED 137 VS",
+    "headline_accent": "NODE EVICTION",
+    "subtitle": "Separate container cgroup caps from kubelet node pressure",
+    "command": "kubectl describe pod  ->  Reason: OOMKilled vs Evicted",
+    "points": [
+      "Exit 137 OOMKilled means the container hit its own cgroup memory limit",
+      "Status Evicted means kubelet reclaimed node RAM or ephemeral disk space",
+      "Set memory requests == limits and monitor container_memory_working_set_bytes"
+    ],
+    "hashtags": "#Kubernetes #K8s #SRE #DevOps #Observability #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "k8s-rollout-502-prestop-hook",
+    "pillar": "KUBERNETES",
+    "headline_top": "STOP DEPLOY 502S",
+    "headline_accent": "WITH PRESTOP",
+    "subtitle": "Fix kube-proxy EndpointSlice race during Pod shutdown",
+    "command": "lifecycle: { preStop: { exec: { command: [sleep, 10] } } }",
+    "points": [
+      "Pod SIGTERM and EndpointSlice removal happen asynchronously in parallel",
+      "Add a 5–10s preStop sleep so iptables/IPVS drains before the app exits",
+      "Set terminationGracePeriodSeconds higher than preStop plus drain time"
+    ],
+    "hashtags": "#Kubernetes #ZeroDowntime #DevOps #SRE #CloudNative #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "linux-deleted-file-disk-full",
+    "pillar": "LINUX & SRE",
+    "headline_top": "DELETED LOGS",
+    "headline_accent": "DISK STILL 100%",
+    "subtitle": "Release unlinked open file descriptors without rebooting",
+    "command": "lsof +L1  |  : > /proc/<pid>/fd/<num>",
+    "points": [
+      "rm unlinks a filename, but blocks stay allocated until open FDs close",
+      "Run lsof +L1 to find deleted files still held open by running daemons",
+      "Truncate live logs with : > file or reload the service instead of rm"
+    ],
+    "hashtags": "#Linux #SRE #DevOps #SysAdmin #Troubleshooting #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "docker-buildkit-secrets",
+    "pillar": "CONTAINERS",
+    "headline_top": "NEVER COPY KEYS",
+    "headline_accent": "INTO DOCKERFILE",
+    "subtitle": "Pass private tokens via BuildKit secret mounts safely",
+    "command": "RUN --mount=type=secret,id=npmrc npm ci",
+    "points": [
+      "ARG and ENV values persist in docker history even after you delete files",
+      "Mount tokens ephemerally with --mount=type=secret so zero bytes hit layers",
+      "Run docker history --no-trunc in CI to verify no credentials leaked"
+    ],
+    "hashtags": "#Docker #DevSecOps #DevOps #Containers #BuildKit #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "docker-multiarch-exec-format-error",
+    "pillar": "CONTAINERS",
+    "headline_top": "FIX EXEC FORMAT",
+    "headline_accent": "ERROR ON EKS",
+    "subtitle": "Ship amd64 and arm64 images cleanly with Docker Buildx",
+    "command": "docker buildx build --platform linux/amd64,linux/arm64 --push",
+    "points": [
+      "Images built on Apple Silicon default to arm64 and crash on amd64 nodes",
+      "Build multi-arch OCI manifest lists with docker buildx --platform",
+      "Add an architecture check in CI before promoting images to production"
+    ],
+    "hashtags": "#Docker #Kubernetes #DevOps #Containers #Graviton #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "container-pid1-exec-sigterm",
+    "pillar": "CONTAINERS",
+    "headline_top": "STOP SHELL PID 1",
+    "headline_accent": "DROPPING SIGTERM",
+    "subtitle": "Use exec form or tini so containers shut down fast",
+    "command": "ENTRYPOINT [\"/sbin/tini\", \"--\", \"/app/server\"]",
+    "points": [
+      "Shell-form CMD wraps your app in /bin/sh -c, which won't forward SIGTERM",
+      "Always use JSON exec-form CMD/ENTRYPOINT or exec \"$@\" in scripts",
+      "Add tini as PID 1 to forward signals cleanly and reap zombie children"
+    ],
+    "hashtags": "#Docker #Containers #Linux #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "linux-low-cpu-frozen-server",
+    "pillar": "LINUX & SRE",
+    "headline_top": "LOW CPU YET",
+    "headline_accent": "SERVER FROZEN",
+    "subtitle": "Spot iowait D-state tasks and exhausted file descriptors",
+    "command": "vmstat 1  |  ps -eo stat,pid,comm | grep '^D'  |  ss -s",
+    "points": [
+      "Low CPU with high load average usually signals disk/NFS I/O wait (wa)",
+      "Check ps for D-state uninterruptible processes blocked on storage I/O",
+      "Inspect ulimit -n, conntrack tables, and ss -s for socket/FD exhaustion"
+    ],
+    "hashtags": "#Linux #SRE #DevOps #Performance #Troubleshooting #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "linux-inode-exhaustion-df-i",
+    "pillar": "LINUX & SRE",
+    "headline_top": "DISK FREE 40%",
+    "headline_accent": "YET NO SPACE",
+    "subtitle": "Catch silent inode exhaustion with df -i in seconds",
+    "command": "df -i  |  find /var -xdev -printf '%h\\n' | sort | uniq -c",
+    "points": [
+      "Millions of tiny cache, session, or temp files exhaust all filesystem inodes",
+      "Run df -i alongside df -h whenever apps report ENOSPC errors",
+      "Find dense directories safely and automate tmpfiles/cache cleanup"
+    ],
+    "hashtags": "#Linux #DevOps #SRE #SysAdmin #Troubleshooting #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "aws-nat-gateway-vpc-endpoints",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "CUT SURPRISE",
+    "headline_accent": "NAT GW BILLS",
+    "subtitle": "Route S3 and ECR pulls over private VPC Endpoints",
+    "command": "aws ec2 create-vpc-endpoint --service-name com.amazonaws.s3",
+    "points": [
+      "NAT Gateways charge per GB processed for S3, DynamoDB, and ECR traffic",
+      "Gateway Endpoints for S3 and DynamoDB are completely free inside AWS",
+      "Add ECR Interface Endpoints when high-churn clusters pull images hourly"
+    ],
+    "hashtags": "#AWS #FinOps #CloudArchitecture #DevOps #Networking #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "tls-incomplete-cert-chain",
+    "pillar": "SECURITY",
+    "headline_top": "TLS FAILS FOR",
+    "headline_accent": "HALF YOUR USERS",
+    "subtitle": "Serve fullchain.pem so browsers trust intermediate CAs",
+    "command": "openssl s_client -connect api.prod:443 -showcerts",
+    "points": [
+      "Desktop browsers may cache intermediates while curl, Java, and mobile fail",
+      "Always configure fullchain.pem (leaf + intermediate), never cert.pem alone",
+      "Verify Verify return code: 0 (ok) with openssl s_client after every rotation"
+    ],
+    "hashtags": "#Security #TLS #DevSecOps #DevOps #Networking #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "distroless-debug-nsenter-netshoot",
+    "pillar": "KUBERNETES",
+    "headline_top": "DEBUG DISTROLESS",
+    "headline_accent": "WITH NO SHELL",
+    "subtitle": "Attach ephemeral debug containers without bloating prod images",
+    "command": "kubectl debug -it api-pod --image=nicolaka/netshoot --target=api",
+    "points": [
+      "Keep curl, bash, and tcpdump out of production images to shrink attack surface",
+      "Use kubectl debug --target to share the Pod's network and PID namespaces",
+      "Capture live packets or inspect sockets without restarting failing Pods"
+    ],
+    "hashtags": "#Kubernetes #DevSecOps #Containers #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "terraform-console-drift-refresh",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "FIX CONSOLE DRIFT",
+    "headline_accent": "WITHOUT DOWNTIME",
+    "subtitle": "Reconcile manual AWS edits via refresh-only and import",
+    "command": "terraform apply -refresh-only  |  import { to = ... id = ... }",
+    "points": [
+      "Run terraform plan -refresh-only to inspect console drift safely first",
+      "Backport approved emergency changes into HCL before running apply",
+      "Use declarative import {} blocks for console-created resources without state surgery"
+    ],
+    "hashtags": "#Terraform #IaC #DevOps #AWS #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "terraform-prevent-destroy-rds",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "STOP TERRAFORM",
+    "headline_accent": "DROPPING PROD DB",
+    "subtitle": "Guard stateful RDS resources with prevent_destroy",
+    "command": "lifecycle { prevent_destroy = true }  |  terraform plan",
+    "points": [
+      "Attribute renames or subnet edits can silently trigger Forces replacement",
+      "Enable lifecycle { prevent_destroy = true } on databases, KMS, and buckets",
+      "Pair deletion_protection = true in AWS with PR plan review gates"
+    ],
+    "hashtags": "#Terraform #IaC #DevOps #AWS #Database #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "terraform-moved-blocks-refactor",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "REFACTOR MODULES",
+    "headline_accent": "WITHOUT DESTROY",
+    "subtitle": "Use Terraform moved blocks instead of manual state mv",
+    "command": "moved { from = aws_vpc.main  to = module.net.aws_vpc.main }",
+    "points": [
+      "Manual terraform state mv bypasses code review and breaks teammates' runs",
+      "Commit moved {} blocks in HCL so CI applies the rename safely once",
+      "Verify 0 to add, 0 to destroy in terraform plan before merging PRs"
+    ],
+    "hashtags": "#Terraform #IaC #DevOps #CloudEngineering #GitOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "terraform-stale-state-lock-recovery",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "SAFE RECOVERY FOR",
+    "headline_accent": "STALE TF LOCKS",
+    "subtitle": "Verify no active apply is running before force-unlock",
+    "command": "Check CI runs -> verify Lock ID -> terraform force-unlock <ID>",
+    "points": [
+      "Never run force-unlock blindly — two concurrent applies corrupt state",
+      "Inspect the lock metadata (Who, Created, Operation) and active CI runners",
+      "Use short-lived CI timeouts and S3/DynamoDB locks to avoid hung runners"
+    ],
+    "hashtags": "#Terraform #IaC #DevOps #SRE #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "cicd-pin-actions-and-lockfiles",
+    "pillar": "CI/CD",
+    "headline_top": "CI BROKE WITH",
+    "headline_accent": "ZERO CODE EDITS",
+    "subtitle": "Pin GitHub Action commit SHAs and lockfile installs",
+    "command": "uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11",
+    "points": [
+      "Floating tags like ubuntu-latest or @v4 shift silently underneath your build",
+      "Pin third-party GitHub Actions to immutable 40-char commit SHAs",
+      "Enforce npm ci / pip --require-hashes and pinned container base digests"
+    ],
+    "hashtags": "#CICD #GitHubActions #DevSecOps #DevOps #Automation #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "cicd-immutable-image-rollback",
+    "pillar": "RELEASE ENGINEERING",
+    "headline_top": "ROLL BACK IN",
+    "headline_accent": "30 SECONDS FLAT",
+    "subtitle": "Re-point immutable image digests instead of waiting for CI",
+    "command": "kubectl set image deploy/api api=ghcr.io/org/api@sha256:9f2c...",
+    "points": [
+      "Rebuilding from a reverted commit wastes 15 minutes during an active Sev-1",
+      "Deploy artifacts tagged by Git SHA or @sha256 digest and keep prior builds warm",
+      "Roll back via GitOps tag revert or kubectl rollout undo in under 30 seconds"
+    ],
+    "hashtags": "#ReleaseEngineering #CICD #Kubernetes #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "resilience-retry-storms-jitter",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "STOP RETRY STORMS",
+    "headline_accent": "CRUSHING PRODS",
+    "subtitle": "Combine exponential backoff, full jitter, and retry budgets",
+    "command": "sleep = random(0, min(cap, base * 2 ** attempt))",
+    "points": [
+      "Synchronized fixed retries multiply traffic 5x while a DB tries to recover",
+      "Add full jitter to spread retry waves evenly across the recovery window",
+      "Cap client retry budgets (~10–20%) and never retry across every microservice hop"
+    ],
+    "hashtags": "#SystemDesign #SRE #Resilience #DistributedSystems #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "database-read-replica-lag",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "HANDLE REPLICA",
+    "headline_accent": "LAG IN PROD",
+    "subtitle": "Prevent stale reads after writes with smart read routing",
+    "command": "Critical writes -> Primary  |  Lag > 2s -> Route away from replica",
+    "points": [
+      "Async batch jobs or long transactions spike replica lag and serve stale state",
+      "Route read-your-own-writes flows (checkout, auth) to the primary for 5s",
+      "Monitor replication_lag_seconds and pull lagged replicas from read pools"
+    ],
+    "hashtags": "#Databases #SystemDesign #Postgres #SRE #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "zero-downtime-db-secret-rotation",
+    "pillar": "DEVSECOPS",
+    "headline_top": "ROTATE DB CREDS",
+    "headline_accent": "ZERO DROPPED SQL",
+    "subtitle": "Use dual-active users for seamless secret rotation",
+    "command": "User A (active) -> Create User B -> Reload Pools -> Drop User A",
+    "points": [
+      "Overwriting a single DB password in place breaks live connection pools",
+      "Alternate between two active database roles so old and new pods connect",
+      "Confirm zero active sessions on the retired user before revoking it"
+    ],
+    "hashtags": "#DevSecOps #Databases #Security #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "id": "sre-slo-burn-rate-alerting",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "END 3 AM FALSE",
+    "headline_accent": "PAGER ALERTS",
+    "subtitle": "Page on fast + slow multi-window SLO error-budget burn",
+    "command": "burn_rate(1h) > 14.4 AND burn_rate(5m) > 14.4 -> PAGE",
+    "points": [
+      "Threshold alerts on CPU or single 5xx blips wake engineers when users are fine",
+      "Page only when burn rate threatens your monthly error budget across 2 windows",
+      "Require both long (1h) and short (5m) windows so resolved spikes auto-clear"
+    ],
+    "hashtags": "#SRE #Observability #SLO #Alerting #DevOps #DeploySys",
+    "media_type": "REELS"
   }
 ]

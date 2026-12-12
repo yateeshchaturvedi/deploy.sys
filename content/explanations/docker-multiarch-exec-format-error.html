@@ -1,0 +1,43 @@
+<h2>Why This Breaks in Prod</h2>
+<p>An image runs smoothly on an engineer's Apple Silicon laptop, gets pushed to ECR or Docker Hub, and then crashes immediately when scheduled onto an x86_64 EKS or ECS cluster with <code>exec format error</code>. Worse, if a cluster mixes Graviton (<code>arm64</code>) and Intel/AMD (<code>amd64</code>) node pools, half the replicas boot while the other half enter <code>CrashLoopBackOff</code>.</p>
+<p>Single-architecture <code>docker build</code> commands silently default to the host machine's CPU instruction set, shipping binaries that the remote Linux kernel simply cannot execute.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>OCI registries support <strong>manifest lists</strong> (image indexes): a single tag like <code>api:1.12.0</code> acts as a pointer to multiple platform-specific manifests (<code>linux/amd64</code> and <code>linux/arm64</code>), each referencing its own architecture-compiled layers.</p>
+<ul>
+  <li><strong>Container runtime pull:</strong> When containerd or Docker pulls a multi-arch tag on a node, it reads the manifest list and downloads only the digest matching that host's CPU and OS.</li>
+  <li><strong>Buildx cross-compilation:</strong> <code>docker buildx</code> either compiles each platform natively via QEMU user-mode emulation / remote builders or cross-compiles in Go/Rust using <code>TARGETARCH</code> and pushes both manifests under one tag.</li>
+</ul>
+
+<blockquote>Always publish an OCI multi-arch manifest list via <code>docker buildx</code> so EKS/ECS nodes pull their matching CPU binary automatically.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Create a Buildx builder instance and push a multi-architecture image supporting both Intel/AMD and AWS Graviton nodes:</p>
+<pre><code># 1. Create and bootstrap a multi-arch builder once
+docker buildx create --name multiarch --use
+docker buildx inspect --bootstrap
+
+# 2. Build and push amd64 + arm64 under one manifest list tag
+docker buildx build \
+  --platform linux/amd64,linux/arm64 \
+  -t 123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.12.0 \
+  --push .</code></pre>
+<p>Inspect the remote manifest list before deploying to confirm both CPU architectures are present:</p>
+<pre><code>docker buildx imagetools inspect \
+  123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.12.0</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Pushing from laptops during hotfixes:</strong> A Mac M-series <code>docker push</code> overwrites a production tag with an <code>arm64</code>-only manifest unless <code>--platform</code> is enforced or builds are restricted to CI.</li>
+  <li><strong>Slow QEMU emulation on C/C++ builds:</strong> Compiling large Rust or C++ wheels under QEMU can take 10x longer; use native <code>amd64</code> + <code>arm64</code> CI runners or Go cross-compilation (<code>GOARCH=$TARGETARCH</code>).</li>
+  <li><strong>Hardcoded <code>amd64</code> download URLs in Dockerfiles:</strong> Fetching <code>kubectl-amd64</code> inside a multi-arch build produces broken <code>arm64</code> images unless parameterized with <code>TARGETARCH</code>.</li>
+  <li><strong>Missing node affinity when single-arch is intentional:</strong> If a legacy binary runs only on <code>amd64</code>, enforce <code>kubernetes.io/arch: amd64</code> in <code>nodeSelector</code>.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Forbid direct developer pushes to production registries; build and push exclusively from CI.</li>
+  <li>Parameterize downloaded binaries in Dockerfiles using BuildKit's automatic <code>TARGETARCH</code> arg.</li>
+  <li>Verify <code>docker buildx imagetools inspect</code> lists both <code>linux/amd64</code> and <code>linux/arm64</code> when running mixed Graviton clusters.</li>
+  <li>Add <code>kubernetes.io/arch</code> node selectors for any legacy single-architecture workload.</li>
+</ol>

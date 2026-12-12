@@ -1,0 +1,45 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A common production mystery happens when every Pod in your Deployment shows <code>1/1 Running</code> and healthy readiness checks, yet callers hitting the Kubernetes <code>ClusterIP</code> Service get connection timeouts or <code>Connection refused</code>. Teams frequently blame CoreDNS or the CNI plugin before checking basic Service plumbing.</p>
+<p>In most cases, the Service itself has zero backend IPs wired up, forwards traffic to the wrong container port, or is silently dropped by a <code>NetworkPolicy</code> rule.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>A Kubernetes <code>Service</code> is a virtual IP abstraction—not a real process listening on a socket. The EndpointSlice controller watches Pods matching <code>spec.selector</code> whose Readiness probes succeed, then writes those Pod IPs into <code>EndpointSlice</code> objects. On every node, <code>kube-proxy</code> (iptables or IPVS) or eBPF (Cilium) translates the virtual ClusterIP into DNAT rules pointing to those healthy Pod IPs.</p>
+<ul>
+  <li><strong>Empty EndpointSlices:</strong> A single typo between Service <code>spec.selector</code> and Pod <code>metadata.labels</code> leaves zero endpoints, causing immediate drops or timeouts.</li>
+  <li><strong>Port mismatch:</strong> <code>port</code> is what callers connect to on the Service; <code>targetPort</code> must match the exact port (or named port) the container process binds inside the Pod.</li>
+  <li><strong>Localhost binding trap:</strong> If an app binds to <code>127.0.0.1:8080</code> instead of <code>0.0.0.0:8080</code>, local health checks may pass via localhost exec while Pod-IP traffic from kube-proxy is refused.</li>
+</ul>
+
+<blockquote>A Service with zero EndpointSlices or a mismatched <code>targetPort</code> fails silently even when every Pod is <code>1/1 Running</code>.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Trace the traffic path top-down from Service selector and EndpointSlices down to the container's listening socket and NetworkPolicies:</p>
+<pre><code># 1. Verify the Service actually has Ready endpoint IPs
+kubectl get endpointslices -l kubernetes.io/service-name=checkout-api
+
+# 2. Compare Service port/targetPort against Pod labels and containerPort
+kubectl get svc checkout-api -o yaml
+kubectl get pods -l app=checkout-api --show-labels
+
+# 3. Test direct Pod IP vs ClusterIP from an in-cluster debug Pod
+kubectl run net-test --rm -it --image=curlimages/curl -- \
+  curl -sv --max-time 3 http://checkout-api:8080/healthz</code></pre>
+<p>If direct Pod IP works while ClusterIP hangs, inspect NetworkPolicies and <code>kube-proxy</code> DaemonSet logs:</p>
+<pre><code>kubectl get networkpolicy -A
+kubectl logs -n kube-system -l k8s-app=kube-proxy --tail=50</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Binding to <code>127.0.0.1</code> inside the container:</strong> Dev frameworks like Vite, Flask, or Rails default to loopback; external Pod-IP traffic gets <code>ECONNREFUSED</code>.</li>
+  <li><strong>Default-deny <code>NetworkPolicy</code> blocking DNS or ingress:</strong> Enabling ingress isolation without allowing UDP/TCP port <code>53</code> to <code>kube-dns</code> breaks name resolution alongside Service calls.</li>
+  <li><strong>Mismatched named ports:</strong> Defining <code>targetPort: http</code> when the container spec names the port <code>web</code> breaks endpoint port mapping silently.</li>
+  <li><strong><code>publishNotReadyAddresses: false</code> hiding warming Pods:</strong> Pods failing initial readiness checks are excluded from endpoints even though status says <code>Running</code>.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Confirm every application server listens on <code>0.0.0.0</code>, not <code>127.0.0.1</code>.</li>
+  <li>Verify <code>kubectl get endpointslices</code> populates Pod IPs immediately after deploy.</li>
+  <li>Pin matching port names or numeric <code>targetPort</code> values across Service and Deployment manifests.</li>
+  <li>Test cross-namespace <code>NetworkPolicy</code> rules in staging before enabling default-deny policies.</li>
+</ol>

@@ -1,0 +1,48 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Monitoring alerts that a host's load average just hit <code>24.0</code> on an 8-core server, SSH logins hang for 20 seconds, and API requests time out—yet <code>top</code> shows CPU idle at 90% and plenty of free RAM. Engineers stare at the low CPU graphs and wonder why the machine feels completely deadlocked.</p>
+<p>In Linux, load average counts not only runnable CPU threads, but also tasks blocked in uninterruptible sleep (<code>D</code> state)—usually waiting on saturated disks, hung NFS mounts, or exhausted kernel socket/file descriptor tables.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>When CPU utilization looks low on a sluggish Linux server, the bottleneck sits outside user-space compute:</p>
+<ul>
+  <li><strong>Storage I/O wait &amp; <code>D</code>-state processes:</strong> Processes waiting on EBS burst depletion, failing NVMe drives, or unresponsive NFS shares enter <code>UNINTERRUPTIBLE_SLEEP</code> (<code>D</code>), inflating load average while burning 0% CPU.</li>
+  <li><strong>File descriptor &amp; socket exhaustion:</strong> Once a service hits <code>ulimit -n</code> (<code>EMFILE</code>) or the host runs out of ephemeral ports / <code>nf_conntrack</code> table slots, new connections stall or fail instantly with zero CPU spike.</li>
+</ul>
+
+<blockquote>High load average with low CPU usually means tasks are stuck in I/O wait (<code>D</code> state) or hitting file descriptor and socket table limits.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Triage I/O wait, <code>D</code>-state threads, socket summary, and kernel warnings in under 30 seconds:</p>
+<pre><code># 1. Check CPU user/sys vs iowait (wa) and blocked tasks (b)
+vmstat 1 5
+
+# 2. List processes stuck in D-state (uninterruptible I/O sleep)
+ps -eo stat,pid,comm,wchan:32 | grep '^D'
+
+# 3. Inspect per-device disk latency (await) and queue depth
+iostat -xz 1 3
+
+# 4. Check socket states, file descriptor limits, and kernel drops
+ss -s
+cat /proc/sys/fs/file-nr
+dmesg -T | tail -n 30</code></pre>
+<p>Raise systemd service descriptor limits cleanly instead of editing global shell profiles only:</p>
+<pre><code># /etc/systemd/system/api.service.d/limits.conf
+[Service]
+LimitNOFILE=1048576</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Assuming load average equals CPU saturation:</strong> A server with 20 processes blocked on a stalled NFS mount reports load 20+ at 2% CPU.</li>
+  <li><strong>Running <code>kill -9</code> on <code>D</code>-state processes:</strong> Signals cannot interrupt kernel I/O wait; fix the underlying disk/NFS mount or fence the hung volume first.</li>
+  <li><strong>Testing <code>ulimit -n</code> only in an interactive SSH shell:</strong> Systemd units ignore <code>/etc/security/limits.conf</code> unless <code>LimitNOFILE</code> is declared on the service unit.</li>
+  <li><strong>Overlooking AWS EBS gp2/gp3 IOPS bursting:</strong> Exhausting EBS burst credits drops throughput abruptly, freezing database writes at minimal CPU.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Dashboard CPU <code>iowait</code> and disk <code>await</code> latency alongside load average.</li>
+  <li>Configure <code>LimitNOFILE</code> explicitly in systemd units for proxies, databases, and brokers.</li>
+  <li>Mount network filesystems (NFS/EFS) with explicit timeouts (<code>soft,timeo=...</code>) where appropriate so hangs do not freeze hosts indefinitely.</li>
+  <li>Alert on <code>nf_conntrack</code> utilization and open file descriptor ratios before limits saturate.</li>
+</ol>

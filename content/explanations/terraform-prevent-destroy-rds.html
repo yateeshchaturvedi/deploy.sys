@@ -1,0 +1,47 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A routine infrastructure PR tweaks a subnet reference, renames a resource block, or alters an RDS database identifier—and a reviewer glances past the <code>-/+ destroy and then create replacement</code> line in the Terraform output. Minutes after merge, Terraform tries to tear down and rebuild the production PostgreSQL database.</p>
+<p>In Terraform, changing any immutable cloud attribute triggers <code>Forces replacement</code>, which will delete stateful data stores unless explicit guardrails block destruction.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Cloud providers reject in-place mutations on immutable fields such as RDS <code>identifier</code>, <code>availability_zone</code>, <code>kms_key_id</code>, or subnet groups. Terraform's planner automatically turns those changes into a destroy-and-create cycle.</p>
+<ul>
+  <li><strong><code>lifecycle { prevent_destroy = true }</code>:</strong> Causes Terraform to fail immediately during <code>plan</code> or <code>apply</code> with an explicit error if any action would destroy that resource.</li>
+  <li><strong>Provider-level <code>deletion_protection = true</code>:</strong> Adds a second safety wall inside AWS/GCP itself so even raw API calls or state mistakes cannot drop the database until protection is deliberately disabled.</li>
+</ul>
+
+<blockquote>Combine Terraform <code>prevent_destroy = true</code> with cloud-native <code>deletion_protection = true</code> so no single PR typo can drop a production database.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Guard every stateful database, storage bucket, and KMS key with <code>lifecycle</code> protections and selective <code>ignore_changes</code> where external controllers manage attributes:</p>
+<pre><code>resource "aws_db_instance" "prod_postgres" {
+  identifier          = "acme-prod-pg"
+  engine              = "postgres"
+  instance_class      = "db.r6g.large"
+  deletion_protection = true
+  skip_final_snapshot = false
+  final_snapshot_identifier = "acme-prod-pg-final"
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = [latest_restorable_time]
+  }
+}</code></pre>
+<p>Check CI plans programmatically for accidental replacements before any apply step runs:</p>
+<pre><code>terraform plan -out=tfplan
+terraform show -json tfplan | jq '[.resource_changes[] | select(.change.actions | index("delete")) | .address]'</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Thinking <code>prevent_destroy</code> stops block deletion if you remove the resource from HCL:</strong> Deleting the entire <code>resource {}</code> block from your <code>.tf</code> file removes the <code>lifecycle</code> rule too! That is why cloud-side <code>deletion_protection = true</code> is mandatory.</li>
+  <li><strong>Overusing <code>ignore_changes = all</code>:</strong> Ignoring everything hides real drift; restrict <code>ignore_changes</code> to specific fields like tags or autoscaled capacity.</li>
+  <li><strong>Using <code>create_before_destroy = true</code> on single-name resources:</strong> If two RDS instances or S3 buckets cannot share a name, <code>create_before_destroy</code> fails with name collision errors.</li>
+  <li><strong>Skipping automated plan JSON checks in CI:</strong> Highlight any <code>delete</code> or <code>replace</code> actions as a mandatory senior-approval gate on PRs.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Enable <code>lifecycle { prevent_destroy = true }</code> on all stateful databases, S3 buckets, and KMS keys.</li>
+  <li>Set <code>deletion_protection = true</code> and <code>skip_final_snapshot = false</code> at the cloud provider level.</li>
+  <li>Require PR plan comments and automated failure checks whenever a plan contains <code>delete</code> actions.</li>
+  <li>Test blue/green RDS upgrades or major version migrations in staging before touching production.</li>
+</ol>

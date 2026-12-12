@@ -1,0 +1,42 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Running <code>kubectl delete pod</code> or rolling a Deployment looks simple until a Pod freezes in <code>Terminating</code> for ten minutes—or forever. Stateful workloads pause mid-rollout, Deployments fail to reclaim old ReplicaSets, and engineers reach for <code>--force --grace-period=0</code> in panic.</p>
+<p>Forcing deletion without diagnosing the blocker only removes the API object from etcd while the container or attached storage volume remains stranded on the host, often causing multi-attach errors when the replacement Pod tries to start elsewhere.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>When a Pod is deleted, Kubernetes sets <code>metadata.deletionTimestamp</code> and runs two parallel tracks: container shutdown and finalizer cleanup.</p>
+<ul>
+  <li><strong>Container shutdown:</strong> The kubelet sends <code>SIGTERM</code>, waits for <code>terminationGracePeriodSeconds</code> (default 30s, sometimes set to 600s+ for batch jobs), then sends <code>SIGKILL</code> if the process has not exited.</li>
+  <li><strong>Finalizers:</strong> Controllers or CSI storage plugins attach entries under <code>metadata.finalizers</code>. Kubernetes refuses to purge the Pod record until every finalizer completes and removes itself.</li>
+  <li><strong>Node or kubelet loss:</strong> If the underlying VM died abruptly without graceful node deregistration, kubelet never reports container exit, leaving the Pod stuck in <code>Terminating</code>.</li>
+</ul>
+
+<blockquote><code>--force --grace-period=0</code> deletes the etcd record only—it never stops a running process or cleanly detaches a locked volume.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Diagnose whether the delay is an active process grace period, a dead node, or an unresolved finalizer before taking corrective action:</p>
+<pre><code># 1. Inspect grace period, node assignment, and finalizers
+kubectl get pod db-writer-0 -o jsonpath='{.spec.terminationGracePeriodSeconds}{"\n"}{.spec.nodeName}{"\n"}{.metadata.finalizers}{"\n"}'
+
+# 2. Check whether the host node is Ready
+kubectl get node &lt;node-name&gt;
+
+# 3. Inspect CSI volume attachments blocking unmount
+kubectl get volumeattachment | grep db-writer</code></pre>
+<p>If a confirmed-dead controller left an orphaned finalizer after you verified the workload and volume are detached, clear the finalizer deliberately rather than leaving ghost state:</p>
+<pre><code>kubectl patch pod db-writer-0 -p '{"metadata":{"finalizers":null}}' --type=merge</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Blindly running <code>--force --grace-period=0</code> on StatefulSets:</strong> Two instances of the same StatefulSet ordinal can end up running simultaneously and corrupting shared block storage.</li>
+  <li><strong>Shell wrapper ignoring <code>SIGTERM</code>:</strong> Using <code>CMD python app.py</code> wraps the process in <code>sh -c</code>, forcing every delete to wait the entire <code>terminationGracePeriodSeconds</code> before <code>SIGKILL</code>.</li>
+  <li><strong>Stuck CSI unmount on lost nodes:</strong> Cloud block volumes (EBS, Persistent Disk) remain attached until the dead node is terminated or fenced from the cluster.</li>
+  <li><strong>Custom operator webhooks hanging:</strong> Deleting a namespace or Pod blocked by a dead mutating/validating webhook stalls finalizer cleanup cluster-wide.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Ensure container entrypoints use exec form so <code>SIGTERM</code> triggers fast, clean exits.</li>
+  <li>Bound <code>terminationGracePeriodSeconds</code> to realistic drain times (e.g., 30–60s for web APIs).</li>
+  <li>Verify node health and <code>VolumeAttachment</code> status before ever patching finalizers.</li>
+  <li>Configure Node Problem Detector or cloud lifecycle hooks so terminated VMs are removed promptly from Kubernetes.</li>
+</ol>

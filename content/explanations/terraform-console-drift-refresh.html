@@ -1,0 +1,43 @@
+<h2>Why This Breaks in Prod</h2>
+<p>During a midnight outage, someone opens the AWS Console and edits a Security Group rule or tunes an RDS parameter to restore traffic fast. Days later, Terraform runs in CI and attempts to wipe out the emergency fix—or worse, recreate a resource because state and live infrastructure diverged.</p>
+<p>Running raw <code>terraform apply</code> blindly reverts critical hotfixes, while hacking <code>terraform.tfstate</code> JSON by hand risks corrupting state for the entire team.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Terraform compares three sources during a plan: <strong>HCL code</strong>, the <strong>state file</strong>, and <strong>real cloud APIs</strong>. Reconciling console drift safely separates state syncing from infrastructure mutation:</p>
+<ul>
+  <li><strong>Refresh-only planning (<code>-refresh-only</code>):</strong> Queries live cloud APIs and updates Terraform state to match reality without modifying a single cloud resource. It shows exact attribute drift so engineers can copy approved console changes back into HCL.</li>
+  <li><strong>Declarative <code>import {}</code> blocks (Terraform 1.5+):</strong> Brings brand-new console-created resources under Terraform management through normal code review and <code>terraform plan</code>, generating config or adopting existing IDs cleanly.</li>
+</ul>
+
+<blockquote>Use <code>terraform plan -refresh-only</code> and declarative <code>import {}</code> blocks to reconcile console edits without reverting live hotfixes.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Inspect and accept safe state refreshes first, backport approved edits into HCL, or adopt console-created resources via an <code>import</code> block:</p>
+<pre><code># 1. Inspect real-world console drift without touching cloud infra
+terraform plan -refresh-only
+
+# 2. Sync state to match verified reality (zero cloud mutations)
+terraform apply -refresh-only</code></pre>
+<p>To bring a console-created security group or bucket into Terraform declaratively through a PR:</p>
+<pre><code>import {
+  to = aws_security_group.emergency_partner_access
+  id = "sg-08f3a1c92b7e41022"
+}
+
+# Verify plan reports: "Plan: 1 to import, 0 to add, 0 to change, 0 to destroy."</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Running legacy <code>terraform refresh</code> directly:</strong> Plain <code>terraform refresh</code> auto-modifies remote state without showing a confirmation diff; always prefer <code>apply -refresh-only</code>.</li>
+  <li><strong>Ignoring sensitive values in refresh output:</strong> Review <code>-refresh-only</code> diffs carefully in CI so unintended deletions or manual changes aren't silently rubber-stamped.</li>
+  <li><strong>Leaving <code>import {}</code> blocks uncleaned or undocumented:</strong> Keep <code>import {}</code> blocks only through the apply that adopts the resource (or per team convention), then remove them after state stabilizes.</li>
+  <li><strong>Never auditing why console drift happened:</strong> Enable scheduled drift-detection CI workflows so hotfixes are backported within 24 hours.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Run scheduled read-only <code>terraform plan -refresh-only</code> or drift checks in CI daily.</li>
+  <li>Require break-glass AWS Console edits to be backported to HCL via PR immediately after incidents.</li>
+  <li>Use <code>import {}</code> blocks instead of ad-hoc CLI <code>terraform import</code> commands so changes go through PR review.</li>
+  <li>Verify every reconciliation PR shows <code>0 to destroy</code> before applying.</li>
+</ol>

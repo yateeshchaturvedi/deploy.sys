@@ -1,0 +1,43 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Production security teams rightfully standardize on minimal distroless or scratch container images with zero shell, no <code>curl</code>, no <code>dig</code>, and no <code>tcpdump</code>. Then a subtle networking or DNS outage strikes, and engineers feel blind because <code>kubectl exec -it pod -- sh</code> immediately fails with <code>executable file not found</code>.</p>
+<p>In response, some teams re-install debug tools back into production Dockerfiles, ballooning image sizes and handing attackers a ready-made shell toolkit if the container is ever compromised.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Kubernetes <strong>Ephemeral Containers</strong> (<code>kubectl debug</code>) let you inject a temporary troubleshooting container straight into a running Pod without restarting it or changing your production image:</p>
+<ul>
+  <li><strong>Shared network &amp; loopback:</strong> All containers in a Pod share the same network namespace (IP, ports, routes, iptables). Attaching <code>nicolaka/netshoot</code> lets you run <code>tcpdump</code>, <code>curl</code>, <code>dig</code>, or <code>ss</code> against live traffic on <code>localhost</code>.</li>
+  <li><strong>Shared process namespace (<code>--target</code>):</strong> Passing <code>--target=&lt;container&gt;</code> shares the target container's PID namespace so you can inspect open sockets, environment variables, and files via <code>/proc/&lt;pid&gt;/root</code>.</li>
+</ul>
+
+<blockquote>Keep prod images distroless and shell-free—use <code>kubectl debug --target</code> when incidents hit instead of baking debug tools into production.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Attach an ephemeral <code>netshoot</code> container to an active distroless Pod to capture live packets, trace DNS lookups, and inspect the target process filesystem:</p>
+<pre><code># 1. Attach ephemeral debug container sharing PID &amp; Network namespaces
+kubectl debug -it payments-api-7d9c8f4b2-k9x2p \
+  --image=nicolaka/netshoot \
+  --target=payments-api
+
+# 2. Inside netshoot: inspect sockets, DNS, and live HTTP packets
+ss -tulpn
+dig +short postgres.internal.svc.cluster.local
+tcpdump -i eth0 -nn port 5432 -c 50</code></pre>
+<p>When host-level access is needed without Kubernetes API debug support, <code>nsenter</code> enters the container's network namespace directly from the node:</p>
+<pre><code>PID=$(crictl inspect --output go-template --template '{{.info.pid}}' &lt;container-id&gt;)
+sudo nsenter -t "$PID" -n ss -tulpn</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Forgetting <code>--target=&lt;container&gt;</code>:</strong> Without <code>--target</code>, you share the Pod's network namespace, not the target container's PIDs or <code>/proc/&lt;pid&gt;/root</code> filesystem view.</li>
+  <li><strong>Running <code>kubectl debug</code> when Pod Security Standards block privileged tools:</strong> Packet capture (<code>tcpdump</code>) requires <code>NET_RAW</code>/<code>NET_ADMIN</code> or the <code>sysadmin</code> debug profile; check RBAC and PodSecurity rules ahead of an incident.</li>
+  <li><strong>Leaving debug copies behind:</strong> Ephemeral containers stay attached until the Pod restarts, whereas <code>--copy-to</code> creates an isolated clone you must delete manually afterward.</li>
+  <li><strong>Pulling unpinned external images in air-gapped clusters:</strong> Mirror <code>netshoot</code> or an approved internal debug toolbox into your private ECR/GAR registry.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Use distroless or minimal scratch runtime images in production with no shells or compilers.</li>
+  <li>Mirror an approved debug image (e.g., <code>netshoot</code>) into your internal container registry.</li>
+  <li>Grant SREs scoped RBAC permissions for <code>pods/ephemeralcontainers</code> in staging and production runbooks.</li>
+  <li>Test <code>kubectl debug --target</code> during game days so engineers aren't learning flags during a Sev-1.</li>
+</ol>

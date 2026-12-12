@@ -1,0 +1,43 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A GitHub Actions pipeline passes cleanly on Friday, sits untouched over the weekend, and fails Monday morning on a routine hotfix with zero code changes. Builds break at the worst possible time because mutable runner images, floating action version tags, or unpinned dependency installs silently pulled a breaking upstream update overnight.</p>
+<p>Beyond broken deploys, floating <code>@v4</code> action tags are also a major software supply-chain risk: if an upstream third-party action tag is force-pushed or hijacked, your CI runner executes untrusted code with repo secrets.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Every non-deterministic CI failure traces back to mutable references resolved at build time:</p>
+<ul>
+  <li><strong>Floating runner &amp; action tags:</strong> <code>runs-on: ubuntu-latest</code> shifts OS toolchains periodically (e.g., Ubuntu 22.04 -&gt; 24.04), and Git tags like <code>@v3</code> can be moved to new commits silently.</li>
+  <li><strong>Mutable package resolution:</strong> Running <code>npm install</code> instead of <code>npm ci</code>, or <code>pip install -r requirements.txt</code> without hashes, fetches fresh transitive versions mid-incident.</li>
+  <li><strong>Mutable base container tags:</strong> Using <code>FROM python:3.12-slim</code> without a <code>@sha256:...</code> digest pulls OS and OpenSSL changes whenever upstream rebuilds.</li>
+</ul>
+
+<blockquote>Pin GitHub Actions to 40-character commit SHAs, enforce lockfile installs, and reference base images by immutable <code>@sha256</code> digests.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Lock runner OS versions, pin Actions to exact commit SHAs with version comments for readability, and enforce strict lockfile installs:</p>
+<pre><code>jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # v4.0.2
+        with:
+          node-version: "22.11.0"
+      - run: npm ci --ignore-scripts</code></pre>
+<p>In Dockerfiles, combine a readable tag with its immutable digest and let Dependabot/Renovate open automated digest update PRs:</p>
+<pre><code>FROM node:22.11-alpine@sha256:b64ced2e7cd0a4816859c0c607c8c26d8814217f8d3862998e7b5a14d12f1a92</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>ubuntu-latest</code> in release pipelines:</strong> GitHub's runner migration waves break Python, Docker, or OpenSSL assumptions across dozens of repos simultaneously.</li>
+  <li><strong>Running <code>npm install</code> or <code>poetry install</code> without <code>--frozen-lockfile</code>:</strong> CI silently mutates dependencies instead of failing fast when lockfiles are out of sync.</li>
+  <li><strong>Never updating pinned SHAs:</strong> Pinning without Renovate/Dependabot leaves security patches unapplied; automate weekly PRs so updates stay tested and deterministic.</li>
+  <li><strong>Allowing unpinned <code>curl | bash</code> installers in CI steps:</strong> Prefer verified packages, checksums, or pinned container tools.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Replace <code>ubuntu-latest</code> with explicit OS versions (e.g., <code>ubuntu-24.04</code>) in critical CI workflows.</li>
+  <li>Pin all third-party GitHub Actions to full 40-char commit SHAs.</li>
+  <li>Enforce <code>npm ci</code>, <code>pip install --require-hashes</code>, or <code>--frozen-lockfile</code> in every build.</li>
+  <li>Enable Renovate or Dependabot to keep pinned SHAs and container digests patched via reviewed PRs.</li>
+</ol>

@@ -1,0 +1,45 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A backoffice analytics export or large backfill kicks off against PostgreSQL or MySQL, and suddenly customer-facing bugs flood support: users update their profile or place an order, reload the page, and see old data—or worse, get a <code>404 Not Found</code> on the record they just created 500ms ago.</p>
+<p>Even though the primary database committed the write cleanly, asynchronous read replicas fell 30–60 seconds behind under replication lag, serving stale reads to application servers.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Most cloud read replicas use <strong>asynchronous WAL/binlog streaming</strong>. The primary acknowledges writes as soon as its local disk commits, while replicas apply changes over the network milliseconds—or during heavy write bursts, many seconds—later.</p>
+<ul>
+  <li><strong>Read-your-own-writes violation:</strong> When a user writes to the primary and the very next redirect reads from a lagged replica, the new row hasn't arrived on that replica yet.</li>
+  <li><strong>Replication replay stalls:</strong> Long-running analytic queries on a hot-standby replica can also pause WAL replay (<code>max_standby_streaming_delay</code>), compounding lag rapidly.</li>
+</ul>
+
+<blockquote>Never send read-your-own-writes flows to asynchronous read replicas, and pull replicas from read pools whenever lag crosses your SLA threshold.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Measure PostgreSQL replication lag in seconds continuously, route post-write session reads to the primary briefly, and isolate heavy BI queries on a dedicated analytics replica:</p>
+<pre><code>-- Check real-time replication lag on PostgreSQL primary &amp; replicas
+SELECT client_addr, state,
+       EXTRACT(EPOCH FROM replay_lag) AS replay_lag_sec
+FROM pg_stat_replication;
+
+-- On a replica directly:
+SELECT now() - pg_last_xact_replay_timestamp() AS lag;</code></pre>
+<p>In your application database router or proxy (ProxySQL / PgBouncer / app middleware), enforce lag-aware routing and a brief primary-pinning window after mutations:</p>
+<pre><code>if request.is_mutation or session.wrote_within_last_seconds(5):
+    conn = db_primary
+elif replica_lag_sec &gt; 2.0:
+    conn = db_primary  # Fallback safely when replica lags
+else:
+    conn = db_replica</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Pointing ORM read pools blindly at replicas for all <code>SELECT</code> queries:</strong> Auth token checks, order confirmations, and idempotency lookups break catastrophically on stale data.</li>
+  <li><strong>Running massive <code>UPDATE</code> / <code>DELETE</code> batches in one transaction:</strong> Giant transactions bloat WAL and freeze replica replay for minutes; chunk batches to 1,000–5,000 rows with brief sleeps.</li>
+  <li><strong>Sharing one replica between live API traffic and BI dashboards:</strong> Long analytic <code>SELECT</code> locks stall WAL replay and degrade production reads; keep analytics on a separate replica.</li>
+  <li><strong>Not alerting on <code>replay_lag_sec</code>:</strong> By the time users notice stale data, lag may already be several minutes behind.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Route critical reads and post-write user flows (5s stickiness or LSN checks) to the primary database.</li>
+  <li>Configure automated health checks to drain read replicas out of the pool when lag exceeds 2 seconds.</li>
+  <li>Chunk bulk data backfills and isolate BI reporting onto a dedicated non-production replica.</li>
+  <li>Alert on PostgreSQL <code>replay_lag_sec</code> / MySQL <code>Seconds_Behind_Master</code> before users feel stale reads.</li>
+</ol>

@@ -1,0 +1,47 @@
+<h2>Why This Breaks in Prod</h2>
+<p>An engineering team gets paged 40 times a month at 3 AM for <code>CPU &gt; 80%</code>, <code>Memory &gt; 85%</code>, or brief 60-second <code>5xx</code> blips. Nearly every time, the spike auto-recovers before the on-call engineer opens their laptop, and actual customer impact was zero—until real alert fatigue sets in and engineers start ignoring the pager during an actual outage.</p>
+<p>Static infrastructure thresholds measure internal symptoms, not user pain, and fire blindly on transient blips that barely dent your monthly reliability budget.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>SRE <strong>Multi-Window, Multi-Burn-Rate SLO Alerting</strong> pages engineers only when errors are burning through your monthly error budget fast enough to matter:</p>
+<ul>
+  <li><strong>Error Budget:</strong> A <code>99.9%</code> availability SLO over 30 days allows <code>0.1%</code> failed requests (roughly 43 minutes of total 100% outage).</li>
+  <li><strong>Burn Rate:</strong> A burn rate of <code>1</code> consumes 100% of the monthly budget in 30 days. A burn rate of <code>14.4</code> consumes <strong>2%</strong> of the monthly budget in just <strong>1 hour</strong>—urgent enough to page immediately!</li>
+  <li><strong>Dual-Window Guard (<code>1h</code> AND <code>5m</code>):</strong> Requiring BOTH a long window (<code>1h</code>) and a short window (<code>5m</code>) prevents brief 2-minute spikes from waking anyone up AND ensures the alert clears within 5 minutes once a fix ships.</li>
+</ul>
+
+<blockquote>Stop paging on CPU spikes—alert on dual-window SLO burn rates (<code>1h</code> AND <code>5m</code>) so you wake up only when user error budgets are actively burning.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Define Prometheus recording rules for your error ratio and trigger a critical page only when both fast windows exceed the <code>14.4x</code> burn rate (consuming 2% budget in 1h):</p>
+<pre><code>groups:
+  - name: slo_burn_alerts
+    rules:
+      - alert: CheckoutHighErrorBurnRate
+        expr: |
+          (
+            job:http_requests_error_ratio:rate1h{job="checkout"} &gt; (14.4 * 0.001)
+          ) and (
+            job:http_requests_error_ratio:rate5m{job="checkout"} &gt; (14.4 * 0.001)
+          )
+        labels:
+          severity: page
+        annotations:
+          summary: "Checkout burning 2% monthly error budget per hour"</code></pre>
+<p>Route slower leaks (e.g., <code>6h</code> + <code>30m</code> at <code>6x</code> burn rate, or <code>3d</code> + <code>6h</code> at <code>1x</code>) to a Slack ticket during business hours rather than a 3 AM pager wake-up.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Paging on single-window averages:</strong> A <code>1h</code>-only alert stays firing for 55 minutes after you already fixed the incident, causing confusing repeat notifications.</li>
+  <li><strong>Measuring low-traffic endpoints with raw ratios:</strong> If a service receives only 2 requests in 5 minutes and 1 fails (50% error rate), add a minimum request-rate guard or synthetic probes.</li>
+  <li><strong>Using CPU/RAM thresholds as pager alerts:</strong> High CPU with fast p95 latency and zero errors means autoscaling is doing its job—log a capacity ticket instead of paging.</li>
+  <li><strong>Never reviewing alert precision weekly:</strong> Audit every page during on-call handoff; any alert requiring zero human action must be tuned or deleted.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Define explicit availability and latency SLOs (e.g., <code>99.9%</code> success, <code>p95 &lt; 300ms</code>) for user-facing services.</li>
+  <li>Implement multi-window burn-rate alerts (<code>1h + 5m</code> for page; <code>3d + 6h</code> for ticket).</li>
+  <li>Demote CPU, memory, and transient single-probe alerts from PagerDuty to dashboards/tickets.</li>
+  <li>Track pager noise weekly during on-call handoffs and delete unactionable alerts aggressively.</li>
+</ol>

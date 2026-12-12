@@ -1,0 +1,46 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A Terraform CI run crashes mid-apply because a runner timed out or someone killed the job, leaving behind an error on the very next PR: <code>Error acquiring the state lock: ConditionalCheckFailedException</code>. Under pressure to ship a deploy, an engineer copies the Lock ID from the error log and runs <code>terraform force-unlock</code> immediately.</p>
+<p>If another CI pipeline or engineer was actually still mid-apply, breaking that lock lets two Terraform processes mutate and overwrite the same remote state simultaneously—corrupting production state.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Remote backends like S3 with DynamoDB locking (or Terraform 1.10+ S3 native <code>use_lockfile</code>) store a lease record containing the exact <strong>Lock ID</strong>, <strong>Operation</strong> (<code>OperationTypeApply</code>), <strong>Who</strong> acquired it, and <strong>Created</strong> timestamp.</p>
+<ul>
+  <li><strong>Healthy lock:</strong> Another legitimate apply is actively mutating cloud resources and updating state at completion.</li>
+  <li><strong>Stale lock:</strong> The process holding the lock died ungracefully (OOMKilled runner, canceled GitHub job, network drop) before releasing the lock entry.</li>
+</ul>
+
+<blockquote>Never run <code>terraform force-unlock</code> until you verify the lock owner's PID or CI job is genuinely dead and no apply is running.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Inspect the lock metadata carefully, confirm in GitHub Actions / GitLab CI that the referenced run has finished or crashed, and only then unlock the exact Lock ID:</p>
+<pre><code># Example error metadata printed by Terraform:
+# Lock Info:
+#   ID:        7c9e6679-7425-40de-944b-e07fc1f90ae7
+#   Operation: OperationTypeApply
+#   Who:       runner@gh-actions-88412
+#   Created:   2026-12-12 10:14:22 UTC
+
+# 1. Verify no active apply job exists in CI/CD before unlocking
+gh run list --workflow=terraform.yml --status=in_progress
+
+# 2. Unlock only after confirming the lock holder is dead
+terraform force-unlock -force 7c9e6679-7425-40de-944b-e07fc1f90ae7
+
+# 3. Immediately run plan -refresh-only to reconcile partial resources
+terraform plan -refresh-only</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Forcing unlock on a long-running apply:</strong> Creating an RDS cluster or EKS control plane takes 10–15 minutes; a teammate's legitimate apply may still be active while you see a lock error.</li>
+  <li><strong>Skipping <code>plan -refresh-only</code> after a crashed apply:</strong> Half-created resources from the interrupted apply may exist in AWS even though they weren't flushed to state yet.</li>
+  <li><strong>Running Terraform without CI concurrency groups:</strong> Configure <code>concurrency: group: tf-prod, cancel-in-progress: false</code> in GitHub Actions so jobs queue cleanly instead of colliding.</li>
+  <li><strong>Setting <code>cancel-in-progress: true</code> on Terraform apply jobs:</strong> Canceling a running <code>apply</code> mid-flight is the #1 cause of stale state locks and half-provisioned infra.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Configure CI concurrency locks with <code>cancel-in-progress: false</code> on all Terraform apply workflows.</li>
+  <li>Always inspect <code>Who</code>, <code>Created</code>, and active CI runner queues before running <code>force-unlock</code>.</li>
+  <li>Run <code>terraform plan -refresh-only</code> immediately after recovering a crashed apply lock.</li>
+  <li>Restrict <code>force-unlock</code> IAM permissions (DynamoDB <code>DeleteItem</code> / S3 lock delete) to senior maintainers.</li>
+</ol>

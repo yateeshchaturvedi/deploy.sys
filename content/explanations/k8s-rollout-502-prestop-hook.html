@@ -1,0 +1,45 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Even with a flawless Readiness Probe and graceful HTTP shutdown inside your app, rolling out a Kubernetes Deployment under steady traffic often produces a brief spike of <code>502 Bad Gateway</code> or connection reset errors. Teams blame their application code when the culprit is actually an asynchronous race inside Kubernetes networking.</p>
+<p>If your container closes its listening socket immediately upon receiving <code>SIGTERM</code>, incoming requests already routed by stale node iptables rules hit a dead port for several seconds.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>When Kubernetes deletes a Pod during a rolling update, two independent control loops fire at the exact same moment—not sequentially:</p>
+<ul>
+  <li><strong>Loop 1 (Node / Kubelet):</strong> Kubelet executes any <code>preStop</code> hook and then sends <code>SIGTERM</code> to PID 1 inside the container. If your app exits right away, its TCP port closes in milliseconds.</li>
+  <li><strong>Loop 2 (Control Plane / Kube-proxy):</strong> The EndpointSlice controller marks the Pod as terminating, removes its IP from Endpoints, and broadcasts updates to every <code>kube-proxy</code>, Ingress controller (NGINX/Envoy), and AWS ALB target group across the cluster.</li>
+</ul>
+<p>Updating iptables, IPVS, and external load balancers typically takes 2 to 8 seconds. Adding a <code>preStop</code> sleep keeps the Pod alive and accepting late in-flight packets while endpoints finish draining globally.</p>
+
+<blockquote><code>SIGTERM</code> and EndpointSlice removal run in parallel—a <code>preStop</code> sleep bridges the propagation gap so zero traffic hits closed sockets.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Add a <code>lifecycle.preStop</code> sleep of 5 to 10 seconds alongside a <code>terminationGracePeriodSeconds</code> budget larger than the sleep plus your app's active request drain duration:</p>
+<pre><code>spec:
+  terminationGracePeriodSeconds: 45
+  containers:
+    - name: checkout-api
+      image: ghcr.io/acme/checkout-api:1.42.0
+      lifecycle:
+        preStop:
+          exec:
+            command: ["/bin/sh", "-c", "sleep 10"]</code></pre>
+<p>Also ensure your HTTP server keeps handling existing keep-alive requests during those 10 seconds before calling <code>server.Shutdown()</code> on <code>SIGTERM</code>, and test zero-drop rollouts under live load:</p>
+<pre><code>hey -z 30s -c 25 https://api.staging.example.com/healthz &amp;
+kubectl rollout restart deploy/checkout-api
+kubectl rollout status deploy/checkout-api</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>sleep 10</code> in a distroless image with no <code>/bin/sh</code>:</strong> Distroless containers lack a shell; call a tiny built-in sleep subcommand on your binary or an HTTP <code>preStop</code> endpoint instead.</li>
+  <li><strong>Leaving <code>terminationGracePeriodSeconds</code> too low:</strong> If <code>preStop</code> sleeps 25s and grace period is 30s, the app gets only 5s to drain before forced <code>SIGKILL</code>.</li>
+  <li><strong>Failing <code>/readyz</code> immediately inside <code>preStop</code> without waiting:</strong> Kubernetes already stops sending new endpoints on deletion; sleeping first lets in-flight keep-alive connections finish cleanly.</li>
+  <li><strong>Short Ingress upstream timeouts:</strong> Verify NGINX/Envoy <code>proxy_next_upstream</code> retries idempotent <code>GET</code> requests if an edge socket closes mid-rollout.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Add a 5–10s <code>preStop</code> delay (shell sleep or HTTP hook) on all external-facing Deployments.</li>
+  <li>Set <code>terminationGracePeriodSeconds</code> greater than <code>preStop</code> delay + max request duration.</li>
+  <li>Verify distroless images expose a lightweight sleep/shutdown hook without needing <code>/bin/sh</code>.</li>
+  <li>Run a load test with <code>hey</code> or <code>k6</code> across a rolling restart to confirm 0% 502s.</li>
+</ol>

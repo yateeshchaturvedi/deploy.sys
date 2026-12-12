@@ -1,0 +1,45 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Every Kubernetes rolling update on a high-traffic service takes exactly 30 seconds per Pod instead of 2 seconds, or worse, drops active transactions when the kubelet gives up and sends <code>SIGKILL</code>. Engineers check their application shutdown handler and wonder why the <code>SIGTERM</code> listener never even fired.</p>
+<p>In almost every case, the Dockerfile used shell-form <code>CMD</code> or an entrypoint script without <code>exec</code>, making <code>/bin/sh -c</code> sit at PID 1 and silently swallow termination signals.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Inside a Linux container namespace, the process running as <strong>PID 1</strong> receives signals from the container runtime (<code>docker stop</code> or kubelet Pod deletion) and obeys special kernel rules:</p>
+<ul>
+  <li><strong>Shell wrapper trap:</strong> Writing <code>CMD node server.js</code> tells Docker to run <code>/bin/sh -c "node server.js"</code>. Now <code>sh</code> is PID 1, and <code>node</code> is a child process (PID 7). Standard POSIX shells do not automatically forward <code>SIGTERM</code> to child processes, so your app never learns a shutdown began.</li>
+  <li><strong>Signal rules for PID 1:</strong> Linux skips default termination handlers for PID 1 unless explicitly registered—and PID 1 is also responsible for reaping exited child zombie processes.</li>
+  <li><strong>Exec form &amp; <code>tini</code>:</strong> JSON exec form (<code>CMD ["node", "server.js"]</code>), <code>exec "$@"</code> in wrapper scripts, or a lightweight init like <code>tini</code> ensures <code>SIGTERM</code> reaches your process immediately.</li>
+</ul>
+
+<blockquote>Shell-form <code>CMD</code> puts <code>/bin/sh</code> at PID 1 and drops <code>SIGTERM</code>—use JSON exec form, <code>exec "$@"</code>, or <code>tini</code>.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Replace shell-form commands with exec form and wrap any entrypoint setup script with <code>exec</code> (or invoke <code>tini</code> as PID 1):</p>
+<pre><code># Bad: /bin/sh runs as PID 1 and swallows SIGTERM
+# CMD python -m uvicorn app:main --port 8080
+
+# Good: tini handles PID 1 signal forwarding &amp; zombie reaping
+FROM python:3.12-slim
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends tini \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["uvicorn", "app:main", "--host", "0.0.0.0", "--port", "8080"]</code></pre>
+<p>If you use a shell entrypoint script to run migrations or prepare environment variables first, end the script with <code>exec "$@"</code> so the main process replaces the shell at PID 1:</p>
+<pre><code>#!/usr/bin/env sh
+set -eu
+exec "$@"</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using variable expansion inside shell form:</strong> Writing <code>CMD /app/server --port $PORT</code> forces shell wrapping; use <code>exec</code> inside an entrypoint script if env interpolation is needed.</li>
+  <li><strong>Forgetting <code>exec</code> at the bottom of <code>entrypoint.sh</code>:</strong> Running <code>"$@"</code> without <code>exec</code> leaves the shell script stuck at PID 1 until <code>SIGKILL</code>.</li>
+  <li><strong>Ignoring zombie reaping in worker containers:</strong> Spawning subprocesses (like <code>ffmpeg</code> or PDF tools) without <code>tini</code> leaks zombie processes (<code>Z</code> state) until PID limits fill.</li>
+  <li><strong>Testing only with Ctrl+C locally:</strong> Local TTY Ctrl+C sends <code>SIGINT</code> to the foreground process group, masking <code>SIGTERM</code> bugs until Kubernetes deploys.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Audit all Dockerfiles to enforce JSON array exec syntax for <code>ENTRYPOINT</code> and <code>CMD</code>.</li>
+  <li>Verify wrapper scripts invoke the target binary with <code>exec "$@"</code>.</li>
+  <li>Use <code>tini</code> (or Docker <code>--init</code> in dev) for workloads that spawn child processes.</li>
+  <li>Test <code>docker kill --signal=SIGTERM &lt;container&gt;</code> in CI and confirm clean exit under 5 seconds.</li>
+</ol>

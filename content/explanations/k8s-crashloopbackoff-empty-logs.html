@@ -1,0 +1,45 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Few Kubernetes alerts are more frustrating during an outage than seeing a Pod stuck in <code>CrashLoopBackOff</code> while <code>kubectl logs</code> returns nothing at all. Engineers often restart the Deployment blindly or assume the logging agent failed, wasting critical recovery minutes.</p>
+<p>In reality, empty logs usually mean one of three things: the container crashes before your application runtime flushes stdout, Kubernetes replaced the exited container instance and you are querying the fresh waiting container, or the process never started because the entrypoint binary or shared library was missing.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>When a container exits with a non-zero code, the kubelet restarts it using an exponential backoff timer (10s, 20s, 40s, up to 5 minutes). During each cycle, Kubernetes keeps the most recent terminated container's log file on the node and exposes it via the <code>--previous</code> flag.</p>
+<ul>
+  <li><strong>Exit Code 137 (SIGKILL):</strong> Usually indicates a cgroup <code>OOMKilled</code> event before the app could flush buffered logs, or an external kill signal.</li>
+  <li><strong>Exit Code 126 / 127:</strong> The container entrypoint lacks execute permissions (<code>126</code>) or the binary path does not exist in the image (<code>127</code>).</li>
+  <li><strong>Exit Code 1 / 2 with silent stdout:</strong> Language runtimes like Python or Go may buffer stdout or fail during dynamic config parsing before initializing structured loggers.</li>
+</ul>
+
+<blockquote>Empty logs do not mean nothing happened; they mean the failure occurred in container startup, memory limits, or unbuffered early initialization.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Run a three-step triage sequence to capture previous logs, inspect kernel/kubelet termination reasons, and spawn an interactive debug copy when the container exits too fast to exec into:</p>
+<pre><code># 1. Read logs from the last crashed container instance
+kubectl logs deploy/payments-api --previous --tail=100
+
+# 2. Check State, Last State, Exit Code, and Events
+kubectl describe pod payments-api-7d9c8f4b2-x8k9q
+
+# 3. Clone the failing Pod with a shell override for safe inspection
+kubectl debug payments-api-7d9c8f4b2-x8k9q -it \
+  --copy-to=payments-debug --container=api -- sh</code></pre>
+<p>Inside the cloned debug Pod, verify environment variables, mounted ConfigMaps/Secrets, and binary permissions directly:</p>
+<pre><code>ls -la /app/server
+env | sort
+/app/server --check-config</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Forgetting <code>--previous</code> (<code>-p</code>):</strong> Running plain <code>kubectl logs</code> against a Pod currently in backoff often returns empty output because the newest container has not started yet.</li>
+  <li><strong>Buffered stdout in Python or Node scripts:</strong> Without <code>PYTHONUNBUFFERED=1</code> or explicit flushes, crash tracebacks stay trapped in C stdio buffers when <code>SIGKILL</code> hits.</li>
+  <li><strong>Missing <code>kubectl debug --copy-to</code>:</strong> Trying to run <code>kubectl exec</code> on a container that exits in 200ms always fails with <code>container not found</code>.</li>
+  <li><strong>Ignoring InitContainers:</strong> If an initContainer fails silently, pass <code>-c &lt;init-container-name&gt;</code> to <code>kubectl logs</code> rather than inspecting the main app container.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Configure unbuffered stdout/stderr logging in container images (<code>PYTHONUNBUFFERED=1</code> or flush on panic).</li>
+  <li>Validate entrypoint permissions (<code>chmod +x</code>) and architecture in CI before pushing images.</li>
+  <li>Document <code>kubectl logs --previous</code> and <code>kubectl debug --copy-to</code> in team incident runbooks.</li>
+  <li>Capture Pod termination events centrally because ephemeral nodes discard local container logs after eviction.</li>
+</ol>

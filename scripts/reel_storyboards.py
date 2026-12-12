@@ -1889,6 +1889,10 @@ STORYBOARD_BUILDERS: dict[str, Callable[[dict[str, Any]], list[SceneSpec]]] = {
     "dr-rpo-rto-testing": _sb_dr_rpo_rto,
 }
 
+from reel_storyboards_practical import PRACTICAL_STORYBOARD_BUILDERS
+
+STORYBOARD_BUILDERS.update(PRACTICAL_STORYBOARD_BUILDERS)
+
 
 # ---------------------------------------------------------------------------
 # Generic deep fallback for any future / custom topics (25s+ automatically)

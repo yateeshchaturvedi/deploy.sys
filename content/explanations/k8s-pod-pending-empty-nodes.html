@@ -1,0 +1,49 @@
+<h2>Why This Breaks in Prod</h2>
+<p>During a traffic surge or node rotation, new replicas can sit in <code>Pending</code> for minutes while cluster monitoring still reports plenty of spare CPU and memory. Teams mistakenly assume the Kubernetes scheduler is stuck or manually force-delete workloads, leaving services under-provisioned during peak demand.</p>
+<p>The kube-scheduler filters out nodes using strict constraints before scoring available capacity. Even one unsatisfied rule—a node taint, a zone-locked PersistentVolume, or an exhausted subnet IP pool—prevents a Pod from landing on otherwise empty machines.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Every scheduling cycle evaluates all nodes in two phases: <strong>Filtering</strong> (hard predicates) and <strong>Scoring</strong> (soft preferences). If zero nodes pass every hard filter, the Pod remains <code>Pending</code> and emits a <code>FailedScheduling</code> event detailing the exact rejection breakdown across nodes.</p>
+<ul>
+  <li><strong>Taints and Tolerations:</strong> Dedicated GPU, ARM, or system nodes carry taints like <code>workload=batch:NoSchedule</code>. General Pods are rejected unless they declare matching tolerations.</li>
+  <li><strong>Topology and PVCs:</strong> A Pod mounting an EBS or regional disk volume in <code>us-east-1a</code> cannot schedule onto an empty node in <code>us-east-1b</code>.</li>
+  <li><strong>Pod CIDR / ENI IP Limits:</strong> On AWS EKS and similar CNI plugins, small instance types cap total Pods per node (<code>maxPods</code>) or exhaust VPC subnet IPs long before CPU reaches 50%.</li>
+</ul>
+
+<blockquote>Free CPU and RAM mean nothing if a Pod fails taints, zone-bound storage, topology spread constraints, or CNI IP limits.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Always start with the scheduler's rejection summary in <code>kubectl describe pod</code>, then inspect node taints, allocatable pods, and PVC binding status:</p>
+<pre><code># 1. Read exact FailedScheduling node filter counts
+kubectl describe pod orders-worker-6f8b9c4d7-m2p9n | grep -A 8 Events:
+
+# 2. Check node taints and allocatable pod capacity
+kubectl get nodes -o custom-columns=\
+NAME:.metadata.name,TAINTS:.spec.taints,PODS:.status.allocatable.pods
+
+# 3. Verify PVC zone and binding status
+kubectl get pvc -A</code></pre>
+<p>When using <code>topologySpreadConstraints</code>, prefer <code>ScheduleAnyway</code> over hard <code>DoNotSchedule</code> when rapid scale-out matters more than strict skew:</p>
+<pre><code>topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app: orders-worker</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Hard <code>requiredDuringSchedulingIgnoredDuringExecution</code> rules:</strong> Rigid node affinity or <code>DoNotSchedule</code> spread constraints block scale-out if one Availability Zone runs out of capacity.</li>
+  <li><strong>Requesting a single huge slice:</strong> Asking for <code>cpu: 14</code> on 16-vCPU nodes leaves nodes fragmented at 40% average usage because no single node has 14 contiguous unallocated vCPUs.</li>
+  <li><strong>Forgetting Karpenter or Cluster Autoscaler limits:</strong> Provisioner <code>limits.cpu</code> ceilings silently halt node creation once reached.</li>
+  <li><strong>Unbound StorageClasses:</strong> Using <code>WaitForFirstConsumer</code> without an available zone matching your node group traps StatefulSet Pods indefinitely.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Inspect <code>FailedScheduling</code> events before scaling node groups blindly.</li>
+  <li>Monitor VPC subnet available IP addresses and node <code>maxPods</code> saturation.</li>
+  <li>Use <code>ScheduleAnyway</code> for non-critical topology skew so emergencies can still schedule.</li>
+  <li>Audit Karpenter/Cluster Autoscaler max limits and IAM permissions on new node pools.</li>
+</ol>

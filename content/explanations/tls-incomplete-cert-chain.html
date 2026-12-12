@@ -1,0 +1,39 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Right after rotating an SSL/TLS certificate on NGINX, Envoy, or an Ingress controller, Chrome on your laptop loads the site green—while mobile apps, Java services, Go webhooks, and <code>curl</code> fail with <code>unable to get local issuer certificate</code> or <code>PKIX path building failed</code>.</p>
+<p>Half your clients break while browser spot-checks appear fine because desktop browsers silently work around a missing intermediate certificate while strict TLS clients reject the chain immediately.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Public TLS trust relies on a chain of signatures: <strong>Root CA</strong> (pre-installed in client OS trust stores) -&gt; <strong>Intermediate CA</strong> (issued by the Root) -&gt; <strong>Leaf Certificate</strong> (issued to your domain).</p>
+<ul>
+  <li><strong>Why browsers hide the bug:</strong> Desktop browsers cache intermediates learned from other sites or fetch missing intermediates out-of-band via the certificate's <code>Authority Information Access (AIA)</code> URL.</li>
+  <li><strong>Why APIs, mobile SDKs, and <code>curl</code> fail:</strong> Non-browser TLS libraries do not chase AIA URLs during handshakes. If your server sends only <code>cert.pem</code> (the leaf) instead of <code>fullchain.pem</code> (leaf followed by intermediate CAs), verification fails cleanly.</li>
+</ul>
+
+<blockquote>Always configure servers with <code>fullchain.pem</code> (leaf + intermediate certs)—never serve the leaf certificate alone.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Configure NGINX or Kubernetes TLS Secrets with the concatenated chain (leaf first, then intermediate CA, never the Root CA) and verify externally with <code>openssl s_client</code>:</p>
+<pre><code># Build fullchain in exact order: leaf certificate first, intermediate second
+cat example.com.crt intermediate-ca.crt &gt; fullchain.pem
+
+# NGINX server block
+ssl_certificate     /etc/ssl/certs/fullchain.pem;
+ssl_certificate_key /etc/ssl/private/privkey.pem;</code></pre>
+<p>Inspect the served certificate chain and confirm <code>Verify return code: 0 (ok)</code> from a fresh client without cached intermediates:</p>
+<pre><code>openssl s_client -connect api.example.com:443 -servername api.example.com -showcerts &lt;/dev/null | grep -E "s:|i:|Verify return code"</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Reversing the chain order:</strong> Putting the intermediate before the leaf breaks TLS handshakes entirely because servers expect the leaf certificate at index 0.</li>
+  <li><strong>Including the Root CA in <code>fullchain.pem</code>:</strong> Clients already trust Root CAs locally; appending the root wastes handshake bytes without adding trust.</li>
+  <li><strong>Testing only in Chrome or Safari:</strong> Always test rotated certs using <code>curl -vI</code> or <code>openssl s_client</code> in CI/CD post-deploy smoke checks.</li>
+  <li><strong>Forgetting trailing newlines when concatenating PEM files:</strong> Missing a newline between <code>-----END CERTIFICATE-----</code> and <code>-----BEGIN CERTIFICATE-----</code> corrupts PEM parsing.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Always point Ingress, ALB, and NGINX configs at <code>fullchain.pem</code> (leaf + intermediates).</li>
+  <li>Automate cert rotation with cert-manager / ACME rather than manual PEM concatenation.</li>
+  <li>Run <code>openssl s_client ... -showcerts</code> in post-rotation verification to assert <code>Verify return code: 0 (ok)</code>.</li>
+  <li>Monitor certificate chain validity and expiry dates continuously with blackbox exporter probes.</li>
+</ol>

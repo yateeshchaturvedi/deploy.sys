@@ -1,0 +1,48 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A cloud FinOps review uncovers thousands of dollars a month spent on AWS NAT Gateway data processing charges—even though the application serves minimal public outbound API traffic. Engineering assumes a DDoS or runaway scraper is responsible, only to discover the cluster is paying per gigabyte just to talk to AWS's own S3 buckets and ECR container registries.</p>
+<p>By default, private subnets without VPC Endpoints route S3, DynamoDB, and ECR pulls straight through NAT Gateways, adding an invisible ~$0.045/GB tax on every container pull and data lake read.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>In AWS VPC networking, private EC2 instances or EKS nodes reach public AWS service endpoints over the internet path (Private Subnet -&gt; NAT Gateway -&gt; Internet Gateway -&gt; S3/ECR) unless an explicit VPC Endpoint intercepts the route:</p>
+<ul>
+  <li><strong>Gateway VPC Endpoints (S3 &amp; DynamoDB):</strong> Inject a prefix-list route directly into your subnet route tables. Traffic flows inside the AWS backbone at <strong>zero</strong> hourly cost and <strong>zero</strong> per-GB data processing fee.</li>
+  <li><strong>Interface VPC Endpoints (AWS PrivateLink for ECR, STS, Secrets Manager, Logs):</strong> Provision elastic network interfaces with private IPs in your subnets. Hourly ENI charges apply (~$0.01/hr per AZ), while per-GB fees drop substantially compared to NAT Gateways and traffic never traverses public internet IPs.</li>
+</ul>
+
+<blockquote>S3 and DynamoDB Gateway Endpoints are 100% free in AWS—adding them eliminates NAT Gateway data charges on your heaviest internal transfers.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Provision S3 and DynamoDB Gateway Endpoints in Terraform and attach them to every private route table used by EKS nodes or batch workers:</p>
+<pre><code>resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.main.id
+  service_name      = "com.amazonaws.${var.region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = aws_route_table.private[*].id
+}
+
+resource "aws_vpc_endpoint" "dynamodb" {
+  vpc_id            = aws_vpc.main.id
+  service_name      = "com.amazonaws.${var.region}.dynamodb"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = aws_route_table.private[*].id
+}</code></pre>
+<p>Verify top NAT Gateway consumers using VPC Flow Logs or Cost Explorer usage types (<code>NatGateway-Bytes</code>) before adding ECR PrivateLink endpoints:</p>
+<pre><code>aws ec2 describe-vpc-endpoints \
+  --filters Name=vpc-id,Values=vpc-0a1b2c3d4e5f \
+  --query "VpcEndpoints[].{Service:ServiceName,Type:VpcEndpointType,State:State}"</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Forgetting ECR needs <code>ecr.api</code>, <code>ecr.dkr</code>, AND the S3 Gateway Endpoint:</strong> ECR stores image manifests in <code>ecr.dkr</code> while actual layer blobs stream from S3—missing the S3 Gateway Endpoint still sends 95% of image bytes over NAT.</li>
+  <li><strong>Attaching Gateway Endpoints only to one AZ's route table:</strong> Private subnets in other AZs continue hitting the NAT Gateway silently.</li>
+  <li><strong>Over-provisioning Interface Endpoints in tiny dev VPCs:</strong> Interface endpoints cost ~$7/AZ/month each; measure NAT GB volume first for low-traffic services like KMS or SSM.</li>
+  <li><strong>Restrictive endpoint policies breaking cross-account S3 reads:</strong> Ensure endpoint policies allow required bucket ARNs (including AWS-managed ECR layer buckets).</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Deploy free S3 and DynamoDB Gateway Endpoints across all private route tables in every VPC.</li>
+  <li>Enable VPC Flow Logs or Cost Explorer breakdowns to spot heavy <code>NatGateway-Bytes</code> destinations.</li>
+  <li>Pair <code>ecr.api</code> + <code>ecr.dkr</code> Interface Endpoints with the S3 Gateway Endpoint for high-churn EKS clusters.</li>
+  <li>Confirm cross-AZ NAT traffic isn't inflating charges by keeping NAT Gateways local per Availability Zone.</li>
+</ol>
