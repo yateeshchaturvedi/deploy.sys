@@ -203,6 +203,42 @@
       "permalink": "https://www.instagram.com/reel/Dg2v0A6ow_K/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-12/graceful_shutdown_sigterm_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/graceful-shutdown-sigterm"
+    },
+    {
+      "topic_id": "dns-ttl-cache-gotchas",
+      "date": "2026-12-13",
+      "media_type": "REELS",
+      "ig_media_id": "18080527934583755",
+      "permalink": "https://www.instagram.com/reel/Dg4iL7NCJAg/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-13/dns_ttl_cache_gotchas_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/dns-ttl-cache-gotchas"
+    },
+    {
+      "topic_id": "tls-cert-automation",
+      "date": "2026-12-13",
+      "media_type": "REELS",
+      "ig_media_id": "18646248148016558",
+      "permalink": "https://www.instagram.com/reel/Dg4iMAPy9o7/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-13/tls_cert_automation_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/tls-cert-automation"
+    },
+    {
+      "topic_id": "structured-json-logging",
+      "date": "2026-12-13",
+      "media_type": "REELS",
+      "ig_media_id": "18142240456635288",
+      "permalink": "https://www.instagram.com/reel/Dg4iMiCCnw9/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-13/structured_json_logging_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/structured-json-logging"
+    },
+    {
+      "topic_id": "slo-error-budgets-guide",
+      "date": "2026-12-13",
+      "media_type": "REELS",
+      "ig_media_id": "17927594901445634",
+      "permalink": "https://www.instagram.com/reel/Dg4iTbMhxx8/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-13/slo_error_budgets_guide_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/slo-error-budgets-guide"
     }
   ]
 }
