@@ -195,21 +195,6 @@
     "media_type": "REELS"
   },
   {
-    "id": "reverse-proxy-vs-load-balancer",
-    "pillar": "NETWORKING",
-    "headline_top": "L4 VS L7 LOAD",
-    "headline_accent": "BALANCING",
-    "subtitle": "Know when to terminate TLS vs pass raw TCP packets",
-    "command": "L4 (TCP/UDP, Ultra-Low Latency)  |  L7 (HTTP/gRPC, Smart Routing)",
-    "points": [
-      "L4 routes fast by IP/port without inspecting HTTP headers or decrypting TLS",
-      "L7 inspects paths, headers, and cookies for canary splits & rate limits",
-      "Pair NLB (L4) in front of Envoy/NGINX Ingress (L7) for scale + flexibility"
-    ],
-    "hashtags": "#Networking #SystemDesign #DevOps #CloudArchitecture #Nginx #DeploySys",
-    "media_type": "REELS"
-  },
-  {
     "id": "immutable-infrastructure-principle",
     "pillar": "ARCHITECTURE",
     "headline_top": "PETS VS CATTLE:",
