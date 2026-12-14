@@ -239,6 +239,42 @@
       "permalink": "https://www.instagram.com/reel/Dg4iTbMhxx8/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-13/slo_error_budgets_guide_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/slo-error-budgets-guide"
+    },
+    {
+      "topic_id": "ci-sbom-supply-chain",
+      "date": "2026-12-14",
+      "media_type": "REELS",
+      "ig_media_id": "18007113905809395",
+      "permalink": "https://www.instagram.com/reel/Dg6zIidKMBG/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-14/ci_sbom_supply_chain_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/ci-sbom-supply-chain"
+    },
+    {
+      "topic_id": "kafka-dlq-poison-pills",
+      "date": "2026-12-14",
+      "media_type": "REELS",
+      "ig_media_id": "18131957855478892",
+      "permalink": "https://www.instagram.com/reel/Dg6zJFEob9o/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-14/kafka_dlq_poison_pills_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/kafka-dlq-poison-pills"
+    },
+    {
+      "topic_id": "blameless-postmortems",
+      "date": "2026-12-14",
+      "media_type": "REELS",
+      "ig_media_id": "18487379971114418",
+      "permalink": "https://www.instagram.com/reel/Dg6zyb9MU5X/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-14/blameless_postmortems_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/blameless-postmortems"
+    },
+    {
+      "topic_id": "finops-cloud-waste-cuts",
+      "date": "2026-12-14",
+      "media_type": "REELS",
+      "ig_media_id": "18104457071412809",
+      "permalink": "https://www.instagram.com/reel/Dg6z2ScCuSf/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-14/finops_cloud_waste_cuts_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/finops-cloud-waste-cuts"
     }
   ]
 }
