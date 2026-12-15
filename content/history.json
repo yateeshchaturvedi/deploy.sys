@@ -275,6 +275,51 @@
       "permalink": "https://www.instagram.com/reel/Dg6z2ScCuSf/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-14/finops_cloud_waste_cuts_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/finops-cloud-waste-cuts"
+    },
+    {
+      "topic_id": "redis-cache-stampede",
+      "date": "2026-12-15",
+      "media_type": "REELS",
+      "ig_media_id": "18035120879874687",
+      "permalink": "https://www.instagram.com/reel/Dg9L3cdgJZs/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-15/redis_cache_stampede_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/redis-cache-stampede"
+    },
+    {
+      "topic_id": "dr-rpo-rto-testing",
+      "date": "2026-12-15",
+      "media_type": "REELS",
+      "ig_media_id": "18138968539791694",
+      "permalink": "https://www.instagram.com/reel/Dg9LzCGsqMr/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-15/dr_rpo_rto_testing_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/dr-rpo-rto-testing"
+    },
+    {
+      "topic_id": "k8s-crashloopbackoff-empty-logs",
+      "date": "2026-12-15",
+      "media_type": "REELS",
+      "ig_media_id": "18156106348517669",
+      "permalink": "https://www.instagram.com/reel/Dg9L4rZNS3f/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-15/k8s_crashloopbackoff_empty_logs_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-crashloopbackoff-empty-logs"
+    },
+    {
+      "topic_id": "k8s-pod-pending-empty-nodes",
+      "date": "2026-12-15",
+      "media_type": "REELS",
+      "ig_media_id": "18121195031083998",
+      "permalink": "https://www.instagram.com/reel/Dg9L068yGAC/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-15/k8s_pod_pending_empty_nodes_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-pod-pending-empty-nodes"
+    },
+    {
+      "topic_id": "k8s-pod-stuck-terminating",
+      "date": "2026-12-15",
+      "media_type": "REELS",
+      "ig_media_id": "18128687099472596",
+      "permalink": "https://www.instagram.com/reel/Dg9L5TLBVUx/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-15/k8s_pod_stuck_terminating_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-pod-stuck-terminating"
     }
   ]
 }
