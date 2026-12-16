@@ -320,6 +320,51 @@
       "permalink": "https://www.instagram.com/reel/Dg9L5TLBVUx/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-15/k8s_pod_stuck_terminating_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-pod-stuck-terminating"
+    },
+    {
+      "topic_id": "k8s-service-clusterip-timeout",
+      "date": "2026-12-16",
+      "media_type": "REELS",
+      "ig_media_id": "18122700925966996",
+      "permalink": "https://www.instagram.com/reel/Dg_zSOCRbIp/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-16/k8s_service_clusterip_timeout_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-service-clusterip-timeout"
+    },
+    {
+      "topic_id": "k8s-oomkill-vs-node-eviction",
+      "date": "2026-12-16",
+      "media_type": "REELS",
+      "ig_media_id": "17946559770400778",
+      "permalink": "https://www.instagram.com/reel/Dg_zSeOhKMD/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-16/k8s_oomkill_vs_node_eviction_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-oomkill-vs-node-eviction"
+    },
+    {
+      "topic_id": "k8s-rollout-502-prestop-hook",
+      "date": "2026-12-16",
+      "media_type": "REELS",
+      "ig_media_id": "17933364849183978",
+      "permalink": "https://www.instagram.com/reel/Dg_zS1TIQHV/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-16/k8s_rollout_502_prestop_hook_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-rollout-502-prestop-hook"
+    },
+    {
+      "topic_id": "linux-deleted-file-disk-full",
+      "date": "2026-12-16",
+      "media_type": "REELS",
+      "ig_media_id": "18100791800660933",
+      "permalink": "https://www.instagram.com/reel/Dg_zTJlTHrq/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-16/linux_deleted_file_disk_full_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-deleted-file-disk-full"
+    },
+    {
+      "topic_id": "docker-buildkit-secrets",
+      "date": "2026-12-16",
+      "media_type": "REELS",
+      "ig_media_id": "18034669280873407",
+      "permalink": "https://www.instagram.com/reel/Dg_zXKWRc5v/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-16/docker_buildkit_secrets_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/docker-buildkit-secrets"
     }
   ]
 }
