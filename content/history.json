@@ -365,6 +365,51 @@
       "permalink": "https://www.instagram.com/reel/Dg_zXKWRc5v/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-16/docker_buildkit_secrets_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/docker-buildkit-secrets"
+    },
+    {
+      "topic_id": "docker-multiarch-exec-format-error",
+      "date": "2026-12-17",
+      "media_type": "REELS",
+      "ig_media_id": "17976043320207401",
+      "permalink": "https://www.instagram.com/reel/DhCc1rghrp7/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-17/docker_multiarch_exec_format_error_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/docker-multiarch-exec-format-error"
+    },
+    {
+      "topic_id": "container-pid1-exec-sigterm",
+      "date": "2026-12-17",
+      "media_type": "REELS",
+      "ig_media_id": "18652162393054773",
+      "permalink": "https://www.instagram.com/reel/DhCc770t2_5/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-17/container_pid1_exec_sigterm_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/container-pid1-exec-sigterm"
+    },
+    {
+      "topic_id": "linux-low-cpu-frozen-server",
+      "date": "2026-12-17",
+      "media_type": "REELS",
+      "ig_media_id": "18088335764352421",
+      "permalink": "https://www.instagram.com/reel/DhCc2OPhHP0/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-17/linux_low_cpu_frozen_server_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-low-cpu-frozen-server"
+    },
+    {
+      "topic_id": "linux-inode-exhaustion-df-i",
+      "date": "2026-12-17",
+      "media_type": "REELS",
+      "ig_media_id": "18135229529484444",
+      "permalink": "https://www.instagram.com/reel/DhCc2jlBV_B/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-17/linux_inode_exhaustion_df_i_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-inode-exhaustion-df-i"
+    },
+    {
+      "topic_id": "aws-nat-gateway-vpc-endpoints",
+      "date": "2026-12-17",
+      "media_type": "REELS",
+      "ig_media_id": "18050587901836638",
+      "permalink": "https://www.instagram.com/reel/DhCc2vPBkYP/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-17/aws_nat_gateway_vpc_endpoints_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/aws-nat-gateway-vpc-endpoints"
     }
   ]
 }
