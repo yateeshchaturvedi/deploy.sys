@@ -410,6 +410,51 @@
       "permalink": "https://www.instagram.com/reel/DhCc2vPBkYP/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-17/aws_nat_gateway_vpc_endpoints_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/aws-nat-gateway-vpc-endpoints"
+    },
+    {
+      "topic_id": "tls-incomplete-cert-chain",
+      "date": "2026-12-18",
+      "media_type": "REELS",
+      "ig_media_id": "17989488989896353",
+      "permalink": "https://www.instagram.com/reel/DhFF-eBzxOM/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-18/tls_incomplete_cert_chain_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/tls-incomplete-cert-chain"
+    },
+    {
+      "topic_id": "distroless-debug-nsenter-netshoot",
+      "date": "2026-12-18",
+      "media_type": "REELS",
+      "ig_media_id": "18122384959812127",
+      "permalink": "https://www.instagram.com/reel/DhFF-udAvtr/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-18/distroless_debug_nsenter_netshoot_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/distroless-debug-nsenter-netshoot"
+    },
+    {
+      "topic_id": "terraform-console-drift-refresh",
+      "date": "2026-12-18",
+      "media_type": "REELS",
+      "ig_media_id": "18165806356509020",
+      "permalink": "https://www.instagram.com/reel/DhFF_AeMXnV/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-18/terraform_console_drift_refresh_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-console-drift-refresh"
+    },
+    {
+      "topic_id": "terraform-prevent-destroy-rds",
+      "date": "2026-12-18",
+      "media_type": "REELS",
+      "ig_media_id": "18431474266156382",
+      "permalink": "https://www.instagram.com/reel/DhFF_b3hCWD/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-18/terraform_prevent_destroy_rds_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-prevent-destroy-rds"
+    },
+    {
+      "topic_id": "terraform-moved-blocks-refactor",
+      "date": "2026-12-18",
+      "media_type": "REELS",
+      "ig_media_id": "17985360951183279",
+      "permalink": "https://www.instagram.com/reel/DhFF_2dqxuT/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-18/terraform_moved_blocks_refactor_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-moved-blocks-refactor"
     }
   ]
 }
