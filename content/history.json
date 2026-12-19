@@ -455,6 +455,51 @@
       "permalink": "https://www.instagram.com/reel/DhFF_2dqxuT/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-18/terraform_moved_blocks_refactor_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-moved-blocks-refactor"
+    },
+    {
+      "topic_id": "terraform-stale-state-lock-recovery",
+      "date": "2026-12-19",
+      "media_type": "REELS",
+      "ig_media_id": "18325255366304515",
+      "permalink": "https://www.instagram.com/reel/DhI-_UTCskX/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-19/terraform_stale_state_lock_recovery_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-stale-state-lock-recovery"
+    },
+    {
+      "topic_id": "cicd-pin-actions-and-lockfiles",
+      "date": "2026-12-19",
+      "media_type": "REELS",
+      "ig_media_id": "18257667577311233",
+      "permalink": "https://www.instagram.com/reel/DhI-6r2h_-9/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-19/cicd_pin_actions_and_lockfiles_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/cicd-pin-actions-and-lockfiles"
+    },
+    {
+      "topic_id": "cicd-immutable-image-rollback",
+      "date": "2026-12-19",
+      "media_type": "REELS",
+      "ig_media_id": "18109406498345227",
+      "permalink": "https://www.instagram.com/reel/DhI-67Wx0vc/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-19/cicd_immutable_image_rollback_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/cicd-immutable-image-rollback"
+    },
+    {
+      "topic_id": "resilience-retry-storms-jitter",
+      "date": "2026-12-19",
+      "media_type": "REELS",
+      "ig_media_id": "18001204212114736",
+      "permalink": "https://www.instagram.com/reel/DhI-7XBBl8l/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-19/resilience_retry_storms_jitter_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/resilience-retry-storms-jitter"
+    },
+    {
+      "topic_id": "database-read-replica-lag",
+      "date": "2026-12-19",
+      "media_type": "REELS",
+      "ig_media_id": "18142804696780187",
+      "permalink": "https://www.instagram.com/reel/DhI-7d2B7-Q/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-19/database_read_replica_lag_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/database-read-replica-lag"
     }
   ]
 }
