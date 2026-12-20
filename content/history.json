@@ -500,6 +500,24 @@
       "permalink": "https://www.instagram.com/reel/DhI-7d2B7-Q/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-19/database_read_replica_lag_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/database-read-replica-lag"
+    },
+    {
+      "topic_id": "zero-downtime-db-secret-rotation",
+      "date": "2026-12-20",
+      "media_type": "REELS",
+      "ig_media_id": "17962953270274076",
+      "permalink": "https://www.instagram.com/reel/DhKR-1HSrQm/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-20/zero_downtime_db_secret_rotation_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/zero-downtime-db-secret-rotation"
+    },
+    {
+      "topic_id": "sre-slo-burn-rate-alerting",
+      "date": "2026-12-20",
+      "media_type": "REELS",
+      "ig_media_id": "18183422146385233",
+      "permalink": "https://www.instagram.com/reel/DhKR_IxpnDl/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-20/sre_slo_burn_rate_alerting_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/sre-slo-burn-rate-alerting"
     }
   ]
 }
