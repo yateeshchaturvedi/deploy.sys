@@ -518,6 +518,51 @@
       "permalink": "https://www.instagram.com/reel/DhKR_IxpnDl/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-20/sre_slo_burn_rate_alerting_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/sre-slo-burn-rate-alerting"
+    },
+    {
+      "topic_id": "k8s-coredns-ndots-5s-latency",
+      "date": "2026-12-21",
+      "media_type": "REELS",
+      "ig_media_id": "18110171312200760",
+      "permalink": "https://www.instagram.com/reel/DhMva9wNDze/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-21/k8s_coredns_ndots_5s_latency_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-coredns-ndots-5s-latency"
+    },
+    {
+      "topic_id": "k8s-networkpolicy-egress-dns-trap",
+      "date": "2026-12-21",
+      "media_type": "REELS",
+      "ig_media_id": "18237939985333830",
+      "permalink": "https://www.instagram.com/reel/DhMvhBcAyML/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-21/k8s_networkpolicy_egress_dns_trap_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-networkpolicy-egress-dns-trap"
+    },
+    {
+      "topic_id": "k8s-admission-webhook-cluster-lockout",
+      "date": "2026-12-21",
+      "media_type": "REELS",
+      "ig_media_id": "18664106569044699",
+      "permalink": "https://www.instagram.com/reel/DhMvcVDTjX0/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-21/k8s_admission_webhook_cluster_lockout_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-admission-webhook-cluster-lockout"
+    },
+    {
+      "topic_id": "k8s-statefulset-split-brain-rwo",
+      "date": "2026-12-21",
+      "media_type": "REELS",
+      "ig_media_id": "18125038244076031",
+      "permalink": "https://www.instagram.com/reel/DhMvcAbhrQb/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-21/k8s_statefulset_split_brain_rwo_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-statefulset-split-brain-rwo"
+    },
+    {
+      "topic_id": "k8s-cni-ipam-pod-exhaustion",
+      "date": "2026-12-21",
+      "media_type": "REELS",
+      "ig_media_id": "18103005932535152",
+      "permalink": "https://www.instagram.com/reel/DhMvcS8zH0s/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-21/k8s_cni_ipam_pod_exhaustion_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-cni-ipam-pod-exhaustion"
     }
   ]
 }
