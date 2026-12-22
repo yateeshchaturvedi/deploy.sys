@@ -563,6 +563,51 @@
       "permalink": "https://www.instagram.com/reel/DhMvcS8zH0s/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-21/k8s_cni_ipam_pod_exhaustion_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-cni-ipam-pod-exhaustion"
+    },
+    {
+      "topic_id": "k8s-gateway-api-vs-ingress",
+      "date": "2026-12-22",
+      "media_type": "REELS",
+      "ig_media_id": "18117931064205050",
+      "permalink": "https://www.instagram.com/reel/DhPN2SNMKpp/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-22/k8s_gateway_api_vs_ingress_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-gateway-api-vs-ingress"
+    },
+    {
+      "topic_id": "linux-conntrack-table-full-drops",
+      "date": "2026-12-22",
+      "media_type": "REELS",
+      "ig_media_id": "18056813939603964",
+      "permalink": "https://www.instagram.com/reel/DhPN21jg7z1/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-22/linux_conntrack_table_full_drops_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-conntrack-table-full-drops"
+    },
+    {
+      "topic_id": "linux-time-wait-ephemeral-port-exhaustion",
+      "date": "2026-12-22",
+      "media_type": "REELS",
+      "ig_media_id": "18171611011545066",
+      "permalink": "https://www.instagram.com/reel/DhPN3L-iveh/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-22/linux_time_wait_ephemeral_port_exhaustion_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-time-wait-ephemeral-port-exhaustion"
+    },
+    {
+      "topic_id": "linux-mtu-blackhole-pmtud-hang",
+      "date": "2026-12-22",
+      "media_type": "REELS",
+      "ig_media_id": "18063336083566315",
+      "permalink": "https://www.instagram.com/reel/DhPN3kSCKQK/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-22/linux_mtu_blackhole_pmtud_hang_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-mtu-blackhole-pmtud-hang"
+    },
+    {
+      "topic_id": "linux-cgroups-cpu-throttling-latency",
+      "date": "2026-12-22",
+      "media_type": "REELS",
+      "ig_media_id": "18037595558879644",
+      "permalink": "https://www.instagram.com/reel/DhPN32XiPIH/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-22/linux_cgroups_cpu_throttling_latency_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-cgroups-cpu-throttling-latency"
     }
   ]
 }
