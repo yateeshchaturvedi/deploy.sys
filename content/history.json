@@ -608,6 +608,51 @@
       "permalink": "https://www.instagram.com/reel/DhPN32XiPIH/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-22/linux_cgroups_cpu_throttling_latency_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-cgroups-cpu-throttling-latency"
+    },
+    {
+      "topic_id": "linux-ebpf-vs-iptables-kube-proxy",
+      "date": "2026-12-24",
+      "media_type": "REELS",
+      "ig_media_id": "17920475322472323",
+      "permalink": "https://www.instagram.com/reel/DhUZYy0KC6t/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-24/linux_ebpf_vs_iptables_kube_proxy_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/linux-ebpf-vs-iptables-kube-proxy"
+    },
+    {
+      "topic_id": "docker-imagepullbackoff-rate-limit-auth",
+      "date": "2026-12-24",
+      "media_type": "REELS",
+      "ig_media_id": "17988697220897922",
+      "permalink": "https://www.instagram.com/reel/DhUZS24BqSy/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-24/docker_imagepullbackoff_rate_limit_auth_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/docker-imagepullbackoff-rate-limit-auth"
+    },
+    {
+      "topic_id": "aws-alb-502-vs-504-keepalive-race",
+      "date": "2026-12-24",
+      "media_type": "REELS",
+      "ig_media_id": "17925809055265485",
+      "permalink": "https://www.instagram.com/reel/DhUZTOoBUKy/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-24/aws_alb_502_vs_504_keepalive_race_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/aws-alb-502-vs-504-keepalive-race"
+    },
+    {
+      "topic_id": "aws-cross-account-iam-assumerole-debug",
+      "date": "2026-12-24",
+      "media_type": "REELS",
+      "ig_media_id": "18033403319698472",
+      "permalink": "https://www.instagram.com/reel/DhUZTiag-dC/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-24/aws_cross_account_iam_assumerole_debug_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/aws-cross-account-iam-assumerole-debug"
+    },
+    {
+      "topic_id": "k8s-karpenter-spot-interruption",
+      "date": "2026-12-24",
+      "media_type": "REELS",
+      "ig_media_id": "18664296466046715",
+      "permalink": "https://www.instagram.com/reel/DhUZYFBz4dN/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-24/k8s_karpenter_spot_interruption_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-karpenter-spot-interruption"
     }
   ]
 }
