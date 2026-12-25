@@ -653,6 +653,51 @@
       "permalink": "https://www.instagram.com/reel/DhUZYFBz4dN/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-24/k8s_karpenter_spot_interruption_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-karpenter-spot-interruption"
+    },
+    {
+      "topic_id": "aws-vpc-peering-vs-transit-gateway",
+      "date": "2026-12-25",
+      "media_type": "REELS",
+      "ig_media_id": "17961642675028565",
+      "permalink": "https://www.instagram.com/reel/DhXU7DZg3-R/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-25/aws_vpc_peering_vs_transit_gateway_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/aws-vpc-peering-vs-transit-gateway"
+    },
+    {
+      "topic_id": "devsecops-kyverno-opa-admission-guardrails",
+      "date": "2026-12-25",
+      "media_type": "REELS",
+      "ig_media_id": "18132188018292758",
+      "permalink": "https://www.instagram.com/reel/DhXU6h9B9Bk/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-25/devsecops_kyverno_opa_admission_guardrails_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/devsecops-kyverno-opa-admission-guardrails"
+    },
+    {
+      "topic_id": "terraform-count-vs-foreach-destroy-trap",
+      "date": "2026-12-25",
+      "media_type": "REELS",
+      "ig_media_id": "18033843167865398",
+      "permalink": "https://www.instagram.com/reel/DhXU1ClO4es/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-25/terraform_count_vs_foreach_destroy_trap_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-count-vs-foreach-destroy-trap"
+    },
+    {
+      "topic_id": "terraform-import-state-surgery",
+      "date": "2026-12-25",
+      "media_type": "REELS",
+      "ig_media_id": "18115472660264118",
+      "permalink": "https://www.instagram.com/reel/DhXU2VVJcNy/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-25/terraform_import_state_surgery_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-import-state-surgery"
+    },
+    {
+      "topic_id": "terraform-state-blast-radius-workspaces",
+      "date": "2026-12-25",
+      "media_type": "REELS",
+      "ig_media_id": "18148631254612710",
+      "permalink": "https://www.instagram.com/reel/DhXU1f2x-ts/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-25/terraform_state_blast_radius_workspaces_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-state-blast-radius-workspaces"
     }
   ]
 }
