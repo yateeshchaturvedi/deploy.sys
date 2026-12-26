@@ -698,6 +698,51 @@
       "permalink": "https://www.instagram.com/reel/DhXU1f2x-ts/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-25/terraform_state_blast_radius_workspaces_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-state-blast-radius-workspaces"
+    },
+    {
+      "topic_id": "terraform-ci-plan-apply-drift-security",
+      "date": "2026-12-26",
+      "media_type": "REELS",
+      "ig_media_id": "17916872841669225",
+      "permalink": "https://www.instagram.com/reel/DhaPph5u66Q/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-26/terraform_ci_plan_apply_drift_security_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-ci-plan-apply-drift-security"
+    },
+    {
+      "topic_id": "argocd-sync-waves-migration-hooks",
+      "date": "2026-12-26",
+      "media_type": "REELS",
+      "ig_media_id": "17974786221209858",
+      "permalink": "https://www.instagram.com/reel/DhaPtKPtxyu/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-26/argocd_sync_waves_migration_hooks_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/argocd-sync-waves-migration-hooks"
+    },
+    {
+      "topic_id": "github-actions-oidc-assume-role-fail",
+      "date": "2026-12-26",
+      "media_type": "REELS",
+      "ig_media_id": "18095754275252837",
+      "permalink": "https://www.instagram.com/reel/DhaPqNAhrUz/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-26/github_actions_oidc_assume_role_fail_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/github-actions-oidc-assume-role-fail"
+    },
+    {
+      "topic_id": "cicd-flaky-integration-tests-containers",
+      "date": "2026-12-26",
+      "media_type": "REELS",
+      "ig_media_id": "18117260984129243",
+      "permalink": "https://www.instagram.com/reel/DhaPq5ghDxM/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-26/cicd_flaky_integration_tests_containers_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/cicd-flaky-integration-tests-containers"
+    },
+    {
+      "topic_id": "cicd-github-actions-runner-security",
+      "date": "2026-12-26",
+      "media_type": "REELS",
+      "ig_media_id": "18002934378099652",
+      "permalink": "https://www.instagram.com/reel/DhaPqxphmoV/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-26/cicd_github_actions_runner_security_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/cicd-github-actions-runner-security"
     }
   ]
 }
