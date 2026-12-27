@@ -743,6 +743,51 @@
       "permalink": "https://www.instagram.com/reel/DhaPqxphmoV/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-26/cicd_github_actions_runner_security_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/cicd-github-actions-runner-security"
+    },
+    {
+      "topic_id": "prometheus-high-cardinality-oom",
+      "date": "2026-12-27",
+      "media_type": "REELS",
+      "ig_media_id": "18099979010174093",
+      "permalink": "https://www.instagram.com/reel/Dhb_LgYh3h3/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-27/prometheus_high_cardinality_oom_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/prometheus-high-cardinality-oom"
+    },
+    {
+      "topic_id": "postgres-pgbouncer-pool-exhaustion",
+      "date": "2026-12-27",
+      "media_type": "REELS",
+      "ig_media_id": "18153041038575169",
+      "permalink": "https://www.instagram.com/reel/Dhb_SJ2hh-a/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-27/postgres_pgbouncer_pool_exhaustion_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/postgres-pgbouncer-pool-exhaustion"
+    },
+    {
+      "topic_id": "postgres-lock-wait-table-rewrite-outage",
+      "date": "2026-12-27",
+      "media_type": "REELS",
+      "ig_media_id": "18109869353021447",
+      "permalink": "https://www.instagram.com/reel/Dhb_MF-JTXm/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-27/postgres_lock_wait_table_rewrite_outage_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/postgres-lock-wait-table-rewrite-outage"
+    },
+    {
+      "topic_id": "otel-tail-sampling-trace-cost",
+      "date": "2026-12-27",
+      "media_type": "REELS",
+      "ig_media_id": "17919524301558910",
+      "permalink": "https://www.instagram.com/reel/Dhb_MWpB6px/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-27/otel_tail_sampling_trace_cost_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/otel-tail-sampling-trace-cost"
+    },
+    {
+      "topic_id": "kafka-consumer-group-rebalance-storm",
+      "date": "2026-12-27",
+      "media_type": "REELS",
+      "ig_media_id": "18046318229896850",
+      "permalink": "https://www.instagram.com/reel/Dhb_Mkaslm5/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-27/kafka_consumer_group_rebalance_storm_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/kafka-consumer-group-rebalance-storm"
     }
   ]
 }
