@@ -1,0 +1,638 @@
+[
+  {
+    "day": 3,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "http3-quic-vs-tcp-hol-blocking",
+    "pillar": "NETWORKING",
+    "headline_top": "ONE DROPPED PACKET",
+    "headline_accent": "STALLS HTTP/2",
+    "subtitle": "Watch HTTP/3 QUIC keep moving while TCP freezes every stream",
+    "command": "HTTP/2 (TCP: 1 queue)  vs  HTTP/3 (QUIC/UDP: independent streams)",
+    "points": [
+      "HTTP/2 multiplexes many requests inside one ordered TCP byte stream",
+      "A single lost packet stalls delivery of every unrelated HTTP/2 stream",
+      "QUIC over UDP isolates packet loss strictly to the affected stream"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One dropped packet freezes every single HTTP/2 request on that connection.",
+      "on_screen": "1 LOST PACKET FREEZES ALL"
+    },
+    "voiceover_script": "One dropped packet freezes every single HTTP/2 request on that connection. HTTP/2 looks fast because it multiplexes JS, CSS, and API calls over one pipe. The catch? That pipe is TCP. [pause] TCP guarantees strict in-order byte delivery. So if packet two drops, packets three and four sit trapped in the kernel waiting for retransmission—even though they belong to different streams. HTTP/3 fixes this using QUIC over UDP. Each stream runs independently, so losing one packet stalls ONLY that stream while the rest finish instantly. [pause] On flaky mobile links,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 LOST PACKET FREEZES ALL",
+        "visual_direction": "Center 60%: glowing red X breaks packet 2 in a 3-lane track while all colored lanes slam to a halt.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "HTTP/2 TCP vs HTTP/3 QUIC",
+        "visual_direction": "Center 60%: vertical racetrack splits left HTTP/2 (TCP) and right HTTP/3 (QUIC/UDP) with blue, green, amber streams.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "HTTP/2: ONE ORDERED BYTE PIPE",
+        "visual_direction": "Center 60%: left side bundles JS, CSS, and JSON packets tightly inside one single rigid TCP tunnel.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PACKET 2 DROPS MID-FLIGHT",
+        "visual_direction": "Center 60%: identical blue packet labeled #2 shatters midair on both left and right tracks simultaneously.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TCP BLOCKS PACKETS 3 & 4",
+        "visual_direction": "Center 60%: on left HTTP/2 track, green CSS and amber JSON pile up behind red barrier inside OS receive buffer.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "HEAD-OF-LINE BLOCKING",
+        "visual_direction": "Center 60%: bold amber stamp drops over frozen HTTP/2 buffer as retransmit RTT timer ticks upward.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "QUIC: 3 INDEPENDENT UDP LANES",
+        "visual_direction": "Center 60%: right HTTP/3 track widens into three separated parallel tubes with zero shared order lock.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "GREEN & AMBER RACE RIGHT PAST",
+        "visual_direction": "Center 60%: green CSS and amber JSON packets zoom past the paused blue lane straight to the browser.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ONLY BLUE STREAM RETRANSMITS",
+        "visual_direction": "Center 60%: single replacement blue packet #2 lands cleanly completing lane 1 while lanes 2 and 3 show DONE.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CLEAN FIBER: TIE | 5G: QUIC",
+        "visual_direction": "Center 60%: balanced bar shows 0% loss near-tie vs 2% mobile packet loss where QUIC finishes far ahead.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "TCP vs QUIC PACKET RACE",
+        "visual_direction": "Center 60%: rewind left TCP tunnel straight back to the frozen red X on packet 2 matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "HTTP/2 fixed application-layer head-of-line blocking—then slammed straight into TCP's transport-layer version.\nQUIC over UDP keeps streams independent so one lost packet only pauses one stream.\nSave this visual next time someone asks why HTTP/3 ditched TCP.",
+    "hashtags": "#Networking #HTTP3 #QUIC #TCP #SystemDesign #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 3,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-postgres-wraparound-read-only",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "DISK 40% FREE",
+    "headline_accent": "POSTGRES REFUSES WRITES",
+    "subtitle": "The silent 32-bit timer that forces emergency read-only shutdown",
+    "command": "SELECT datname, age(datfrozenxid) FROM pg_database;",
+    "points": [
+      "Postgres uses 32-bit transaction IDs (~2B forward horizon before wrap)",
+      "Blocked or lagging autovacuum stops old rows from getting frozen",
+      "Check age(datfrozenxid), kill long blockers, and run VACUUM FREEZE"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Disk is forty percent free, yet Postgres suddenly refuses every single write.",
+      "on_screen": "40% FREE. WRITES BLOCKED."
+    },
+    "voiceover_script": "Disk is forty percent free, yet Postgres suddenly refuses every single write. CPU is calm, disk space is fine, yet logs scream database is not accepting commands. Guess the culprit in the comments. Five seconds. [pause] Time is up. Transaction ID wraparound. Postgres stamps every row with a 32-bit transaction ID. Without freezing old rows, the counter wraps around and past data vanishes into the future. Long transactions or stalled autovacuum let age(datfrozenxid) hit the redline, forcing shutdown. Kill blockers and run VACUUM FREEZE. [pause] Ignore autovacuum lag, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "40% FREE. WRITES BLOCKED.",
+        "visual_direction": "Center 60%: green 40% free disk bar slams next to crimson INSERT REJECTED Postgres banner.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "DB NOT ACCEPTING COMMANDS",
+        "visual_direction": "Center 60%: red Postgres ERROR flashes database is not accepting commands to avoid wraparound data loss.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "split_comparison",
+        "on_screen_text": "DISK: OK | CPU: OK | WRITES: 0",
+        "visual_direction": "Center 60%: three gauges show Disk green, CPU green, and Writes flatlined at 0/sec.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "DROP YOUR GUESS: 5... 4... 3...",
+        "visual_direction": "Center 60%: ticking circular countdown sweeps 5 down to 3 around Postgres elephant silhouette.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... XID WRAPAROUND!",
+        "visual_direction": "Center 60%: countdown hits zero and flashes giant amber 32-BIT XID WRAPAROUND title.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "32-BIT XID CLOCK WRAPS",
+        "visual_direction": "Center 60%: circular clock dial sweeps toward ~2B forward horizon warning old rows would look unseen.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "STALLED AUTOVACUUM = DANGER",
+        "visual_direction": "Center 60%: idle-in-transaction lock icon chains autovacuum sweeper shut while red XID counter climbs.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "QUERY age(datfrozenxid) EARLY",
+        "visual_direction": "Center 60%: SQL snippet runs SELECT datname, age(datfrozenxid) FROM pg_database flagging 1.9B in amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "KILL BLOCKERS. VACUUM FREEZE.",
+        "visual_direction": "Center 60%: action card runs pg_terminate_backend on stale session then VACUUM FREEZE sweeps old rows blue.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ALERT ON XID AGE NOW",
+        "visual_direction": "Center 60%: monitoring threshold line crosses green-to-amber way before forced shutdown zone.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "DON'T WAIT FOR READ-ONLY",
+        "visual_direction": "Center 60%: sweeping clock dial snaps back to 40% FREE WRITES BLOCKED matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Postgres refuses writes BEFORE transaction ID wraparound hits—even with 40% disk free—to prevent silent data loss.\nAlert on `max(age(datfrozenxid))` and kill stale `idle in transaction` blockers before autovacuum falls behind.\nComment \"XID\" if you've seen this emergency in prod.",
+    "hashtags": "#PostgreSQL #Databases #SRE #SystemDesign #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 3,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-docker-disk-bloat-buildx-prune",
+    "pillar": "CONTAINERS",
+    "headline_top": "RECLAIM 60GB OF",
+    "headline_accent": "DEAD BUILD CACHE",
+    "subtitle": "Where Docker hides missing gigabytes and how to safely wipe them",
+    "command": "docker buildx prune --filter until=168h -f",
+    "points": [
+      "docker system df -v breaks disk usage down by images, volumes, and cache",
+      "BuildKit cache quietly piles up tens of gigabytes across CI builds",
+      "Filter prune by until=168h to keep warm layers from this past week"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Docker just stole sixty gigabytes on your runner and docker ps looks empty.",
+      "on_screen": "60GB GONE. ZERO CONTAINERS."
+    },
+    "voiceover_script": "Docker just stole sixty gigabytes on your runner and docker ps looks empty. Running containers look tiny, yet disk usage hits ninety-eight percent. First, run docker system df dash-v. Check the bottom row: Build Cache is hoarding sixty-two gigabytes of dead layers. [pause] Do NOT nuke warm layers with blind prune-all. Instead, run docker buildx prune dash-dash-filter until equals 168h dash-f. That deletes ONLY stale cache untouched for seven days, keeping recent CI builds fast. [pause] Re-run docker system df to verify reclaimed space. Skip weekly pruning, and watch how fast",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "60GB GONE. ZERO CONTAINERS.",
+        "visual_direction": "Center 60%: disk gauge slams red 98% FULL beside empty docker ps output card.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "INSPECT WITH docker system df -v",
+        "visual_direction": "Center 60%: VHS terminal runs docker system df -v showing Images small and Build Cache eating 62.4GB.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "BUILDKIT LAYERS PILE UP",
+        "visual_direction": "Center 60%: old cached layers stack like dusty gray bricks filling the disk cube labeled /var/lib/docker.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "split_comparison",
+        "on_screen_text": "DON'T USE BLIND prune -a",
+        "visual_direction": "Center 60%: red warning crosses out -a showing cold slow 12-minute CI rebuild afterward.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "PRUNE CACHE OLDER THAN 7 DAYS",
+        "visual_direction": "Center 60%: terminal runs docker buildx prune --filter until=168h -f reclaiming 54.8GB cleanly.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "168h = 7 DAYS SAFE WINDOW",
+        "visual_direction": "Center 60%: calendar slider drops gray >7d bricks to trash while glowing green <7d layers stay warm.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "VERIFY DISK RECLAIMED",
+        "visual_direction": "Center 60%: terminal runs docker system df showing Build Cache dropped from 62.4GB to 7.6GB.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CI BUILDS STAY BLAZING FAST",
+        "visual_direction": "Center 60%: disk gauge drops to green 38% while CI pipeline timer holds fast cached green state.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "SCHEDULE IT WEEKLY ON RUNNERS",
+        "visual_direction": "Center 60%: minimal cron line adds 0 3 * * 0 before the buildx prune command.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "54.8GB BACK. ZERO DOWNTIME.",
+        "visual_direction": "Center 60%: bright green delta badge pulses +54.8GB free beside untouched running container icons.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "RUN df -v RIGHT NOW",
+        "visual_direction": "Center 60%: green 38% gauge flips back to red 98% FULL matching frame 0 seamlessly.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "docker system df -v",
+        "output": "TYPE            TOTAL   ACTIVE  SIZE      RECLAIMABLE\nImages          14      3       4.2GB     2.1GB (50%)\nLocal Volumes   4       2       1.8GB     620MB (34%)\nBuild Cache     186     0       62.4GB    54.8GB"
+      },
+      {
+        "cmd": "docker buildx prune --filter until=168h -f",
+        "output": "Deleted build cache objects:\n  9x2k18ab...  6.4GB\n  f4m90p2c...  4.1GB\nTotal reclaimed space: 54.8GB"
+      },
+      {
+        "cmd": "docker system df",
+        "output": "TYPE            TOTAL   ACTIVE  SIZE      RECLAIMABLE\nImages          14      3       4.2GB     2.1GB (50%)\nBuild Cache     24      0       7.6GB     0B"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "`docker ps` shows zero bloat while BuildKit cache quietly eats 60GB+ on your laptop or CI runner.\nCheck `docker system df -v`, then prune only stale cache with `docker buildx prune --filter until=168h -f` so recent builds stay warm.\nSave this before your next \"no space left on device\" error.",
+    "hashtags": "#Docker #Containers #CICD #DevOps #Linux #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 3,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-meta-2021-bgp-withdrawal",
+    "pillar": "NETWORKING",
+    "headline_top": "META ERASED",
+    "headline_accent": "ITSELF FROM INTERNET",
+    "subtitle": "How a backbone command triggered BGP withdrawal and locked engineers out",
+    "command": "Audit Bug -> DC Disconnect -> BGP DNS Withdrawal",
+    "points": [
+      "Oct 4, 2021 global outage lasted roughly six to seven hours",
+      "Backbone command slipped past a buggy audit tool, isolating data centers",
+      "Authoritative DNS withdrew BGP routes and locked engineers out remotely"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Meta accidentally deleted its own route off the internet for six hours.",
+      "on_screen": "META DELETED ITS OWN DNS"
+    },
+    "voiceover_script": "Meta accidentally deleted its own route off the internet for six hours. October 4, 2021. A backbone capacity command slipped past a buggy audit tool and disconnected Meta's data centers from each other. [pause] That severed backbone triggered authoritative DNS servers to withdraw their BGP routes globally, pulling Meta off internet routing tables for roughly six to seven hours. Worse, the SAME outage cut remote access paths, locking engineers completely out from fixing it remotely. [pause] Never tie recovery tools directly to the network they protect. Ignore out-of-band access design in production, and suddenly you learn how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "META DELETED ITS OWN DNS",
+        "visual_direction": "Center 60%: dark globe slams Oct 4, 2021 as Meta route lines blink black into ~6-7h outage badge.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "BACKBONE CAPACITY COMMAND",
+        "visual_direction": "Center 60%: command packet enters Audit Tool gate connecting glowing backbone network mesh.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "code_diff",
+        "on_screen_text": "BUGGY AUDIT TOOL PASSED IT",
+        "visual_direction": "Center 60%: green PASS checkmark stamps straight onto flawed backbone disconnect command.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DATA CENTERS DISCONNECTED",
+        "visual_direction": "Center 60%: fiber links between Meta DC nodes snap red leaving isolated dark islands.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "AUTHORITATIVE DNS WITHDREW BGP",
+        "visual_direction": "Center 60%: health-check switch flips red, erasing Meta DNS prefixes from global BGP route board.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "GLOBAL ROUTING: ZERO PATH",
+        "visual_direction": "Center 60%: client DNS lookups return NXDOMAIN / SERVFAIL bouncing off blank cloud box.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "APPS VANISHED WORLDWIDE",
+        "visual_direction": "Center 60%: status indicators across major platforms flip offline inside pulsing crimson frame.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "REMOTE ACCESS LOCKED OUT",
+        "visual_direction": "Center 60%: engineer SSH and VPN keys bounce off locked internal door icon riding the same dead backbone.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "IN-BAND vs OUT-OF-BAND",
+        "visual_direction": "Center 60%: broken shared backbone pipe contrasts with green separate out-of-band recovery line.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~6-7H GLOBAL OUTAGE",
+        "visual_direction": "Center 60%: duration gauge spans ~6-7h marker before BGP route arrows gradually repopulate.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TEST AUDIT + OOB ACCESS",
+        "visual_direction": "Center 60%: twin resilience badges lock in: Hardened Audit Gates and Out-of-Band Recovery.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "NEVER SHARE FATE WITH DNS",
+        "visual_direction": "Center 60%: route lines snap dark again straight back to Oct 4, 2021 globe from frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Oct 4, 2021: a backbone command slipped past a buggy audit tool, triggered authoritative DNS BGP withdrawal, and erased Meta for ~6–7 hours.\nEven worse, internal remote access rode the same broken backbone—always keep out-of-band recovery truly separate.\nShare this with the engineer who designs your VPN access.",
+    "hashtags": "#BGP #DNS #Networking #Postmortem #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 3,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-ebpf-cilium-tetragon-runtime",
+    "pillar": "DEVSECOPS",
+    "headline_top": "ALERTS ARE TOO",
+    "headline_accent": "LATE. USE EBPF.",
+    "subtitle": "Stop chasing noisy user-space alerts when kernel enforcement kills exploits inline",
+    "command": "Tetragon TracingPolicy -> action: Sigkill (in-kernel)",
+    "points": [
+      "User-space alert tools often fire after a reverse shell already executed",
+      "eBPF hooks kernel syscalls directly with tiny overhead inside Linux",
+      "Cilium Tetragon blocks unauthorized actions inline instead of paging Slack"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your security alerts are useless once the attacker already owns a shell.",
+      "on_screen": "ALERTS FIRE TOO LATE"
+    },
+    "voiceover_script": "Your security alerts are useless once the attacker already owns a shell. Most runtime tools stream logs to user space, parse rules, then fire a Slack alert seconds LATER. By then the secret is already stolen. [pause] Kernel-level eBPF flips that model upside down. With Cilium Tetragon, policies run right inside the Linux kernel on every exec, file read, or socket syscall. Match a rogue binary touching slash-etc-shadow? Tetragon fires SIGKILL in-line before the syscall returns. [pause] Fewer noisy alerts, real prevention, zero sidecar bloat. Because honestly,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ALERTS FIRE TOO LATE",
+        "visual_direction": "Center 60%: Slack alert bell pings happily while red stolen-token arrow already escapes right edge.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "USER-SPACE ALERT LATENCY",
+        "visual_direction": "Center 60%: event hops slowly Kernel -> Buffer -> Agent -> Cloud -> Slack while attacker runs free.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ALERT FATIGUE = BLIND TEAMS",
+        "visual_direction": "Center 60%: mountain of 400 muted yellow warning badges buries one flashing critical red exploit.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ENTER KERNEL-LEVEL eBPF",
+        "visual_direction": "Center 60%: clean horizontal line splits User Space above and Linux Kernel below as glowing eBPF probe locks in.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "HOOK SYSCALLS DIRECTLY",
+        "visual_direction": "Center 60%: execve, openat, and connect arrows pass directly through glowing Tetragon kernel filter.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "TRACINGPOLICY -> action: Sigkill",
+        "visual_direction": "Center 60%: crisp YAML card highlights matchBinaries and action: Sigkill inside green bracket.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "BLOCKED BEFORE SYSCALL RETURNS",
+        "visual_direction": "Center 60%: rogue cat /etc/shadow arrow snaps dead mid-kernel with crimson SIGKILL shield.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "DETECT LATER vs KILL INLINE",
+        "visual_direction": "Center 60%: top track logs exfiltration after-the-fact; bottom Tetragon track halts process at millisecond zero.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ZERO SIDECAR CONTAINERS",
+        "visual_direction": "Center 60%: heavy sidecar boxes vanish leaving lean single-kernel Tetragon daemon guarding all pods.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "OBSERVE FIRST. THEN ENFORCE.",
+        "visual_direction": "Center 60%: warning pill reminds teams to audit policy logs before flipping action to Sigkill.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "STOP CHASING DEAD ALERTS",
+        "visual_direction": "Center 60%: kernel shield shrinks cleanly back into the late Slack bell graphic matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Detecting a reverse shell in Slack 10 seconds later doesn't un-steal your secrets.\nCilium Tetragon uses eBPF to inspect syscalls and enforce `Sigkill` inside the Linux kernel—just run in audit mode before enforcing.\nComment \"EBPF\" for a starter TracingPolicy pattern.",
+    "hashtags": "#eBPF #Cilium #DevSecOps #Kubernetes #Linux #DeploySys",
+    "media_type": "REELS"
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "day": 19,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "cicd-slsa-artifact-signing-cosign-flow",
+    "pillar": "DEVSECOPS",
+    "headline_top": "NO PRIVATE KEYS",
+    "headline_accent": "STILL PROVEN LEGIT",
+    "subtitle": "How keyless Cosign proves which CI workflow built your image.",
+    "command": "OIDC Token -> Fulcio Short Cert -> Rekor Log -> K8s Admission",
+    "points": [
+      "Static signing keys eventually leak; keyless Cosign binds signatures to CI OIDC.",
+      "Fulcio issues a short-lived cert and Rekor records the timestamped proof publicly.",
+      "Kubernetes admission checks digest and workflow identity before any pod starts."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Static image signing keys are dead. Keyless Cosign replaces them completely.",
+      "on_screen": "SIGN IMAGES. ZERO KEYS."
+    },
+    "voiceover_script": "Static image signing keys are dead. Keyless Cosign replaces them completely. [pause] Long-lived private keys sit in CI secrets waiting to leak. Here is how Sigstore fixes that. Your GitHub Action mints an OIDC token proving its exact repo and workflow. [pause] Fulcio checks it and issues a short-lived certificate valid for minutes. Cosign signs the image digest, writes immutable proof into the Rekor transparency log, and THROWS the ephemeral key away. [pause] At deploy time, Kubernetes admission blocks anything missing a matching Rekor proof. Save this flow because that is why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "No static key. Still cryptographically signed.",
+        "visual_direction": "Center 60% of 9:16 frame: metallic private key icon shatters while a glowing green Sigstore shield snaps shut.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Old risk: leaked CI signing key",
+        "visual_direction": "Center 60%: static key file pinned inside a CI secrets box turns red with an exposed-warning flash.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CI runner gets OIDC identity token",
+        "visual_direction": "Center 60%: GitHub Actions box stamps a glowing badge reading repo: acme/api | ref: main via OIDC.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fulcio mints ephemeral X.509 cert",
+        "visual_direction": "Center 60%: Fulcio CA box swaps OIDC token for a ticking 10-minute certificate bound to that workflow identity.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cosign signs immutable image digest",
+        "visual_direction": "Center 60%: container card stamped @sha256:9f86... receives a crisp teal signature ribbon and ephemeral key vanishes.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Proof logged in append-only Rekor",
+        "visual_direction": "Center 60%: timestamped receipt drops neatly into an immutable ledger stack labeled Rekor Transparency Log.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Admission controller checks before run",
+        "visual_direction": "Center 60%: Kubernetes API gate checks incoming pod digest + workflow identity against Rekor before scheduling.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Signed passes. Tampered blocked.",
+        "visual_direction": "Center 60%: green authentic digest enters cluster; red tampered image bounces sharply off the admission wall.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero secret rotation required ever",
+        "visual_direction": "Center 60%: four connected icons glow solid green: OIDC -> Fulcio -> Rekor -> Verify.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for supply-chain architecture",
+        "visual_direction": "Center 60%: crisp SLSA badge glows beside bookmark icon, looping back into the shattering private key.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Managing long-lived private signing keys in CI secrets is a leak waiting to happen.\nKeyless Cosign pairs CI OIDC tokens with short-lived Fulcio certs, logs immutable proof in Rekor, and lets Kubernetes reject unsigned digests automatically.\nSave this Sigstore flow for your supply-chain roadmap.",
+    "hashtags": "#DevSecOps #Sigstore #Cosign #SLSA #Kubernetes #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 19,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-otel-trace-context-broken-kafka",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "TRACES WORK ON HTTP",
+    "headline_accent": "BLANK ACROSS KAFKA",
+    "subtitle": "Your OpenTelemetry waterfall vanishes the moment an event hits Kafka.",
+    "command": "traceparent: 00-<trace-id>-<span-id>-01 -> Kafka record headers",
+    "points": [
+      "HTTP client libraries inject W3C traceparent headers automatically; raw Kafka often does not.",
+      "Without propagated headers, consumers mint brand-new disconnected trace IDs.",
+      "Inject context on produce and extract headers on consume to stitch waterfalls."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your distributed trace looks perfect until one message touches Kafka.",
+      "on_screen": "TRACES BREAK AT KAFKA"
+    },
+    "voiceover_script": "Your distributed trace looks perfect until one message touches Kafka. [pause] API Gateway, Auth, and Checkout connect cleanly in one waterfall. The instant Checkout publishes an event, downstream consumers show up as ORPHANED traces with brand-new random IDs. [pause] Five seconds. What vanished at the broker? [pause] Comment your guess before the reveal. [pause] Time. The W3C traceparent header! HTTP client libraries inject it automatically, while plain Kafka producers serialize payloads without copying trace context into RECORD HEADERS. Inject traceparent on produce, extract it on consume, and watch the entire waterfall reconnect. That explains why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Trace snaps right at Kafka",
+        "visual_direction": "Center 60% of 9:16 frame: neat connected waterfall bars snap sharply in half at a glowing orange Kafka icon.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "HTTP hops share one trace ID",
+        "visual_direction": "Center 60%: Gateway, Auth, and Checkout bars link cleanly under teal trace ID trace: 8a1f.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Consumer starts orphan trace ID",
+        "visual_direction": "Center 60%: downstream Billing bar appears disconnected below in harsh red stamped trace: 4d9c.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5s quiz: what got dropped?",
+        "visual_direction": "Center 60%: ticking timer ring counts 5, 4, 3 right inside the empty gap between Producer and Consumer.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Lock your guess in comments",
+        "visual_direction": "Center 60%: timer ring flashes 2, 1, 0 with a crisp comment bubble pulse before reveal.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "code_diff",
+        "on_screen_text": "Missing W3C traceparent header",
+        "visual_direction": "Center 60%: Kafka message card opens empty headers box flashing red: missing traceparent: 00-8a1f...-01.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Producer injects header into record",
+        "visual_direction": "Center 60%: propagator chip slides traceparent tag neatly into the Kafka message header envelope.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Consumer extracts context on poll",
+        "visual_direction": "Center 60%: consumer pulls envelope, reads traceparent, and links its span directly under Checkout.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "One unbroken end-to-end waterfall",
+        "visual_direction": "Center 60%: Gateway through Billing snap into a single glowing green timeline under trace: 8a1f.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment OTEL if you nailed it",
+        "visual_direction": "Center 60%: crisp score badge pulses above subtle loop arrow fading back to the snapping Kafka bar.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "HTTP libraries propagate W3C traceparent headers automatically—plain Kafka producers rarely do, leaving consumers orphaned under brand-new trace IDs.\nInject trace context into Kafka record headers on produce and extract it on consume to keep your OpenTelemetry waterfall intact.\nComment OTEL if you spotted this immediately.",
+    "hashtags": "#OpenTelemetry #Kafka #Observability #Tracing #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 19,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-numa-perf-cache-miss",
+    "pillar": "LINUX & SRE",
+    "headline_top": "CROSS-SOCKET LATENCY",
+    "headline_accent": "PIN THE HOT WORKER",
+    "subtitle": "Stop paying silent NUMA cache-miss penalties with numactl and taskset.",
+    "command": "numactl --hardware && perf stat -e cache-misses -p 14820",
+    "points": [
+      "Dual-socket servers charge higher distance cost when threads read remote node RAM.",
+      "perf stat exposes climbing cache-misses and dTLB-load-misses on hot PIDs.",
+      "Pin critical workers to one socket's cores via taskset -cp (or numactl at launch)."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your CPU looks idle, yet tail latency jumps across sockets.",
+      "on_screen": "NUMA TAX SPIKING P99"
+    },
+    "voiceover_script": "Your CPU looks idle, yet tail latency jumps across sockets. [pause] Run numactl dash dash hardware on a dual-socket box. See node distance jumping from ten local to twenty-one remote? Every time your thread migrates, it fetches RAM across the interconnect. [pause] Prove it live with perf stat watching cache-misses and dTLB-load-misses on your hot PID. When misses climb hard, pin that worker to one socket's cores using taskset dash cp zero dash seven. [pause] Re-run perf stat and watch cache misses drop sharply. Save these three commands before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Remote RAM silently doubles hops",
+        "visual_direction": "Center 60% of 9:16 frame: thread bounces back and forth across a red glowing bridge between Socket 0 and Socket 1.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Map sockets via numactl --hardware",
+        "visual_direction": "Center 60%: dark terminal shows available: 2 nodes (0-1) with node distances 10 vs 21 glowing bright amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Local distance 10 vs remote 21",
+        "visual_direction": "Center 60%: green short loop connects CPU 0 to RAM 0 labeled 10; long jagged red bridge reaches RAM 1 labeled 21.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Measure misses with perf stat",
+        "visual_direction": "Center 60%: terminal runs perf stat on PID 14820 highlighting 18.4% cache-misses and heavy dTLB-load-misses.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Kernel bounces thread off hot cache",
+        "visual_direction": "Center 60%: hot worker dot leaves warm green L3 cache on Socket 0, landing cold on Socket 1.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Pin hot PID with taskset -cp",
+        "visual_direction": "Center 60%: terminal runs taskset -cp 0-7 14820 printing affinity shifting from 0-31 to 0-7 cleanly.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Worker stays inside local node 0",
+        "visual_direction": "Center 60%: green lock clamps PID 14820 snugly onto Socket 0 cores right beside its local DRAM.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Re-check perf: cache misses plunge",
+        "visual_direction": "Center 60%: second perf stat window prints cache-misses down from 18.4% to 4.1% in glowing green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Launch clean: numactl --cpunodebind=0",
+        "visual_direction": "Center 60%: crisp note shows numactl --cpunodebind=0 --membind=0 for cold starts alongside live taskset.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for bare-metal perf tuning",
+        "visual_direction": "Center 60%: compact 3-command NUMA card glows beside bookmark pulse, looping back to the red cross-socket bridge.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "numactl --hardware | grep -E \"available|node [01] cpus|node distances|0:|1:\"",
+        "output": "available: 2 nodes (0-1)\nnode 0 cpus: 0-7 16-23\n  0:  10  21\n  1:  21  10"
+      },
+      {
+        "cmd": "perf stat -e cache-references,cache-misses,dTLB-load-misses -p 14820 -- sleep 5",
+        "output": "   412,880,102      cache-references\n    75,969,938      cache-misses              #   18.40% of all cache refs\n    14,221,004      dTLB-load-misses"
+      },
+      {
+        "cmd": "taskset -cp 0-7 14820",
+        "output": "pid 14820's current affinity list: 0-31\npid 14820's new affinity list: 0-7"
+      },
+      {
+        "cmd": "perf stat -e cache-references,cache-misses -p 14820 -- sleep 5",
+        "output": "   408,112,500      cache-references\n    16,732,612      cache-misses              #    4.10% of all cache refs"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal industrial pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "On multi-socket servers, cross-NUMA memory hops silently spike tail latency even when CPU looks calm.\nInspect topology with numactl --hardware, measure cache misses via perf stat, and pin hot workers with taskset -cp (or numactl --membind at launch).\nSave these commands for your next Linux performance hunt.",
+    "hashtags": "#Linux #Performance #NUMA #SRE #SystemsEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 19,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-azure-front-door-2025-config",
+    "pillar": "NETWORKING",
+    "headline_top": "FALLBACK WAS POISONED",
+    "headline_accent": "8 HOURS 24 MINUTES",
+    "subtitle": "How valid configs broke Azure Front Door and its Last Known Good.",
+    "command": "2 control-plane builds + valid config -> crash bug + poisoned LKG",
+    "points": [
+      "On Oct 29, 2025, Azure Front Door dropped for 8h 24m (15:41-00:05 UTC).",
+      "Valid tenant configs across two control-plane builds hit a latent crash bug.",
+      "Poisoned Last Known Good snapshots removed the fast rollback safety net."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Azure Front Door crashed for eight hours, and its backup was poisoned.",
+      "on_screen": "8H 24M. ROLLBACK POISONED."
+    },
+    "voiceover_script": "Azure Front Door crashed for eight hours, and its backup was poisoned. [pause] On October twenty-ninth, twenty twenty-five, from fifteen forty-one to zero zero zero five UTC, valid tenant configs crossed TWO control-plane build versions at once. [pause] That mix triggered a latent crash bug inside the data plane. Worse, the bad output poisoned the LAST KNOWN GOOD fallback snapshots too. [pause] When your clean escape hatch gets overwritten by the exact same bug, fast rollback disappears completely—stretching recovery to eight hours and twenty-four minutes. [pause] Always isolate verified fallback snapshots from live push pipelines. Follow for real postmortems because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "8h 24m outage. Backup poisoned.",
+        "visual_direction": "Center 60% of 9:16 frame: glowing green button labeled Last Known Good cracks and turns crimson red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Oct 29, 2025 | 15:41-00:05 UTC",
+        "visual_direction": "Center 60%: crisp incident banner stamps Oct 29, 2025 with 15:41-00:05 UTC spanning a red duration bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Two control-plane builds active",
+        "visual_direction": "Center 60%: parallel boxes labeled Build A and Build B both feed valid green tenant config cards forward.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Valid configs hit latent bug",
+        "visual_direction": "Center 60%: two harmless green configs collide inside one data-plane gear, throwing bright red crash sparks.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Data plane crashes globally",
+        "visual_direction": "Center 60%: row of Azure Front Door edge nodes flips rapidly from teal healthy to blinking red offline.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Poisoned Last Known Good snapshot",
+        "visual_direction": "Center 60%: bad red output flows straight into the vault labeled Last Known Good, tinting it solid red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 26,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Instant rollback safety net gone",
+        "visual_direction": "Center 60%: hand icon presses Rollback to LKG button and gets a bold red X flashing ACCESS FAILED.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 26,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Slow manual recovery: 8h 24m",
+        "visual_direction": "Center 60%: progress bar crawls painfully from 15:41 to 00:05 UTC while edge dots turn green one by one.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 33,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Live-written LKG vs immutable LKG",
+        "visual_direction": "Center 60%: red shared pipeline overwrites backup top; green air-gapped health-verified LKG stays locked below.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 33,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Test cross-version config skew early",
+        "visual_direction": "Center 60%: matrix grid checks Build A + Build B config pairs together with green shield checkmark.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Share with your platform team",
+        "visual_direction": "Center 60%: clean postmortem stamp glows above @deploy.sys, sweeping right back into the cracking LKG button.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark ambient tension pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "On Oct 29, 2025 (15:41-00:05 UTC), valid tenant configs spanning two control-plane builds hit a latent Azure Front Door data-plane crash bug.\nEven worse, Last Known Good fallback snapshots were poisoned too—extending recovery to 8h 24m.\nSave this reminder: never promote a snapshot to LKG until it passes live canary verification.",
+    "hashtags": "#Azure #FrontDoor #Networking #SRE #Postmortem #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 19,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-self-hosted-inference-vs-api-tokens",
+    "pillar": "AI INFRA",
+    "headline_top": "SELF-HOSTING VLLM",
+    "headline_accent": "OFTEN COSTS MORE",
+    "subtitle": "Paying API tokens beats renting idle GPUs twenty-four hours daily.",
+    "command": "API cost (per token) vs fixed GPU VRAM * 24h * 7d",
+    "points": [
+      "Hosted APIs charge zero when traffic sleeps; self-hosted GPUs bill every second.",
+      "Add engineering time for vLLM upgrades, autoscaling, and cold-start VRAM loads.",
+      "Self-host only when sustained GPU utilization beats fixed capacity math."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Self-hosting vLLM is burning more cash than paying API tokens.",
+      "on_screen": "IDLE GPUS BEAT API BILLS"
+    },
+    "voiceover_script": "Self-hosting vLLM is burning more cash than paying API tokens. [pause] Everyone sees cheap open weights and spins up GPU nodes to save money—then watches those cards sit mostly IDLE overnight while billing every single second. [pause] API tokens drop to ZERO when traffic sleeps, with zero on-call pages for CUDA crashes, model weights, or cold-start VRAM loads. [pause] Self-hosting wins when you own steady, high GPU utilization—or strict data residency—that crushes fixed capacity math. Run the utilization curve BEFORE renting GPUs. Comment GPU or API with your current pick, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Open weights. Bigger cloud bill.",
+        "visual_direction": "Center 60% of 9:16 frame: bold open-source badge turns red as a GPU meter keeps ticking cash at 3 AM.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Idle GPUs still bill 24/7",
+        "visual_direction": "Center 60%: traffic wave drops flat to near-zero overnight while fixed red GPU cost block stays tall.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Token billing vs fixed VRAM lease",
+        "visual_direction": "Center 60%: green API curve tracks traffic cleanly down to $0; red GPU lease stays a flat expensive ceiling.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hidden tax: ops, CUDA, cold starts",
+        "visual_direction": "Center 60%: three small red warning pills pop beneath vLLM card: VRAM Load, CUDA Upgrades, On-Call Pages.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Find your utilization crossover point",
+        "visual_direction": "Center 60%: clean line chart crosses API token slope below a flat GPU cost line; intersection glows neon teal.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "High steady load favors self-hosting",
+        "visual_direction": "Center 60%: solid dense green utilization bars pack GPU node near capacity, making self-hosted line drop below API.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Compliance also justifies private VRAM",
+        "visual_direction": "Center 60%: crisp padlock labeled Data Residency snaps onto private VPC GPU node with green checkmark.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Bursty app: API. Flat load: vLLM.",
+        "visual_direction": "Center 60%: spiky traffic icon pairs with API Tokens; steady flat high block pairs with Self-Hosted vLLM.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Do GPU math before committing",
+        "visual_direction": "Center 60%: simple equation lights cleanly: Sustained Req/s vs Fixed GPU/hr + SRE Time.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Team GPU or Team API?",
+        "visual_direction": "Center 60%: split debate pill glows above subtle loop arrow fading back to the 3 AM ticking GPU bill.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Open weights feel free until your rented GPU cluster sits mostly idle overnight billing every second—while API tokens drop to zero.\nFactor in ops overhead and cold-start VRAM loads: self-host vLLM once sustained utilization or compliance actually beats token math.\nDrop GPU or API below with what you run today.",
+    "hashtags": "#AIInfra #vLLM #LLM #FinOps #GPUs #DeploySys",
+    "media_type": "REELS"
+  }
+]

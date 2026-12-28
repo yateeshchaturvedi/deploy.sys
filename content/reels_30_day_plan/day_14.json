@@ -1,0 +1,602 @@
+[
+  {
+    "day": 14,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "docker-overlayfs-copy-up-penalty",
+    "pillar": "CONTAINERS",
+    "headline_top": "1 BYTE EDIT",
+    "headline_accent": "COPIES 2 GIGABYTES",
+    "subtitle": "How OverlayFS copy-up turns tiny container writes into disk spikes",
+    "command": "lowerdir (RO) -> copy-up entire file -> upperdir (RW)",
+    "points": [
+      "Container image layers sit read-only in OverlayFS lowerdir across pods.",
+      "Editing one byte triggers copy-up of the entire file into writable upperdir.",
+      "Mount databases and heavy logs on volumes to bypass OverlayFS completely."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Editing one byte inside a container can copy two gigabytes on disk.",
+      "on_screen": "1 BYTE COPIES 2 GB"
+    },
+    "voiceover_script": "Editing one byte inside a container can copy two gigabytes on disk. Docker image layers live read-only inside OverlayFS lowerdir so every container can share them safely. [pause] The second your app modifies even ONE byte of a large file baked into that image, the kernel cannot edit lowerdir. So OverlayFS runs copy-up — duplicating the ENTIRE two-gigabyte file into the writable upperdir BEFORE saving that single byte. Latency spikes and disk usage doubles silently. Keep mutable data and databases on mounted volumes, otherwise you learn the hard way that",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 byte edit copies entire 2 GB",
+        "visual_direction": "Center 60% of 9:16 frame: tiny 1 B edit pulse triggers a giant red 2 GB duplicate block.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "lowerdir stays shared and read-only",
+        "visual_direction": "Center safe zone: blue locked lowerdir stack sits beneath multiple containers sharing one 2 GB file.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "merged view hides the layer split",
+        "visual_direction": "Center safe zone: transparent green merged plane sits above separate lowerdir and upperdir layers.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "App touches 1 byte in baked file",
+        "visual_direction": "Center safe zone: tiny amber write cursor lands inside read-only file and bounces off lock icon.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Kernel triggers full copy-up",
+        "visual_direction": "Center safe zone: entire 2 GB block lifts upward byte-by-byte into writable upperdir layer.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "split_comparison",
+        "on_screen_text": "2 GB becomes 4 GB disk usage",
+        "visual_direction": "Center safe zone: two identical 2 GB blocks glow red inside lowerdir and upperdir together.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "First write stalls with I/O spike",
+        "visual_direction": "Center safe zone: write latency bar spikes upward while full copy completes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Mount volumes to skip copy-up",
+        "visual_direction": "Center safe zone: writable app data routes straight to green external Volume box bypassing OverlayFS.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Read-only rootfs enforces hygiene",
+        "visual_direction": "Center safe zone: --read-only badge lights green alongside tmpfs and persistent volume mounts.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment COPYUP for storage guide",
+        "visual_direction": "Center safe zone: layers slide cleanly back into frame 0 red duplicate flash.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp dark synth groove",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Touch one byte of a file baked into an image layer and OverlayFS copies the entire file into writable upperdir first.\nComment COPYUP for my container storage and read-only rootfs checklist.",
+    "hashtags": "#Docker #OverlayFS #Containers #Linux #Kubernetes #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 14,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-gpu-nvidia-smi-vram-leak-oom",
+    "pillar": "AI INFRA",
+    "headline_top": "STEP 1 FITS 40GB",
+    "headline_accent": "STEP 2 CUDA OOM",
+    "subtitle": "Same model, same batch size, sudden out-of-memory crash",
+    "command": "total_loss += loss.item()  # detach from autograd graph",
+    "points": [
+      "Logging raw loss tensors keeps the entire previous autograd graph in VRAM.",
+      "Eval loops without torch.no_grad() quietly double peak GPU memory usage.",
+      "Use .item() or .detach() and inspect allocations via nvidia-smi or memory_summary."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your model fits comfortably in 40 gigs of VRAM, then OOMs step two.",
+      "on_screen": "STEP 1 OK. STEP 2 OOM."
+    },
+    "voiceover_script": "Your model fits comfortably in 40 gigs of VRAM, then OOMs step two. Same batch size, same sequence length, zero extra layers. What ate the GPU? Five seconds — comment below. [pause] Five, four, three, two, one. You kept the autograd graph alive. Writing total_loss plus-equals loss stores the ENTIRE PyTorch computation graph in VRAM instead of a plain float — or you skipped torch.no_grad during validation. When step two allocates fresh activations beside step one's stuck graph, CUDA explodes. Always call dot item when logging and inspect fragmentation before asking why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Step 1: 28/40 GB. Step 2: OOM.",
+        "visual_direction": "Center 60% of 9:16 frame: GPU VRAM bar sits green at 28 GB then spikes red past 40 GB.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same model. Same batch. Same input.",
+        "visual_direction": "Center safe zone: identical batch blocks enter GPU frame with zero parameter growth.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment the leak in 5 seconds",
+        "visual_direction": "Center safe zone: countdown ring illuminates around a glowing 40 GB GPU card graphic.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5, 4, 3, 2, 1",
+        "visual_direction": "Center safe zone: bold numerals tick sharply inside safe zone while VRAM slowly pulses red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "total_loss += loss leaks graph",
+        "visual_direction": "Center safe zone: red highlight marks loss tensor tethering a giant web of activation nodes.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Step 1 graph never freed",
+        "visual_direction": "Center safe zone: Step 2 activations stack directly on top of stuck Step 1 graph bursting ceiling.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "Fix: loss.item() and no_grad()",
+        "visual_direction": "Center safe zone: diff switches += loss to += loss.item() and wraps eval in torch.no_grad().",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Inspect with nvidia-smi live",
+        "visual_direction": "Center safe zone: compact nvidia-smi snippet shows steady 28140MiB / 40960MiB across steps.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Watch allocator fragmentation too",
+        "visual_direction": "Center safe zone: scattered VRAM gaps label PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save before your next GPU run",
+        "visual_direction": "Center safe zone: flat green VRAM bar snaps cleanly to frame 0 spike.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Electric ticking minimal beat",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "One missing .item() or torch.no_grad() keeps step 1's entire autograd graph pinned inside VRAM until step 2 crashes CUDA OOM.\nSave this before burning another GPU hour — and comment VRAM if you caught it fast.",
+    "hashtags": "#AIInfra #PyTorch #CUDA #MLOps #GPU #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 14,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-k8s-etcd-snapshot-restore-verify",
+    "pillar": "KUBERNETES",
+    "headline_top": "UNTESTED ETCD BACKUP",
+    "headline_accent": "IS NO BACKUP",
+    "subtitle": "Save, inspect, and dry-run restore etcd snapshots with etcdutl",
+    "command": "etcdutl snapshot status /backups/etcd.db --write-out=simple",
+    "points": [
+      "Zero-byte or truncated etcd backups stay silent until disaster strikes.",
+      "Take consistent snapshots using ETCDCTL_API=3 etcdctl snapshot save with TLS certs.",
+      "Verify hash, keys, and dry-run restore with etcdutl to a temp data-dir."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your nightly etcd cron job succeeded for months — saving zero-byte files.",
+      "on_screen": "0-BYTE ETCD BACKUP TRAP"
+    },
+    "voiceover_script": "Your nightly etcd cron job succeeded for months — saving zero-byte files. Never trust a Kubernetes backup you have not tested and restored yourself. [pause] First, check the backup size on disk — zero bytes means dead cluster recovery. Take a fresh live snapshot with ETCDCTL_API equals 3 etcdctl snapshot save, passing the CA, cert, and key. Next, inspect hash, revision, and key count with etcdutl snapshot status write-out simple. Finally, dry-run etcdutl snapshot restore into slash tmp slash etcd-verify without touching prod. One verified test today prevents waking up to find that",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Cron succeeded. Backup: 0 bytes.",
+        "visual_direction": "Center 60% of 9:16 frame: green CRON OK badge cracks open to reveal giant red 0 B file.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Spot silent 0-byte snapshot",
+        "visual_direction": "Center safe zone: terminal runs ls -lh /backups/etcd-old.db highlighting size 0.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "etcd holds entire cluster state",
+        "visual_direction": "Center safe zone: glowing etcd vault connects to Deployments, Secrets, and RBAC icons.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Save live via etcdctl snapshot",
+        "visual_direction": "Center safe zone: terminal runs etcdctl snapshot save with TLS certs printing Snapshot saved.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify hash with etcdutl status",
+        "visual_direction": "Center safe zone: terminal prints simple hash, revision, 1842 total keys, and 14 MB size.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "split_comparison",
+        "on_screen_text": "etcdctl online, etcdutl offline",
+        "visual_direction": "Center safe zone: split pills label etcdctl v3 save vs etcdutl status/restore.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Dry-run restore to /tmp dir",
+        "visual_direction": "Center safe zone: terminal restores snapshot safely into /tmp/etcd-verify with zero prod impact.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Prod etcd stays untouched live",
+        "visual_direction": "Center safe zone: green live prod box sits isolated from verified sandbox restore directory.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Fail backup job if keys == 0",
+        "visual_direction": "Center safe zone: cron alert fires whenever snapshot status returns zero keys or non-zero exit.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this etcd backup runbook",
+        "visual_direction": "Center safe zone: verified green vault rewinds cleanly to frame 0 red 0 B card.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "ls -lh /backups/etcd-old.db",
+        "output": "-rw------- 1 root root 0 Dec 28 02:00 /backups/etcd-old.db"
+      },
+      {
+        "cmd": "ETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key snapshot save /backups/etcd.db",
+        "output": "Snapshot saved at /backups/etcd.db"
+      },
+      {
+        "cmd": "etcdutl snapshot status /backups/etcd.db --write-out=simple",
+        "output": "9a3f1c82, 482910, 1842, 14 MB"
+      },
+      {
+        "cmd": "etcdutl snapshot restore /backups/etcd.db --data-dir=/tmp/etcd-verify",
+        "output": "restoring snapshot  path=/backups/etcd.db\nrestored snapshot   data-dir=/tmp/etcd-verify"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark techno pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "An etcd backup you never verified with etcdutl snapshot status and a temp restore is pure hope.\nSave this exact 4-step sequence — and comment ETCD if you want a CronJob verification template.",
+    "hashtags": "#Kubernetes #etcd #SRE #DisasterRecovery #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 14,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-atlassian-2022-delete-script",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "23-MINUTE SCRIPT",
+    "headline_accent": "14-DAY RECOVERY",
+    "subtitle": "How wrong IDs deleted 883 Atlassian sites in April 2022",
+    "command": "site IDs != app IDs -> 883 sites deleted -> DR mirrored deletes -> 14d restore",
+    "points": [
+      "Apr 5-18, 2022: 23-min cleanup script caused up to 14-day recovery.",
+      "Whole site IDs were passed instead of legacy app IDs, deleting 883 sites.",
+      "Multi-tenant DR mirrored deletes and lacked bulk-restore tooling for 775 customers."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One twenty-three-minute cleanup script locked seven hundred seventy-five customers out for fourteen days.",
+      "on_screen": "23 MIN DELETE. 14 DAY FIX."
+    },
+    "voiceover_script": "One twenty-three-minute cleanup script locked seven hundred seventy-five customers out for fourteen days. Between April fifth and eighteenth, twenty twenty-two, Atlassian ran a cleanup script intended to remove a retired legacy app. [pause] Instead of passing legacy app IDs, the script received whole site IDs — deleting eight hundred eighty-three customer sites in just twenty-three minutes. Why did disaster recovery not instantly bring those sites back? Multi-tenant DR mirrored every single delete faithfully, and Atlassian lacked mass-restore tooling to pull hundreds of tenants out of shared backups quickly. Always dry-run ID types and test bulk restores first, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Apr 5-18, 2022: 883 sites gone",
+        "visual_direction": "Center 60% of 9:16 frame: bold 23m red delete bar next to stretching 14d recovery bar.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Goal: clean retired legacy app",
+        "visual_direction": "Center safe zone: small gray legacy app badge highlighted inside a clean tenant card.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "Passed site IDs, not app IDs",
+        "visual_direction": "Center safe zone: red diff swaps legacy_app_id out for full customer site_id array.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "883 sites wiped in 23 minutes",
+        "visual_direction": "Center safe zone: grid of customer site tiles turns dark empty rapidly row by row.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "775 customers impacted globally",
+        "visual_direction": "Center safe zone: large crisp counter locks at 775 customers / 883 sites.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DR replicated deletes faithfully",
+        "visual_direction": "Center safe zone: red delete ripple mirrors automatically from Primary DB to DR replica.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "split_comparison",
+        "on_screen_text": "No mass-restore for shared DB",
+        "visual_direction": "Center safe zone: giant multi-tenant backup cylinder with tweezers slowly extracting one tenant.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Up to 14-day manual restoration",
+        "visual_direction": "Center safe zone: timeline advances Apr 5 through Apr 18 turning tiles back green slowly.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "code_diff",
+        "on_screen_text": "Typed IDs + soft-delete first",
+        "visual_direction": "Center safe zone: green guard checks typed ID prefix, dry-run diff, and 30d tombstone.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Drill tenant-level bulk restores",
+        "visual_direction": "Center safe zone: fast green parallel arrow restores test tenants cleanly from immutable backup.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send before anyone runs cleanup",
+        "visual_direction": "Center safe zone: grid flashes back cleanly to frame 0 23m vs 14d bars.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Somber atmospheric tension pulse",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Between Apr 5 and Apr 18, 2022, feeding site IDs instead of legacy app IDs deleted 883 Atlassian sites (775 customers) in 23 minutes — and DR mirrored the deletes.\nSend this to your team before the next bulk cleanup script goes near prod.",
+    "hashtags": "#Atlassian #OutageStory #SystemDesign #DisasterRecovery #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 14,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-alpine-vs-distroless-vs-chainguard",
+    "pillar": "CONTAINERS",
+    "headline_top": "STOP DEFAULTING TO",
+    "headline_accent": "ALPINE IN PROD",
+    "subtitle": "Compare musl breakages and CVEs against Distroless, Wolfi, and Debian slim",
+    "command": "Alpine (musl + shell) vs Debian slim (glibc) vs Distroless / Chainguard",
+    "points": [
+      "Alpine ships musl libc, forcing slow source compiles or breaking Python wheels.",
+      "Tiny does not equal safe: Alpine still bundles shells, apk, and CVEs.",
+      "Use Distroless or Wolfi/Chainguard for minimal glibc prod images, slim when debugging."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Blindly slapping Alpine on every Dockerfile breaks wheels and keeps your shell.",
+      "on_screen": "STOP DEFAULTING TO ALPINE"
+    },
+    "voiceover_script": "Blindly slapping Alpine on every Dockerfile breaks wheels and keeps your shell. Engineers pick Alpine for five-megabyte bragging rights, then wonder why pip install compiles C++ for twenty minutes. [pause] The culprit is musl libc instead of standard glibc. Plus, Alpine still ships BusyBox, a shell, and package tools attackers love — and it still racks up CVEs. For glibc speed and minimal attack surface, pick Distroless or Wolfi-based Chainguard images. Need familiar libs? Debian slim beats debugging musl weirdness. Size is vanity — attack surface and stability win, so stop",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Alpine: small size, real pain",
+        "visual_direction": "Center 60% of 9:16 frame: shiny 5 MB Alpine badge cracks showing compiler error and shell icon.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "pip install compiles for 20m",
+        "visual_direction": "Center safe zone: terminal scrolls C++ gcc compilation warnings on an Alpine Python build.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "split_comparison",
+        "on_screen_text": "musl libc vs standard glibc",
+        "visual_direction": "Center safe zone: wheel badge bounces off musl wall left, clicks cleanly into glibc right.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Tiny image still ships a shell",
+        "visual_direction": "Center safe zone: Alpine box opens revealing /bin/sh, apk, and amber CVE tags inside.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Distroless drops shell and pkgmgr",
+        "visual_direction": "Center safe zone: Distroless box holds only app binary + minimal runtime with locked green shield.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Wolfi / Chainguard: glibc + low CVE",
+        "visual_direction": "Center safe zone: Wolfi badge pairs glibc compatibility with minimal daily-patched CVE bar.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Need tools? debian-slim works",
+        "visual_direction": "Center safe zone: crisp matrix lists Distroless/Chainguard (prod) vs Debian slim (compat).",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Debug with ephemeral containers",
+        "visual_direction": "Center safe zone: kubectl debug netshoot attaches temporarily without bloating prod image.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Scan CVEs, ignore MB bragging",
+        "visual_direction": "Center safe zone: green CVE 0 checkmark replaces small-MB vanity badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment your go-to base image",
+        "visual_direction": "Center safe zone: comparison matrix folds back cleanly into frame 0 Alpine crack.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp minimal hip-hop beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Alpine's musl libc breaks prebuilt wheels and still leaves a shell and package manager in prod.\nComment your current default base image: Alpine, Debian slim, Distroless, or Chainguard?",
+    "hashtags": "#Docker #Distroless #Chainguard #DevSecOps #Containers #DeploySys",
+    "media_type": "REELS"
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "day": 12,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "dns-recursive-lookup-resolution-path",
+    "pillar": "NETWORKING",
+    "headline_top": "5 HOPS BEFORE",
+    "headline_accent": "1 PACKET LEAVES",
+    "subtitle": "The full recursive DNS journey from browser cache to authoritative server",
+    "command": "Browser cache -> Resolver -> Root (.) -> TLD (.com) -> Authoritative -> IP",
+    "points": [
+      "Cold DNS queries hit recursive resolver, root, TLD, and authoritative servers.",
+      "Every hop caches records strictly until each response TTL counts down.",
+      "Root and TLD servers return referrals, never the final application IP."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Five hidden hops happen before your browser sends a single HTTP packet.",
+      "on_screen": "5 HOPS BEFORE HTTP STARTS"
+    },
+    "voiceover_script": "Five hidden hops happen before your browser sends a single HTTP packet. On a cold lookup, your browser checks local cache first, then asks your recursive resolver. [pause] That resolver starts at the root server, which replies: I do not know the IP, ask dot com. Next, the dot com TLD server refers it straight to the domain's authoritative nameserver. Finally, the authoritative server answers with the real A record, and every cache stores it until TTL hits zero. Next time you wonder why a domain switch stalled, remember those",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5 DNS hops before HTTP",
+        "visual_direction": "Center 60% of 9:16 frame: packet waits behind 5 glowing gates labeled 1 through 5.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 1: Browser and OS cache",
+        "visual_direction": "Center safe zone: query packet hits browser cache icon, flashes red MISS, and exits device.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 2: Recursive resolver takes over",
+        "visual_direction": "Center safe zone: packet lands on central Resolver tower which lights up with lookup arrows.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 3: Root server returns referral",
+        "visual_direction": "Center safe zone: Resolver queries Root (.) circle, receiving a .com NS referral card back.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 4: TLD refers to authoritative",
+        "visual_direction": "Center safe zone: Resolver queries .com TLD box, receiving exact authoritative NS address.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 5: Authoritative returns A record",
+        "visual_direction": "Center safe zone: Authoritative vault sends glowing IP address record back to Resolver.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "TTL decides how long it sticks",
+        "visual_direction": "Center safe zone: Resolver and browser both display shrinking TTL countdown rings next to IP.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Warm cache skips hops 3 to 5",
+        "visual_direction": "Center safe zone: second request hits Resolver green HIT and returns immediately.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Trace it live with dig +trace",
+        "visual_direction": "Center safe zone: compact terminal flashes dig +trace showing root, .com, and final A answer.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this DNS lookup map",
+        "visual_direction": "Center safe zone: 5 gates re-illuminate in sequence matching frame 0 layout.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Warm minimal electronic arpeggio",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Root and TLD nameservers never return your site IP — they hand referrals down the chain until the authoritative server answers.\nSave this 5-hop map so DNS propagation and TTL bugs click immediately.",
+    "hashtags": "#DNS #Networking #InternetInternals #SRE #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 12,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-redis-bigkey-event-loop-freeze",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "REDIS CPU 100%",
+    "headline_accent": "QPS DROPS TO ZERO",
+    "subtitle": "GET latency spikes four seconds on healthy memory and network",
+    "command": "redis-cli SLOWLOG GET 5  # never run KEYS * in prod",
+    "points": [
+      "Redis executes commands on one main thread, so slow ops stall all clients.",
+      "KEYS * and massive HGETALL calls freeze fast GETs behind them.",
+      "Replace with cursor-based SCAN or HSCAN and inspect safely via SLOWLOG."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Redis CPU pins at 100 percent while QPS collapses to zero.",
+      "on_screen": "CPU 100%. QPS ZERO."
+    },
+    "voiceover_script": "Redis CPU pins at 100 percent while QPS collapses to zero. Simple GET calls jump to four seconds. Memory is fine, network is fine. What just happened? Five seconds — comment your answer. [pause] Five, four, three, two, one. Someone ran KEYS star or HGETALL on a massive hash. Redis processes commands on ONE main event loop thread, so one O of N scan blocks EVERY tiny GET queued behind it. Switch to cursor-based SCAN or HSCAN, split oversized hashes, and check SLOWLOG first before blaming hardware whenever",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CPU 100%. QPS drops to zero.",
+        "visual_direction": "Center 60% of 9:16 frame: CPU gauge slams red at 100% while QPS chart drops straight vertically.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "GET latency jumps to 4 seconds",
+        "visual_direction": "Center safe zone: tiny GET packets pile up frozen outside the Redis entrance lane.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment your diagnosis in 5s",
+        "visual_direction": "Center safe zone: ticking countdown ring surrounds the jammed Redis single-lane gate.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5, 4, 3, 2, 1",
+        "visual_direction": "Center safe zone: crisp countdown numbers beat inside center safe zone over dimmed queue.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "Culprit: KEYS * or huge HGETALL",
+        "visual_direction": "Center safe zone: oversized red KEYS * boulder blocks the single main-thread tunnel.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "One main thread executes commands",
+        "visual_direction": "Center safe zone: single worker lane grinds through millions of keys while 100 GETs wait behind.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Catch it with SLOWLOG GET 5",
+        "visual_direction": "Center safe zone: terminal prints SLOWLOG GET 5 highlighting an HGETALL session:all entry.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Use SCAN / HSCAN cursors instead",
+        "visual_direction": "Center safe zone: red KEYS * swaps to green SCAN 0 COUNT 100 letting GETs slip between chunks.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Split big keys to stay sub-ms",
+        "visual_direction": "Center safe zone: one giant hash splits into small balanced shards flowing cleanly.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment BIGKEY if you caught it",
+        "visual_direction": "Center safe zone: gauges sweep smoothly back to frame 0 red CPU spike.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tight percussive tech pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "One KEYS * or giant HGETALL freezes Redis's single command thread and makes every cheap GET time out behind it.\nComment BIGKEY if you nailed it before the timer — or save this for interview prep.",
+    "hashtags": "#Redis #SystemDesign #Caching #Performance #BackendEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 12,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-aws-s3-access-denied-policy-sim",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "S3 403 EVEN",
+    "headline_accent": "WITH FULL ALLOW",
+    "subtitle": "Pinpoint IAM vs SCP denials with simulate-principal-policy",
+    "command": "aws iam simulate-principal-policy --policy-source-arn <role-arn> --action-names s3:GetObject",
+    "points": [
+      "Confirm the active assumed role first with aws sts get-caller-identity.",
+      "simulate-principal-policy distinguishes implicitDeny from explicitDeny and SCP blocks.",
+      "Remember to simulate kms:Decrypt alongside s3:GetObject for encrypted buckets."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "S3 throws 403 Forbidden even when your IAM policy screams Allow.",
+      "on_screen": "ALLOW IN IAM. STILL 403."
+    },
+    "voiceover_script": "S3 throws 403 Forbidden even when your IAM policy screams Allow. Stop blindly stacking AdministratorAccess. [pause] First, verify which identity actually runs using aws sts get-caller-identity. Next, run aws iam simulate-principal-policy against the base role ARN, s3 colon GetObject, and the exact object ARN. Look at that output: explicitDeny, and AllowedByOrganizations is False. An org SCP blocked the read, so editing IAM alone would never fix it. Update the SCP exception — and simulate kms colon Decrypt too on encrypted buckets — then re-run s3 cp to verify download. Skip that check and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "IAM says Allow. S3 says 403.",
+        "visual_direction": "Center 60% of 9:16 frame: green IAM ALLOW badge clashes against bold red 403 Forbidden.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Reproduce S3 HeadObject 403",
+        "visual_direction": "Center safe zone: terminal runs aws s3 cp and prints 403 HeadObject Forbidden.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check active role with STS",
+        "visual_direction": "Center safe zone: terminal runs aws sts get-caller-identity highlighting assumed-role/etl-worker.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Run simulate-principal-policy",
+        "visual_direction": "Center safe zone: terminal executes IAM simulation against role/etl-worker and exact object ARN.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "explicitDeny + Org Allowed: False",
+        "visual_direction": "Center safe zone: zoom highlights explicitDeny and False under OrganizationsDecisionDetail.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SCP overrides every IAM Allow",
+        "visual_direction": "Center safe zone: red SCP shield sits above IAM policy box blocking the green allow arrow.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add targeted SCP exception only",
+        "visual_direction": "Center safe zone: surgical exception adds etl-worker role condition without broadening IAM.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Re-run aws s3 cp to verify",
+        "visual_direction": "Center safe zone: terminal downloads report.csv cleanly with green success checkmark.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "KMS buckets? Simulate kms:Decrypt",
+        "visual_direction": "Center safe zone: paired badge shows s3:GetObject beside kms:Decrypt for SSE-KMS checks.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this AWS IAM debug flow",
+        "visual_direction": "Center safe zone: green download flips smoothly back to frame 0 red 403 card.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "aws s3 cp s3://prod-data/report.csv .",
+        "output": "fatal error: An error occurred (403) when calling the HeadObject operation: Forbidden"
+      },
+      {
+        "cmd": "aws sts get-caller-identity --query Arn --output text",
+        "output": "arn:aws:sts::123456789012:assumed-role/etl-worker/job-01"
+      },
+      {
+        "cmd": "aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::123456789012:role/etl-worker --action-names s3:GetObject --resource-arns arn:aws:s3:::prod-data/report.csv --query \"EvaluationResults[0].[EvalDecision,OrganizationsDecisionDetail.AllowedByOrganizations]\" --output text",
+        "output": "explicitDeny\tFalse"
+      },
+      {
+        "cmd": "aws s3 cp s3://prod-data/report.csv .",
+        "output": "download: s3://prod-data/report.csv to ./report.csv"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Clean dark techno pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Never slap AdministratorAccess on an S3 403 — simulate-principal-policy tells you immediately if an SCP issued an explicitDeny.\nComment SCP if you want the KMS + bucket policy debug cheat sheet.",
+    "hashtags": "#AWS #IAM #CloudSecurity #S3 #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 12,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-datadog-2023-systemd-cilium",
+    "pillar": "CONTAINERS",
+    "headline_top": "1 UBUNTU UPDATE",
+    "headline_accent": "COST DATADOG $5M",
+    "subtitle": "How unattended-upgrades wiped Cilium routing rules on Mar 8, 2023",
+    "command": "unattended-upgrades -> systemd-networkd v249 -> Cilium rules wiped -> blackout",
+    "points": [
+      "On Mar 8, 2023, Datadog suffered >24h outage losing ~$5M revenue.",
+      "Ubuntu unattended-upgrades bypassed staged rollouts and restarted systemd-networkd v249 globally.",
+      "That restart wiped Cilium routing rules, isolating ~50-60% of Kubernetes compute."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One automatic Ubuntu update cost Datadog five million dollars in lost revenue.",
+      "on_screen": "AUTO-UPDATE COST $5 MILLION"
+    },
+    "voiceover_script": "One automatic Ubuntu update cost Datadog five million dollars in lost revenue. On March eighth, twenty twenty-three, Ubuntu unattended-upgrades bypassed staged rollouts and executed across Datadog's entire fleet at once. [pause] It upgraded and restarted systemd-networkd version two forty-nine globally. That single restart wiped Cilium routing rules, isolating roughly fifty to sixty percent of Kubernetes compute across multiple regions simultaneously. Datadog fell into a multi-region blackout lasting over twenty-four hours while teams worked to restore connectivity and recover impacted services. Patching matters, yet unstaged auto-upgrades on critical host networking layers backfire brutally — and that is how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Mar 8, 2023: ~$5M lost",
+        "visual_direction": "Center 60% of 9:16 frame: red ~$5M counter slams over dark multi-region map.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "unattended-upgrades skips staged rollout",
+        "visual_direction": "Center safe zone: update arrows bypass canary gate and strike all region boxes simultaneously.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "systemd-networkd v249 restarts globally",
+        "visual_direction": "Center safe zone: systemd-networkd v249 badge blinks amber then triggers restart across node icons.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cilium routing rules wiped clean",
+        "visual_direction": "Center safe zone: green Cilium eBPF routing lines inside nodes erase suddenly to empty gray.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~50-60% of K8s compute isolated",
+        "visual_direction": "Center safe zone: over half of cluster grid turns disconnected red with slashed link icons.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Multi-region blast radius hits all",
+        "visual_direction": "Center safe zone: multiple region tiles drop offline together showing zero blast-radius isolation.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": ">24h recovery clock runs",
+        "visual_direction": "Center safe zone: bold timer climbs past 24:00:00 while recovery progress slowly creeps green.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Teams restore node routes carefully",
+        "visual_direction": "Center safe zone: green route links reconnect node clusters batch by batch.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Stage OS upgrades like app code",
+        "visual_direction": "Center safe zone: red simultaneous blast vs green wave-by-wave immutable node rollout.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Pin host network packages safely",
+        "visual_direction": "Center safe zone: lock badge pins systemd-networkd until tested in canary region.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save and audit unattended-upgrades",
+        "visual_direction": "Center safe zone: map fades back cleanly to frame 0 red ~$5M card.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Moody analog tension bed",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "On Mar 8, 2023, Ubuntu unattended-upgrades bypassed staged rollouts, restarted systemd-networkd v249 globally, wiped Cilium rules, and triggered >24h blackout (~$5M lost revenue).\nSave this and check whether your cluster nodes auto-patch network packages.",
+    "hashtags": "#Cilium #Kubernetes #OutageStory #Linux #Containers #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 12,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-iac-pulumi-cdk-vs-hcl",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "SMART IAC CODE",
+    "headline_accent": "HIDES PROD DESTROYS",
+    "subtitle": "Why boring declarative HCL often beats clever loops in Pulumi or CDK",
+    "command": "clever for/if abstractions -> hidden diff | declarative HCL -> readable plan",
+    "points": [
+      "Full languages shine for complex app logic, not hiding stateful infrastructure.",
+      "Nested loops and conditionals make reviewing a prod destroy dangerously slow.",
+      "Keep IaC boring and flat so on-call reads diffs in seconds."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Writing infrastructure in TypeScript feels amazing until one loop wipes prod.",
+      "on_screen": "CLEVER IAC HIDES PROD DESTROYS"
+    },
+    "voiceover_script": "Writing infrastructure in TypeScript feels amazing until one loop wipes prod. Pulumi and CDK promise zero YAML pain — real classes, real conditionals, real reusable abstractions. [pause] Then someone passes a refactored flag inside a helper buried three imports deep. Good luck spotting a sneaky production database replacement during a busy Friday pull-request review. Declarative HCL feels painfully boring, and that boringness is its superpower. Flat configs keep every resource name visible in plain daylight so on-call engineers read diffs in seconds. Save clever programming abstractions for application logic — because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "One clever loop hides prod destroy",
+        "visual_direction": "Center 60% of 9:16 frame: sleek TypeScript snippet morphs into flashing red -1 DESTROY.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "code_diff",
+        "on_screen_text": "App devs love loops and classes",
+        "visual_direction": "Center safe zone: clean colorful for-loop creates VPC, subnets, and DB with 5 lines.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Three imports deep hides state",
+        "visual_direction": "Center safe zone: arrow hops file A -> helper B -> factory C turning opaque amber.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "code_diff",
+        "on_screen_text": "Flag rename triggers replacement",
+        "visual_direction": "Center safe zone: tiny boolean flip lights red destroy-and-recreate warning on database icon.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Friday PR reviewers skim abstractions",
+        "visual_direction": "Center safe zone: frustrated eye icon scans nested conditionals while red DB warning hides below.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Boring HCL stays flat and clear",
+        "visual_direction": "Center safe zone: clean flat HCL block sits left with crisp resource name highlighted green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Explicit configs shrink blast radius",
+        "visual_direction": "Center safe zone: one-line edit impacts only one isolated green box instead of fanned tree.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Use code for apps, HCL for state",
+        "visual_direction": "Center safe zone: neat boundary line separates App Logic (TS/Python) from Infra State (HCL).",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "On-call wants clarity, not DRY",
+        "visual_direction": "Center safe zone: bold stamp reads READABLE > CLEVER in high-contrast white and amber.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Pick a side: HCL or code?",
+        "visual_direction": "Center safe zone: card flips cleanly back toward frame 0 TypeScript destroy flash.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dry minimal synth groove",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "DRY abstractions shine in app code and quietly ambush reviewers in stateful infrastructure.\nComment HCL or CODE — which one do you trust for production databases?",
+    "hashtags": "#Terraform #OpenTofu #Pulumi #IaC #DevOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

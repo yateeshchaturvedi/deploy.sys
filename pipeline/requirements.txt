@@ -1,0 +1,11 @@
+# Core audio & TTS dependencies
+edge-tts>=7.0.0
+imageio-ffmpeg>=0.5.1
+numpy>=1.26.0
+requests>=2.31.0
+
+# Optional: local Whisper word-level alignment (`--align faster-whisper`)
+# faster-whisper>=1.1.0
+
+# Dev / tests
+pytest>=8.0.0

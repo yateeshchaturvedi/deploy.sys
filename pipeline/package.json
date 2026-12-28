@@ -1,0 +1,26 @@
+{
+  "name": "deploysys-reel-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated Node.js + Remotion + Python pipeline converting @deploy.sys Reel JSON files into 1080x1920 60fps Instagram Reels.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render-day": "node scripts/render-day.mjs",
+    "render-sample": "node scripts/render-day.mjs --input ../content/reels_30_day_plan/day_01.json --out ./output/sample-reel --limit 1",
+    "generate-assets": "python python/generate_assets.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "@remotion/google-fonts": "4.0.290",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.290"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "typescript": "5.8.3"
+  }
+}

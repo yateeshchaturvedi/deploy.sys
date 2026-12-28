@@ -1,0 +1,642 @@
+[
+  {
+    "day": 7,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "zero-copy-sendfile-vs-read-write",
+    "pillar": "LINUX & SRE",
+    "headline_top": "STOP COPYING BYTES",
+    "headline_accent": "FOUR TIMES",
+    "subtitle": "How Linux sendfile() ships files straight from disk to NIC.",
+    "command": "read()+write(): 4 copies  ->  sendfile(): zero CPU copies",
+    "points": [
+      "Classic read() and write() bounce bytes through user space twice.",
+      "Context switches double between kernel mode and user mode per chunk.",
+      "sendfile() uses scatter-gather DMA directly from page cache to NIC."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Classic file serving copies every single byte FOUR times before leaving your server.",
+      "on_screen": "Bytes copied 4 times"
+    },
+    "voiceover_script": "Classic file serving copies every single byte FOUR times before leaving your server. [pause] Call read, then write. First DMA copies disk to kernel page cache. Then your CPU copies it into user space. Then back into the kernel socket buffer. Then DMA again to the network card. Plus FOUR context switches per chunk! [pause] Linux sendfile rips out the detour. The kernel passes a tiny descriptor straight from page cache to the network card using scatter-gather DMA. ZERO CPU copies, way fewer context switches. [pause] That is how Nginx and Kafka saturate ten-gig links effortlessly. Without it, remember why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Every byte copied 4 times",
+        "visual_direction": "Center 60% 9:16 safe zone: glowing data block bounces four harsh red zigzag jumps between Disk, CPU, RAM, and NIC.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Copy 1: Disk DMA to cache",
+        "visual_direction": "Center safe zone: layered horizontal strips show Disk -> Page Cache; first cyan block slides into kernel space.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Copy 2: Kernel to user RAM",
+        "visual_direction": "Center safe zone: CPU gear spins hot while dragging bytes upward across a dashed User/Kernel boundary line.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Copy 3: User back to socket",
+        "visual_direction": "Center safe zone: CPU gear drags the exact same untouched bytes right back down into socket buffer.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Copy 4 + 4 context switches",
+        "visual_direction": "Center safe zone: fourth hop hits NIC while a crisp counter stamps 4 COPIES and 4 SWITCHES in crimson.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "Replace with sendfile() syscall",
+        "visual_direction": "Center safe zone: red read()/write() lines cross out; green sendfile(sock, fd, NULL, len) pops sharply into center.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "User space stays completely untouched",
+        "visual_direction": "Center safe zone: top User Space strip dims dark and silent as bytes stay purely inside kernel lane.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Scatter-gather DMA sends descriptors only",
+        "visual_direction": "Center safe zone: tiny green pointer arrow zips from Page Cache straight to NIC hardware ring buffer.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Zero CPU byte copies left",
+        "visual_direction": "Center safe zone: dual CPU load bar drops from 78% amber down to 12% cool green under 10Gbps throughput.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Powers Nginx and Kafka speed",
+        "visual_direction": "Center safe zone: sleek Nginx and Kafka badges light up beside a roaring 10GbE wire icon.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for systems interviews",
+        "visual_direction": "Center safe zone: straight green arrow folds back into the flashing red 4-copy zigzag frame for seamless loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "read() + write() forces 4 data copies and 4 context switches just to move static bytes from disk to NIC.\nsendfile() with scatter-gather DMA skips user space completely — save this diagram for your next systems interview.",
+    "hashtags": "#Linux #SystemsEngineering #Performance #Nginx #Kafka #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 7,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-docker-dns-bridge-vs-user-network",
+    "pillar": "CONTAINERS",
+    "headline_top": "PING IP WORKS",
+    "headline_accent": "CURL NAME FAILS",
+    "subtitle": "Same host, same subnet — why can't Docker resolve api?",
+    "command": "docker network create app-net  # enables 127.0.0.11 DNS",
+    "points": [
+      "Docker's default bridge network omits the embedded 127.0.0.11 DNS server.",
+      "User-defined bridge networks register container names automatically.",
+      "Create an explicit network or use Compose for service discovery."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Two Docker containers ping each other by IP, yet curl http api fails.",
+      "on_screen": "IP pings, DNS fails"
+    },
+    "voiceover_script": "Two Docker containers ping each other by IP, yet curl http api fails. [pause] Both containers live on the same Linux host and share 172.17.0.0/16. Firewall is clean, api is listening on port 80. Why does DNS return could not resolve host? Comment your answer. Five seconds. [pause] [pause] [pause] Time's up. You launched both on Docker's DEFAULT bridge network. Legacy default bridge disables Docker's embedded DNS server at 127.0.0.11. Name resolution literally does not exist there. [pause] Create a user-defined bridge network and attach both containers. Docker injects 127.0.0.11 automatically. Never skip that flag, or you will watch how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Ping IP works, curl fails",
+        "visual_direction": "Center 60% 9:16 safe zone: green check flashes on ping 172.17.0.2; bold red X slams curl http://api.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same host, same docker0 subnet",
+        "visual_direction": "Center safe zone: two container boxes sit side-by-side inside 172.17.0.0/16 dashed outline connected by green wire.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "curl: Could not resolve host",
+        "visual_direction": "Center safe zone: clean terminal prints curl: (6) Could not resolve host: api in sharp red text.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Drop your guess: 5...4...3...",
+        "visual_direction": "Center safe zone: bold cyan countdown ring ticks 5 down to 3 above a clean question mark icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2...1... check the network",
+        "visual_direction": "Center safe zone: countdown hits 0 and splits screen open to highlight docker0 default bridge.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Default bridge has no DNS",
+        "visual_direction": "Center safe zone: top box labeled default bridge displays missing DNS slot with dashed empty outline.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Missing embedded 127.0.0.11 resolver",
+        "visual_direction": "Center safe zone: DNS lookup packet leaves web container looking for 127.0.0.11 and hits dead void.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "Create user-defined bridge network",
+        "visual_direction": "Center safe zone: terminal highlights docker network create app-net and --network app-net in crisp green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "127.0.0.11 DNS attaches automatically",
+        "visual_direction": "Center safe zone: glowing green 127.0.0.11 chip snaps onto app-net; api resolves instantly to IP.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "curl http://api returns 200 OK",
+        "visual_direction": "Center safe zone: terminal flashes HTTP/1.1 200 OK with clean green highlight bar.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Tag a dev still debugging",
+        "visual_direction": "Center safe zone: 200 OK card flips back into red curl error beside green ping check for clean loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Docker's legacy default bridge skips the embedded 127.0.0.11 DNS server completely — only user-defined networks resolve container names.\nDid you catch that in 5 seconds? Comment BRIDGE if you want our container networking cheat sheet.",
+    "hashtags": "#Docker #Containers #Networking #DevOps #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 7,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-dns-dig-trace-servfail",
+    "pillar": "NETWORKING",
+    "headline_top": "SERVFAIL AFTER DNS",
+    "headline_accent": "PROVE IT'S DNSSEC",
+    "subtitle": "Two dig flags expose a broken DS record in seconds.",
+    "command": "dig +cd app.example.com A +short  # vs dig +trace +nodnssec",
+    "points": [
+      "dig +cd disables DNSSEC checking to prove the record itself is alive.",
+      "dig +trace +nodnssec walks root to authoritative servers bypassing signatures.",
+      "Compare parent DS key tags against child DNSKEY tags to fix mismatch."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "A single SERVFAIL hides whether DNS is dead or your DNSSEC broke.",
+      "on_screen": "Is DNS dead or DNSSEC?"
+    },
+    "voiceover_script": "A single SERVFAIL hides whether DNS is dead or your DNSSEC broke. [pause] Stop guessing and run dig with plus cd, checking disabled. If an IP pops right back, your authoritative server is FINE. Validation failed. [pause] Next, run dig plus trace plus nodnssec to walk root, TLD, and authoritative nameservers cleanly. Then compare the parent DS key tag against the zone's live DNSKEY. Stale DS tag? There is your outage right after a registrar migration. Update the DS record at the registrar and SERVFAIL vanishes. Save these flags before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "SERVFAIL: dead or DNSSEC?",
+        "visual_direction": "Center 60% 9:16 safe zone: giant flashing amber SERVFAIL header splits down the middle into Server Icon vs Broken Lock.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Plain dig returns SERVFAIL",
+        "visual_direction": "Center safe zone: terminal runs dig app.example.com A; status: SERVFAIL flashes sharply in red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "dig +cd bypasses DNSSEC check",
+        "visual_direction": "Center safe zone: terminal types +cd flag highlighted cyan; 203.0.113.42 prints immediately in green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Authoritative server is alive",
+        "visual_direction": "Center safe zone: green pulse lights auth server while a broken signature seal blinks red on the resolver.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Trace delegation with +nodnssec",
+        "visual_direction": "Center safe zone: dig +trace +nodnssec scrolls cleanly from . -> .com -> ns1.example.com -> 203.0.113.42.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Compare DS vs DNSKEY tags",
+        "visual_direction": "Center safe zone: terminal compares parent DS tag 19412 against live DNSKEY flag 257 tag 48209.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Key tag mismatch caught",
+        "visual_direction": "Center safe zone: two glowing badges side-by-side: Registrar DS 19412 red vs Zone KSK 48209 cyan.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Update DS at domain registrar",
+        "visual_direction": "Center safe zone: registrar badge updates 19412 -> 48209; chain-of-trust links snap bright green.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify clean NOERROR response",
+        "visual_direction": "Center safe zone: plain dig query returns status: NOERROR with AD flag lit crisp green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "code_diff",
+        "on_screen_text": "Remember: +cd tests validation",
+        "visual_direction": "Center safe zone: clean two-line cheat card pins +cd and +trace +nodnssec side by side.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for DNS migrations",
+        "visual_direction": "Center safe zone: NOERROR badge flips back into flashing amber SERVFAIL card bridging directly into frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "dig app.example.com A +noall +comments",
+        "output": ";; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 41203\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0"
+      },
+      {
+        "cmd": "dig +cd app.example.com A +short",
+        "output": "203.0.113.42"
+      },
+      {
+        "cmd": "dig +trace +nodnssec app.example.com A | tail -n 3",
+        "output": "app.example.com.  300  IN  A  203.0.113.42\n;; Received 60 bytes from 198.51.100.10#53(ns1.example.com)"
+      },
+      {
+        "cmd": "dig example.com DS +short && dig example.com DNSKEY +short | grep '^257'",
+        "output": "19412 13 2 9F3A8B... (stale parent DS tag)\n257 3 13 oJMRESz5... (live zone KSK tag: 48209)"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "DNSSEC key mismatch looks like a total outage until dig +cd returns your IP immediately.\nVerify with dig +trace +nodnssec and compare parent DS vs live DNSKEY before opening a P1 bridge — save this runbook.",
+    "hashtags": "#DNS #DNSSEC #Networking #Linux #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 7,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-aws-kinesis-2020-os-threads",
+    "pillar": "LINUX & SRE",
+    "headline_top": "OS THREAD LIMIT",
+    "headline_accent": "HIT US-EAST-1",
+    "subtitle": "How a small Kinesis capacity add froze AWS for 17 hours.",
+    "command": "N servers x N peer threads  ->  O(N^2) thread explosion",
+    "points": [
+      "Every Kinesis front-end server spawned peer threads for shard-map caching.",
+      "Adding small capacity pushed the fleet past the OS max thread limit.",
+      "Careful incremental restarts lasted roughly 17 hours until 22:23 PST."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Adding a few extra servers knocked AWS Kinesis sideways for seventeen hours.",
+      "on_screen": "Adding servers broke AWS"
+    },
+    "voiceover_script": "Adding a few extra servers knocked AWS Kinesis sideways for seventeen hours. [pause] November twenty-fifth, twenty twenty, in us-east-1. Engineers made a small routine capacity addition to the Kinesis front-end fleet. Sounds harmless, right? [pause] Except every server maintained peer-to-peer shard-map cache threads connected to EVERY other server in the fleet. When the new boxes joined, total thread count crossed the operating system's maximum thread limit. Servers could not spawn new threads, triggering cascading errors across dependent AWS services. [pause] Careful incremental restarts across the fleet ran roughly seventeen hours until ten twenty-three PM Pacific. Watch quadratic scaling carefully, because that is how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Adding capacity broke Kinesis",
+        "visual_direction": "Center 60% 9:16 safe zone: green +Add Servers button snaps down, triggering a cascading crimson error wall.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Nov 25, 2020: us-east-1",
+        "visual_direction": "Center safe zone: clean minimalist date banner fades over glowing us-east-1 region node diagram.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Routine small fleet scale-up",
+        "visual_direction": "Center safe zone: tiny slice of new front-end server icons slides calmly onto an existing healthy grid.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Peer-to-peer shard-map cache threads",
+        "visual_direction": "Center safe zone: connecting lines draw between every server pair, rapidly thickening into a glowing mesh.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "O(N squared) thread growth explodes",
+        "visual_direction": "Center safe zone: steep cyan curve accelerates upward toward a dashed horizontal OS Thread Ceiling line.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Hit OS max thread limit",
+        "visual_direction": "Center safe zone: red gauge smashes ceiling line; thread counter locks solid crimson.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "New threads fail to spawn",
+        "visual_direction": "Center safe zone: incoming shard-map update icons bounce off locked server boxes with red X flashes.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Impact rippled across us-east-1",
+        "visual_direction": "Center safe zone: adjacent downstream service boxes turn amber from Kinesis dependency pulse.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Slow incremental restarts till 22:23 PST",
+        "visual_direction": "Center safe zone: servers restart in tiny careful batches while timeline bar ticks across ~17 hours.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Always hunt O(N^2) dependencies",
+        "visual_direction": "Center safe zone: tangled all-to-all mesh contrasts cleanly against a calm fan-out hub-and-spoke diagram.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "code_diff",
+        "on_screen_text": "Alert before thread caps hit",
+        "visual_direction": "Center safe zone: minimal alert threshold bar sits safely at 70% capacity in green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send to your SRE channel",
+        "visual_direction": "Center safe zone: hub-and-spoke diagram morphs back to green +Add Servers trigger button for loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic analog pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "On Nov 25, 2020, a small AWS Kinesis front-end capacity addition crossed the OS max thread limit due to peer-to-peer shard-map cache threads (~17h impact until 22:23 PST).\nAll-to-all meshes scale quadratically — where is the hidden O(N^2) limit in your stack?",
+    "hashtags": "#AWS #Kinesis #Linux #Outage #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 7,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-postgres-replaces-redis-queues",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "STOP ADDING REDIS",
+    "headline_accent": "JUST FOR QUEUES",
+    "subtitle": "Postgres SKIP LOCKED handles more jobs than you think.",
+    "command": "SELECT ... FROM jobs FOR UPDATE SKIP LOCKED LIMIT 1;",
+    "points": [
+      "FOR UPDATE SKIP LOCKED lets multiple workers claim jobs without blocking.",
+      "UNLOGGED tables skip WAL writes for fast ephemeral cache-like data.",
+      "One database cuts operational sprawl until true queue scale hits."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You probably added Redis and Kafka to solve a Postgres problem.",
+      "on_screen": "Just use Postgres first"
+    },
+    "voiceover_script": "You probably added Redis and Kafka to solve a Postgres problem. [pause] Small teams spin up three extra stateful clusters before hitting one hundred jobs per second. Now you juggle dual writes, out-of-sync state, and three backup pipelines. [pause] Postgres already ships FOR UPDATE SKIP LOCKED. Workers grab jobs concurrently with zero row contention, right inside the SAME ACID transaction as your business data. Need raw cache speed? UNLOGGED tables skip WAL completely. [pause] Add Kafka when volume truly breaks Postgres. Until then, delete the extra infra, because every pager alert shows why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "You didn't need Redis yet",
+        "visual_direction": "Center 60% 9:16 safe zone: Redis and Kafka logos slide offscreen as a bold cyan Postgres elephant locks center.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Three clusters for 100 jobs/s",
+        "visual_direction": "Center safe zone: small 100 RPS meter sits beneath bloated Postgres + Redis + Kafka boxes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Dual writes drift out of sync",
+        "visual_direction": "Center safe zone: DB commit turns green while Queue publish flashes red, splitting state icons apart.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Three times the ops overhead",
+        "visual_direction": "Center safe zone: three stacked pager, backup, and upgrade tags weigh down a single tiny engineer dot.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "code_diff",
+        "on_screen_text": "Use FOR UPDATE SKIP LOCKED",
+        "visual_direction": "Center safe zone: crisp SQL snippet pulses green on FOR UPDATE SKIP LOCKED LIMIT 1.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Workers grab rows lock-free",
+        "visual_direction": "Center safe zone: Worker A grabs Row 1 while Worker B glides past straight to Row 2 with zero stall.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same ACID transaction guarantees",
+        "visual_direction": "Center safe zone: order write and job insert merge into one glowing green atomic commit bubble.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "UNLOGGED tables skip WAL overhead",
+        "visual_direction": "Center safe zone: CREATE UNLOGGED TABLE cache_entries flashes cyan as WAL write arrow fades off.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Add brokers at real scale",
+        "visual_direction": "Center safe zone: sleek threshold bar shows Postgres blue up to heavy load, Kafka/Redis reserved for huge fan-out.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fewer boxes, quieter on-call nights",
+        "visual_direction": "Center safe zone: single glowing Postgres cylinder sits calm beneath a green 0 Alerts badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment your queue stack",
+        "visual_direction": "Center safe zone: Postgres cylinder zooms back as Redis and Kafka ghosts reappear for seamless opening bridge.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving minimal electro beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Postgres FOR UPDATE SKIP LOCKED + UNLOGGED tables let lean teams run reliable queues and ephemeral caches with zero extra brokers.\nAre you team Just Use Postgres or dedicated Redis/Kafka from day one? Tell me below.",
+    "hashtags": "#PostgreSQL #Redis #Kafka #SystemDesign #Backend #DeploySys",
+    "media_type": "REELS"
+  }
+]

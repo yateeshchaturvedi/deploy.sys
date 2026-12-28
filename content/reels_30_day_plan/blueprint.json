@@ -1,0 +1,1502 @@
+[
+  {
+    "day": 1,
+    "reels": [
+      {
+        "day": 1,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "tcp-three-way-handshake-syn-backlog",
+        "pillar": "NETWORKING",
+        "brief": "TCP 3-way handshake, SYN queue vs accept queue, why packets silently drop under SYN flood"
+      },
+      {
+        "day": 1,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-k8s-image-pull-local-vs-cluster",
+        "pillar": "KUBERNETES",
+        "brief": "Image exists in docker images locally, yet pod fails ImagePullBackOff on containerd cluster node"
+      },
+      {
+        "day": 1,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-systemd-oom-slice-limit",
+        "pillar": "LINUX & SRE",
+        "brief": "Catch runaway service memory with systemd-cgtop and enforce MemoryMax via systemctl set-property"
+      },
+      {
+        "day": 1,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-aws-s3-2017-typo",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Feb 28, 2017 | ~4h major disruption | AWS S3 us-east-1 billing playbook typo removed far too many servers supporting Index & Placement subsystems; cold restart took ~4h because subsystems had not been fully restarted in years."
+      },
+      {
+        "day": 1,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-you-dont-need-kubernetes",
+        "pillar": "KUBERNETES",
+        "brief": "Most 5-person startups running EKS pay the K8s complexity tax years before needing multi-team scheduling"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "reels": [
+      {
+        "day": 2,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "k8s-kubectl-apply-request-lifecycle",
+        "pillar": "KUBERNETES",
+        "brief": "Exact path after kubectl apply: AuthN, AuthZ, Admission, etcd write, Informer watch, Kubelet, CRI"
+      },
+      {
+        "day": 2,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-linux-ssh-slow-30s-login",
+        "pillar": "LINUX & SRE",
+        "brief": "Ping is 1ms and CPU is idle, yet SSH hangs 30s before prompt due to UseDNS reverse lookup"
+      },
+      {
+        "day": 2,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-rbac-auth-can-i-debug",
+        "pillar": "KUBERNETES",
+        "brief": "Debug Forbidden pod API errors with kubectl auth can-i --as=system:serviceaccount and least-privilege RoleBinding"
+      },
+      {
+        "day": 2,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-crowdstrike-2024-channel-291",
+        "pillar": "LINUX & SRE",
+        "brief": "Jul 19, 2024 | ~8.5M Windows machines crashed | CrowdStrike Channel File 291 passed 21 input fields where 20 were expected causing kernel BSOD boot loops; Delta cancelled ~7,000 flights with ~$500M reported impact."
+      },
+      {
+        "day": 2,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-opentofu-vs-terraform-2026",
+        "pillar": "INFRASTRUCTURE AS CODE",
+        "brief": "BSL licensing, native state encryption, and early evaluation: when OpenTofu wins vs staying on Terraform"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "reels": [
+      {
+        "day": 3,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "http3-quic-vs-tcp-hol-blocking",
+        "pillar": "NETWORKING",
+        "brief": "Side-by-side packet race: 1 dropped packet stalls all HTTP/2 TCP streams vs QUIC UDP independent streams"
+      },
+      {
+        "day": 3,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-postgres-wraparound-read-only",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Disk is 40% free, yet Postgres refuses writes due to transaction ID wraparound autovacuum starvation"
+      },
+      {
+        "day": 3,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-docker-disk-bloat-buildx-prune",
+        "pillar": "CONTAINERS",
+        "brief": "Reclaim 60GB dead Docker build cache with docker system df -v and docker buildx prune --filter until=168h"
+      },
+      {
+        "day": 3,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-meta-2021-bgp-withdrawal",
+        "pillar": "NETWORKING",
+        "brief": "Oct 4, 2021 | ~6-7h global outage | Backbone capacity command passed a buggy audit tool, disconnected data centers, triggered authoritative DNS BGP route withdrawal, and locked engineers out remotely."
+      },
+      {
+        "day": 3,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-ebpf-cilium-tetragon-runtime",
+        "pillar": "DEVSECOPS",
+        "brief": "Kernel-level eBPF runtime enforcement (Tetragon) stops exploits in-line instead of generating user-space alert noise"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "reels": [
+      {
+        "day": 4,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "consistent-hashing-ring-failover",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Modulo hashing remapping ~90% of cache keys vs consistent hashing ring with virtual nodes on node death"
+      },
+      {
+        "day": 4,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-aws-s3-kms-cross-account-403",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "IAM policy says s3:GetObject Allow, yet cross-account read still fails 403 (missing KMS Decrypt grant)"
+      },
+      {
+        "day": 4,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-tcp-packet-drop-tshark",
+        "pillar": "NETWORKING",
+        "brief": "Isolate RST and TCP retransmits on a flaky port using tcpdump RST filter and ss -tin"
+      },
+      {
+        "day": 4,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-gitlab-2017-rm-rf-backups",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Jan 31, 2017 | ~18h downtime, ~6h DB data lost | Exhausted engineer ran rm -rf on primary db1 instead of secondary (~300GB dropped to 4.5GB); 5 backup/replication paths failed (pg_dump 9.2 vs 9.6, empty S3, Azure snapshots off for DBs, broken replica, 24h LVM)."
+      },
+      {
+        "day": 4,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-karpenter-vs-cluster-autoscaler",
+        "pillar": "KUBERNETES",
+        "brief": "Why static node groups in Cluster Autoscaler waste ~30% compute vs Karpenter pod-first bin-packing"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "reels": [
+      {
+        "day": 5,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "container-namespaces-cgroups-unionfs",
+        "pillar": "CONTAINERS",
+        "brief": "Container is not a VM: animated layers of Linux namespaces, cgroups, and OverlayFS sharing one kernel"
+      },
+      {
+        "day": 5,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-linux-zombie-processes-fork-fail",
+        "pillar": "LINUX & SRE",
+        "brief": "60GB RAM free, disk empty, yet SSH/cron fails Resource temporarily unavailable (pid_max / zombie table full)"
+      },
+      {
+        "day": 5,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-git-secret-purge-filter-repo",
+        "pillar": "DEVSECOPS",
+        "brief": "Scan leaked keys with gitleaks, rewrite history via git filter-repo, and rotate compromised credential immediately"
+      },
+      {
+        "day": 5,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-knight-capital-2012-8th-server",
+        "pillar": "CI/CD",
+        "brief": "Aug 1, 2012 | 45 min, ~$440M loss (finalized >$460M by SEC) | Manual deploy missed 1 of 8 SMARS servers; repurposed config flag woke dormant dead Power Peg code firing erroneous orders across 154 stocks."
+      },
+      {
+        "day": 5,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-observability-bill-exceeds-compute",
+        "pillar": "OBSERVABILITY",
+        "brief": "When your Datadog/Splunk bill beats your EC2 bill, the culprit is high-cardinality metrics and noisy INFO logs"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "reels": [
+      {
+        "day": 6,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "tls13-1rtt-vs-tls12-2rtt-handshake",
+        "pillar": "NETWORKING",
+        "brief": "Packet round-trip race showing TLS 1.3 1-RTT cutting connection setup latency roughly in half vs TLS 1.2"
+      },
+      {
+        "day": 6,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-k8s-cronjob-forbid-stuck-silent",
+        "pillar": "KUBERNETES",
+        "brief": "Kubernetes CronJob stopped launching new jobs for 3 days with zero alerts (concurrencyPolicy Forbid + stuck pod)"
+      },
+      {
+        "day": 6,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-coredns-loop-crash-debug",
+        "pillar": "KUBERNETES",
+        "brief": "Fix CoreDNS CrashLoopBackOff forwarding loop caused by host /etc/resolv.conf pointing at 127.0.0.53"
+      },
+      {
+        "day": 6,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-cloudflare-2019-regex-redos",
+        "pillar": "DEVSECOPS",
+        "brief": "Jul 2, 2019 | 27 min, ~82% global traffic drop | WAF rule deployed globally in simulate mode still ran a nested wildcard regex .*(?:.*=.*), triggering catastrophic backtracking ReDoS pinning edge CPUs to 100%."
+      },
+      {
+        "day": 6,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-microservices-to-modular-monolith",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Trading one in-process call for 14 network hops, distributed traces, and 3x cloud spend too early"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "reels": [
+      {
+        "day": 7,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "zero-copy-sendfile-vs-read-write",
+        "pillar": "LINUX & SRE",
+        "brief": "Classic read/write 4 copies & context switches vs Linux sendfile() zero-copy DMA straight to NIC"
+      },
+      {
+        "day": 7,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-docker-dns-bridge-vs-user-network",
+        "pillar": "CONTAINERS",
+        "brief": "Two containers ping by IP fine, yet curl http://api fails DNS (default bridge lacks embedded 127.0.0.11 DNS)"
+      },
+      {
+        "day": 7,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-dns-dig-trace-servfail",
+        "pillar": "NETWORKING",
+        "brief": "Diagnose broken DNSSEC delegation SERVFAIL by comparing dig +trace +nodnssec against dig +cd"
+      },
+      {
+        "day": 7,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-aws-kinesis-2020-os-threads",
+        "pillar": "LINUX & SRE",
+        "brief": "Nov 25, 2020 | ~17h us-east-1 impact | Small Kinesis front-end capacity add breached OS max thread limit because every server held peer-to-peer shard-map cache threads to every other server; incremental restarts took until 22:23 PST."
+      },
+      {
+        "day": 7,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-postgres-replaces-redis-queues",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Postgres SKIP LOCKED queues + UNLOGGED tables let small teams skip Redis and Kafka until real scale demands it"
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "reels": [
+      {
+        "day": 8,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "bgp-anycast-edge-packet-routing",
+        "pillar": "NETWORKING",
+        "brief": "One shared IP advertised from global PoPs via BGP shortest AS-path routing users to closest edge"
+      },
+      {
+        "day": 8,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-tcp-nagle-delayed-ack-stall",
+        "pillar": "NETWORKING",
+        "brief": "Tiny back-to-back JSON RPC writes suddenly stall 40ms-200ms on every request (Nagle + Delayed ACK)"
+      },
+      {
+        "day": 8,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-opentofu-encrypted-state-migration",
+        "pillar": "INFRASTRUCTURE AS CODE",
+        "brief": "Migrate plaintext remote Terraform state into OpenTofu client-side AES-GCM encrypted state"
+      },
+      {
+        "day": 8,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-fastly-2021-vcl-bug",
+        "pillar": "NETWORKING",
+        "brief": "Jun 8, 2021 | 49 min to 95% recovery, 85% global errors | Latent bug shipped May 12 stayed dormant until a single customer pushed a valid VCL config change, knocking major sites offline with 503s."
+      },
+      {
+        "day": 8,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-gpu-fractional-mig-vs-dedicated",
+        "pillar": "AI INFRA",
+        "brief": "Giving every dev notebook a full 80GB H100 wastes 80% of VRAM; MIG slicing + time-slicing cuts GPU bills"
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "reels": [
+      {
+        "day": 9,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "llm-prefill-vs-decode-kv-cache",
+        "pillar": "AI INFRA",
+        "brief": "Compute-bound LLM prefill vs memory-bandwidth-bound token decode and growing KV-cache VRAM footprint"
+      },
+      {
+        "day": 9,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-terraform-sensitive-in-state",
+        "pillar": "INFRASTRUCTURE AS CODE",
+        "brief": "Marked DB password sensitive = true and diff hides it, but state JSON still stores plaintext secret"
+      },
+      {
+        "day": 9,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-ebpf-bpftrace-slow-syscall",
+        "pillar": "LINUX & SRE",
+        "brief": "Spot hidden 500ms file-open/fsync spikes live in kernel space using bpftrace and opensnoop-bpfcc"
+      },
+      {
+        "day": 9,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-github-2018-43s-mysql-split",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Oct 21, 2018 | 24h 11m degradation from 43s partition | Optical maintenance split East Coast hub for 43s; Orchestrator promoted West Coast MySQL replicas, leaving diverged writes that took 24h to safely rebuild and reconcile."
+      },
+      {
+        "day": 9,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-sidecarless-istio-ambient-mesh",
+        "pillar": "NETWORKING",
+        "brief": "Per-pod Envoy sidecars quietly tax cluster RAM and restarts; Istio Ambient ztunnel + waypoints flatten the cost"
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "reels": [
+      {
+        "day": 10,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "k8s-etcd-raft-quorum-split",
+        "pillar": "KUBERNETES",
+        "brief": "Why 2 etcd nodes cannot survive a split and 3 vs 5 nodes preserve Raft majority quorum"
+      },
+      {
+        "day": 10,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-k8s-service-nodeport-hairpin",
+        "pillar": "KUBERNETES",
+        "brief": "External curl to LoadBalancer IP succeeds, pod curling same IP times out (externalTrafficPolicy Local / hairpin)"
+      },
+      {
+        "day": 10,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-helm-stuck-pending-upgrade",
+        "pillar": "KUBERNETES",
+        "brief": "Unstick Helm pending-upgrade lock safely using helm history, inspecting secret state, and helm rollback --wait"
+      },
+      {
+        "day": 10,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-netlify-2024-104k-ddos-bill",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Feb 2024 | $104,500 invoice (forgiven after viral outcry) | Free-tier static site suffered 4-day DDoS totaling ~190 TB (60.7 TB peak day) hammering one 3.44 MB audio file; initially offered 5% ($5,225) before CEO Matt Biilmann waived it entirely."
+      },
+      {
+        "day": 10,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-clickhouse-vs-elasticsearch-logs",
+        "pillar": "OBSERVABILITY",
+        "brief": "Full-text Lucene indexing burns RAM for log archives; columnar ClickHouse compresses 100TB/mo logs 5-10x"
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "reels": [
+      {
+        "day": 11,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "postgres-wal-mvcc-vacuum-flow",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Write-Ahead Log durability plus MVCC dead-tuple buildup before autovacuum reclaims disk space"
+      },
+      {
+        "day": 11,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-linux-clock-skew-jwt-401",
+        "pillar": "LINUX & SRE",
+        "brief": "Same fresh JWT works on 4 pods and throws 401 on 1 pod (chronyd stopped, 3-minute clock skew)"
+      },
+      {
+        "day": 11,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-tls-mtls-openssl-verify-san",
+        "pillar": "DEVSECOPS",
+        "brief": "Fix x509 hostname mismatch / legacy CN error by inspecting Subject Alternative Name with openssl x509"
+      },
+      {
+        "day": 11,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-openai-2024-k8s-telemetry",
+        "pillar": "KUBERNETES",
+        "brief": "Dec 11, 2024 | ~4h ChatGPT/API/Sora outage | New telemetry service made every node hit kube-apiserver with cluster-scaled calls; local DNS cache masked rollout until expiry collapsed CoreDNS and locked out kubectl."
+      },
+      {
+        "day": 11,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-serverless-cost-crossover-point",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Serverless wins bursty/idle workloads and bleeds cash at steady high RPS—always calculate your container crossover"
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "reels": [
+      {
+        "day": 12,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "dns-recursive-lookup-resolution-path",
+        "pillar": "NETWORKING",
+        "brief": "Full DNS packet journey: browser cache, recursive resolver, root, TLD, authoritative nameserver"
+      },
+      {
+        "day": 12,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-redis-bigkey-event-loop-freeze",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Redis CPU spikes 100%, GET latency explodes for 4s while QPS drops (single-threaded KEYS * / big HGETALL)"
+      },
+      {
+        "day": 12,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-aws-s3-access-denied-policy-sim",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Pinpoint implicit vs explicit Deny across IAM/SCP/KMS with aws sts get-caller-identity and simulate-principal-policy"
+      },
+      {
+        "day": 12,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-datadog-2023-systemd-cilium",
+        "pillar": "CONTAINERS",
+        "brief": "Mar 8, 2023 | >24h multi-region blackout, ~$5M lost revenue | Ubuntu unattended-upgrades bypassed staged rollouts, restarted systemd-networkd v249 globally, wiping Cilium routing rules and isolating ~50-60% of K8s compute."
+      },
+      {
+        "day": 12,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-iac-pulumi-cdk-vs-hcl",
+        "pillar": "INFRASTRUCTURE AS CODE",
+        "brief": "Full programming languages in IaC feel liberating until clever loops and conditionals obscure a prod destroy"
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "reels": [
+      {
+        "day": 13,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "envoy-l4-vs-l7-load-balancing",
+        "pillar": "NETWORKING",
+        "brief": "One persistent gRPC/HTTP2 TCP connection pinned to 1 pod on L4 vs per-request multiplexed on L7"
+      },
+      {
+        "day": 13,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-cicd-docker-cache-stale-apt",
+        "pillar": "CI/CD",
+        "brief": "Dockerfile apt-get install suddenly fails 404 on random packages (apt-get update split into earlier cached RUN)"
+      },
+      {
+        "day": 13,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-disk-io-saturation-iotop",
+        "pillar": "LINUX & SRE",
+        "brief": "Isolate PID saturating NVMe queue via iostat -xz, pidstat -d, and throttle batch job with ionice -c3"
+      },
+      {
+        "day": 13,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-aws-s3-2024-empty-bucket-bill",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Apr 2024 | >$1,300 bill on empty bucket | Engineer Maciej Pocwierz hit ~100M unauthorized PUT requests in 1 day from an open-source tool's default bucket name; AWS billed 403s until reversing policy in May 2024."
+      },
+      {
+        "day": 13,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-multi-cloud-myth-lowest-denominator",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Active-active multi-cloud doubles engineering overhead to survive rare outages; nail multi-AZ/region first"
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "reels": [
+      {
+        "day": 14,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "docker-overlayfs-copy-up-penalty",
+        "pillar": "CONTAINERS",
+        "brief": "Read-only lowerdir vs writable upperdir copy-up duplicating an entire large file on a 1-byte edit"
+      },
+      {
+        "day": 14,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-gpu-nvidia-smi-vram-leak-oom",
+        "pillar": "AI INFRA",
+        "brief": "LLM fits easily in 40GB VRAM on step 1, crashes CUDA OOM on step 2 (retained autograd graph / cache fragmentation)"
+      },
+      {
+        "day": 14,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-etcd-snapshot-restore-verify",
+        "pillar": "KUBERNETES",
+        "brief": "Save and verify etcd backup integrity live using etcdctl snapshot save and etcdutl snapshot status"
+      },
+      {
+        "day": 14,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-atlassian-2022-delete-script",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Apr 5-18, 2022 | 23-min script, up to 14-day recovery | Cleanup script fed whole site IDs instead of legacy app IDs deleted 883 sites (775 customers); multi-tenant DR mirrored deletes and lacked mass-restore tooling."
+      },
+      {
+        "day": 14,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-alpine-vs-distroless-vs-chainguard",
+        "pillar": "CONTAINERS",
+        "brief": "Why Alpine musl breaks wheels and still ships CVEs—comparing Wolfi/Chainguard, Distroless, and Debian slim"
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "reels": [
+      {
+        "day": 15,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "kafka-zero-copy-partition-consumer-flow",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Append-only Kafka commit log with sequential disk I/O and consumer offset pointers vs destructive queues"
+      },
+      {
+        "day": 15,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-linux-swap-thrash-high-load-low-cpu",
+        "pillar": "LINUX & SRE",
+        "brief": "Load average hits 80, user CPU is 4%, disk read IOPS pegged at 100% (kswapd0 swap thrashing)"
+      },
+      {
+        "day": 15,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-container-seccomp-strace-eperm",
+        "pillar": "DEVSECOPS",
+        "brief": "Fix Operation not permitted in locked-down container with strace and single cap drop-in instead of --privileged"
+      },
+      {
+        "day": 15,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-cloudflare-2022-bgp-policy",
+        "pillar": "NETWORKING",
+        "brief": "Jun 21, 2022 | ~62-75 min, 19 PoPs (~50% global traffic) | BGP routing policy reorder placed REJECT-THE-REST above ADV-SITE-LOCALS, withdrawing site-local prefixes and locking engineers out of remote recovery."
+      },
+      {
+        "day": 15,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-ai-sre-agents-wont-replace-oncall",
+        "pillar": "AI INFRA",
+        "brief": "AI triage speeds up log summarization, but handing autonomous agents kubectl delete without guardrails is reckless"
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "reels": [
+      {
+        "day": 16,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "linux-epoll-vs-thread-per-request",
+        "pillar": "LINUX & SRE",
+        "brief": "10,000 blocking threads exhausting RAM/scheduler vs single-thread epoll event loop serving C10K"
+      },
+      {
+        "day": 16,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-k8s-pv-resize-pod-still-full",
+        "pillar": "KUBERNETES",
+        "brief": "Expanded PVC from 10Gi to 50Gi and kubectl shows 50Gi, yet app still fails ENOSPC (filesystem resize pending pod restart)"
+      },
+      {
+        "day": 16,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-cert-expiry-cron-audit",
+        "pillar": "DEVSECOPS",
+        "brief": "Audit TLS endpoints for certs expiring inside 14 days with openssl s_client and x509 -checkend 1209600"
+      },
+      {
+        "day": 16,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-aws-dynamodb-2025-dns-race",
+        "pillar": "NETWORKING",
+        "brief": "Oct 19-20, 2025 | 14h 32m us-east-1 disruption | Delayed DynamoDB DNS Enactor overwrote newer Route 53 plan with stale IPs; cleanup removed active IPs leaving dynamodb.us-east-1.amazonaws.com empty, cascading into EC2/NLB retry storms."
+      },
+      {
+        "day": 16,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-platform-eng-golden-paths-vs-yaml",
+        "pillar": "CI/CD",
+        "brief": "Developer portals fail when shipping a microservice still forces devs to debug 400 lines of raw Helm templates"
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "reels": [
+      {
+        "day": 17,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "aws-cloudfront-origin-shield-cache-flow",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Viewer to regional edge PoPs collapsing into Origin Shield so 100 cache misses hit origin once"
+      },
+      {
+        "day": 17,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-dns-cname-at-zone-apex",
+        "pillar": "NETWORKING",
+        "brief": "Added a CNAME on root domain example.com and suddenly all corporate email bounced (RFC apex CNAME broke MX)"
+      },
+      {
+        "day": 17,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-postgres-bloat-dead-tuples-index",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Find idle-in-transaction table bloat via pg_stat_user_tables, kill stuck PID, build index CONCURRENTLY"
+      },
+      {
+        "day": 17,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-cloudflare-2025-bot-200-limit",
+        "pillar": "OBSERVABILITY",
+        "brief": "Nov 18, 2025 | ~3.5-6h global 5xx errors | ClickHouse permission change duplicated Bot Management feature rows past a hardcoded 200-feature limit; edge proxy panicked every 5-min regen cycle."
+      },
+      {
+        "day": 17,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-nix-reproducible-builds-vs-docker",
+        "pillar": "CONTAINERS",
+        "brief": "Dockerfiles drift over time; Nix flakes guarantee bit-for-bit reproducible builds—when is the learning curve worth it?"
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "reels": [
+      {
+        "day": 18,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "iac-terraform-dag-dependency-graph",
+        "pillar": "INFRASTRUCTURE AS CODE",
+        "brief": "How Terraform builds a DAG to parallelize independent resources while serializing implicit chains"
+      },
+      {
+        "day": 18,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-devsecops-git-history-leaked-key",
+        "pillar": "DEVSECOPS",
+        "brief": "Deleted .env in a follow-up commit and pushed, yet attacker still compromises AWS key in 30s (immutable Git history)"
+      },
+      {
+        "day": 18,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-ingress-tls-secret-mismatch",
+        "pillar": "KUBERNETES",
+        "brief": "Fix Kubernetes Ingress serving fake default certificate using kubectl describe certificate and openssl s_client"
+      },
+      {
+        "day": 18,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-gcp-2025-service-control-null",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Jun 12, 2025 | ~3h global disruption | Blank policy metadata replicated globally into Service Control hitting a May 29 code path missing a null check; binaries crash-looped globally and us-central1 suffered recovery herd effect."
+      },
+      {
+        "day": 18,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-arm64-graviton-default-2026",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Defaulting stateless Go, Python, and Node services to x86 in 2026 leaves 20-40% price-performance on the table"
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "reels": [
+      {
+        "day": 19,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "cicd-slsa-artifact-signing-cosign-flow",
+        "pillar": "DEVSECOPS",
+        "brief": "Keyless Fulcio OIDC cert + Rekor transparency log + Kubernetes admission verifying digest before run"
+      },
+      {
+        "day": 19,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-otel-trace-context-broken-kafka",
+        "pillar": "OBSERVABILITY",
+        "brief": "Distributed trace is complete across HTTP hops then goes blank across Kafka (missing W3C traceparent header)"
+      },
+      {
+        "day": 19,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-numa-perf-cache-miss",
+        "pillar": "LINUX & SRE",
+        "brief": "Diagnose cross-socket NUMA latency via numactl --hardware, perf stat, and pin hot worker with taskset"
+      },
+      {
+        "day": 19,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-azure-front-door-2025-config",
+        "pillar": "NETWORKING",
+        "brief": "Oct 29, 2025 | 8h 24m (15:41-00:05 UTC) | Valid tenant configs across two control-plane build versions triggered a latent data-plane crash bug and poisoned Last Known Good fallback snapshots."
+      },
+      {
+        "day": 19,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-self-hosted-inference-vs-api-tokens",
+        "pillar": "AI INFRA",
+        "brief": "API tokens beat self-hosting vLLM on idle GPUs until sustained GPU utilization justifies fixed VRAM capacity"
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "reels": [
+      {
+        "day": 20,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "k8s-kubelet-volume-mount-csi-lifecycle",
+        "pillar": "KUBERNETES",
+        "brief": "CSI volume lifecycle: Controller Attach, Node Stage, Node Publish, bind-mount into container rootfs"
+      },
+      {
+        "day": 20,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-k8s-secret-env-update-ignored",
+        "pillar": "KUBERNETES",
+        "brief": "Updated Kubernetes Secret and ran kubectl apply, yet running pods keep using old DB password (env vars never live-reload)"
+      },
+      {
+        "day": 20,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-cicd-cosign-verify-image-digest",
+        "pillar": "DEVSECOPS",
+        "brief": "Reject unsigned or tampered images in CI with keyless cosign verify pinned to OIDC issuer and workflow identity"
+      },
+      {
+        "day": 20,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-slack-2021-tgw-autoscaler",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Jan 4, 2021 | ~4h major disruption | Post-holiday pps spike outpaced AWS Transit Gateway scaling, dropping packets; waiting web servers dropped CPU, fooling autoscaler into scaling DOWN while threads spiked."
+      },
+      {
+        "day": 20,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-chaos-engineering-before-ha-myth",
+        "pillar": "LINUX & SRE",
+        "brief": "Running Chaos Mesh before basic timeouts, health checks, and backups just creates unscheduled Sev-1s"
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "reels": [
+      {
+        "day": 21,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "otel-collector-pipeline-flow",
+        "pillar": "OBSERVABILITY",
+        "brief": "OTel Collector pipeline: Receivers -> memory_limiter/batch/redact Processors -> multi-vendor Exporters"
+      },
+      {
+        "day": 21,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-aws-ebs-gp2-burst-credit-cliff",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Database latency suddenly 10x'd at 2PM with flat traffic and low CPU (gp2 IOPS burst credits exhausted)"
+      },
+      {
+        "day": 21,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-aws-ec2-imdsv2-enforce-audit",
+        "pillar": "DEVSECOPS",
+        "brief": "Find EC2 instances still allowing IMDSv1 and enforce session tokens via modify-instance-metadata-options"
+      },
+      {
+        "day": 21,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-aws-dec-2021-network-congestion",
+        "pillar": "NETWORKING",
+        "brief": "Dec 7, 2021 | ~7h impaired API availability | Routine automated scaling triggered a surge across internal-to-main network devices in us-east-1; retry storms sustained congestion and blinded live monitoring telemetry."
+      },
+      {
+        "day": 21,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-feature-flags-replace-release-branches",
+        "pillar": "CI/CD",
+        "brief": "Long-lived release branches breed merge hell; trunk-based deploy behind feature flags separates deploy from release"
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "reels": [
+      {
+        "day": 22,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "gpu-nvlink-vs-pcie-allreduce-flow",
+        "pillar": "AI INFRA",
+        "brief": "Multi-GPU gradient sync bottlenecked on PCIe bus vs ring AllReduce flying across NVLink fabric"
+      },
+      {
+        "day": 22,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-linux-readonly-remount-ext4",
+        "pillar": "LINUX & SRE",
+        "brief": "App writes throw Read-only file system while ls -la shows rw and disk has 80% free (ext4 errors=remount-ro)"
+      },
+      {
+        "day": 22,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-nftables-rate-limit-syn",
+        "pillar": "NETWORKING",
+        "brief": "Drop L4 SYN floods at kernel speed using nftables limit rate rules on inet filter input"
+      },
+      {
+        "day": 22,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-cloudflare-2023-pdx-power",
+        "pillar": "LINUX & SRE",
+        "brief": "Nov 2-4, 2023 | ~40h control-plane/analytics impact | Flexential PDX-04 ran on generators without notifying Cloudflare, hit a ground fault, UPS lasted ~4 min instead of 10; untested full-facility loss exposed hidden Kafka/ClickHouse pin."
+      },
+      {
+        "day": 22,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-victoria-metrics-vs-prometheus-scale",
+        "pillar": "OBSERVABILITY",
+        "brief": "When single-node Prometheus RAM explodes past 64GB, VictoriaMetrics or Mimir cuts footprint dramatically"
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "reels": [
+      {
+        "day": 23,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "bloom-filter-vs-db-lookup-path",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Bit-array probabilistic Bloom filter short-circuiting nonexistent key lookups before hitting disk SSTables"
+      },
+      {
+        "day": 23,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-iac-tf-cidr-forcenew-ripple",
+        "pillar": "INFRASTRUCTURE AS CODE",
+        "brief": "Changed 1 character in a VPC subnet CIDR and Terraform wants to destroy the whole cluster (ForceNew cascade)"
+      },
+      {
+        "day": 23,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-kubectl-debug-node-host",
+        "pillar": "KUBERNETES",
+        "brief": "Inspect an SSH-dead worker node using kubectl debug node/<name> with netshoot and chroot /host"
+      },
+      {
+        "day": 23,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-stripe-2019-rollback-trap",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Jul 10, 2019 | 2h total (27m + 93m) | Two stalled DB nodes broke election under a 3-month-old minor version bug (27m); rolling back election code against new config then caused a worse 93m CPU cascade."
+      },
+      {
+        "day": 23,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-kubernetes-operators-overengineering",
+        "pillar": "KUBERNETES",
+        "brief": "Running production Postgres inside K8s Operators only pays off if your team already owns deep storage/DB SRE skills"
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "reels": [
+      {
+        "day": 24,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "zero-trust-spiffe-svid-mtls-flow",
+        "pillar": "DEVSECOPS",
+        "brief": "Short-lived SPIFFE/SPIRE X.509 SVIDs auto-rotating workload identity in mTLS vs static API secrets"
+      },
+      {
+        "day": 24,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-docker-alpine-musl-wheel-stall",
+        "pillar": "CONTAINERS",
+        "brief": "Python image installs in 2s on Debian slim, takes 18 minutes on Alpine and segfaults (musl lacks glibc manylinux wheel)"
+      },
+      {
+        "day": 24,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-trivy-critical-cve-ci-gate",
+        "pillar": "DEVSECOPS",
+        "brief": "Stop CI alert noise by gating builds only on fixable Critical CVEs with trivy image --ignore-unfixed"
+      },
+      {
+        "day": 24,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-equifax-2017-expired-tls-tool",
+        "pillar": "DEVSECOPS",
+        "brief": "2017 | 147.9M records exposed (~76 days undetected) | Unpatched Apache Struts CVE-2017-5638 gave entry; an expired SSL/TLS inspection cert blinded outbound traffic monitoring until renewal immediately caught exfiltration."
+      },
+      {
+        "day": 24,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-wasm-wasi-vs-containers-edge",
+        "pillar": "CONTAINERS",
+        "brief": "Wasm will not replace containers for stateful apps, but ~1ms cold starts make it deadly for sandboxed edge plugins"
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "reels": [
+      {
+        "day": 25,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "linux-page-cache-writeback-dirty-pages",
+        "pillar": "LINUX & SRE",
+        "brief": "Why disk writes return in microseconds via Linux dirty page cache before kernel writeback flushes"
+      },
+      {
+        "day": 25,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-networking-duplicate-ip-arp-flap",
+        "pillar": "NETWORKING",
+        "brief": "One VM drops every other packet while switch link lights stay solid green (duplicate IP ARP cache flapping)"
+      },
+      {
+        "day": 25,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-journald-disk-bloat-vacuum",
+        "pillar": "LINUX & SRE",
+        "brief": "Reclaim 18GB /var/log/journal instantly using journalctl --vacuum-size=500M and persistent SystemMaxUse cap"
+      },
+      {
+        "day": 25,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-capital-one-2019-ssrf-imdsv1",
+        "pillar": "DEVSECOPS",
+        "brief": "2019 | >100M people affected | Misconfigured ModSecurity WAF SSRF hit IMDSv1 (169.254.169.254) returning temp creds for an overprivileged IAM role able to read S3 buckets; catalyzed AWS IMDSv2 session tokens."
+      },
+      {
+        "day": 25,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-workload-identity-kills-static-keys",
+        "pillar": "DEVSECOPS",
+        "brief": "90-day rotated static API keys still leak long enough to hurt; short-lived OIDC/SPIFFE identity shrinks exposure to minutes"
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "reels": [
+      {
+        "day": 26,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "cicd-merge-queue-speculative-checks",
+        "pillar": "CI/CD",
+        "brief": "Why two green PRs still break main vs merge queue speculative rebase batching"
+      },
+      {
+        "day": 26,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-sre-alert-fatigue-missing-for",
+        "pillar": "OBSERVABILITY",
+        "brief": "PagerDuty fires 14 times overnight and every alert auto-resolves in 90s (missing PromQL for: duration window)"
+      },
+      {
+        "day": 26,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-aws-cloudwatch-log-retention-cut",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Stop silent Never Expire CloudWatch Logs billing by finding null retention groups and capping to 14 days"
+      },
+      {
+        "day": 26,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-codecov-2021-bash-uploader",
+        "pillar": "CI/CD",
+        "brief": "Jan 31-Apr 1, 2021 | >2 months undetected | Leaked GCS credential inside a Docker image layer let attackers poison Codecov Bash Uploader; CI curl | bash runs silently exfiltrated env vars until a customer spotted a shasum mismatch."
+      },
+      {
+        "day": 26,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-shift-left-security-scanner-fatigue",
+        "pillar": "DEVSECOPS",
+        "brief": "Blocking PRs on 400 Low CVEs trains developers to bypass checks; gate only reachable, fixable Criticals"
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "reels": [
+      {
+        "day": 27,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "k8s-scheduler-filter-score-binding",
+        "pillar": "KUBERNETES",
+        "brief": "Kubernetes scheduler funnel: 500 nodes -> Filter predicates -> Score priorities -> Pod Binding"
+      },
+      {
+        "day": 27,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-k8s-daemonset-missing-control-plane",
+        "pillar": "KUBERNETES",
+        "brief": "Log agent DaemonSet runs on 48 of 50 nodes and silently skips the 2 control planes (missing NoSchedule toleration)"
+      },
+      {
+        "day": 27,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-k8s-hpa-metrics-api-unavailable",
+        "pillar": "KUBERNETES",
+        "brief": "Fix HPA showing <unknown>/50% by checking apiservices, kubectl top pods, and metrics-server kubelet flags"
+      },
+      {
+        "day": 27,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-lets-encrypt-2021-dst-root",
+        "pillar": "DEVSECOPS",
+        "brief": "Sep 30, 2021 | Global legacy TLS breakage | DST Root CA X3 expired; modern libraries switched to ISRG Root X1, but OpenSSL 1.0.2 failed alternative-chain building and threw certificate has expired."
+      },
+      {
+        "day": 27,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-cloud-exit-bare-metal-math",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Cloud repatriation saves money only with predictable flat load AND staff who genuinely handle hardware failures"
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "reels": [
+      {
+        "day": 28,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "rate-limiter-token-bucket-vs-sliding-window",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Visual burst trap: fixed window allowing 2x traffic across boundaries vs token bucket smooth refill"
+      },
+      {
+        "day": 28,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-cicd-pr-fork-target-pwn-trap",
+        "pillar": "CI/CD",
+        "brief": "Fork PR fails because secrets are empty; reviewer suggests pull_request_target — massive code-execution trap"
+      },
+      {
+        "day": 28,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-gpu-nccl-ib-debug-bandwidth",
+        "pillar": "AI INFRA",
+        "brief": "Spot multi-GPU training silently falling back to slow TCP sockets via nvidia-smi topo -m and NCCL_DEBUG=INFO"
+      },
+      {
+        "day": 28,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-azure-2012-leap-year-cert",
+        "pillar": "LINUX & SRE",
+        "brief": "Feb 29, 2012 | Global VM disruption | Azure Guest Agent generated transfer certs with Year + 1, creating nonexistent Feb 29, 2013; agent crashed and host migrated VMs straight into identical crashes."
+      },
+      {
+        "day": 28,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-ephemeral-pr-environments-vs-staging",
+        "pillar": "CI/CD",
+        "brief": "Shared staging is always broken from 12 engineers colliding; automated per-PR previews kill release bottlenecks"
+      }
+    ]
+  },
+  {
+    "day": 29,
+    "reels": [
+      {
+        "day": 29,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "aws-nitro-vs-traditional-hypervisor",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Host CPU hypervisor overhead vs dedicated Nitro ASIC cards offloading networking, storage, and security"
+      },
+      {
+        "day": 29,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-ai-gpu-util-6pct-dataloader-starve",
+        "pillar": "AI INFRA",
+        "brief": "Paying ~$32/hr for 8xH100 node, VRAM is 98% full yet GPU util sits at 6% (CPU DataLoader / I/O starvation)"
+      },
+      {
+        "day": 29,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-linux-lvm-live-extend-xfs",
+        "pillar": "LINUX & SRE",
+        "brief": "Expand a 100%-full production XFS mount live with zero downtime using pvresize, lvextend, and xfs_growfs"
+      },
+      {
+        "day": 29,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-npm-left-pad-2016-unpublish",
+        "pillar": "CI/CD",
+        "brief": "Mar 22, 2016 | ~2h global JS build outage | Azer Koculu unpublished 273 packages including 11-line left-pad; React/Babel/Node builds broke with 404s until npm restored it and banned unpublishing depended-on versions."
+      },
+      {
+        "day": 29,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-spot-gpus-vs-reserved-training",
+        "pillar": "AI INFRA",
+        "brief": "Frequent async checkpointing turns steeply discounted Spot GPUs into a training win—if preemption recovery works"
+      }
+    ]
+  },
+  {
+    "day": 30,
+    "reels": [
+      {
+        "day": 30,
+        "slot": 1,
+        "recommended_post_time": "09:00",
+        "format_archetype": "visual_architecture",
+        "id": "ai-inference-vllm-paged-attention",
+        "pillar": "AI INFRA",
+        "brief": "Contiguous KV-cache wasting VRAM via fragmentation vs vLLM PagedAttention non-contiguous memory blocks"
+      },
+      {
+        "day": 30,
+        "slot": 2,
+        "recommended_post_time": "12:00",
+        "format_archetype": "interview_quiz",
+        "id": "quiz-system-jwks-rotation-auth-drop",
+        "pillar": "SYSTEM DESIGN",
+        "brief": "Auth provider rotates signing key and API gateway rejects 40% of valid tokens for 60s (stale JWKS cache + miss storm)"
+      },
+      {
+        "day": 30,
+        "slot": 3,
+        "recommended_post_time": "15:00",
+        "format_archetype": "terminal_fix",
+        "id": "fix-observability-promql-latency-histogram",
+        "pillar": "OBSERVABILITY",
+        "brief": "Replace broken averaged latency queries with true histogram_quantile(0.99, sum by (le) (rate(..._bucket[5m])))"
+      },
+      {
+        "day": 30,
+        "slot": 4,
+        "recommended_post_time": "18:30",
+        "format_archetype": "outage_story",
+        "id": "outage-pattern-serverless-recursive-loop",
+        "pillar": "FINOPS & CLOUD",
+        "brief": "Real-world failure pattern (not a single named company): Lambda triggered by S3/SQS writing back to the same source creates exponential infinite invocations, draining concurrency and burning bills overnight; AWS added default 16-invocation recursive loop detection starting Jul 2023."
+      },
+      {
+        "day": 30,
+        "slot": 5,
+        "recommended_post_time": "21:00",
+        "format_archetype": "contrarian_trend",
+        "id": "trend-dora-metrics-goodhart-trap",
+        "pillar": "LINUX & SRE",
+        "brief": "Tying bonuses to Deployment Frequency makes teams slice one real fix into ten useless config commits"
+      }
+    ]
+  }
+]

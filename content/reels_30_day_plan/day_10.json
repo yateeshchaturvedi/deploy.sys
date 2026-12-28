@@ -1,0 +1,642 @@
+[
+  {
+    "day": 10,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "k8s-etcd-raft-quorum-split",
+    "pillar": "KUBERNETES",
+    "headline_top": "NEVER RUN TWO",
+    "headline_accent": "ETCD NODES EVER",
+    "subtitle": "Raft majority math makes 2 nodes worse than 1.",
+    "command": "Quorum = floor(N/2) + 1  |  2->2, 3->2, 5->3",
+    "points": [
+      "Raft requires a strict majority quorum floor(N/2)+1 to commit writes.",
+      "Two etcd nodes still need two votes, giving zero fault tolerance.",
+      "Three nodes tolerate one failure; five nodes tolerate two safely."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Running two etcd nodes gives you ZERO failover and DOUBLES your failure risk.",
+      "on_screen": "2 etcd nodes = worse"
+    },
+    "voiceover_script": "Running two etcd nodes gives you ZERO failover and DOUBLES your failure risk. [pause] Raft consensus demands a strict majority quorum: floor of N over two, plus one. With ONE node, you need one vote. With TWO nodes, majority is still TWO! Lose either node and the entire Kubernetes control plane freezes read-only. You doubled the ways to crash for zero uptime gained. [pause] With THREE nodes, quorum is two — survive one dead node. With FIVE nodes, quorum is three — survive two dead nodes. [pause] Always run odd numbers. Because if you skip the math, you learn why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2 etcd nodes double crash risk",
+        "visual_direction": "Center 60% 9:16 safe zone: two glowing etcd cubes snap apart with red X flashing ZERO FAILOVER.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "code_diff",
+        "on_screen_text": "Quorum = floor(N/2) + 1",
+        "visual_direction": "Center safe zone: crisp neon equation floor(N/2) + 1 centers cleanly over Raft voting gavel icon.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "1 node needs 1 vote",
+        "visual_direction": "Center safe zone: single etcd cube shows 1/1 green vote badge; fault tolerance reads 0.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2 nodes still need 2 votes",
+        "visual_direction": "Center safe zone: two etcd cubes display 2/2 required; red amber warning flashes Fault Tolerance: 0.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Lose one, cluster freezes read-only",
+        "visual_direction": "Center safe zone: one node flips crimson; survivor holds 1/2 votes and Kubernetes API padlock snaps red.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3 nodes need 2: survive 1",
+        "visual_direction": "Center safe zone: three cubes appear; one dies red while remaining two green nodes keep 2/3 Quorum OK.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "5 nodes need 3: survive 2",
+        "visual_direction": "Center safe zone: five cubes align; two flip red while three stay solid green 3/5 Quorum OK.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "4 nodes add zero resilience",
+        "visual_direction": "Center safe zone: crisp table highlights N=4 still tolerates only 1 failure — same as N=3 with extra overhead.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Odd counts avoid split-brain ties",
+        "visual_direction": "Center safe zone: clean majority scale tips decisively green on 3 and 5 nodes vs balanced red 2-2 tie.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Spread nodes across 3 AZs",
+        "visual_direction": "Center safe zone: three green etcd nodes dock cleanly into AZ-a, AZ-b, and AZ-c boxes.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for CKA and prod",
+        "visual_direction": "Center safe zone: 3-node AZ layout drops one box back into unstable 2-node red frame for loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Raft quorum is floor(N/2)+1 — so 2 etcd nodes still need 2 votes, giving zero fault tolerance with twice the failure probability.\nStick to 3 or 5 nodes spread across separate AZs — save this before your next CKA exam or HA cluster build.",
+    "hashtags": "#Kubernetes #etcd #Raft #DistributedSystems #CKA #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 10,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-k8s-service-nodeport-hairpin",
+    "pillar": "KUBERNETES",
+    "headline_top": "EXTERNAL CURL WORKS",
+    "headline_accent": "POD CURL TIMEOUTS",
+    "subtitle": "Same LoadBalancer IP — why does internal traffic drop?",
+    "command": "externalTrafficPolicy: Local  # drops nodes with 0 local pods",
+    "points": [
+      "externalTrafficPolicy: Local skips cross-node SNAT to preserve client IPs.",
+      "Load balancer health checks steer external traffic to nodes running pods.",
+      "Pod curls hitting nodes without local pods or hairpin NAT time out."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "External users hit your LoadBalancer IP fine, yet cluster pods time out.",
+      "on_screen": "Users work, pods timeout"
+    },
+    "voiceover_script": "External users hit your LoadBalancer IP fine, yet cluster pods time out. [pause] Same exact IP, same port, zero NetworkPolicy blocking egress. Why does curl succeed from your laptop yet hang forever from inside Kubernetes? Guess below. Five seconds. [pause] [pause] [pause] Time's up. Check externalTrafficPolicy. It is set to LOCAL. External load balancers health-check and send traffic ONLY to nodes hosting a ready pod. Internal pod traffic hits kube-proxy on its own node, where Local disables cross-node routing — or hairpin NAT drops self-routed packets. [pause] Call the ClusterIP internally instead of looping outside. Otherwise every internal call repeats why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Laptop 200 OK, pod timeouts",
+        "visual_direction": "Center 60% 9:16 safe zone: laptop arrow lights green 200 OK toward LoadBalancer IP; internal pod arrow hits red timeout.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same IP, zero NetworkPolicy block",
+        "visual_direction": "Center safe zone: green checks clear LB IP, port 443, and NetworkPolicy while pod timer spins amber.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "curl: (28) Connection timed out",
+        "visual_direction": "Center safe zone: inside-pod terminal prints curl: (28) Connection timed out against external LB IP.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Drop your guess: 5...4...3...",
+        "visual_direction": "Center safe zone: clean countdown ring drops 5 to 3 beside pulsing Service YAML silhouette.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2...1... open Service spec",
+        "visual_direction": "Center safe zone: countdown hits 0 and reveals crimson highlight on externalTrafficPolicy: Local.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "LB health checks find pods",
+        "visual_direction": "Center safe zone: cloud LB marks Node A green (has pod) and skips Node B (no pod) for external laptop.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Local disables cross-node hops",
+        "visual_direction": "Center safe zone: internal caller on Node B tries hairpinning to LB IP and drops black against Node B firewall.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Or missing hairpin NAT drops",
+        "visual_direction": "Center safe zone: packet loops right back toward sender pod and bounces off red Hairpin Denied gate.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Use internal ClusterIP DNS name",
+        "visual_direction": "Center safe zone: red curl https://LB-IP transforms green to http://api.prod.svc.cluster.local.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ClusterIP routes cleanly across nodes",
+        "visual_direction": "Center safe zone: pod packet smoothly rides green ClusterIP mesh directly to ready pod on Node A.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment K8S if you guessed right",
+        "visual_direction": "Center safe zone: green ClusterIP arrow retracts back into laptop-vs-pod split frame bridging to opening hook.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "With externalTrafficPolicy: Local, cloud LBs health-check around empty nodes — but internal pods hitting the LB IP can drop on Local routing or hairpin NAT.\nRoute pod-to-pod traffic via ClusterIP DNS instead; did you catch it before the countdown ended?",
+    "hashtags": "#Kubernetes #Networking #LoadBalancer #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 10,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-k8s-helm-stuck-pending-upgrade",
+    "pillar": "KUBERNETES",
+    "headline_top": "UNSTICK HELM LOCK",
+    "headline_accent": "WITHOUT DELETING",
+    "subtitle": "Clear pending-upgrade cleanly using history and rollback --wait.",
+    "command": "helm rollback api 42 -n prod --wait --timeout 3m",
+    "points": [
+      "Killed CI runners leave Helm's latest release Secret stuck pending-upgrade.",
+      "helm history pinpoints the last deployed revision before the lock.",
+      "helm rollback --wait clears the lock safely without uninstalling prod."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Helm says another operation is in progress even though zero deploys are running.",
+      "on_screen": "Helm locked pending-upgrade"
+    },
+    "voiceover_script": "Helm says another operation is in progress even though zero deploys are running. [pause] Do NOT panic and uninstall production! A killed CI job left revision 43 stuck as pending-upgrade. Run helm history to confirm the last healthy revision — here, 42 deployed. Then inspect the release Secret label owner equals helm to confirm it is orphaned. [pause] Helm blocks upgrade, but rollback IS allowed as recovery. Run helm rollback api 42 dash dash wait dash dash timeout 3m. Pods settle healthy, lock clears automatically, and your next deploy succeeds. Save this recovery before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Another operation is in progress",
+        "visual_direction": "Center 60% 9:16 safe zone: bold red Helm wheel slams against padlock showing pending-upgrade lock error.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Do NOT run helm uninstall",
+        "visual_direction": "Center safe zone: red warning X stamps over helm uninstall api; green spotlight highlights safe recovery.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check helm history for revisions",
+        "visual_direction": "Center safe zone: dark terminal runs helm history api -n prod --max 3; rev 43 pending-upgrade glows amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Dead CI left Secret locked",
+        "visual_direction": "Center safe zone: broken CI runner wire hangs above glowing sh.helm.release.v1.api.v43 Secret icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Inspect Helm release Secret status",
+        "visual_direction": "Center safe zone: kubectl get secret with label selector lists v42 deployed and v43 pending-upgrade.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "upgrade blocked, rollback allowed",
+        "visual_direction": "Center safe zone: red gate stops helm upgrade while cyan recovery lane opens for helm rollback.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Run helm rollback 42 --wait",
+        "visual_direction": "Center safe zone: terminal runs helm rollback api 42 -n prod --wait --timeout 3m with clean success line.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Lock transitions cleanly to deployed",
+        "visual_direction": "Center safe zone: amber padlock snaps open green as revision 44 marks deployed.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Confirm status via helm history",
+        "visual_direction": "Center safe zone: terminal confirms rev 43 superseded and rev 44 deployed in crisp green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Next CI deploy unblocked safely",
+        "visual_direction": "Center safe zone: green check arrow passes cleanly into production namespace with zero downtime.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Bookmark for stuck CI pipelines",
+        "visual_direction": "Center safe zone: unlocked green Helm wheel snaps briefly back into red pending-upgrade padlock for loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "helm history api -n prod --max 3",
+        "output": "REVISION  STATUS           DESCRIPTION\n42        deployed         Upgrade complete\n43        pending-upgrade  Preparing upgrade"
+      },
+      {
+        "cmd": "kubectl get secret -n prod -l owner=helm,name=api",
+        "output": "NAME                          TYPE                 AGE\nsh.helm.release.v1.api.v42    helm.sh/release.v1   2d\nsh.helm.release.v1.api.v43    helm.sh/release.v1   14m"
+      },
+      {
+        "cmd": "helm rollback api 42 -n prod --wait --timeout 3m",
+        "output": "Rollback was a success! Happy Helming!"
+      },
+      {
+        "cmd": "helm history api -n prod --max 2",
+        "output": "REVISION  STATUS      DESCRIPTION\n43        superseded  Preparing upgrade\n44        deployed    Rollback to 42"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Killed CI jobs leave Helm stuck in pending-upgrade — but helm rollback bypasses the lock that blocks helm upgrade.\nCheck history, verify the stuck Secret, then roll back with --wait --timeout 3m. Save this before anyone runs uninstall in prod.",
+    "hashtags": "#Helm #Kubernetes #CICD #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 10,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-netlify-2024-104k-ddos-bill",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "FREE STATIC SITE",
+    "headline_accent": "$104,500 DDOS BILL",
+    "subtitle": "Four days hammering one 3.44 MB MP3 hit ~190 TB egress.",
+    "command": "3.44 MB file x 4-day DDoS  ->  ~190 TB  ->  $104,500",
+    "points": [
+      "4-day DDoS pushed ~190 TB (60.7 TB peak) of one 3.44 MB file.",
+      "Netlify initially offered just a 5% discount ($5,225 off $104,500).",
+      "After viral backlash, CEO Matt Biilmann waived the entire invoice."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "A free static site got hit with a hundred-four-thousand dollar bandwidth bill.",
+      "on_screen": "Free site, $104.5K bill"
+    },
+    "voiceover_script": "A free static site got hit with a hundred-four-thousand dollar bandwidth bill. [pause] February twenty twenty-four. A hobbyist's free-tier Netlify site got hammered by a four-day DDoS attack targeting one tiny three-point-four-four megabyte audio file. [pause] Traffic exploded to roughly one hundred ninety terabytes, peaking at sixty point seven terabytes in a single day. Zero hard spend cap stopped it. Netlify sent a one hundred four thousand five hundred dollar invoice — and initially offered just five percent off, five thousand two hundred twenty-five dollars. [pause] Only after viral backlash did CEO Matt Biilmann waive it completely. Never deploy uncapped billing, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Free tier site: $104,500 bill",
+        "visual_direction": "Center 60% 9:16 safe zone: green Free Tier badge flips violently into glowing crimson $104,500 invoice card.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Feb 2024: 4-day DDoS attack",
+        "visual_direction": "Center safe zone: clean date card floats above wave of red bot arrows hammering a small static site box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "One tiny 3.44 MB audio file",
+        "visual_direction": "Center safe zone: sleek waveform audio file icon blinks glowing label 3.44 MB as hit counter spins wildly.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Peak day hit 60.7 TB egress",
+        "visual_direction": "Center safe zone: four bar chart columns explode upward; peak day stamps bold amber 60.7 TB.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Total egress reached ~190 TB",
+        "visual_direction": "Center safe zone: running bandwidth odometer rolls rapidly up and locks glowing red at ~190 TB.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "No hard spend cap triggered",
+        "visual_direction": "Center safe zone: crossed-out Stop Gate icon lets uncapped metered dollar line shoot vertically off chart.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "Initial offer: 5% off ($5,225)",
+        "visual_direction": "Center safe zone: invoice shows $104,500 minus tiny green -$5,225 line leaving $99,275 glaring red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Viral backlash hit social feeds",
+        "visual_direction": "Center safe zone: wave of glowing comment and repost pulse icons ripples rapidly upward around invoice.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CEO Matt Biilmann waived entire bill",
+        "visual_direction": "Center safe zone: bold green WAIVED ($0.00) stamp slams cleanly diagonally across the $104,500 invoice.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Alerts alone won't stop DDoS",
+        "visual_direction": "Center safe zone: amber Email Alert card contrasts against green Hard Rate Limit + Circuit Breaker shield.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cap spend and front with WAF",
+        "visual_direction": "Center safe zone: red bot swarm hits cyan WAF/rate-limit shield, keeping bandwidth meter flat green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Tag a founder using free tiers",
+        "visual_direction": "Center safe zone: green $0.00 stamp resets back into flashing crimson $104,500 invoice bridging to frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic analog pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "In Feb 2024, a 4-day DDoS pulled ~190 TB (60.7 TB peak day) of one 3.44 MB audio file on a free-tier Netlify site — generating a $104,500 bill (5%/$5,225 offered first, then waived by CEO Matt Biilmann).\nAlways check whether your platform has hard egress caps — tag a dev hosting side projects on free tiers.",
+    "hashtags": "#FinOps #Netlify #DDoS #CloudBilling #WebDev #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 10,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-clickhouse-vs-elasticsearch-logs",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "STOP PAYING RAM",
+    "headline_accent": "FOR LOG ARCHIVES",
+    "subtitle": "Columnar ClickHouse crushes Lucene on 100TB/mo log bills.",
+    "command": "Lucene inverted index (RAM-heavy)  ->  ClickHouse columnar (5-10x smaller)",
+    "points": [
+      "Elasticsearch builds heavy inverted indexes assuming Google-style text search.",
+      "Logs are append-only time-series mostly filtered by service and time.",
+      "Columnar ClickHouse typically compresses 100TB/mo log archives 5x to 10x."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You are burning massive RAM indexing logs you will probably never search.",
+      "on_screen": "Lucene burns log RAM"
+    },
+    "voiceover_script": "You are burning massive RAM indexing logs you will probably never search. [pause] Elasticsearch shines at full-text search across product catalogs. But production logs? Mostly append-only timestamps, service names, and status codes. Lucene inverted indexes duplicate that data into giant RAM-hungry clusters you pay for every single hour. [pause] Columnar ClickHouse flips the economics. Storing each field side-by-side compresses one hundred terabytes a month five to ten times smaller — while scanning filters blindingly fast off cheap NVMe or object storage. [pause] Save Elasticsearch for search boxes. For logs, switch your lens before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Stop burning RAM on cold logs",
+        "visual_direction": "Center 60% 9:16 safe zone: glowing amber RAM sticks overheat beneath mountain of dusty untouched log lines.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Search catalogs != prod logs",
+        "visual_direction": "Center safe zone: green check marks Elasticsearch beside E-commerce Search; amber X hits Log Archive box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Logs are structured time-series",
+        "visual_direction": "Center safe zone: log lines neatly split into highlighted columns: timestamp, service, status, latency.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Inverted indexes bloat disk + RAM",
+        "visual_direction": "Center safe zone: every word token clones into giant glowing Lucene web inflating cluster footprint 3x.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Clusters burn cash 24/7 idle",
+        "visual_direction": "Center safe zone: row of 12 amber Elasticsearch nodes pulses high monthly invoice ticker.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "ClickHouse flips to columnar",
+        "visual_direction": "Center safe zone: horizontal JSON rows rotate cleanly 90 degrees into tight vertical cyan ClickHouse columns.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "5x to 10x log compression",
+        "visual_direction": "Center safe zone: giant 100 TB log block squashes dramatically down to compact glowing 12 TB green cube.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "SQL filters skip unneeded columns",
+        "visual_direction": "Center safe zone: SELECT count() query scans only status + ts columns while payload column stays dark.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cheap NVMe and object storage",
+        "visual_direction": "Center safe zone: warm NVMe disk and cool S3 tier neatly stack below lean 3-node ClickHouse cluster.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Right engine for the workload",
+        "visual_direction": "Center safe zone: crisp verdict stamps Elasticsearch = Full-text search, ClickHouse = High-volume logs.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment LOGS if bill hurts",
+        "visual_direction": "Center safe zone: compact green cube expands back into overheating amber RAM sticks for clean loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving minimal electro beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Lucene inverted indexes shine for full-text search, not 100TB/mo append-only log archives.\nColumnar ClickHouse typically compresses logs 5-10x while keeping time/service filters fast — comment LOGS if your observability bill beats your compute bill.",
+    "hashtags": "#ClickHouse #Elasticsearch #Observability #SRE #FinOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

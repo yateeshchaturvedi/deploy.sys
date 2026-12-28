@@ -1,0 +1,602 @@
+[
+  {
+    "day": 15,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "kafka-zero-copy-partition-consumer-flow",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "WHY KAFKA BEATS",
+    "headline_accent": "CLASSIC DISK QUEUES",
+    "subtitle": "Append-only commit logs, sequential I/O, and independent consumer offsets",
+    "command": "Producer -> append-only partition log -> sendfile() -> Consumer offset pointer",
+    "points": [
+      "Kafka appends sequentially to partition logs, avoiding random disk seek overhead.",
+      "Zero-copy sendfile moves page-cache bytes straight to the NIC bypassing user space.",
+      "Reading advances a consumer offset pointer without deleting messages for other groups."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Kafka moves millions of events on disk by doing almost nothing.",
+      "on_screen": "KAFKA SPEED = LESS WORK"
+    },
+    "voiceover_script": "Kafka moves millions of events on disk by doing almost nothing. Classic queues track deletions per message, scattering random disk writes everywhere. [pause] Kafka flips that model: producers append strictly to the end of an immutable partition log. Sequential disk I/O flies. Then brokers use Linux sendfile to push bytes straight from page cache to the network card — zero user-space copies. Best part? Reading never deletes data. Each consumer group simply tracks its own integer offset pointer, so analytics and billing replay independently. That simple log design explains why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Disk-backed Kafka flies fast",
+        "visual_direction": "Center 60% of 9:16 frame: bold event stream rockets smoothly across an append-only tape log.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Classic queue deletes every read",
+        "visual_direction": "Center safe zone: classic queue pops items with jagged random disk seek lines jumping erratically.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Kafka appends strictly at end",
+        "visual_direction": "Center safe zone: numbered blocks 0, 1, 2, 3 snap straight onto the right end of one partition bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Sequential I/O avoids disk seeks",
+        "visual_direction": "Center safe zone: single straight green write cursor glides smoothly forward along disk track.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "sendfile(): page cache to NIC",
+        "visual_direction": "Center safe zone: glowing beam jumps directly from OS Page Cache to NIC, skipping JVM user space.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Reads never delete messages",
+        "visual_direction": "Center safe zone: log blocks stay intact and bright after consumer reads pass by.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Each group holds offset pointer",
+        "visual_direction": "Center safe zone: Group A pointer sits at offset 4; Group B pointer trails cleanly at offset 1.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Replay bugs by rewinding offset",
+        "visual_direction": "Center safe zone: Group B arrow slides left to offset 0 replaying untouched history.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Retention policy prunes old segments",
+        "visual_direction": "Center safe zone: old closed segment file fades away cleanly once retention expires.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment KAFKA for partition notes",
+        "visual_direction": "Center safe zone: partition tape accelerates cleanly back to frame 0 hook.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving dark synthwave pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Kafka turns disk into an advantage using sequential append-only logs, zero-copy sendfile(), and consumer offset pointers that never destroy data.\nComment KAFKA and I will share the partition sizing cheat sheet.",
+    "hashtags": "#Kafka #SystemDesign #EventStreaming #DistributedSystems #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 15,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-linux-swap-thrash-high-load-low-cpu",
+    "pillar": "LINUX & SRE",
+    "headline_top": "LOAD 80 BUT",
+    "headline_accent": "USER CPU IS 4%",
+    "subtitle": "Disk read IOPS hit 100% while the server feels completely frozen",
+    "command": "vmstat 1  # check si, so, and wa columns for swap thrash",
+    "points": [
+      "Linux load average counts uninterruptible D-state disk waits, not only CPU.",
+      "kswapd0 thrashing pegs disk IOPS while user CPU drops near zero.",
+      "Verify si/so in vmstat 1, cap runaway memory, and tune vm.swappiness."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Linux load average hits 80 while user CPU sits at four percent.",
+      "on_screen": "LOAD 80. CPU ONLY 4%."
+    },
+    "voiceover_script": "Linux load average hits 80 while user CPU sits at four percent. SSH barely types, yet disk read IOPS pin at 100 percent. What is freezing the box? Five seconds — comment below. [pause] Five, four, three, two, one. That is kswapd0 swap thrashing. Processes outgrew RAM, so the kernel endlessly pages memory back and forth to disk. Because Linux counts uninterruptible D-state disk waits inside load average, load explodes even while CPU rests. Check si and so columns in vmstat 1, cap the leaking process, and lower swappiness — or watch",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Load: 80. User CPU: 4%.",
+        "visual_direction": "Center 60% of 9:16 frame: red Load 80 dial towers over tiny calm green 4% CPU bar.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Disk read IOPS pinned 100%",
+        "visual_direction": "Center safe zone: swap disk icon glows bright crimson hammering read bars at 100%.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment your guess in 5s",
+        "visual_direction": "Center safe zone: pulsing timer ring locks around frozen SSH cursor silhouette.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5, 4, 3, 2, 1",
+        "visual_direction": "Center safe zone: crisp countdown numbers beat centered over blurred metric dials.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "Answer: kswapd0 swap thrashing",
+        "visual_direction": "Center safe zone: top snippet flashes kswapd0 spinning red beside full RAM bar.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RAM full -> endless disk paging",
+        "visual_direction": "Center safe zone: memory pages ping-pong rapidly between full RAM box and slow swap disk.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "D-state waits inflate load avg",
+        "visual_direction": "Center safe zone: stuck tasks stamped 'D' pile inside Linux load average bucket.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check si / so in vmstat 1",
+        "visual_direction": "Center safe zone: compact vmstat 1 output highlights massive si, so, and wa columns.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Cap leaking app, right-size RAM",
+        "visual_direction": "Center safe zone: MemoryMax shield stops leak; RAM gauge drops safely green with si=0.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this Linux load trap",
+        "visual_direction": "Center safe zone: gauges sweep smoothly back into frame 0 Load 80 vs 4% CPU.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense minimal pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "High load average with 4% user CPU means check uninterruptible D-state waits — kswapd0 swap thrashing will freeze a box faster than CPU ever will.\nSave this for SRE interviews, and comment SWAP if you guessed it before the countdown.",
+    "hashtags": "#Linux #SRE #SwapThrash #Performance #SysAdmin #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 15,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-container-seccomp-strace-eperm",
+    "pillar": "DEVSECOPS",
+    "headline_top": "NEVER FIX EPERM",
+    "headline_accent": "WITH --PRIVILEGED",
+    "subtitle": "Pinpoint blocked syscalls with strace and grant one minimal capability",
+    "command": "strace -f -Z -e trace=chown,fchownat /entrypoint.sh",
+    "points": [
+      "strace -f -Z prints only failing syscalls to isolate exact EPERM culprits.",
+      "Check whether EPERM comes from a missing capability or seccomp profile block.",
+      "Grant one targeted --cap-add instead of exposing the host with --privileged."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your hardened container throws Operation not permitted, so someone types dash dash privileged.",
+      "on_screen": "NEVER FIX WITH --PRIVILEGED"
+    },
+    "voiceover_script": "Your hardened container throws Operation not permitted, so someone types dash dash privileged. That basically hands root keys to the host. [pause] Instead, trace only failed syscalls using strace dash f dash Z. Boom: chown on slash var slash lib slash app returns EPERM. Check whether your seccomp profile blocks it or a capability is missing. Here, cap-drop ALL stripped CAP_CHOWN. Restart with cap-drop ALL plus ONLY cap-add CHOWN. Verify with docker inspect: Privileged is false, CapAdd holds CHOWN alone. Grant one minimal capability next time",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Drop --privileged habits today",
+        "visual_direction": "Center 60% of 9:16 frame: bold red X slams across --privileged flag flashing alarm.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Reproduce EPERM under cap-drop ALL",
+        "visual_direction": "Center safe zone: terminal runs docker run --cap-drop=ALL and prints chown Operation not permitted.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "--privileged exposes host kernel",
+        "visual_direction": "Center safe zone: container wall dissolves leaving red arrow pointing straight into host root.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Trace failing syscalls: strace -Z",
+        "visual_direction": "Center safe zone: terminal runs strace -f -Z printing chown(...) = -1 EPERM.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Capability missing vs seccomp block",
+        "visual_direction": "Center safe zone: two crisp diagnostic cards distinguish Linux capability from seccomp JSON allowlist.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Grant ONLY --cap-add=CHOWN",
+        "visual_direction": "Center safe zone: terminal launches app-prod with --cap-drop=ALL --cap-add=CHOWN cleanly.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify Privileged=false via inspect",
+        "visual_direction": "Center safe zone: docker inspect prints crisp green false [CHOWN].",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Least privilege stays intact",
+        "visual_direction": "Center safe zone: container shield re-locks thick green with one tiny CHOWN keyhole open.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add allow rule if seccomp blocks",
+        "visual_direction": "Center safe zone: compact note shows targeted securityContext.capabilities / seccompProfile.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment CAPS for hardening sheet",
+        "visual_direction": "Center safe zone: shield flashes back to frame 0 red X on --privileged.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "docker run --rm --cap-drop=ALL app:v1",
+        "output": "chown: changing ownership of '/var/lib/app': Operation not permitted"
+      },
+      {
+        "cmd": "strace -f -Z -e trace=chown,fchownat /entrypoint.sh",
+        "output": "[pid 14] chown(\"/var/lib/app\", 101, 101) = -1 EPERM (Operation not permitted)"
+      },
+      {
+        "cmd": "docker run -d --name app-prod --cap-drop=ALL --cap-add=CHOWN app:v1",
+        "output": "8f2c1b7e9d40a6c31f5b28e4a0d9c7e6f123456789abcdef0123456789abcdef"
+      },
+      {
+        "cmd": "docker inspect app-prod --format '{{.HostConfig.Privileged}} {{.HostConfig.CapAdd}}'",
+        "output": "false [CHOWN]"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Sharp dark breakbeat pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Using --privileged to silence EPERM gives a container host-level keys — strace -f -Z finds the exact syscall so you can drop ALL and add back only what it needs.\nComment CAPS for my Docker + Kubernetes seccomp/capability audit sheet.",
+    "hashtags": "#DevSecOps #Docker #Seccomp #Linux #ContainerSecurity #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 15,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-cloudflare-2022-bgp-policy",
+    "pillar": "NETWORKING",
+    "headline_top": "1 REORDERED RULE",
+    "headline_accent": "DROPPED 50% TRAFFIC",
+    "subtitle": "How a BGP rule swap dropped 19 Cloudflare PoPs in 2022",
+    "command": "REJECT-THE-REST above ADV-SITE-LOCALS -> BGP withdraw -> 19 PoPs offline",
+    "points": [
+      "Jun 21, 2022: ~62-75 min outage across 19 PoPs (~50% global traffic).",
+      "Reordering BGP rules put REJECT-THE-REST above ADV-SITE-LOCALS, withdrawing prefixes.",
+      "With site-local routes gone, engineers lost remote access to recover those sites."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Moving one BGP rule up a few lines wiped half of Cloudflare's global traffic.",
+      "on_screen": "1 RULE DROPPED 19 POPS"
+    },
+    "voiceover_script": "Moving one BGP rule up a few lines wiped half of Cloudflare's global traffic. On June twenty-first, twenty twenty-two, a BGP routing policy reorder struck nineteen major Cloudflare data centers carrying roughly fifty percent of global traffic. [pause] That single reorder placed REJECT-THE-REST directly above ADV-SITE-LOCALS. Instantly, affected routers withdrew site-local prefixes from the internet instead of advertising them. Even worse, losing those site-local routes locked engineers out of remote recovery to the very data centers going dark. The disruption lasted roughly sixty-two to seventy-five minutes. In networking, rule order IS production — so validate every prefix policy before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Jun 21, 2022: ~50% traffic gone",
+        "visual_direction": "Center 60% of 9:16 frame: world edge map dims as 19 glowing PoP dots snap dark red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Routine policy update rolls out",
+        "visual_direction": "Center safe zone: clean config bundle slides toward 19 major PoP router icons.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "REJECT-THE-REST moved above ADV",
+        "visual_direction": "Center safe zone: animated swap slides REJECT-THE-REST directly above ADV-SITE-LOCALS.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Evaluated top-down: match REJECT",
+        "visual_direction": "Center safe zone: packet arrow hits line 1 REJECT-THE-REST and slams red without reaching line 2.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Site-local BGP prefixes withdrawn",
+        "visual_direction": "Center safe zone: route lines evaporate around all 19 PoP circles simultaneously.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "19 PoPs dark (~50% global load)",
+        "visual_direction": "Center safe zone: bold crimson badge reads 19 POPS / ~50% GLOBAL TRAFFIC.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Engineers locked out remotely",
+        "visual_direction": "Center safe zone: SSH management arrow bounces off vanished route leaving timeout screen.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Recovery took ~62-75 minutes",
+        "visual_direction": "Center safe zone: recovery bar spans 62-75 min as PoP dots re-illuminate green.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Keep out-of-band management path",
+        "visual_direction": "Center safe zone: isolated green backup management line bypasses main BGP policy plane.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "code_diff",
+        "on_screen_text": "Automate BGP prefix-diff checks",
+        "visual_direction": "Center safe zone: automated guard rejects any rollout dropping site-local advertisements.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send to your network team",
+        "visual_direction": "Center safe zone: green PoPs flicker cleanly back to frame 0 dark outage map.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic electronic bed",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "On Jun 21, 2022, putting REJECT-THE-REST above ADV-SITE-LOCALS withdrew Cloudflare's BGP prefixes at 19 PoPs (~50% global traffic) for ~62-75 min.\nSend this to your netops team — rule order and out-of-band access matter more than config syntax.",
+    "hashtags": "#BGP #Cloudflare #Networking #OutageStory #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 15,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-ai-sre-agents-wont-replace-oncall",
+    "pillar": "AI INFRA",
+    "headline_top": "NEVER GIVE AI",
+    "headline_accent": "KUBECTL DELETE PROD",
+    "subtitle": "AI agents excel at triage — not unguarded autonomous prod changes",
+    "command": "AI agent: read logs + rank root causes | human gate: execute prod writes",
+    "points": [
+      "LLM triage shrinks incident prep by correlating logs, metrics, and recent deploys.",
+      "Hallucinated root causes become outages when agents hold autonomous write permissions.",
+      "Use read-only AI investigators paired with explicit human approval gates."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Giving an AI agent kubectl delete in prod is speedrunning your next postmortem.",
+      "on_screen": "NO AI KUBECTL DELETE PROD"
+    },
+    "voiceover_script": "Giving an AI agent kubectl delete in prod is speedrunning your next postmortem. Demo videos love promising autonomous SRE agents that close pages at three AM with zero humans awake. [pause] Reality hits when a confident hallucination mistakes a healthy primary pod for the root cause — and deletes it right during peak traffic. Where does AI ACTUALLY shine today? Read-only triage: pulling logs, correlating recent deploys, and handing on-call three ranked hypotheses inside thirty seconds. Keep humans on every write button with strict RBAC and explicit approval gates, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "No autonomous kubectl delete",
+        "visual_direction": "Center 60% of 9:16 frame: glowing AI robot arm reaches toward red prod delete button, blocked.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Demo hype: zero humans on-call",
+        "visual_direction": "Center safe zone: slick marketing card promises 3 AM auto-fix with golden sparkle icon.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Confident guess hits wrong pod",
+        "visual_direction": "Center safe zone: AI crosshair hovers over green PRIMARY pod stamped red 'suspected leak'.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Bad fix turns alert into outage",
+        "visual_direction": "Center safe zone: simulated kubectl delete executes turning 99.9% status bar crimson.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Read-only triage actually wins",
+        "visual_direction": "Center safe zone: green shield locks AI into get/logs/describe mode gathering evidence fast.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Logs + metrics + commits in 30s",
+        "visual_direction": "Center safe zone: three data streams merge into a clean AI summary card.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3 ranked hypotheses for on-call",
+        "visual_direction": "Center safe zone: tidy checklist shows Hypothesis 1 (high), 2 (med), 3 (low) with cited logs.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Human approves every prod write",
+        "visual_direction": "Center safe zone: RBAC gate pauses action behind bright engineer APPROVE toggle.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Faster context. Accountable humans.",
+        "visual_direction": "Center safe zone: clean badge reads AI TRIAGE > AI WRITE ACCESS.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Would you trust AI with writes?",
+        "visual_direction": "Center safe zone: gate snaps back into frame 0 blocked robot arm.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Modern minimal dark synth",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "AI SRE agents are awesome at read-only triage — summarizing logs, deploys, and ranked hypotheses fast — not holding unguarded prod write credentials.\nWould you ever let an autonomous agent run kubectl delete at 3 AM? Tell me YES or NO below.",
+    "hashtags": "#AIInfra #SRE #Kubernetes #AIOps #DevOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

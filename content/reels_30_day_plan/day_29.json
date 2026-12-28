@@ -1,0 +1,570 @@
+[
+  {
+    "day": 29,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "aws-nitro-vs-traditional-hypervisor",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "HYPERVISOR TAX",
+    "headline_accent": "KILLED BY NITRO",
+    "subtitle": "Dedicated Nitro ASICs hand nearly all host CPU back to EC2",
+    "command": "Legacy: Host CPU runs VPC+EBS+Mgmt | Nitro: Dedicated PCIe ASICs -> Thin Hypervisor",
+    "points": [
+      "Traditional hypervisors burn host CPU and RAM on VPC networking, storage, and management.",
+      "AWS Nitro offloads networking, EBS, and hardware security onto dedicated PCIe cards.",
+      "A minimal firmware-like hypervisor frees nearly 100% of compute for customer workloads."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Classic hypervisors steal your rented EC2 cores before your app boots.",
+      "on_screen": "HOST CPU TAX: GONE"
+    },
+    "voiceover_script": "Classic hypervisors steal your rented EC2 cores before your app boots. [pause] On legacy virtualization, your host CPU did DOUBLE duty—running guest workloads while also crunching VPC packets, EBS storage I/O, and management agents inside dom0. Every network burst chewed straight into your compute budget. [pause] AWS Nitro flipped the hardware design. Dedicated PCIe ASIC cards offload networking, EBS storage, local NVMe, and the security root-of-trust off the main CPU entirely. That leaves a razor-thin Nitro Hypervisor giving almost all memory and CPU straight to your instance. Without Nitro, remember how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Hypervisors tax your rented CPU",
+        "visual_direction": "Center 60% safe zone: glowing CPU die slices open showing dark gray blocks chewing away compute space.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Legacy: CPU runs dom0 overhead",
+        "visual_direction": "Stacked host block highlights VPC, EBS, and Mgmt modules all crammed onto the same host CPU bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Network bursts steal app cycles",
+        "visual_direction": "Traffic spike expands VPC box upward shrinking the green Customer App rectangle noticeably.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "AWS Nitro splits hardware planes",
+        "visual_direction": "Three sleek PCIe ASIC cards slide outward beneath the main CPU leaving open glowing headroom.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Offload 1: Dedicated VPC ASIC",
+        "visual_direction": "Animated network packets route directly into left Nitro card bypassing host CPU cores completely.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Offload 2: EBS & NVMe ASIC",
+        "visual_direction": "Storage I/O bars stream directly into center Nitro card with NVMe encryption badge lighting green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Offload 3: Security Root-of-Trust",
+        "visual_direction": "Right Nitro security chip snaps locked, blocking unauthorized host access with clean hardware isolation.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Nearly 100% CPU to workloads",
+        "visual_direction": "Legacy bar (overhead stealing slice) stacks above Nitro bar (thin sliver hypervisor, huge green workload bar).",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Nitro unlocked bare-metal speed",
+        "visual_direction": "Nitro cards dim briefly back into the sliced legacy CPU bar priming frame 0 replay.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Clean futuristic ambient techno",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Legacy hypervisors made your host CPU handle networking, storage I/O, and management—quietly taxing every vCPU you paid for.\nAWS Nitro pushed those planes onto dedicated PCIe ASIC cards so a razor-thin hypervisor returns nearly all host compute to your app. Save this for your next cloud architecture interview.",
+    "hashtags": "#AWS #AWSNitro #CloudArchitecture #EC2 #SystemsEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 29,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-ai-gpu-util-6pct-dataloader-starve",
+    "pillar": "AI INFRA",
+    "headline_top": "98% VRAM FULL",
+    "headline_accent": "6% GPU UTIL",
+    "subtitle": "Paying ~$32/hr for 8xH100s that sit idle waiting for data",
+    "command": "DataLoader(num_workers=8, pin_memory=True, prefetch_factor=4)",
+    "points": [
+      "VRAM stays 98% full from resident weights and buffers even while cores sit idle.",
+      "Single-threaded CPU decoding or remote storage stalls starve GPUs between steps.",
+      "Tune num_workers, enable pin_memory, and stream shards off fast local NVMe."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You burn thirty-two dollars an hour while H100 cores sit at six percent.",
+      "on_screen": "98% VRAM | 6% GPU UTIL"
+    },
+    "voiceover_script": "You burn thirty-two dollars an hour while H100 cores sit at six percent. [pause] nvidia-smi shows VRAM ninety-eight percent full, yet utilization flatlines near zero. Five seconds—drop your guess before the answer. [pause] Five. Four. Three. Two. One. [pause] Your CPU DataLoader is STARVING the GPUs. VRAM stays full because model weights and batch buffers stay resident in memory while tensor cores sit idle waiting on disk reads and Python image decoding. Fix it fast: raise num_workers, turn on pin_memory and prefetch_factor, and stream sequential shards from local NVMe. Leave num_workers at zero, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "$32/hr node idling at 6%",
+        "visual_direction": "Center 60% safe zone: dual meter shows VRAM bar blazing red 98% beside tiny flickering GPU-Util bar at 6%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "nvidia-smi: full memory, idle compute",
+        "visual_direction": "Compact nvidia-smi table highlights 78900MiB / 81559MiB and 6% GPU-Util in contrasting colors.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "8xH100 waiting on something",
+        "visual_direction": "Eight glowing H100 tiles flash amber WAITING while an invisible feeder pipe above stays empty.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment culprit: 5... 4... 3...",
+        "visual_direction": "Bold countdown ring ticks 5 down to 3 inside center safe zone over a comment-icon badge.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... Revealed",
+        "visual_direction": "Ring hits 1 and snaps open revealing a single sluggish CPU thread icon.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DataLoader starving tensor cores",
+        "visual_direction": "Slow trickle of single files crawls from object storage through 1 CPU worker toward hungry idle H100s.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "code_diff",
+        "on_screen_text": "num_workers=8, pin_memory, prefetch",
+        "visual_direction": "PyTorch DataLoader diff highlights green: + num_workers=8, + pin_memory=True, + prefetch_factor=4.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "NVMe shards push GPU to 95%",
+        "visual_direction": "Eight parallel worker lanes blast batches from local NVMe; GPU-Util bar surges from 6% to 95% emerald.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Feed your GPUs before scaling",
+        "visual_direction": "95% emerald meter drops sharply back to 6% amber beside 98% VRAM priming loop into frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving minimal synth tension",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Full VRAM never means busy compute—model weights stay parked in HBM even when your H100s are starving for the next batch.\nCheck CPU DataLoader workers, enable `pin_memory=True`, and stage sequential shards on local NVMe before buying more GPUs. Bookmark this before your next training run.",
+    "hashtags": "#AIInfra #H100 #PyTorch #MLOps #GPUOptimization #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 29,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-lvm-live-extend-xfs",
+    "pillar": "LINUX & SRE",
+    "headline_top": "DISK 100% FULL",
+    "headline_accent": "EXPAND XFS LIVE",
+    "subtitle": "Grow a live production XFS mount with zero downtime via LVM",
+    "command": "pvresize /dev/nvme1n1 && lvextend -l +100%FREE /dev/vg_data/lv_pg && xfs_growfs /var/lib/postgresql",
+    "points": [
+      "After growing the block volume, pvresize lets LVM claim newly visible raw space.",
+      "lvextend -l +100%FREE expands the logical volume while Postgres stays mounted online.",
+      "Pass the mount point—not the device—to xfs_growfs; remember XFS can never shrink."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Production Postgres just hit one hundred percent disk—do NOT unmount it.",
+      "on_screen": "XFS 100% FULL. LIVE FIX."
+    },
+    "voiceover_script": "Production Postgres just hit one hundred percent disk—do NOT unmount it. [pause] First, enlarge the underlying cloud volume from two hundred to five hundred gigabytes, then confirm the kernel sees new capacity with lsblk and pvs. Now watch the zero-downtime chain. [pause] Run pvresize on the raw disk so LVM claims the extra space. Chain lvextend minus l plus one hundred percent FREE on the logical volume. Finally, call xfs_growfs on the MOUNT POINT—not the device path. One df check confirms five hundred gigs online, forty percent used, zero restarts. Just remember: XFS only grows—skip planning, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "100% full XFS. Zero downtime.",
+        "visual_direction": "Center 60% safe zone: Postgres cylinder flashes red 200G / 200G 100% FULL with an X stamped over REBOOT.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "df -hT shows 20K free",
+        "visual_direction": "Terminal card renders df -hT /var/lib/postgresql lighting up 100% and 20K Avail in red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Kernel sees 500G; PV still 200G",
+        "visual_direction": "lsblk + pvs output contrasts nvme1n1 500G (green) against PSize 200.00g / PFree 0 (amber).",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3-layer live expansion stack",
+        "visual_direction": "Vertical LVM stack lights bottom-to-top: 1. Disk/PV -> 2. LV -> 3. Mounted XFS filesystem.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "pvresize + lvextend + xfs_growfs",
+        "visual_direction": "Terminal types the 3 chained commands highlighting /var/lib/postgresql mount point argument in bright cyan.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "data blocks expanded live",
+        "visual_direction": "Command output prints LV changed 200 GiB -> 500 GiB and XFS data blocks changed from 52428800 to 131072000.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verified: 500G total, 40% used",
+        "visual_direction": "df -hT flips emerald showing 500G Size, 200G Used, 300G Avail, 40% Use% with zero service blip.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Tip: XFS grows only, never shrinks",
+        "visual_direction": "Clean rule card shows green expand arrow alongside locked amber 'Shrink: Unsupported on XFS'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Never reboot for disk growth",
+        "visual_direction": "Green 40% gauge ticks rapidly back to 100% red cylinder priming frame 0 loop.",
+        "sfx": "glitch_hit"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "df -hT /var/lib/postgresql",
+        "output": "Filesystem                  Type  Size  Used Avail Use% Mounted on\n/dev/mapper/vg_data-lv_pg   xfs   200G  200G   20K 100% /var/lib/postgresql"
+      },
+      {
+        "cmd": "lsblk /dev/nvme1n1 && pvs /dev/nvme1n1",
+        "output": "NAME    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nnvme1n1 259:1    0  500G  0 disk\n  PV           VG      Fmt  Attr PSize   PFree\n  /dev/nvme1n1 vg_data lvm2 a--  200.00g    0"
+      },
+      {
+        "cmd": "pvresize /dev/nvme1n1 && lvextend -l +100%FREE /dev/vg_data/lv_pg && xfs_growfs /var/lib/postgresql",
+        "output": "  Physical volume \"/dev/nvme1n1\" changed\n  Size of logical volume vg_data/lv_pg changed from 200.00 GiB to <500.00 GiB.\ndata blocks changed from 52428800 to 131072000"
+      },
+      {
+        "cmd": "df -hT /var/lib/postgresql",
+        "output": "Filesystem                  Type  Size  Used Avail Use% Mounted on\n/dev/mapper/vg_data-lv_pg   xfs   500G  200G  300G  40% /var/lib/postgresql"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp mechanical minimal beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "You don't need a maintenance window or unmount to save a 100%-full production XFS volume on LVM.\nChain `pvresize`, `lvextend -l +100%FREE`, and `xfs_growfs <mount-point>` (never the device path—and note XFS cannot shrink). Send this to your on-call channel so nobody ever reboots for disk growth.",
+    "hashtags": "#Linux #LVM #XFS #SRE #SysAdmin #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 29,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-npm-left-pad-2016-unpublish",
+    "pillar": "CI/CD",
+    "headline_top": "11 LINES GONE",
+    "headline_accent": "BROKE JS BUILDS",
+    "subtitle": "How unpublishing left-pad halted React, Babel, and Node on Mar 22, 2016",
+    "command": "npm unpublish left-pad -> 404 across Babel/React/Node -> Registry lock policy",
+    "points": [
+      "On Mar 22, 2016, Azer Koculu unpublished 273 npm packages including 11-line left-pad.",
+      "React, Babel, and Node builds failed globally with 404s for roughly two hours.",
+      "npm restored left-pad and banned unpublishing versions other packages depend on."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Eleven deleted lines of JavaScript broke builds across the entire industry.",
+      "on_screen": "11 LINES BROKE BUILDS"
+    },
+    "voiceover_script": "Eleven deleted lines of JavaScript broke builds across the entire industry. [pause] On March twenty-second, 2016, developer Azer Koculu unpublished two hundred seventy-three npm packages—including one tiny eleven-line helper called left-pad. Within minutes, continuous integration builds for React, Babel, and Node started failing GLOBALLY with 404 Not Found errors for roughly two hours. [pause] Nobody exploited a server or stole a key. One single transitive dependency simply vanished from the public registry. npm stepped in, restored left-pad, and changed policy to BAN unpublishing versions other packages depend on. Mirror your dependencies privately and commit lockfiles, because otherwise",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "11 lines broke global JS CI",
+        "visual_direction": "Center 60% safe zone: tiny 11-line code card drops away and a pyramid of build nodes crashes red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Mar 22, 2016: 273 packages pulled",
+        "visual_direction": "Counter races up to 273 unpublished package badges fading into blank gray silhouettes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "Tiny helper: left-pad (11 lines)",
+        "visual_direction": "Minimal dark card highlights left-pad padding spaces onto strings with bright red strikethrough.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hidden transitive dependency tree",
+        "visual_direction": "Tree expands upward: left-pad supports Babel, React, and Node ecosystems glowing bright cyan.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "npm ERR! 404 Not Found: left-pad",
+        "visual_direction": "Minimal terminal flashes red 404 response repeated across cascading build runner icons.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~2 hours of broken builds",
+        "visual_direction": "Stopwatch ticks forward ~2h while red CI pipeline badges light up React, Babel, and Node boxes.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Not a hack—one missing package",
+        "visual_direction": "Cross out 'Cyber Attack' icon above crisp label 'Single Point of Trust: Public Registry'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "npm restored package & changed policy",
+        "visual_direction": "left-pad snaps back into the registry locked with a shield icon reading Unpublish Blocked.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 34,
+        "visual_type": "code_diff",
+        "on_screen_text": "Defense: private proxy + lockfile",
+        "visual_direction": "Green flow arrow routes CI installs through internal artifact mirror with verified lockfile.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Audit tiny transitive packages",
+        "visual_direction": "Magnifying glass scans deep dependency graph nodes inside center safe zone.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Mirror dependencies or risk 404s",
+        "visual_direction": "Mirror shield dims back into the falling 11-line block priming seamless loop to frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Analog suspense synth pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "On Mar 22, 2016, unpublishing 11 lines of `left-pad` broke React, Babel, and Node builds worldwide for ~2 hours—no exploit required.\nnpm banned unpublishing depended-on versions afterward, yet private registry mirrors and committed lockfiles remain mandatory. Comment `LEFTPAD` if you lived through that day.",
+    "hashtags": "#JavaScript #npm #SupplyChain #CICD #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 29,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-spot-gpus-vs-reserved-training",
+    "pillar": "AI INFRA",
+    "headline_top": "RESERVED GPUS",
+    "headline_accent": "BURN TRAINING CASH",
+    "subtitle": "Async checkpointing unlocks deep Spot GPU discounts without lost runs",
+    "command": "Async ckpt -> Object Store | Preemption notice -> Auto-resume latest step",
+    "points": [
+      "Locking annual reserved GPU deals for bursty training wastes huge budget on idle time.",
+      "Async checkpointing uploads weights off the critical path so training keeps full speed.",
+      "Automated preemption resume turns steep Spot discounts into reliable long-run savings."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Buying reserved GPUs for model training is lighting investor cash on fire.",
+      "on_screen": "USE SPOT GPUS, NOT RESERVED"
+    },
+    "voiceover_script": "Buying reserved GPUs for model training is lighting investor cash on fire. [pause] Teams panic about Spot GPU preemptions wiping out twelve hours of progress, so they lock in expensive reserved capacity—then leave nodes idle between experiments. [pause] Smart ML infra solves preemption instead of overpaying. Write checkpoints asynchronously to object storage so training never stalls on uploads. Wire your orchestrator to catch the termination signal, save delta state, and resume automatically on fresh Spot capacity. Suddenly steep Spot discounts beat fixed contracts on every interrupted batch job. Until you automate resume,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Reserved training GPUs waste cash",
+        "visual_direction": "Center 60% safe zone: locked gold contract card drains cash meter while GPU tiles flicker idle gray.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fear: Spot drops lose 12h work",
+        "visual_direction": "Progress bar climbs 12h then shatters red at Preemption Notice dropping straight back to 0.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Reserved idle vs elastic Spot",
+        "visual_direction": "Top reserved strip shows long empty gray gaps billed full rate; bottom Spot bars match active bursts only.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Write async checkpoints non-blocking",
+        "visual_direction": "GPU trains nonstop while background thread streams checkpoint snapshots into an S3/GCS bucket icon.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Catch termination signal cleanly",
+        "visual_direction": "Amber interruption bell triggers instant final state flush without losing completed epochs.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Auto-resume on next Spot node",
+        "visual_direction": "Fresh Spot GPU pulls latest snapshot and resumes training right from step 42,000 in emerald.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Reserve latency-sensitive serving only",
+        "visual_direction": "Stacked verdict: Serving (Reserved/On-Demand SLA) vs Batch Training (Spot + Async Checkpoint).",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Reliable runs at steep discount",
+        "visual_direction": "Training completion checkmark flashes beside a shrinking cost gauge in center safe zone.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Test preemption before trusting Spot",
+        "visual_direction": "Shrinking cost gauge snaps back to burning reserved contract priming cut into frame 0.",
+        "sfx": "glitch_hit"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Warm minimal electronic beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Preemption only scares teams that checkpoint synchronously or never test automated resume.\nPair async object-store checkpoints with termination handlers, and steeply discounted Spot GPUs crush reserved pricing for bursty training. Team Spot or Team Reserved—drop your stack below.",
+    "hashtags": "#AIInfra #SpotInstances #FinOps #MLOps #GPUTraining #DeploySys",
+    "media_type": "REELS"
+  }
+]

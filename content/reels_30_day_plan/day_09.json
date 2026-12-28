@@ -1,0 +1,638 @@
+[
+  {
+    "day": 9,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "llm-prefill-vs-decode-kv-cache",
+    "pillar": "AI INFRA",
+    "headline_top": "WHY LLM TOKENS",
+    "headline_accent": "STALL AT SCALE",
+    "subtitle": "Prefill burns compute. Decode burns memory bandwidth.",
+    "command": "Prefill: compute-bound  ->  Decode: memory-bandwidth-bound",
+    "points": [
+      "Prefill processes the entire prompt in parallel, saturating GPU Tensor Cores.",
+      "Decode generates one token per step, hauling model weights from HBM.",
+      "Long contexts inflate KV-cache VRAM until batch sizes collapse."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your GPU hits 100% compute on prompt read, then crawls outputting tokens.",
+      "on_screen": "Fast prefill, slow decode"
+    },
+    "voiceover_script": "Your GPU hits 100% compute on prompt read, then crawls outputting tokens. [pause] LLM inference has two completely different phases. First is PREFILL: the GPU swallows your whole prompt in parallel, crushing Tensor Cores. That phase is compute-bound. [pause] Then comes DECODE. It outputs ONE token per forward pass, dragging gigabytes of weights and KV-cache out of HBM memory every single step. That phase is memory-bandwidth-bound. As context windows grow, KV-cache eats your VRAM, shrinking batch size and crushing throughput. [pause] That is why serving stacks split prefill and decode pools. Because without it, you immediately see how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Fast prompt read, slow tokens",
+        "visual_direction": "Center 60% 9:16 safe zone: Compute gauge rockets 100% cyan then slams down to sluggish amber token drip.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Two distinct LLM phases",
+        "visual_direction": "Center safe zone: clean split card sets Phase 1: PREFILL on left, Phase 2: DECODE on right.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Prefill reads all tokens parallel",
+        "visual_direction": "Center safe zone: wide prompt matrix block drops straight into glowing Tensor Core grid simultaneously.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Compute-bound Tensor Core burst",
+        "visual_direction": "Center safe zone: cyan FLOPS gauge pegs high green; Time-To-First-Token stopwatch ticks quickly.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Decode loops one token step",
+        "visual_direction": "Center safe zone: single small token block trickles out one at a time while entire weight slab reloads.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "HBM memory bandwidth bottlenecks",
+        "visual_direction": "Center safe zone: thick pipe between HBM and Compute chokes red with bytes while Tensor Cores sit 80% dark.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KV-cache grows every token",
+        "visual_direction": "Center safe zone: stacked KV-cache blocks swell rapidly inside GPU VRAM bar crowding out headroom.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Less VRAM cuts batch size",
+        "visual_direction": "Center safe zone: concurrent user lane slots shrink from 32 green bars down to 6 tight amber bars.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Disaggregate prefill and decode pools",
+        "visual_direction": "Center safe zone: two dedicated GPU rows appear — Compute-heavy Prefill lane and Memory-fast Decode lane.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Steady latency under heavy load",
+        "visual_direction": "Center safe zone: smooth green token stream ticks steadily out of Decode lane.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for LLM infra design",
+        "visual_direction": "Center safe zone: steady stream rewinds into spiking compute gauge and slow token drip for loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "LLM prefill saturates GPU compute in parallel; decode stalls on HBM memory bandwidth moving weights and growing KV-cache per token.\nSave this mental model before sizing your next vLLM or TGI cluster.",
+    "hashtags": "#AIInfra #LLM #GPU #vLLM #SystemDesign #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 9,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-terraform-sensitive-in-state",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "SENSITIVE = TRUE",
+    "headline_accent": "STILL LEAKS SECRETS",
+    "subtitle": "Your diff hid the DB password. Where is it sitting?",
+    "command": "sensitive = true  # hides CLI stdout, NOT terraform.tfstate!",
+    "points": [
+      "sensitive = true only redacts Terraform CLI plan and apply output.",
+      "State JSON still stores every resource attribute in plaintext.",
+      "Encrypt state storage, restrict IAM, or use OpenTofu state encryption."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You marked your database password sensitive equals true, yet it just leaked.",
+      "on_screen": "sensitive=true still leaked"
+    },
+    "voiceover_script": "You marked your database password sensitive equals true, yet it just leaked. [pause] Terraform plan prints redacted values, PR reviews look spotless, and CI logs stay clean. Then a junior dev runs one read command and gets the raw production password. How? Comment fast. Five seconds. [pause] [pause] [pause] Time's up. sensitive equals true ONLY masks terminal output. Terraform STILL writes every password into terraform.tfstate in plain unencrypted JSON! Anyone with bucket read access or state pull permissions reads it instantly. [pause] Lock down backend IAM, avoid static secrets, or enable OpenTofu encryption. Otherwise you forget why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "sensitive=true still leaked it",
+        "visual_direction": "Center 60% 9:16 safe zone: green shield sensitive=true cracks open revealing bright red plaintext password string.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Plan output says (sensitive value)",
+        "visual_direction": "Center safe zone: clean Terraform diff card displays password = (sensitive value) in reassuring green.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CI logs clean, PR approved",
+        "visual_direction": "Center safe zone: green check stamps PR Review and CI Logs while a shadowed S3 file icon pulses amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Where did it leak? 5...4...3...",
+        "visual_direction": "Center safe zone: sharp countdown ring ticks 5 down to 3 above a magnifying glass hovering over HCL.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2...1... inspect the state",
+        "visual_direction": "Center safe zone: timer hits 0 and flips HCL card over to reveal terraform.tfstate JSON.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Only CLI stdout gets masked",
+        "visual_direction": "Center safe zone: top CLI Terminal bar shows redacted stars; bottom State JSON bar blares bright red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Plaintext inside terraform.tfstate JSON",
+        "visual_direction": "Center safe zone: JSON snippet highlights \"password\": \"prod-secret-key\" glowing crimson.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bucket read exposes every secret",
+        "visual_direction": "Center safe zone: s3:GetObject arrow pulls full raw secret bundle straight out of state bucket.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Encrypt state and lock IAM",
+        "visual_direction": "Center safe zone: three green check rows list Least-Privilege IAM, KMS/AES-GCM, Ephemeral Secrets.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Treat state like Vault data",
+        "visual_direction": "Center safe zone: state file locks inside cyan vault ring with strict access gate icon.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send to someone using Terraform",
+        "visual_direction": "Center safe zone: cyan vault splits back into cracked sensitive=true shield bridging into frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "sensitive = true hides values in terraform plan output, NOT inside terraform.tfstate — every DB password still lands in raw JSON.\nTreat state like a secrets vault with tight IAM and client-side encryption — comment STATE if this ever surprised your team.",
+    "hashtags": "#Terraform #OpenTofu #DevSecOps #IaC #CloudSecurity #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 9,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-ebpf-bpftrace-slow-syscall",
+    "pillar": "LINUX & SRE",
+    "headline_top": "FIND 500MS STALLS",
+    "headline_accent": "WITH EBPF LIVE",
+    "subtitle": "Trace hidden fsync and file-open spikes right in kernel.",
+    "command": "sudo bpftrace -e 'tracepoint:syscalls:sys_enter_fsync { @t[tid] = nsecs; } ...'",
+    "points": [
+      "App logs rarely expose slow kernel syscalls or missing file probes.",
+      "bpftrace measures live fsync latency directly on kernel tracepoints.",
+      "opensnoop-bpfcc -T -x surfaces failing openat calls with timestamps."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your app freezes half a second randomly and logs show absolutely nothing.",
+      "on_screen": "500ms freeze, zero logs"
+    },
+    "voiceover_script": "Your app freezes half a second randomly and logs show absolutely nothing. [pause] Stop restarting pods and trace the Linux kernel live with eBPF. First, run opensnoop-bpfcc dash T dash x to spot failed file opens with exact timestamps. Missing config spam solved fast. [pause] Still freezing? Attach bpftrace to sys_enter_fsync and sys_exit_fsync. Record nsecs per thread ID, subtract on exit, and print anything slower than fifty milliseconds. Boom — worker PID 4821 blocked 512 milliseconds inside fsync. No restarts, no code changes, minimal overhead. Save these one-liners before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "500ms freeze, zero app logs",
+        "visual_direction": "Center 60% 9:16 safe zone: empty log terminal sits calm while red 512ms latency spike erupts right behind it.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Drop probes straight into kernel",
+        "visual_direction": "Center safe zone: clean cyan eBPF probe snaps onto kernel syscall layer beneath silent user-space app.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "opensnoop-bpfcc -T -x finds errors",
+        "visual_direction": "Center safe zone: terminal runs opensnoop-bpfcc -T -x printing ERR 2 missing config path with timestamp.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "-T timestamps, -x errors only",
+        "visual_direction": "Center safe zone: crisp two-pill legend highlights -T and -x filtering noisy lines down to red failures.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Hook fsync entry and exit",
+        "visual_direction": "Center safe zone: bpftrace one-liner highlights sys_enter_fsync recording @t[tid] = nsecs.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Filter latency above 50ms",
+        "visual_direction": "Center safe zone: terminal highlights /@t[tid]/ delta math printing only slow spikes.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Caught PID 4821 at 512ms",
+        "visual_direction": "Center safe zone: output flashes worker[4821] fsync 512ms in glowing amber against dark terminal.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero restarts, low overhead",
+        "visual_direction": "Center safe zone: green health bar stays steady while eBPF probe detaches cleanly.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "eBPF beats heavy strace",
+        "visual_direction": "Center safe zone: strace ptrace pause warning in amber vs in-kernel eBPF ring buffer in cyan.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check disk queue next",
+        "visual_direction": "Center safe zone: sleek badge points root cause toward synchronous fsync flushes hitting busy NVMe.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Bookmark for mystery latency",
+        "visual_direction": "Center safe zone: caught 512ms line snaps back into empty app logs + red spike matching frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "sudo opensnoop-bpfcc -T -x",
+        "output": "TIME      PID   COMM    FD ERR PATH\n14:32:10  4821  worker  -1   2 /etc/app/override.conf"
+      },
+      {
+        "cmd": "sudo bpftrace -e 'tracepoint:syscalls:sys_enter_fsync { @t[tid] = nsecs; } tracepoint:syscalls:sys_exit_fsync /@t[tid]/ { $ms = (nsecs - @t[tid]) / 1000000; if ($ms > 50) { printf(\"%s[%d] fsync %d ms\\n\", comm, pid, $ms); } delete(@t[tid]); }'",
+        "output": "Attaching 2 probes...\nworker[4821] fsync 512 ms\nworker[4821] fsync 487 ms"
+      },
+      {
+        "cmd": "ps -fp 4821",
+        "output": "UID   PID  PPID  CMD\napp   4821 4800  /usr/local/bin/worker --sync-wal"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "When app logs are spotless during random 500ms stalls, drop straight to kernel space with opensnoop-bpfcc -T -x and bpftrace fsync probes.\nNo restarts, no instrumentation rebuilds — bookmark these one-liners for your next mystery lag spike.",
+    "hashtags": "#eBPF #bpftrace #Linux #SRE #Observability #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 9,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-github-2018-43s-mysql-split",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "43-SECOND BLIP",
+    "headline_accent": "24-HOUR OUTAGE",
+    "subtitle": "How GitHub's MySQL failover split writes across coasts.",
+    "command": "43s partition -> West promoted -> 24h 11m reconciliation",
+    "points": [
+      "Optical maintenance cut East Coast hub connectivity for just 43 seconds.",
+      "Orchestrator promoted West Coast MySQL replicas, creating diverged writes.",
+      "Safely reconciling both timelines stretched recovery to 24 hours 11 minutes."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "A forty-three second network blip put GitHub into twenty-four hours of chaos.",
+      "on_screen": "43s blip, 24h outage"
+    },
+    "voiceover_script": "A forty-three second network blip put GitHub into twenty-four hours of chaos. [pause] October twenty-first, twenty eighteen. Optical maintenance temporarily severed connectivity to GitHub's East Coast hub. Just FORTY-THREE seconds! [pause] Automated failover tool Orchestrator saw the East primary vanish and promoted healthy West Coast MySQL replicas. Seconds later, the fiber healed. Suddenly BOTH coasts held valid, diverged production writes that could not simply overwrite each other without erasing user data. [pause] Rebuilding replicas and carefully reconciling every timeline took twenty-four hours and eleven minutes. Split-brain protection matters more than fast failover, because one tiny blip shows how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "43s blip caused 24h chaos",
+        "visual_direction": "Center 60% 9:16 safe zone: stopwatch flashes 00:43 in cyan before exploding sideways into 24:11:00 crimson.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Oct 21, 2018: Fiber cut",
+        "visual_direction": "Center safe zone: clean East Coast and West Coast data center icons linked by glowing fiber line.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Partition lasted just 43 seconds",
+        "visual_direction": "Center safe zone: fiber snaps cleanly red in center; minimal timer rapidly counts 00s to 43s.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Orchestrator saw East disappear",
+        "visual_direction": "Center safe zone: Orchestrator radar icon pings East Coast, receives red timeout, raises yellow alert.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "West Coast MySQL promoted primary",
+        "visual_direction": "Center safe zone: gold crown icon drops onto West Coast replica; green Writes arrow switches west.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fiber healed seconds later",
+        "visual_direction": "Center safe zone: broken fiber snaps bright cyan again connecting two crowned primaries staring across coasts.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Both coasts had diverged writes",
+        "visual_direction": "Center safe zone: Git-like commit graph forks into red East branch and amber West branch drifting apart.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Auto-overwrite meant losing data",
+        "visual_direction": "Center safe zone: trash icon flashes red next to East branch with bold NO DATA LOSS lock.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "24h 11m rebuilding and reconciling",
+        "visual_direction": "Center safe zone: slow progress bar crawls across 24:11 timer as teams carefully reconcile forked rows.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Fencing beats hair-trigger failover",
+        "visual_direction": "Center safe zone: green quorum lock stamps 'Consensus + Fencing' ahead of 'Fast Promote'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Protect writes over uptime metrics",
+        "visual_direction": "Center safe zone: both divergent lines finally merge calmly into single green verified primary.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Share with database engineers",
+        "visual_direction": "Center safe zone: clean timeline flashes back to 00:43 exploding into 24:11:00 for seamless loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic analog pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "On Oct 21, 2018, a 43-second East Coast partition triggered Orchestrator to promote West Coast MySQL replicas — reconciling diverged writes stretched GitHub's incident to 24h 11m.\nSplit-brain fencing always beats hair-trigger failover — save this classic distributed systems lesson.",
+    "hashtags": "#GitHub #MySQL #DistributedSystems #Outage #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 9,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-sidecarless-istio-ambient-mesh",
+    "pillar": "NETWORKING",
+    "headline_top": "KILL PER-POD",
+    "headline_accent": "ENVOY SIDECARS",
+    "subtitle": "How Istio Ambient flattens mesh RAM and restart pain.",
+    "command": "Sidecar per pod  ->  Node ztunnel (L4) + Waypoint (L7)",
+    "points": [
+      "Per-pod Envoy sidecars quietly duplicate RAM overhead and proxy upgrades.",
+      "Ambient mesh runs one shared Rust ztunnel per node for L4 mTLS.",
+      "Optional L7 waypoint proxies deploy only for routes needing HTTP rules."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Every Envoy sidecar quietly taxes your cluster RAM and complicates every pod restart.",
+      "on_screen": "Stop taxing every pod"
+    },
+    "voiceover_script": "Every Envoy sidecar quietly taxes your cluster RAM and complicates every pod restart. [pause] Run one thousand microservices with classic Istio? That is ONE thousand Envoy proxies burning CPU, memory, and startup time — plus rolling restarts every time you patch a proxy CVE. [pause] Sidecarless Istio Ambient splits the mesh cleanly. One ultra-lean Rust ztunnel runs per node handling zero-trust L4 mTLS. Need L7 retries or header routing? Attach an optional waypoint proxy ONLY where you actually use it. [pause] Same mTLS security, fraction of the RAM, zero app restarts. That tradeoff explains why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Envoy sidecars tax every pod",
+        "visual_direction": "Center 60% 9:16 safe zone: dozens of app pods each carry a glowing heavy amber Envoy backpack dragging RAM down.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "1,000 pods = 1,000 Envoy proxies",
+        "visual_direction": "Center safe zone: clean multiplication card stamps 1,000x across RAM, CPU, and startup latency bars.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Proxy patch restarts every app",
+        "visual_direction": "Center safe zone: CVE patch badge forces all app pods simultaneously through amber Restarting loops.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Pay L7 cost only when needed",
+        "visual_direction": "Center safe zone: tiny sidecar backpacks detach cleanly off apps and float away in fade.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Istio Ambient: one node ztunnel",
+        "visual_direction": "Center safe zone: single sleek cyan Rust ztunnel bar slides neatly underneath all pods on each node.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Handles L4 zero-trust mTLS automatically",
+        "visual_direction": "Center safe zone: green encrypted mTLS lock lines connect pod traffic transparently through node ztunnel.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Add waypoint only for L7",
+        "visual_direction": "Center safe zone: optional purple Waypoint proxy snaps neatly onto just one payments service needing retries.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Upgrade mesh with zero restarts",
+        "visual_direction": "Center safe zone: ztunnel updates smoothly while all app pods above stay solid green Running.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Dramatically lower cluster RAM cost",
+        "visual_direction": "Center safe zone: tall amber Sidecar RAM column shrinks cleanly to compact green Ambient bar.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "code_diff",
+        "on_screen_text": "Simple namespace label opts in",
+        "visual_direction": "Center safe zone: label istio.io/dataplane-mode=ambient highlights crisp cyan on namespace box.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Still running sidecars? Tell us",
+        "visual_direction": "Center safe zone: compact Ambient bar morphs back into pods carrying heavy amber sidecar backpacks for loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving minimal electro beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Sidecarless Istio Ambient replaces 1,000 per-pod Envoy proxies with a shared Rust ztunnel for L4 mTLS plus optional L7 waypoints.\nLower RAM tax and proxy upgrades without restarting apps — are you migrating off sidecars in 2026?",
+    "hashtags": "#Istio #ServiceMesh #Kubernetes #Networking #CloudNative #DeploySys",
+    "media_type": "REELS"
+  }
+]

@@ -1,0 +1,642 @@
+[
+  {
+    "day": 1,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "tcp-three-way-handshake-syn-backlog",
+    "pillar": "NETWORKING",
+    "headline_top": "SILENT PACKET",
+    "headline_accent": "DROPS EXPOSED",
+    "subtitle": "How full SYN and accept queues kill traffic with zero errors",
+    "command": "ss -lnt  # Recv-Q vs Send-Q",
+    "points": [
+      "SYN queue holds half-open handshakes waiting for the final client ACK",
+      "Accept queue holds completed handshakes waiting for your app to accept()",
+      "Overflowing either queue silently drops new SYNs before nginx logs anything"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your server just dropped ten thousand connections without logging a single error.",
+      "on_screen": "10K DROPS. ZERO LOGS."
+    },
+    "voiceover_script": "Your server just dropped ten thousand connections without logging a single error. Here is why. Every TCP handshake flows through TWO hidden kernel queues before your app even wakes up. First, an incoming SYN lands in the SYN queue while the kernel replies SYN-ACK. [pause] When the final ACK returns, the socket moves into the ACCEPT queue. Under a SYN flood or slow app, half-open sockets pack the SYN queue solid. Or full handshakes overflow the accept queue capped by somaxconn. Either way, Linux silently drops new SYNs, and your app stays blind. [pause] That is the exact reason",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "10K DROPS. ZERO LOGS.",
+        "visual_direction": "Center 60% safe zone: bold red counter slams from 0 to 10,000 dropped packets above a flat green app log window showing empty lines.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TWO HIDDEN KERNEL QUEUES",
+        "visual_direction": "Center 60%: vertical pipeline draws Client icon at top, Linux Kernel box in middle with two empty slot bars labeled SYN Queue and Accept Queue, App icon below.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "STEP 1: SYN ENTERS",
+        "visual_direction": "Center 60%: glowing blue packet labeled SYN drops from Client into the first slot of the SYN Queue bar.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KERNEL REPLIES SYN-ACK",
+        "visual_direction": "Center 60%: amber SYN-ACK packet fires upward from Kernel to Client while the SYN Queue slot pulses half-lit waiting.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "FINAL ACK -> ACCEPT QUEUE",
+        "visual_direction": "Center 60%: green ACK packet arrives; slot slides cleanly from SYN Queue down into Accept Queue labeled ESTABLISHED.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SYN FLOOD FILLS QUEUE",
+        "visual_direction": "Center 60%: swarm of red spoofed SYN packets rapidly packs every SYN Queue slot until the bar flashes 100% FULL.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "SLOW APP = FULL ACCEPT",
+        "visual_direction": "Center 60%: top half shows app accept() spinning slowly; bottom half shows Accept Queue overflowing past dashed line labeled somaxconn.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "CHECK ss -lnt NOW",
+        "visual_direction": "Center 60%: dark terminal slides in highlighting Recv-Q matching Send-Q on port 443 and TcpExtListenDrops climbing.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SILENT KERNEL PACKET DROP",
+        "visual_direction": "Center 60%: incoming legit SYN packets bounce off red shield labeled KERNEL DROP while App box stays completely dark.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "code_diff",
+        "on_screen_text": "TUNE somaxconn & SYNCOOKIES",
+        "visual_direction": "Center 60%: minimal sysctl diff flips net.core.somaxconn from 128 to 4096 and highlights net.ipv4.tcp_syncookies = 1.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "WHY YOUR APP STAYS BLIND",
+        "visual_direction": "Center 60%: zoom out of both queues back into the flashing red 10K drops counter to match frame 0 seamlessly.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\nComment \"SYN\" and I'll send my kernel backlog checklist.",
+    "hashtags": "#Networking #Linux #TCP #SRE #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 1,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-k8s-image-pull-local-vs-cluster",
+    "pillar": "KUBERNETES",
+    "headline_top": "LOCAL IMAGE",
+    "headline_accent": "STILL FAILS PULL",
+    "subtitle": "It sits right in docker images, yet Kubernetes throws ImagePullBackOff",
+    "command": "ctr -n k8s.io images import app.tar",
+    "points": [
+      "Kubernetes nodes run containerd, not the Docker daemon image store",
+      "Kubelet looks inside containerd's k8s.io namespace for local images",
+      "Set imagePullPolicy: IfNotPresent or latest tags still force registry pulls"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You built the image locally, yet Kubernetes throws ImagePullBackOff. Why?",
+      "on_screen": "IMAGE EXISTS. PULL FAILS."
+    },
+    "voiceover_script": "You built the image locally, yet Kubernetes throws ImagePullBackOff. Why? You run docker images on the node and the exact tag is RIGHT there. CPU is fine, YAML looks clean, yet kubelet refuses to start it. Drop your guess in the comments. You have five seconds. [pause] Time is up. Modern Kubernetes uses containerd, NOT the Docker daemon. Docker stores layers in its own isolated store, completely invisible to kubelet. Kubelet only checks containerd's k8s.io namespace. Push to a registry, or import into k8s.io with IfNotPresent set. [pause] Otherwise you hit that same loop where",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "IMAGE EXISTS. PULL FAILS.",
+        "visual_direction": "Center 60%: split badge showing green docker build checkmark colliding with red ImagePullBackOff pod alert.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "docker images: TAG IS THERE",
+        "visual_direction": "Center 60%: crisp terminal shows api:v1 listed under docker images with 142MB size highlighted in green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "POD: ImagePullBackOff",
+        "visual_direction": "Center 60%: kubectl get pods flashes red row with STATUS ImagePullBackOff beside green healthy node.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "COMMENT NOW: 5... 4... 3...",
+        "visual_direction": "Center 60%: large circular countdown ring ticks from 5 down to 3 with floating question mark over kubelet icon.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... TIME'S UP",
+        "visual_direction": "Center 60%: countdown ring completes 2 to 1 and snaps bright amber locking the prompt.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "DOCKER STORE vs CONTAINERD",
+        "visual_direction": "Center 60%: solid firewall wall separates Docker Engine box holding api:v1 from empty containerd k8s.io box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KUBELET CHECKS k8s.io ONLY",
+        "visual_direction": "Center 60%: magnifying glass from Kubelet scans empty k8s.io namespace and throws red 404 icon, ignoring Docker side.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "IMPORT INTO k8s.io NAMESPACE",
+        "visual_direction": "Center 60%: command block reveals docker save api:v1 | ctr -n k8s.io images import - with arrow bridging the wall.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "SET imagePullPolicy: IfNotPresent",
+        "visual_direction": "Center 60%: YAML snippet flips Always to IfNotPresent in bright green while warning badge flags :latest default.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "BEST FIX: PUSH TO REGISTRY",
+        "visual_direction": "Center 60%: clean arrow moves api:v1 from laptop to private registry down to all cluster nodes in sync.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "DID YOU CATCH CONTAINERD?",
+        "visual_direction": "Center 60%: flash back to green docker build badge snapping into red ImagePullBackOff text for seamless loop.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.",
+    "hashtags": "#Kubernetes #Containerd #Docker #DevOps #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 1,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-systemd-oom-slice-limit",
+    "pillar": "LINUX & SRE",
+    "headline_top": "STOP ONE SERVICE",
+    "headline_accent": "KILLING THE HOST",
+    "subtitle": "Pin runaway memory inside its systemd cgroup with two commands",
+    "command": "systemctl set-property worker.service MemoryMax=2G",
+    "points": [
+      "systemd-cgtop exposes which cgroup unit is consuming host RAM live",
+      "Default MemoryMax=infinity lets one leak trigger host-wide OOM kills",
+      "systemctl set-property persists a cgroup cap immediately with zero reboot"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One leaky worker just triggered the Linux OOM killer on your database.",
+      "on_screen": "ONE LEAK KILLED POSTGRES"
+    },
+    "voiceover_script": "One leaky worker just triggered the Linux OOM killer on your database. Why? Because systemd gives services unlimited RAM by default. First, run systemd-cgtop sorted by memory to catch the exact cgroup chewing through seven gigabytes. Next, inspect MemoryMax with systemctl show. It prints infinity. [pause] Now cap that blast radius live using systemctl set-property worker.service MemoryMax equals 2G. No daemon reload, no reboot, and systemd writes a persistent drop-in config immediately. [pause] Verify it shows two gigabytes. Now a leak only kills the worker, never Postgres. Skip this limit and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ONE LEAK KILLED POSTGRES",
+        "visual_direction": "Center 60%: red kernel OOM skull hits postgres.service while worker.service RAM bar shoots off the top edge.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "RANK RAM WITH systemd-cgtop",
+        "visual_direction": "Center 60%: VHS terminal types systemd-cgtop -b -n 1 -m revealing /system.slice/worker.service burning 7.4G.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "UNBOUNDED CGROUP RISK",
+        "visual_direction": "Center 60%: worker box expands across shared 8G host bar crushing sibling postgres box in bright red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "CHECK CURRENT MemoryMax",
+        "visual_direction": "Center 60%: terminal runs systemctl show worker.service -p MemoryMax and highlights MemoryMax=infinity in red.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "MemoryMax=infinity IS DANGEROUS",
+        "visual_direction": "Center 60%: big infinity symbol pulses crimson beside a shrinking free-RAM gauge hitting 1%.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "ENFORCE 2G LIVE CAP",
+        "visual_direction": "Center 60%: terminal types sudo systemctl set-property worker.service MemoryMax=2G cleanly with green cursor flash.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DROP-IN SAVED. NO REBOOT.",
+        "visual_direction": "Center 60%: animated file card drops into /etc/systemd/system.control/worker.service.d/50-MemoryMax.conf with live lock icon.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "VERIFY: 2147483648 BYTES",
+        "visual_direction": "Center 60%: terminal re-runs systemctl show worker.service -p MemoryMax highlighting 2147483648 in crisp green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CONTAINED KILL vs HOST CRASH",
+        "visual_direction": "Center 60%: worker hits dashed 2G ceiling and restarts safely while postgres bar stays untouched and green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "code_diff",
+        "on_screen_text": "PAIR WITH MemoryHigh=1536M",
+        "visual_direction": "Center 60%: unit config adds MemoryHigh=1536M throttle line right above MemoryMax=2G hard ceiling.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "CAP EVERY NOISY SERVICE",
+        "visual_direction": "Center 60%: camera snaps from locked 2G box back to overflowing red RAM bar matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "systemd-cgtop -b -n 1 -m",
+        "output": "/system.slice/worker.service     142   88.4%   7.4G\n/system.slice/postgresql.service  38    4.2%   380.0M\n/system.slice/sshd.service         1    0.0%    12.4M"
+      },
+      {
+        "cmd": "systemctl show worker.service -p MemoryMax",
+        "output": "MemoryMax=infinity"
+      },
+      {
+        "cmd": "sudo systemctl set-property worker.service MemoryMax=2G",
+        "output": ""
+      },
+      {
+        "cmd": "systemctl show worker.service -p MemoryMax",
+        "output": "MemoryMax=2147483648"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.",
+    "hashtags": "#Linux #Systemd #SRE #DevOps #SysAdmin #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 1,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-aws-s3-2017-typo",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "ONE TYPO BROKE",
+    "headline_accent": "AWS S3 US-EAST-1",
+    "subtitle": "How a billing command wiped critical subsystems for roughly four hours",
+    "command": "us-east-1: Billing Playbook -> Index & Placement",
+    "points": [
+      "A typo in a billing playbook removed far too many S3 servers",
+      "Both Index and Placement subsystems went down inside us-east-1",
+      "Subsystems hadn't cold-restarted in years, stretching recovery to ~4 hours"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One typo in a billing command took down AWS S3 for four hours.",
+      "on_screen": "ONE TYPO. 4H S3 OUTAGE."
+    },
+    "voiceover_script": "One typo in a billing command took down AWS S3 for four hours. February 28, 2017. Inside us-east-1, engineers ran a routine billing playbook meant to remove a small set of servers. One mistyped input removed FAR more servers than intended. [pause] Those servers supported two critical subsystems: Index and Placement. Instantly, core object lookups and writes stopped working. Why did this major disruption last roughly four hours? Neither subsystem had been fully restarted in YEARS, turning a full cold restart into a painfully slow climb. [pause] Untested recovery turns tiny slips into disasters, which is how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ONE TYPO. 4H S3 OUTAGE.",
+        "visual_direction": "Center 60%: stark dark timeline card slams Feb 28, 2017 beside red S3 icon and pulsing ~4h bar.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "US-EAST-1 BILLING PLAYBOOK",
+        "visual_direction": "Center 60%: clean playbook card points arrow toward a tiny highlighted group of billing nodes inside us-east-1.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "code_diff",
+        "on_screen_text": "ONE MISTYPED INPUT",
+        "visual_direction": "Center 60%: abstract command bar highlights an invalid parameter turning amber then flashing crimson.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TOO MANY SERVERS REMOVED",
+        "visual_direction": "Center 60%: grid of glowing server tiles rapidly blacks out far beyond the small billing target zone.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "INDEX & PLACEMENT HIT",
+        "visual_direction": "Center 60%: two large core blocks labeled Index Subsystem and Placement Subsystem flip from green to offline red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "METADATA GONE. WRITES FAIL.",
+        "visual_direction": "Center 60%: incoming GET and PUT object arrows hit locked barrier above both offline core blocks.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "FULL RESTART REQUIRED",
+        "visual_direction": "Center 60%: circular reboot arrow spins over massive interconnected Index and Placement cluster graph.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "NOT RESTARTED IN YEARS",
+        "visual_direction": "Center 60%: giant calendar ticks years upward while progress bar crawls at single-pixel pace.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "COLD RESTART DRAGGED ~4H",
+        "visual_direction": "Center 60%: startup progress bar crawls slowly across Index and Placement nodes as clock icon approaches ~4h.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~4H MAJOR DISRUPTION",
+        "visual_direction": "Center 60%: horizontal outage bar completes ~4h marker then finally turns green as Index recovers first.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "split_comparison",
+        "on_screen_text": "TEST YOUR COLD RESTARTS",
+        "visual_direction": "Center 60%: two takeaway cards lock in: Hard Removal Caps and Scheduled Restart Drills.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "UNTESTED RESTARTS BITE HARD",
+        "visual_direction": "Center 60%: red outline shrinks back to the single mistyped command card from frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.",
+    "hashtags": "#AWS #Cloud #Postmortem #SRE #DistributedSystems #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 1,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-you-dont-need-kubernetes",
+    "pillar": "KUBERNETES",
+    "headline_top": "5 ENGINEERS",
+    "headline_accent": "ZERO EKS NEEDED",
+    "subtitle": "Most small startups pay Kubernetes tax years before needing it",
+    "command": "docker compose up -d  vs  EKS + Helm + RBAC",
+    "points": [
+      "Five-person teams don't have multi-team scheduling problems to solve",
+      "EKS adds control-plane upgrades, IAM plumbing, and Helm YAML sprawl",
+      "Ship on managed containers first; migrate once teams actually collide"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your five-person startup does not need Kubernetes. You are paying a resume tax.",
+      "on_screen": "5 DEVS != NEED K8S"
+    },
+    "voiceover_script": "Your five-person startup does not need Kubernetes. You are paying a resume tax. EKS solves multi-team scheduling for hundreds of engineers. When five people run three APIs, Kubernetes turns a single deploy into Helm charts, Ingress rules, RBAC policies, and quarterly cluster upgrades. [pause] Every hour debugging a broken CNI or stuck volume is an hour NOT shipping product. Managed containers or one hardened server with Compose gets you rolling deploys in minutes. [pause] Wait until teams actually step on each other's deployments. Until then, ignore the hype because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5 DEVS != NEED K8S",
+        "visual_direction": "Center 60%: bold stamp slams RESUME TAX over a glowing EKS logo surrounded by five developer avatars.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "BUILT FOR 100+ ENGINEERS",
+        "visual_direction": "Center 60%: top shows massive multi-team grid filling cluster cleanly; bottom shows 3 tiny API boxes lost inside huge EKS frame.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "THE HIDDEN YAML STACK",
+        "visual_direction": "Center 60%: Helm, Ingress, RBAC, NetworkPolicy, and CRD cards stack rapidly burying a tiny app.py file.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "QUARTERLY UPGRADE CHURN",
+        "visual_direction": "Center 60%: calendar flips every 90 days flashing amber DEPRECATED API warning icons across manifests.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CNI DEBUG vs SHIPPING",
+        "visual_direction": "Center 60%: split clock shows 6 hours spent tracing cluster DNS vs 0 features merged to main.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "SIMPLE STACK: 1 COMMAND",
+        "visual_direction": "Center 60%: crisp terminal shows docker compose up -d bringing api, worker, and proxy healthy in green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "MANAGED CONTAINERS WIN EARLY",
+        "visual_direction": "Center 60%: clean checklist ticks Auto-TLS, Zero-Downtime, and 10-Min Onboarding beside managed container icon.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "WHEN TO ACTUALLY ADOPT",
+        "visual_direction": "Center 60%: threshold gauge ticks past multiple teams, strict compliance isolation, and custom operators.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "EARN YOUR COMPLEXITY",
+        "visual_direction": "Center 60%: stairstep path advances Compose -> Managed Containers -> Kubernetes as team count grows.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "SHIP FIRST. SCALE LATER.",
+        "visual_direction": "Center 60%: clean green checkmark replaces the red YAML mountain with crisp product release bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "HOT TAKE: AGREE OR NO?",
+        "visual_direction": "Center 60%: punch back to the 5 DEVS != NEED K8S badge for a tight seamless visual loop.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth? Drop \"K8S\" or \"COMPOSE\" in the comments.",
+    "hashtags": "#Kubernetes #DevOps #Startups #CloudNative #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  }
+]

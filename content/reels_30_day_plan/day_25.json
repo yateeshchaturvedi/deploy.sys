@@ -1,0 +1,612 @@
+[
+  {
+    "day": 25,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "linux-page-cache-writeback-dirty-pages",
+    "pillar": "LINUX & SRE",
+    "headline_top": "DISK WRITES ARE",
+    "headline_accent": "LYING TO YOU",
+    "subtitle": "How Linux dirty page cache fakes microsecond disk speed.",
+    "command": "write() -> RAM dirty page cache (us) -> async kernel writeback -> NVMe",
+    "points": [
+      "write() usually returns once bytes land in RAM, not disk platters",
+      "Kernel flusher threads drain dirty pages lazily on ratio or age thresholds",
+      "Skip fsync() on critical data and power loss wipes dirty RAM pages"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "When Linux returns success on your disk write, nothing touched the disk.",
+      "on_screen": "WRITE() HIT RAM, NOT DISK"
+    },
+    "voiceover_script": "When Linux returns success on your disk write, nothing touched the disk. Your syscall just copied bytes into the RAM page cache, flagged those pages dirty, and returned in microseconds. [pause] Actual persistence happens later. Background kernel flusher threads trickle dirty pages down to NVMe once vm.dirty_background_ratio or age limits trip. Hit vm.dirty_ratio and apps suddenly freeze while the kernel forces synchronous flushes. And if power dies before fsync completes, every dirty page in RAM vanishes cleanly. [pause] Next time durability matters, remember fsync—because even on fast NVMe, it hits hard right",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "write() returned OK. Disk still empty.",
+        "visual_direction": "Fast green 'OK 4µs' badge pops while lower NVMe disk icon flashes empty gray inside center 60%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bytes land in Linux RAM page cache",
+        "visual_direction": "App arrow shoots glowing amber data block straight into a RAM tray labeled 'Page Cache'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Kernel marks cached blocks 'DIRTY'",
+        "visual_direction": "Amber 'DIRTY' badge stamps onto four RAM slots as write() snaps instant green return arrow.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Flusher threads drain asynchronously later",
+        "visual_direction": "Gentle dotted conveyor carries dirty blocks downward from RAM tray into NVMe box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "Thresholds: dirty_background_ratio / age",
+        "visual_direction": "RAM fill bar hits amber line 'dirty_background_ratio' awakening background flush icon.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hit dirty_ratio -> writer threads block",
+        "visual_direction": "Fill bar hits red ceiling; App thread icon freezes behind red padlock 'SYNC THROTTLE'.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Power loss wipes un-flushed dirty RAM",
+        "visual_direction": "Lightning power cut blacks out RAM tray—four amber dirty blocks evaporate instantly.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "write(): fast RAM | fsync(): disk",
+        "visual_direction": "Top row: fast volatile RAM; bottom row: bold fsync arrow pinning green durable block onto NVMe.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Watch live: grep Dirty /proc/meminfo",
+        "visual_direction": "Monospace snippet shows 'Dirty:   241920 kB' ticking cleanly down toward zero.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for Linux & DB internals",
+        "visual_direction": "RAM tray resets cleanly into empty gray NVMe icon framing scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "grep -E '^(Dirty|Writeback):' /proc/meminfo",
+        "output": "Dirty:            241920 kB\nWriteback:         16384 kB"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp dark synth pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Microsecond disk writes are usually Linux RAM page cache doing its magic—bytes sit flagged 'dirty' until kernel writeback flushes them to NVMe.\nCrash before fsync(), and those dirty RAM pages disappear completely.\nSave this before tuning vm.dirty_ratio on your next database host.",
+    "hashtags": "#Linux #Kernel #SystemsEngineering #Databases #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 25,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-networking-duplicate-ip-arp-flap",
+    "pillar": "NETWORKING",
+    "headline_top": "50% PACKET LOSS",
+    "headline_accent": "GREEN LINK LIGHTS",
+    "subtitle": "Every other packet vanishes on a healthy LAN. Why?",
+    "command": "arping -D -I eth0 10.0.4.25",
+    "points": [
+      "Two hosts claiming one IPv4 overwrite ARP caches with alternating MACs",
+      "Physical switch lights stay green because Layer 1 links are fine",
+      "Catch collisions in seconds using arping -D or watching ip neigh"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One VM suddenly drops every other packet while switch link lights stay green.",
+      "on_screen": "50% DROP. GREEN LIGHTS."
+    },
+    "voiceover_script": "One VM suddenly drops every other packet while switch link lights stay green. Zero CPU load, zero firewall blocks, ping latency looks tiny when replies arrive. Five seconds—what broke? [pause] Comment your answer right now. [pause] Time's up. Duplicate IP address causing ARP cache flapping. A second machine on the same subnet grabbed the same IPv4. Every ARP reply flips the switch and neighbor tables back and forth between two different MAC addresses—sending half the packets to the wrong box. Run arping -D against that IP to catch the impostor instantly. Never trust green lights alone when",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Ping: OK, LOST, OK, LOST",
+        "visual_direction": "Alternating green/red ICMP ping dots scroll past a calm green Ethernet link light in center 60%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CPU 4% | Firewall clean | RTT <1ms",
+        "visual_direction": "Three green diagnostic tiles pulse gently ruling out overload, drops, and WAN latency.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "5... 4... 3... What steals half the packets?",
+        "visual_direction": "Countdown arc sweeps 5 to 3 around a glowing L2 switch icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2... 1... Drop your guess below",
+        "visual_direction": "Countdown hits 1 with pulsing comment-bubble prompt centered below switch.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Answer: Duplicate IP ARP cache flapping",
+        "visual_direction": "Two VM cards labeled identical '10.0.4.25' show different MACs: aa:11 vs bb:22 flashing red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ARP table alternates MACs every reply",
+        "visual_direction": "Router cache card toggles '10.0.4.25 -> aa:11' and 'bb:22' splitting traffic left then right.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Catch it fast with arping -D",
+        "visual_direction": "Terminal flashes 'Unicast reply from 10.0.4.25 [BB:22:...] — Received 1 response(s)' in amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fix static collision or DHCP scope",
+        "visual_direction": "Impostor VM flips cleanly to '10.0.4.26'; all packets lock straight onto VM-1 glowing green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Layer 1 green != Layer 2 sane",
+        "visual_direction": "Quick layer reminder card checks off 'ip neigh show' alongside 'arping -D'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment 'ARP' if you spotted it",
+        "visual_direction": "Green packets slide back into alternating OK/LOST ping dots echoing scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "arping -D -I eth0 -c 2 10.0.4.25",
+        "output": "ARPING 10.0.4.25 from 0.0.0.0 eth0\nUnicast reply from 10.0.4.25 [52:54:00:BB:22:09]  0.412ms\nSent 2 probes (2 broadcast(s))\nReceived 1 response(s)"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle pulsing minimal breakbeat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Every other packet dropped, zero firewall rules, switch lights glowing calm green.\nA duplicate IPv4 on the same subnet makes the ARP cache flip between two MAC addresses—catch it immediately with arping -D.\nComment ARP if you nailed this networking quiz.",
+    "hashtags": "#Networking #Linux #SysAdmin #Troubleshooting #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 25,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-journald-disk-bloat-vacuum",
+    "pillar": "LINUX & SRE",
+    "headline_top": "RECLAIM 18GB",
+    "headline_accent": "JOURNALD LOGS FAST",
+    "subtitle": "Vacuum bloated systemd logs and cap SystemMaxUse permanently.",
+    "command": "journalctl --vacuum-size=500M  # + SystemMaxUse=500M drop-in",
+    "points": [
+      "Check real systemd log bloat instantly via journalctl --disk-usage",
+      "Reclaim gigabytes immediately with journalctl --vacuum-size=500M",
+      "Set SystemMaxUse=500M in a journald.conf.d drop-in so it stays capped"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Systemd journal logs silently ate eighteen gigabytes of your root disk.",
+      "on_screen": "JOURNALD ATE 18.4GB"
+    },
+    "voiceover_script": "Systemd journal logs silently ate eighteen gigabytes of your root disk. Watch how fast you reclaim every gigabyte permanently without rebooting. [pause] First check journalctl --disk-usage—eighteen point four gigs sitting inside /var/log/journal. Next run journalctl --vacuum-size=500M. Archived logs vanish immediately and nearly eighteen gigs snap back free while active files stay safe. Now make it stick: drop SystemMaxUse=500M inside /etc/systemd/journald.conf.d/size.conf so package upgrades never wipe your cap. Restart systemd-journald and confirm usage stays under five hundred megs. [pause] Cap it once right now, because one noisy daemon later means",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "/var/log/journal bloated to 18.4GB",
+        "visual_direction": "Disk meter slams crimson at 98% full in center 60% stamped 'journald: 18.4G'.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 1: Measure journal disk usage",
+        "visual_direction": "Terminal runs journalctl --disk-usage highlighting '18.4G in the file system' amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 2: Vacuum archived logs to 500M",
+        "visual_direction": "Command highlights '--vacuum-size=500M'; output flashes green 'freed 17.9G'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero reboot. Active logs stay safe.",
+        "visual_direction": "Disk meter drops sharply from 98% red straight down to calm 34% green bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Vacuum alone fills right back up",
+        "visual_direction": "Warning ghost bar creeps upward again labeled 'No SystemMaxUse cap set'.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 3: Add journald.conf.d/size.conf drop-in",
+        "visual_direction": "Monospace drop-in displays '[Journal]' and 'SystemMaxUse=500M' cleanly centered.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "Drop-ins survive OS package upgrades",
+        "visual_direction": "Green shield locks around size.conf file while main journald.conf shows 'upgrade-safe'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 4: Restart journald & verify cap",
+        "visual_direction": "Final command prints '492.0M in the file system' stamped emerald 'CAPPED'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Also pair with MaxRetentionSec=14day",
+        "visual_direction": "Quick bonus chip displays 'MaxRetentionSec=14day' for compliance-friendly aging.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this 18GB emergency disk fix",
+        "visual_direction": "Emerald 492M bar flashes back to red 18.4G meter closing the loop smoothly.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "journalctl --disk-usage",
+        "output": "Archived and active journals take up 18.4G in the file system."
+      },
+      {
+        "cmd": "sudo journalctl --vacuum-size=500M",
+        "output": "Deleted archived journal /var/log/journal/9a4f/system@0006.journal (1.2G).\nVacuuming done, freed 17.9G of archived journals from /var/log/journal/9a4f."
+      },
+      {
+        "cmd": "sudo mkdir -p /etc/systemd/journald.conf.d && printf \"[Journal]\\nSystemMaxUse=500M\\n\" | sudo tee /etc/systemd/journald.conf.d/size.conf",
+        "output": "[Journal]\nSystemMaxUse=500M"
+      },
+      {
+        "cmd": "sudo systemctl restart systemd-journald && journalctl --disk-usage",
+        "output": "Archived and active journals take up 492.0M in the file system."
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Fast crisp minimal techno",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Root disk at 98% on a quiet server? Check journalctl --disk-usage before deleting app files.\nVacuum instantly with --vacuum-size=500M, then lock SystemMaxUse=500M inside /etc/systemd/journald.conf.d/size.conf so it never balloons again.\nSave this fix for your next disk-full page.",
+    "hashtags": "#Linux #systemd #SRE #SysAdmin #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 25,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-capital-one-2019-ssrf-imdsv1",
+    "pillar": "DEVSECOPS",
+    "headline_top": "100M AFFECTED",
+    "headline_accent": "BY ONE SSRF",
+    "subtitle": "How a WAF misconfig plus IMDSv1 opened S3 buckets wide.",
+    "command": "WAF SSRF -> 169.254.169.254 (IMDSv1) -> IAM role -> S3 buckets",
+    "points": [
+      "2019 ModSecurity WAF misconfig enabled SSRF to 169.254.169.254",
+      "IMDSv1 handed out temp creds for an overprivileged S3-reading IAM role",
+      "Over 100M people affected; catalyzed AWS IMDSv2 session tokens"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "In 2019, one misconfigured WAF opened the door to over 100 million people's data.",
+      "on_screen": "2019: >100M AFFECTED"
+    },
+    "voiceover_script": "In 2019, one misconfigured WAF opened the door to over 100 million people's data. It started with a misconfigured ModSecurity web firewall allowing Server-Side Request Forgery. [pause] That trick forced the EC2 instance to call AWS metadata at 169.254.169.254. Because IMDSv1 required zero session token, it gladly handed back live temporary credentials. Worse, the attached IAM role was wildly overprivileged, allowed to list and read S3 buckets holding customer data. That single attack chain directly catalyzed AWS to ship IMDSv2 session tokens. [pause] Least privilege plus IMDSv2 shuts down this entire attack chain, so remember what happened",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2019 Capital One: >100M affected",
+        "visual_direction": "Bold crimson stamp '>100M PEOPLE' hits center 60% over a cracked cloud shield icon.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Step 1: Misconfigured ModSecurity WAF",
+        "visual_direction": "Firewall gate labeled 'ModSecurity WAF' tilts open revealing glowing amber 'SSRF' bypass.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Step 2: SSRF hits EC2 metadata IP",
+        "visual_direction": "Curved arrow jumps from WAF inside EC2 targeting '169.254.169.254' box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "IMDSv1 needed zero auth token",
+        "visual_direction": "Metadata box instantly pops glowing yellow temporary IAM credential card on bare GET.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Overprivileged IAM role unlocked S3",
+        "visual_direction": "Yellow key badge unlocks multiple stacked S3 bucket icons turning crimson across center frame.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Customer data read straight from buckets",
+        "visual_direction": "Data stream drains silently downward from S3 buckets exiting frame.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 26,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Catalyzed AWS IMDSv2 session tokens",
+        "visual_direction": "Bright cyan shield drops onto 169.254.169.254 requiring 'PUT token + TTL' before GET.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 26,
+        "end_sec": 30,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Defense 1: Enforce IMDSv2 everywhere",
+        "visual_direction": "Green lock blocks bare SSRF GET returning bold '401' right inside the frame.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Defense 2: Least-privilege IAM per app",
+        "visual_direction": "Broad wildcard S3 policy trims neatly down to one single scoped bucket prefix.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Break one link, kill the chain",
+        "visual_direction": "Three-link chain flashes green shield severing both IMDSv1 and overprivileged IAM links.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Follow for real cloud breach lessons",
+        "visual_direction": "Shield fractures softly into the crimson '>100M PEOPLE' title framing scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark investigative ambient pulse",
+      "bgm_volume_db": -22
+    },
+    "instagram_caption": "In 2019, a misconfigured ModSecurity WAF let SSRF reach IMDSv1 (169.254.169.254), returning temp creds for an overprivileged IAM role reading S3 buckets—impacting >100M people.\nIt directly catalyzed AWS IMDSv2 session tokens. Audit your accounts today.\nSend this to a teammate who still leaves IMDSv1 optional.",
+    "hashtags": "#CapitalOne #AWS #CloudSecurity #DevSecOps #IMDSv2 #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 25,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-workload-identity-kills-static-keys",
+    "pillar": "DEVSECOPS",
+    "headline_top": "90-DAY ROTATION",
+    "headline_accent": "IS STILL TOO LONG",
+    "subtitle": "Short-lived OIDC and SPIFFE cut blast radius to minutes.",
+    "command": "GitHub Actions OIDC -> STS AssumeRoleWithWebIdentity (15m-1h token)",
+    "points": [
+      "Attackers abuse a leaked 90-day static key in under 60 seconds",
+      "OIDC federation lets CI trade signed assertions for short tokens",
+      "Shrinking credential lifetime from months to minutes kills static key debt"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Rotating static AWS keys every ninety days still gives attackers eighty-nine days.",
+      "on_screen": "90 DAYS = 89 DAYS FREE"
+    },
+    "voiceover_script": "Rotating static AWS keys every ninety days still gives attackers eighty-nine days. Compliance checklists love quarterly rotation—yet automated bots scrape and abuse leaked CI keys in seconds. [pause] Stop rotating long-lived secrets and delete them. Use OIDC workload identity in GitHub Actions or SPIFFE in Kubernetes. Your pipeline signs a cryptographic assertion, AWS STS verifies it, and issues a short-lived token expiring in fifteen minutes to an hour. Nothing stored in CI secrets, nothing sitting in Slack, zero rotation scripts. [pause] Trade quarterly theater for minute-scale exposure, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "90-day key leaks on day 1",
+        "visual_direction": "Red calendar bar stretches 'DAY 1 -> DAY 90' while pulsing skull flashes inside center 60%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bots abuse leaked keys in seconds",
+        "visual_direction": "Key slides onto GitHub commit; rapid timer hits '0:45' spawning red cloud API spikes.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Quarterly rotation = compliance theater",
+        "visual_direction": "Green checkmark badge 'COMPLIANT' cracks open showing red '89 days exposed' underneath.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Delete CI secrets. Switch to OIDC.",
+        "visual_direction": "AWS_SECRET_ACCESS_KEY box shatters away; clean cyan 'OIDC JWT' badge slides into CI runner.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "STS trades signed claim for temp creds",
+        "visual_direction": "Signed JWT arrows into AWS STS box which mints a tiny green 'TTL: 15m' token.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Exposure shrinks: 90 days -> 15 min",
+        "visual_direction": "Giant red bar collapses dramatically into a crisp emerald hairline labeled 'Minutes'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Works via OIDC in CI, SPIFFE in K8s",
+        "visual_direction": "Two twin cyan rails glow side by side: 'CI: OIDC Federation' and 'Cluster: SPIFFE/SPIRE'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "No static keys to steal or rotate",
+        "visual_direction": "Trash icon drops '90-day key rotation cron' cleanly leaving minimal green IAM trust policy.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Pin trust policy to repo + branch",
+        "visual_direction": "IAM snippet highlights 'token.actions.githubusercontent.com:sub' scoped tightly to main.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save and kill your last static key",
+        "visual_direction": "Hairline green TTL bar zooms back into the giant red 90-day bar of scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Sharp upbeat minimal synth",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "If a 90-day static key leaks on day 1, automated scanners abuse it before lunch—compliance rotation doesn't save you.\nMove CI to OIDC federation and clusters to SPIFFE/SPIRE so credentials die in minutes.\nStill storing AWS_ACCESS_KEY_ID in CI secrets? Comment OIDC if you want the trust policy.",
+    "hashtags": "#DevSecOps #OIDC #SPIFFE #AWS #CloudSecurity #DeploySys",
+    "media_type": "REELS"
+  }
+]

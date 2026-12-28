@@ -1,0 +1,602 @@
+[
+  {
+    "day": 11,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "postgres-wal-mvcc-vacuum-flow",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "POSTGRES NEVER",
+    "headline_accent": "OVERWRITES YOUR ROW",
+    "subtitle": "How WAL and MVCC fill disk until autovacuum clears dead tuples",
+    "command": "WAL fsync -> COMMIT -> MVCC new tuple -> dead tuple -> autovacuum",
+    "points": [
+      "WAL fsyncs changes sequentially before acknowledging COMMIT to survive sudden crashes.",
+      "Every UPDATE inserts a new tuple and marks the old row dead.",
+      "Autovacuum reclaims space inside tables for reuse, rarely shrinking files automatically."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Postgres never overwrites your row when you run an UPDATE.",
+      "on_screen": "POSTGRES NEVER OVERWRITES ROWS"
+    },
+    "voiceover_script": "Postgres never overwrites your row when you run an UPDATE. First, the change appends sequentially to the Write-Ahead Log and calls fsync so a power loss cannot wipe committed data. Only then does Postgres reply COMMIT. [pause] Meanwhile, MVCC leaves the OLD row intact and writes a brand-new tuple version so active readers never block writers. That old version becomes a dead tuple sitting inside your table pages. Under heavy updates, dead tuples bloat disk and slow scans until autovacuum marks that space reusable. Next time your database disk climbs mysteriously, remember",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "UPDATE does NOT overwrite rows",
+        "visual_direction": "Center 60% of 9:16 frame: bold SQL UPDATE flashes red over a row block that refuses to erase.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Step 1: Append to WAL",
+        "visual_direction": "Center safe zone: glowing amber packet appends sequentially to the end of a pg_wal ring buffer.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "fsync lands before COMMIT ack",
+        "visual_direction": "Center safe zone: disk lock icon ticks green on fsync, then COMMIT arrow returns to client app.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Readers stay unblocked by writers",
+        "visual_direction": "Split vertical stack in center 60%: Reader A reads Tuple v1 while Writer appends Tuple v2 below.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Old tuple turns dead",
+        "visual_direction": "Center safe zone: Tuple v1 dims gray with a red DEAD stamp while Tuple v2 glows crisp cyan.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hot updates multiply dead tuples",
+        "visual_direction": "Center safe zone: table heap page fills rapidly with gray dead blocks stacking upward.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check n_dead_tup in stats",
+        "visual_direction": "Center safe zone: compact terminal shows SELECT relname, n_dead_tup FROM pg_stat_user_tables; flagging orders.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Autovacuum frees pages for reuse",
+        "visual_direction": "Center safe zone: sweeper beam clears gray blocks inside the heap box while outer box size holds steady.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "File size stays until VACUUM FULL",
+        "visual_direction": "Center safe zone: free slots turn dark dashed green inside unchanged container; warning badge notes lock.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment WAL for checklist",
+        "visual_direction": "Center safe zone: clean loop back arrow points toward glowing row block matching frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Postgres protects readers and crash recovery by writing to WAL first and keeping old row versions as dead tuples.\nComment WAL and I will send the autovacuum tuning checklist I keep in prod runbooks.",
+    "hashtags": "#PostgreSQL #DatabaseInternals #SystemDesign #BackendEngineering #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 11,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-linux-clock-skew-jwt-401",
+    "pillar": "LINUX & SRE",
+    "headline_top": "1 POD REJECTS",
+    "headline_accent": "EVERY FRESH JWT",
+    "subtitle": "Same secret, four healthy pods, one stubborn 401 failure",
+    "command": "chronyc tracking  # check System time offset on the failing node",
+    "points": [
+      "Tokens fail nbf or iat checks when a host clock lags behind.",
+      "Signatures still verify cleanly because crypto ignores wall-clock drift entirely.",
+      "Restart chronyd and alert on node time offsets beyond a few seconds."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Same fresh JWT works on four pods, then fails 401 on one.",
+      "on_screen": "4 PODS 200. 1 POD 401."
+    },
+    "voiceover_script": "Same fresh JWT works on four pods, then fails 401 on one. Secrets match, images match, and the signature checks out. Why does ONLY that pod reject it? Take five seconds and comment your guess. [pause] Five, four, three, two, one. The culprit is CLOCK SKEW. Chronyd stopped on that single node, letting its clock drift three minutes behind. When a fresh token arrives, its issued-at timestamp looks three minutes in the future, so the validator rejects it. Restart chronyd and monitor time offsets, otherwise you will chase phantom auth bugs when that",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "4 pods 200 OK. 1 pod 401.",
+        "visual_direction": "Center 60% of 9:16 frame: 5 pod icons in a row; four flash green 200 while Pod 5 pulses crimson 401.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same secret. Same image. Valid sig.",
+        "visual_direction": "Center safe zone: identical key and SHA tag badges stamp green across all five pods.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment your guess in 5s",
+        "visual_direction": "Center safe zone: crisp radial countdown ring appears around Pod 5 with subtle pulsing border.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5, 4, 3, 2, 1",
+        "visual_direction": "Center safe zone: bold numerals tick down in center with tiny pod clock silhouette subtly fading in.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Answer: 3-minute node clock skew",
+        "visual_direction": "Center safe zone: clock dials appear above all pods; Pods 1-4 read 12:00 while Pod 5 reads 11:57.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "code_diff",
+        "on_screen_text": "chronyd stopped on worker-05",
+        "visual_direction": "Center safe zone: red highlight shows chronyd.service inactive (dead) beside active green peers.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fresh iat looks 3m in future",
+        "visual_direction": "Center safe zone: JWT payload iat 12:00 collides with Pod 5 local clock 11:57 and bounces off.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify with chronyc tracking",
+        "visual_direction": "Center safe zone: terminal runs chronyc tracking showing System time -182.4 seconds slow, then syncing.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Restart chronyd and alert offset",
+        "visual_direction": "Center safe zone: Pod 5 dial snaps to 12:00 and turns green with a Prometheus clock-offset bell.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for your next interview",
+        "visual_direction": "Center safe zone: row of 5 pods resets smoothly to mirror frame 0 composition.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Identical secrets and valid signatures still throw 401 when one node clock drifts behind and rejects fresh iat/nbf claims.\nSave this for your next SRE interview — and drop CLOCK if you guessed it before the reveal.",
+    "hashtags": "#Linux #SRE #Kubernetes #Debugging #DevOpsInterview #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 11,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-tls-mtls-openssl-verify-san",
+    "pillar": "DEVSECOPS",
+    "headline_top": "VALID CERT STILL",
+    "headline_accent": "FAILS X509 HOSTNAME",
+    "subtitle": "Inspect and reissue Subject Alternative Name with openssl x509",
+    "command": "openssl x509 -in server.crt -noout -subject -ext subjectAltName",
+    "points": [
+      "Modern TLS stacks ignore legacy Common Name without a matching SAN.",
+      "Inspect Subject Alternative Name directly using openssl x509 -ext subjectAltName.",
+      "Verify both CA trust and hostname together with openssl verify -verify_hostname."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your TLS cert matches the hostname, yet curl still throws SSL error 60.",
+      "on_screen": "CN MATCHES. CURL STILL FAILS."
+    },
+    "voiceover_script": "Your TLS cert matches the hostname, yet curl still throws SSL error 60. Because modern clients and Go mTLS IGNORE the legacy Common Name field completely. [pause] Stop guessing and inspect the Subject Alternative Name extension with openssl x509 dash ext subjectAltName. Look: CN says api.internal, while SAN only lists api.legacy.internal. Reissue the leaf cert from your CSR using dash extfile containing DNS colon api.internal. Then run openssl verify dash verify underscore hostname to confirm both the CA chain and SAN match. Skip that one extension, and tomorrow",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CN matches. curl still fails 60.",
+        "visual_direction": "Center 60% of 9:16 frame: bold red SSL 60 badge slams over a green CN label.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "curl rejects missing SAN match",
+        "visual_direction": "Center safe zone: terminal runs curl to api.internal:8443 and highlights no alternative subject name.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CN ignored. SAN required.",
+        "visual_direction": "Center safe zone: legacy CN box crossed out above glowing green SAN extension box.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Inspect SAN via openssl x509",
+        "visual_direction": "Center safe zone: terminal executes openssl x509 -ext subjectAltName revealing DNS:api.legacy.internal mismatch.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add correct DNS entry to san.ext",
+        "visual_direction": "Center safe zone: minimal diff swaps DNS:api.legacy.internal to DNS:api.internal.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Reissue leaf cert with -extfile",
+        "visual_direction": "Center safe zone: terminal runs openssl x509 -req with -CA and -extfile san.ext flags.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify CA chain and hostname",
+        "visual_direction": "Center safe zone: terminal runs openssl verify -verify_hostname api.internal and prints green OK.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Works for TLS and mTLS pods",
+        "visual_direction": "Center safe zone: lock beam connects client pod to api.internal with verified SAN shield.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Automate SAN checks in CI",
+        "visual_direction": "Center safe zone: tiny CI gate checkmark validates -verify_hostname before rolling certs to prod.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save these 4 OpenSSL commands",
+        "visual_direction": "Center safe zone: terminal clears neatly into frame 0 red SSL 60 preview.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "curl -sS https://api.internal:8443/healthz",
+        "output": "curl: (60) SSL: no alternative certificate subject name matches target host name 'api.internal'"
+      },
+      {
+        "cmd": "openssl x509 -in server.crt -noout -subject -ext subjectAltName",
+        "output": "subject=CN = api.internal\nX509v3 Subject Alternative Name:\n    DNS:api.legacy.internal"
+      },
+      {
+        "cmd": "openssl x509 -req -in api.csr -CA ca.crt -CAkey ca.key -CAcreateserial -extfile san.ext -out server.crt -days 90",
+        "output": "Certificate request self-signature ok\nsubject=CN = api.internal"
+      },
+      {
+        "cmd": "openssl verify -CAfile ca.crt -verify_hostname api.internal server.crt",
+        "output": "server.crt: OK"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp dark electronic pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Legacy CN is dead in modern TLS and mTLS — always inspect and verify Subject Alternative Name directly.\nSave this 4-command OpenSSL sequence for your next x509 mismatch incident.",
+    "hashtags": "#TLS #mTLS #OpenSSL #DevSecOps #Networking #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 11,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-openai-2024-k8s-telemetry",
+    "pillar": "KUBERNETES",
+    "headline_top": "OPENAI LOST 4H",
+    "headline_accent": "TO K8S TELEMETRY",
+    "subtitle": "How local DNS caching hid a CoreDNS collapse on Dec 11, 2024",
+    "command": "telemetry-daemon -> cluster-scaled API calls -> CoreDNS collapse -> kubectl locked",
+    "points": [
+      "On Dec 11, 2024, ChatGPT, API, and Sora suffered roughly 4h outage.",
+      "Every node queried kube-apiserver with cluster-scaled telemetry calls, overloading control plane.",
+      "Local DNS caching hid the rollout until cache expiry took CoreDNS down."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One new telemetry service knocked out ChatGPT, API, and Sora for four hours.",
+      "on_screen": "TELEMETRY TOOK OUT OPENAI"
+    },
+    "voiceover_script": "One new telemetry service knocked out ChatGPT, API, and Sora for four hours. On December eleventh, twenty twenty-four, OpenAI deployed a new telemetry service across its Kubernetes fleet. [pause] The hidden trap? Every single node began hitting kube-apiserver with requests that scaled with total cluster size, hammering the control plane. Why did the rollout initially look safe? Local DNS caching masked the spike while cached entries stayed warm. The moment those entries expired, traffic slammed CoreDNS, CoreDNS collapsed, and engineers lost kubectl access to recover. Never ship cluster-scaled API calls from every node, or watch how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Dec 11, 2024: ~4h outage",
+        "visual_direction": "Center 60% of 9:16 frame: bold date stamp over ChatGPT, API, and Sora status bars flipping red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "New telemetry service rolls out",
+        "visual_direction": "Center safe zone: small telemetry pod icon fans out cleanly across a grid of Kubernetes worker nodes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cluster-scaled calls hit kube-apiserver",
+        "visual_direction": "Center safe zone: arrows multiply quadratically from every node converging onto one control-plane box.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Local DNS cache hides the storm",
+        "visual_direction": "Center safe zone: green health bar stays steady while a hidden amber TTL cache bar drains silently.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Cache expires. Spike hits live.",
+        "visual_direction": "Center safe zone: TTL bar hits zero and floods a bright red wave into the CoreDNS box.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CoreDNS collapses under lookup load",
+        "visual_direction": "Center safe zone: CoreDNS pods drop offline one by one as request packets pile and vanish.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "kubectl locked out of cluster",
+        "visual_direction": "Center safe zone: terminal shows kubectl commands failing to resolve/reach control plane API cleanly.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Control plane recovery takes ~4h",
+        "visual_direction": "Center safe zone: slow amber timeline advances across ~4h mark as services turn green incrementally.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Lesson: avoid O(N^2) agent fan-in",
+        "visual_direction": "Center safe zone: red mesh of node-to-API arrows morphs into clean aggregated metrics collector.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Test rollouts past DNS TTL",
+        "visual_direction": "Center safe zone: canary checkmark waits past cache expiry before widening rollout stage.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send to your K8s platform team",
+        "visual_direction": "Center safe zone: status bars smoothly rewind to match frame 0 red outage hook.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense low-frequency ambient underscore",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "On Dec 11, 2024, a telemetry rollout triggered cluster-scaled kube-apiserver load — and local DNS cache expiry collapsed CoreDNS for ~4 hours.\nSend this to your platform team before shipping your next node-level DaemonSet.",
+    "hashtags": "#Kubernetes #OutageStory #CoreDNS #SRE #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 11,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-serverless-cost-crossover-point",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "SERVERLESS BLEEDS CASH",
+    "headline_accent": "AT STEADY TRAFFIC",
+    "subtitle": "Calculate your container crossover point before scaling per-request compute",
+    "command": "bursty/idle -> serverless | steady high RPS -> containers/reserved compute",
+    "points": [
+      "Scale-to-zero beats idle VMs when traffic arrives in unpredictable bursts.",
+      "Steady high-RPS APIs pay heavy per-request and GB-second premiums continuously.",
+      "Model your crossover line before migrating hot services off containers."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Serverless looks dirt cheap until your traffic actually becomes consistent.",
+      "on_screen": "SERVERLESS TAX AT STEADY RPS"
+    },
+    "voiceover_script": "Serverless looks dirt cheap until your traffic actually becomes consistent. Everyone loves scale-to-zero when a webhook runs twice an hour: zero idle servers, zero wasted cloud bill. [pause] Then product-market fit hits and your API sits at steady high RPS around the clock. Now you pay per-request fees AND GB-second billing on every active millisecond — including waiting on databases and downstream APIs. Meanwhile, right-sized containers multiplex overlapping requests on flat predictable capacity. Serverless wins bursty workloads; containers win steady throughput. Always model your real crossover point before migrating hot services, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Cheap when idle. Brutal at scale.",
+        "visual_direction": "Center 60% of 9:16 frame: flat green bill line shoots sharply upward when traffic stabilizes.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bursty webhooks: serverless wins",
+        "visual_direction": "Center safe zone: sparse traffic spikes light up brief lambda bars with zero cost gaps between.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Steady RPS shifts the curve",
+        "visual_direction": "Center safe zone: solid flat traffic stream fills every second across the timeline.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Per-request + GB-sec adds up",
+        "visual_direction": "Center safe zone: meter counter spins rapidly for every I/O wait inside a serverless bar.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Paying full price for DB waits",
+        "visual_direction": "Center safe zone: function box sits idle waiting on Postgres arrow while billing meter keeps glowing red.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Containers multiplex concurrent I/O",
+        "visual_direction": "Center safe zone: single container slot processes multiple overlapping green async requests at once.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Plot your cost crossover line",
+        "visual_direction": "Center safe zone: clean x-axis RPS chart shows steep serverless line crossing flat container step.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Hybrid wins: both where fit",
+        "visual_direction": "Center safe zone: cron/webhooks route left to serverless; hot API routes right to containers.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "No dogma. Check utilization math.",
+        "visual_direction": "Center safe zone: crisp balance scale weighs ops simplicity against steady-state compute cost.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Drop TEAM: serverless or containers?",
+        "visual_direction": "Center safe zone: crossover chart collapses smoothly back into frame 0 rising bill curve.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Serverless shines on spiky, idle-heavy jobs and loses fast once steady RPS keeps functions running 24/7.\nComment TEAM with your pick for hot APIs: serverless or containers?",
+    "hashtags": "#FinOps #Serverless #CloudCost #Containers #Architecture #DeploySys",
+    "media_type": "REELS"
+  }
+]

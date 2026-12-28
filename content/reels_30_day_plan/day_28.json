@@ -1,0 +1,570 @@
+[
+  {
+    "day": 28,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "rate-limiter-token-bucket-vs-sliding-window",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "2X BURST TRAP",
+    "headline_accent": "IN RATE LIMITERS",
+    "subtitle": "Fixed windows let 200 reqs smash a 100/min API in 2 seconds",
+    "command": "Fixed 00:59 (100) + 01:01 (100) = 200 req/2s | Token Bucket: cap B, refill r/s",
+    "points": [
+      "Fixed windows allow double the limit across minute boundaries in two seconds.",
+      "Token bucket caps burst size and refills smoothly without hard boundary resets.",
+      "Sliding window counters eliminate edge spikes when strict rolling caps are required."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your hundred-per-minute rate limiter just let two hundred requests crush prod.",
+      "on_screen": "100/MIN ALLOWED 200 IN 2S"
+    },
+    "voiceover_script": "Your hundred-per-minute rate limiter just let two hundred requests crush prod. [pause] Blame the fixed-window boundary trap. One client fires one hundred requests at 00:59—totally allowed. Clock ticks to 01:00, counter resets to ZERO, and another hundred slam in at 01:01. That is TWO HUNDRED hits inside two seconds. [pause] Token bucket kills that spike. Tokens refill smoothly at a steady rate into a fixed-capacity bucket. Bursts consume stored tokens instantly, then wait cleanly for refills—no magical midnight reset. Add sliding windows for strict rolling fairness. Otherwise, right at every boundary,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "100/min limit allowed 200 hits",
+        "visual_direction": "Center 60% safe zone: gauge stamped 100/min whips straight into red zone reading 200 REQ / 2s.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fixed window splits at 01:00",
+        "visual_direction": "Two adjacent timeline buckets labeled 00:00-01:00 and 01:00-02:00 sit side-by-side with a sharp boundary wall.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "100 hits fire at 00:59",
+        "visual_direction": "Dense cyan packet burst packs right against the left edge of 01:00; counter ticks 100/100 green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Reset! 100 more at 01:01",
+        "visual_direction": "Clock flips 01:00, counter snaps to 0, and a second burst hits at 01:01 creating a red 200-req spike over the wall.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Token bucket refills smoothly",
+        "visual_direction": "Sleek vertical glass bucket fills with steady emerald droplets labeled refill r/s, capped at capacity B.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Burst empties bucket, excess 429s",
+        "visual_direction": "Incoming burst drains tokens cleanly; extra packets bounce red returning HTTP 429 until next drop lands.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Sliding window smooths rolling cap",
+        "visual_direction": "Translucent bracket slides smoothly across timestamps keeping rolling sum strictly under 100.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Fixed: 2x cliff. Bucket: smooth.",
+        "visual_direction": "Stacked traffic chart contrasts jagged 2x boundary tower (red) vs steady bounded wave (emerald).",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Watch those window boundaries",
+        "visual_direction": "Smooth wave tightens back into the red 200 REQ / 2s gauge ready to loop into frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp ambient synth arpeggio",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "A `100 req/min` fixed-window limiter actually permits 200 requests in 2 seconds across the minute edge.\nToken bucket gives you bounded bursts with smooth refill; sliding windows enforce strict rolling caps without edge cliffs. Save this for your next system design interview.",
+    "hashtags": "#SystemDesign #RateLimiting #DistributedSystems #BackendEngineering #API #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 28,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-cicd-pr-fork-target-pwn-trap",
+    "pillar": "CI/CD",
+    "headline_top": "ONE WORKFLOW WORD",
+    "headline_accent": "STOLE ALL SECRETS",
+    "subtitle": "Never swap pull_request to pull_request_target to read fork secrets",
+    "command": "on: pull_request_target + checkout(head.sha) = RCE with repo secrets",
+    "points": [
+      "pull_request_target runs in the base repo context with full secrets and write token.",
+      "Checking out and executing fork PR code inside it gives attackers remote code execution.",
+      "Keep builds on unprivileged pull_request; split privileged steps into isolated workflows."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One YAML word just handed your GitHub secrets to any stranger.",
+      "on_screen": "PWN REQUEST IN 1 LINE"
+    },
+    "voiceover_script": "One YAML word just handed your GitHub secrets to any stranger. [pause] A fork pull request fails because secrets are blank. Your reviewer suggests changing pull_request to pull_request_target so checks pass. Five seconds—why does that wreck your repo? [pause] Five. Four. Three. Two. One. [pause] pull_request_target runs in the BASE repo's privileged context—WITH production secrets and a write token. Combine it with checking out the fork's head commit and running tests, and an attacker gets instant code execution stealing everything. Keep untrusted code on plain pull_request with zero secrets. Ignore that boundary, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 YAML word leaks secrets",
+        "visual_direction": "Center 60% safe zone: GitHub workflow badge highlights pull_request_target flashing red beside unlocked vault icon.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "code_diff",
+        "on_screen_text": "Fork PR missing CI secrets",
+        "visual_direction": "Diff card shows - on: pull_request replaced by + on: pull_request_target with subtle red caution border.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Reviewer approves 'quick fix'",
+        "visual_direction": "Clean workflow YAML also displays ref: github.event.pull_request.head.sha right under actions/checkout.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Why is this deadly? 5... 4... 3...",
+        "visual_direction": "Bold red countdown timer ring animates 5 down to 3 above a sleek comment-bubble icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... Reveal",
+        "visual_direction": "Timer hits 1 and cracks open into two stacked privilege boxes.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Base secrets + write GITHUB_TOKEN",
+        "visual_direction": "Top box shows plain pull_request (no secrets, read-only). Bottom red box shows pull_request_target (secrets + write).",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fork code runs with secrets",
+        "visual_direction": "Untrusted fork PR executes npm test inside privileged runner box; AWS_KEY + TOKEN spill outward.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "code_diff",
+        "on_screen_text": "Safe: plain pull_request, zero secrets",
+        "visual_direction": "Emerald card enforces permissions: contents: read, on: pull_request, never checkout fork SHA with secrets.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Audit pull_request_target today",
+        "visual_direction": "Safe card fades back into glowing red pull_request_target snippet ready for seamless loop.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Sparse dark glitch pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "`pull_request_target` + checking out the fork's `head.sha` is the classic GitHub Actions pwn-request vulnerability.\nIt executes untrusted PR code inside your base repo with full secrets and write permissions. Comment `PWN` if you've seen someone suggest this shortcut in a PR review.",
+    "hashtags": "#GitHubActions #DevSecOps #CICD #AppSec #SupplyChain #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 28,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-gpu-nccl-ib-debug-bandwidth",
+    "pillar": "AI INFRA",
+    "headline_top": "MULTI-GPU CRAWLING",
+    "headline_accent": "ON SLOW SOCKETS",
+    "subtitle": "Catch silent NCCL TCP fallback with nvidia-smi topo and NCCL_DEBUG",
+    "command": "nvidia-smi topo -m && NCCL_DEBUG=INFO torchrun ... | grep -E \"NET/|Using network\"",
+    "points": [
+      "Missing RDMA devices or bad env flags push NCCL quietly onto slow TCP sockets.",
+      "nvidia-smi topo -m exposes SYS cross-socket hops; NCCL_DEBUG=INFO prints active transport.",
+      "Mount /dev/infiniband, unset NCCL_IB_DISABLE, and bind NCCL_IB_HCA to restore IB speed."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your InfiniBand training cluster silently fell back to plain TCP sockets.",
+      "on_screen": "INFINIBAND FELL TO TCP"
+    },
+    "voiceover_script": "Your InfiniBand training cluster silently fell back to plain TCP sockets. [pause] Zero crash—just agonizingly slow epochs burning expensive GPU hours. First, run nvidia-smi topo minus m to spot SYS cross-socket hops and check GPU-to-NIC affinity. Next, launch torchrun with NCCL_DEBUG equals INFO and grep NET. Boom: NET/IB says No device found, falling straight back to eth0 sockets. [pause] Pass /dev/infiniband into your container, unset NCCL_IB_DISABLE, and bind NCCL_IB_HCA to mlx5_0. Re-run that debug check—NET/IB mlx5_0 lights up, confirming REAL RDMA bandwidth across every node. Miss that check, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Fast GPUs stuck on TCP",
+        "visual_direction": "Center 60% safe zone: two glowing H100 cards link through a thick highway icon that shrinks into a tiny rusted eth0 pipe.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check GPU-to-NIC topology map",
+        "visual_direction": "Terminal executes nvidia-smi topo -m highlighting NV12 green between GPUs and SYS amber toward NIC0.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Turn on NCCL_DEBUG=INFO",
+        "visual_direction": "Terminal launches torchrun piped into grep -m2 -E 'NET/|Using network' showing NCCL startup lines.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "NET/IB missing -> eth0 Socket",
+        "visual_direction": "Two lines glow crimson: NET/IB : No device found and NET/Socket : Using [0]eth0:10.0.1.42<0>.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify /dev/infiniband + HCA env",
+        "visual_direction": "Terminal prints rdma_cm uverbs0 (passed via --device=/dev/infiniband) and sets NCCL_IB_DISABLE=0 NCCL_IB_HCA=mlx5_0.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TCP socket vs RDMA InfiniBand",
+        "visual_direction": "Stacked lanes show slow CPU-hop packets on Socket vs direct GPU-to-NIC RDMA arrows flying across IB.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Confirmed: Using network IB",
+        "visual_direction": "Re-run prints bright emerald lines: NET/IB : Using [0]mlx5_0:1/IB and Using network IB.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "AllReduce sync back at full speed",
+        "visual_direction": "Gradient sync pulse races across both GPUs via glowing emerald fabric bars.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Always verify active NCCL transport",
+        "visual_direction": "Emerald fabric shrinks back toward the thin amber eth0 pipe priming loop into frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "nvidia-smi topo -m",
+        "output": "\tGPU0\tGPU1\tNIC0\tCPU Affinity\nGPU0\t X \tNV12\tSYS\t0-31\nGPU1\tNV12\t X \tSYS\t0-31\nNIC0\tSYS\tSYS\t X "
+      },
+      {
+        "cmd": "NCCL_DEBUG=INFO torchrun --nproc_per_node=2 train.py 2>&1 | grep -m2 -E \"NET/|Using network\"",
+        "output": "NCCL INFO NET/IB : No device found.\nNCCL INFO NET/Socket : Using [0]eth0:10.0.1.42<0>"
+      },
+      {
+        "cmd": "ls /dev/infiniband && export NCCL_IB_DISABLE=0 NCCL_IB_HCA=mlx5_0",
+        "output": "rdma_cm  uverbs0"
+      },
+      {
+        "cmd": "NCCL_DEBUG=INFO torchrun --nproc_per_node=2 train.py 2>&1 | grep -m2 -E \"NET/|Using network\"",
+        "output": "NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [RO]; OOB eth0:10.0.1.42<0>\nNCCL INFO Using network IB"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "High-tempo muted synth pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "NCCL rarely throws a loud error when InfiniBand fails—it quietly falls back to TCP sockets and burns GPU hours.\nCheck `nvidia-smi topo -m` and grep `NCCL_DEBUG=INFO` for `NET/` and `Using network` before every multi-node run (mount `--device=/dev/infiniband` into containers). Save this GPU checklist.",
+    "hashtags": "#AIInfra #NCCL #MultiGPU #InfiniBand #PyTorch #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 28,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-azure-2012-leap-year-cert",
+    "pillar": "LINUX & SRE",
+    "headline_top": "FEB 29, 2013",
+    "headline_accent": "CRASHED AZURE",
+    "subtitle": "How Year + 1 caused Azure's global leap-day VM crash",
+    "command": "Guest Agent cert expiry: Date(2012+1, 02, 29) -> Invalid -> Crash & Migrate loop",
+    "points": [
+      "On Feb 29, 2012, Azure Guest Agent generated transfer certs using Year + 1.",
+      "Feb 29, 2013 does not exist, so certificate creation crashed globally on every node.",
+      "Host failover migrated VMs onto healthy hosts that hit the exact same date bug."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Adding one to the calendar year knocked Azure VMs offline worldwide.",
+      "on_screen": "YEAR + 1 = GLOBAL CRASH"
+    },
+    "voiceover_script": "Adding one to the calendar year knocked Azure VMs offline worldwide. [pause] On leap day, February twenty-ninth, 2012, the Azure Guest Agent created a fresh transfer certificate valid for one year. Instead of using safe calendar math, the code literally took the current date and added one to the year—producing February twenty-ninth, 2013, a date that does NOT exist. [pause] Certificate generation crashed immediately. Worse, the cloud orchestrator assumed the host was broken and migrated affected VMs straight onto fresh hosts, which ran the EXACT same code and crashed identically. Always use calendar-aware date libraries and test leap years, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Year + 1 crashed Azure VMs",
+        "visual_direction": "Center 60% safe zone: calendar tile reads FEB 29, 2012, flips to FEB 29, 2013, and shatters red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Leap Day: Feb 29, 2012",
+        "visual_direction": "Clean calendar sheet snaps open highlighting day 29 in glowing amber across global regions.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Guest Agent creates transfer cert",
+        "visual_direction": "Box labeled Azure Guest Agent mints a padlock badge with label Valid For: 1 Year.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "code_diff",
+        "on_screen_text": "Naive math: year = current + 1",
+        "visual_direction": "Minimal red pseudocode card flashes (2012 + 1, 02, 29) -> 2013-02-29 in glaring crimson.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Feb 29, 2013 doesn't exist",
+        "visual_direction": "Big calendar stamp flashes INVALID DATE across a cracked Feb 2013 grid stopping at 28.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Agent crashes on cert generation",
+        "visual_direction": "Agent daemon turns red and exits; VM health check drops straight to Unresponsive.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Orchestrator migrates VMs globally",
+        "visual_direction": "VMs launch in arcs from Host A to Host B, assuming hardware died.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "New host hits identical crash",
+        "visual_direction": "Host B flashes the same INVALID DATE stamp, looping VMs into Host C like dominoes.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 34,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Manual math vs DateTime.AddYears(1)",
+        "visual_direction": "Top red naive Year + 1 vs bottom green library call clamping cleanly to Feb 28, 2013.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Test leap days in CI",
+        "visual_direction": "Minimal clock unit-test icon ticks 2028-02-29 -> 2029-02-28 with crisp green checkmark.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Never hand-roll calendar math",
+        "visual_direction": "Checkmark fades back into the shattering FEB 29, 2013 tile priming frame 0 replay.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal eerie synth bed",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "On Feb 29, 2012, Azure Guest Agent generated transfer certificates with `Year + 1`—creating the nonexistent date Feb 29, 2013.\nEvery crash triggered a live migration onto another host that hit the exact same bug. Save this reminder to always test leap-day and DST edge cases in CI.",
+    "hashtags": "#Azure #OutageStory #SRE #SoftwareBugs #LeapYear #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 28,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-ephemeral-pr-environments-vs-staging",
+    "pillar": "CI/CD",
+    "headline_top": "SHARED STAGING",
+    "headline_accent": "IS ALWAYS BROKEN",
+    "subtitle": "Per-PR ephemeral previews end 12-engineer deployment collisions",
+    "command": "1 Shared Staging (collision queue) -> N Ephemeral PR Previews (auto-TTL destroy)",
+    "points": [
+      "Twelve engineers deploying branches onto one staging cluster guarantees constant breakage.",
+      "Automated per-PR preview namespaces give every feature an isolated URL and test DB.",
+      "Tear previews down on PR close with TTL cleanup so cloud spend stays minimal."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your shared staging server wastes more hours than production bugs.",
+      "on_screen": "KILL SHARED STAGING NOW"
+    },
+    "voiceover_script": "Your shared staging server wastes more hours than production bugs. [pause] Stop pretending it works. Twelve engineers push unfinished branches, run clashing migrations, and shout in Slack asking who broke staging again. Now everyone waits in line just to test a button. [pause] Ephemeral PR environments kill that bottleneck. Open a pull request, and CI spins up an isolated preview namespace with seeded data and its own URL. Merge or close the PR, and it vanishes automatically—keeping costs tiny with TTL cleanup. Stop sharing one broken sandbox, because honestly,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Shared staging stalls your team",
+        "visual_direction": "Center 60% safe zone: 12 branch arrows smash into one tiny box labeled STAGING cracking red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Who broke staging? Slack loop",
+        "visual_direction": "Chat bubbles pop rapidly: 'Deploying PR #412', 'DB migration failed', 'Wait who overwrote staging?'.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "split_comparison",
+        "on_screen_text": "12 engineers vs 1 sandbox",
+        "visual_direction": "Queue line of blocked feature cards stacks vertically waiting behind one jammed yellow gate.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Open PR -> instant preview URL",
+        "visual_direction": "PR #412 slides open and spawns its own clean emerald namespace box: pr-412.preview.internal.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Isolated app + seeded preview DB",
+        "visual_direction": "Three parallel preview pods spin side-by-side without touching one another, each carrying a mini DB icon.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "QA reviews features in parallel",
+        "visual_direction": "Green checkmarks pop across PR #412, PR #413, and PR #414 simultaneously with zero waiting line.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "code_diff",
+        "on_screen_text": "Close PR -> auto-destroy + TTL",
+        "visual_direction": "PR Closed event triggers helm uninstall + namespace delete; cost meter shrinks back down near zero.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Keep staging for final soak only",
+        "visual_direction": "Stacked diagram: Ephemeral Previews for PRs, single clean pre-prod integration smoke test before main.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Stop queueing on broken staging",
+        "visual_direction": "Clean parallel previews collapse back into the single colliding STAGING box priming frame 0.",
+        "sfx": "glitch_hit"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Bright lo-fi synthwave drive",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Nothing kills shipping velocity faster than Slack messages asking who just overwrote shared staging.\nEphemeral per-PR preview environments isolate branches automatically and delete themselves on PR close so cloud bills stay lean. Still stuck on shared staging or already on previews? Tell me below.",
+    "hashtags": "#PlatformEngineering #CICD #DevOps #Kubernetes #DeveloperExperience #DeploySys",
+    "media_type": "REELS"
+  }
+]

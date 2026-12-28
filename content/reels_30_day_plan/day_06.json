@@ -1,0 +1,642 @@
+[
+  {
+    "day": 6,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "tls13-1rtt-vs-tls12-2rtt-handshake",
+    "pillar": "NETWORKING",
+    "headline_top": "CUT TLS LATENCY",
+    "headline_accent": "BY HALF NOW",
+    "subtitle": "How TLS 1.3 deletes an entire network round trip.",
+    "command": "TLS 1.2: 2-RTT handshake  ->  TLS 1.3: 1-RTT (+ 0-RTT resume)",
+    "points": [
+      "TLS 1.2 waits for cipher agreement before sending key shares.",
+      "TLS 1.3 guesses key_share inside the very first ClientHello packet.",
+      "Dropping one round trip saves 50ms to 150ms on mobile."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "TLS 1.2 wastes a full round trip on every fresh HTTPS connection.",
+      "on_screen": "TLS 1.2 wastes one RTT"
+    },
+    "voiceover_script": "TLS 1.2 wastes a full round trip on every fresh HTTPS connection. [pause] Picture a user opening your checkout page over mobile. In TLS 1.2, the client sends ClientHello, waits for ServerHello, then exchanges keys, then finally sends encrypted data. TWO full round trips before a single byte of HTML moves. [pause] TLS 1.3 flips the script. The client packs its key share right inside the FIRST ClientHello. The server computes the shared secret immediately and replies with encrypted certificates in ONE round trip. Half the wait, stronger ciphers, zero legacy RSA bloat. [pause] Upgrade your edge now, because every slow connection reminds you why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "TLS 1.2 wastes 1 RTT",
+        "visual_direction": "Center 60% 9:16 safe zone: bold red timer slams from 0ms to 180ms above two glowing phone-to-server nodes.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fresh mobile HTTPS request",
+        "visual_direction": "Center safe zone: clean vertical ladder diagram draws Client on left, Server on right, high-latency mobile badge pulsing.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RTT 1: Hello and cipher pick",
+        "visual_direction": "Center safe zone: yellow ClientHello packet travels right, ServerHello returns left, slow stopwatch counts up.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RTT 2: Key exchange finishes",
+        "visual_direction": "Center safe zone: second round-trip arrows bounce orange; lock icon stays open until fourth crossing completes.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Two trips before HTTP data",
+        "visual_direction": "Center safe zone: top lane shows TLS 1.2 stuck waiting on RTT 2; red stamp flashes 2-RTT DELAY.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TLS 1.3 bundles key_share early",
+        "visual_direction": "Center safe zone: bottom lane lights cyan; ClientHello packet visibly snaps a key_share badge onto itself before launch.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Server replies encrypted immediately",
+        "visual_direction": "Center safe zone: single cyan round trip completes; padlock snaps shut on return leg with green Encrypted Certs tag.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "1-RTT beats 2-RTT race",
+        "visual_direction": "Center safe zone: side-by-side packet race bar fills HTTP GET in 1-RTT while TLS 1.2 is halfway done.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Legacy RSA ciphers removed",
+        "visual_direction": "Center safe zone: minimal diff strikes red static RSA and SHA-1 lines, highlights green TLS_AES_256_GCM_SHA384.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "50ms to 150ms saved instantly",
+        "visual_direction": "Center safe zone: delta bar snaps down 50% with crisp green readout for mobile TLS handshakes.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Check your edge config",
+        "visual_direction": "Center safe zone: camera zooms back into the glowing two-node timer, seamlessly resetting toward frame 0 red flash.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "TLS 1.3 eliminates an entire round trip by packing key_share inside the first ClientHello.\nLess latency, stronger ciphers, zero legacy handshake bloat — comment TLS and I'll send the Nginx/Envoy checklist.",
+    "hashtags": "#TLS13 #Networking #HTTPS #SRE #CloudEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 6,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-k8s-cronjob-forbid-stuck-silent",
+    "pillar": "KUBERNETES",
+    "headline_top": "CRONJOB SILENTLY DIED",
+    "headline_accent": "FOR 3 DAYS",
+    "subtitle": "Zero alerts fired. Can you spot the trap?",
+    "command": "spec.concurrencyPolicy: Forbid  # + activeDeadlineSeconds",
+    "points": [
+      "Forbid skips every new schedule while one prior Job stays active.",
+      "One hung pod without activeDeadlineSeconds freezes the CronJob forever.",
+      "Add activeDeadlineSeconds and alert on lastSuccessfulTime staleness."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your Kubernetes CronJob stopped running three days ago with ZERO alerts.",
+      "on_screen": "CronJob dead for 3 days"
+    },
+    "voiceover_script": "Your Kubernetes CronJob stopped running three days ago with ZERO alerts. [pause] Schedule is valid, cluster is green, no CrashLoopBackOff anywhere. Yet billing reports have been frozen since Tuesday. Why did Kubernetes silently skip seventy-two hourly runs? Drop your guess in the comments. Five seconds. [pause] [pause] [pause] Time's up. Concurrency policy is set to FORBID. One old pod hung waiting on a socket with no timeout, keeping its Job status active forever. So every new schedule got quietly skipped. [pause] Fix it with activeDeadlineSeconds and alert on lastSuccessfulTime staleness. Otherwise one stuck pod explains why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CronJob silent for 3 days",
+        "visual_direction": "Center 60% 9:16 safe zone: flatlined amber timeline chart over a glowing green Kubernetes CronJob icon.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cluster green, zero errors",
+        "visual_direction": "Center safe zone: status pills flash green for API, Scheduler, and Nodes while billing counter freezes at Tuesday.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "72 hourly runs skipped silently",
+        "visual_direction": "Center safe zone: clean terminal card shows cron schedule 0 * * * * with LAST SCHEDULE 3d ago.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment your guess: 5...4...3...",
+        "visual_direction": "Center safe zone: crisp circular countdown ring ticks from 5 down to 3 beside a subtle comment icon prompt.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2...1... reveal the trap",
+        "visual_direction": "Center safe zone: countdown ring empties to 0 and shatters into YAML highlighting spec.concurrencyPolicy.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "concurrencyPolicy: Forbid blocks runs",
+        "visual_direction": "Center safe zone: YAML spotlight pulses bright red on concurrencyPolicy: Forbid as new clock ticks bounce off a padlock.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "One hung pod blocks forever",
+        "visual_direction": "Center safe zone: single Running pod icon spins beside a frozen HTTP socket icon, keeping Job Active = 1.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Every new trigger gets dropped",
+        "visual_direction": "Center safe zone: three incoming hourly Job icons hit the Active = 1 gate and fade into dashed skipped outlines.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add activeDeadlineSeconds kill switch",
+        "visual_direction": "Center safe zone: green diff line inserts activeDeadlineSeconds: 600 inside jobTemplate.spec.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Alert on lastSuccessfulTime age",
+        "visual_direction": "Center safe zone: Prometheus alert bar crosses 2h threshold and lights green watchdog shield.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save before your next incident",
+        "visual_direction": "Center safe zone: frozen amber timeline rewinds back to Tuesday alert frame to seamlessly bridge into opening hook.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "concurrencyPolicy: Forbid plus one hung pod equals zero future CronJob runs and zero pod-crash alerts.\nAlways set activeDeadlineSeconds and alert on lastSuccessfulTime staleness — did you nail it before the reveal?",
+    "hashtags": "#Kubernetes #CronJob #DevOps #SRE #CloudNative #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 6,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-k8s-coredns-loop-crash-debug",
+    "pillar": "KUBERNETES",
+    "headline_top": "COREDNS LOOP CRASH",
+    "headline_accent": "FIXED IN 60S",
+    "subtitle": "Stop kubelet from feeding 127.0.0.53 back into CoreDNS.",
+    "command": "resolvConf: /run/systemd/resolve/resolv.conf",
+    "points": [
+      "Loop plugin intentionally crashes CoreDNS when upstream queries circle back.",
+      "Ubuntu systemd-resolved puts loopback 127.0.0.53 in /etc/resolv.conf.",
+      "Point kubelet resolvConf to /run/systemd/resolve/resolv.conf and recreate pods."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your whole cluster loses DNS because CoreDNS is intentionally killing itself.",
+      "on_screen": "CoreDNS killing itself"
+    },
+    "voiceover_script": "Your whole cluster loses DNS because CoreDNS is intentionally killing itself. [pause] Check the pod logs and you see plugin slash loop, FATAL loop detected for zone dot. Why? Check the host node's resolv.conf. Systemd-resolved writes the stub loopback address 127.0.0.53. Kubelet hands that file straight to CoreDNS, so every forwarded query bounces right back in an infinite loop. [pause] Do NOT disable the loop plugin. Point kubelet's resolvConf to slash run slash systemd slash resolve slash resolv.conf, restart kubelet, and delete the crashing pods. Watch CoreDNS turn green in seconds. Keep this saved, because one node rebuild shows why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CoreDNS CrashLoopBackOff",
+        "visual_direction": "Center 60% 9:16 safe zone: spinning DNS arrow bites its own tail inside a flashing red CrashLoopBackOff badge.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Read CoreDNS fatal log",
+        "visual_direction": "Center safe zone: dark terminal types kubectl logs command; [FATAL] plugin/loop line highlights bright red.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Spot 127.0.0.53 stub resolver",
+        "visual_direction": "Center safe zone: grep compares /etc/resolv.conf showing 127.0.0.53 against real upstream 10.0.0.2 below it.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Query bounces back infinitely",
+        "visual_direction": "Center safe zone: blue DNS packet loops CoreDNS -> 127.0.0.53 -> CoreDNS three times before red abort X hits.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Never delete loop plugin",
+        "visual_direction": "Center safe zone: red X slams over deleting loop plugin; green check glows over fixing kubelet resolvConf.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "Set kubelet resolvConf path",
+        "visual_direction": "Center safe zone: /var/lib/kubelet/config.yaml diff adds green line resolvConf: /run/systemd/resolve/resolv.conf.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Restart kubelet cleanly",
+        "visual_direction": "Center safe zone: terminal runs sudo systemctl restart kubelet with instant clean return prompt.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Recreate CoreDNS pods",
+        "visual_direction": "Center safe zone: kubectl delete pod -l k8s-app=kube-dns runs; old crashing pods evaporate.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Both pods hit 1/1 Running",
+        "visual_direction": "Center safe zone: kubectl get pods output snaps green showing coredns pods 1/1 Running, 0 restarts.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Upstream queries route cleanly",
+        "visual_direction": "Center safe zone: DNS packet travels cleanly CoreDNS -> 10.0.0.2 -> answer with green check.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Bookmark for cluster rebuilds",
+        "visual_direction": "Center safe zone: terminal shrinks into a spinning DNS arrow card matching opening CrashLoopBackOff frame.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "kubectl logs -n kube-system -l k8s-app=kube-dns --tail=3",
+        "output": "[FATAL] plugin/loop: Loop (127.0.0.1:53812 -> :53) detected for zone \".\"\nQuery: \"HINFO 49120312.881920.\""
+      },
+      {
+        "cmd": "grep nameserver /etc/resolv.conf /run/systemd/resolve/resolv.conf",
+        "output": "/etc/resolv.conf:nameserver 127.0.0.53\n/run/systemd/resolve/resolv.conf:nameserver 10.0.0.2"
+      },
+      {
+        "cmd": "sudo systemctl restart kubelet && kubectl delete pod -n kube-system -l k8s-app=kube-dns",
+        "output": "pod \"coredns-7db6d4ff4d-k9x2m\" deleted\npod \"coredns-7db6d4ff4d-q4v8p\" deleted"
+      },
+      {
+        "cmd": "kubectl get pods -n kube-system -l k8s-app=kube-dns",
+        "output": "NAME                       READY   STATUS    RESTARTS   AGE\ncoredns-7db6d4ff4d-m2p9r   1/1     Running   0          12s\ncoredns-7db6d4ff4d-w7n4c   1/1     Running   0          12s"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "CoreDNS CrashLoopBackOff with plugin/loop almost always traces back to systemd-resolved putting 127.0.0.53 in /etc/resolv.conf.\nFix kubelet's resolvConf instead of stripping the safety plugin — save this 4-command recovery for node rebuilds.",
+    "hashtags": "#CoreDNS #Kubernetes #Linux #DNS #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 6,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-cloudflare-2019-regex-redos",
+    "pillar": "DEVSECOPS",
+    "headline_top": "ONE REGEX DROPPED",
+    "headline_accent": "82% OF TRAFFIC",
+    "subtitle": "How Cloudflare's simulate-mode WAF rule pinned CPUs to 100%.",
+    "command": ".*(?:.*=.*)  ->  catastrophic backtracking ReDoS",
+    "points": [
+      "Simulate mode logged matches without blocking yet still executed the regex.",
+      "Nested wildcards triggered catastrophic backtracking exhausting edge CPU cores.",
+      "Regex engines need bounded linear-time execution like RE2 or Rust regex."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One single regex dropped roughly eighty-two percent of Cloudflare's global traffic.",
+      "on_screen": "1 regex, 82% down"
+    },
+    "voiceover_script": "One single regex dropped roughly eighty-two percent of Cloudflare's global traffic. [pause] July second, twenty nineteen. An engineer deployed a new WAF rule globally in SIMULATE mode. It was only supposed to log matches, never block requests. But to log a match, the edge STILL had to evaluate the regex. [pause] That rule contained a nested wildcard pattern: dot star, non-capturing group, dot star equals dot star. On harmless HTTP traffic, backtracking exploded exponentially. Edge CPUs spiked straight to ONE HUNDRED percent for twenty-seven minutes. [pause] Simulate mode is not zero-cost. Use linear-time regex engines and canary rules slowly, because one bad deploy proves how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 regex dropped 82% traffic",
+        "visual_direction": "Center 60% 9:16 safe zone: global traffic graph plummets off a cliff right beneath glowing regex string .*(?:.*=.*).",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "July 2, 2019: Global WAF push",
+        "visual_direction": "Center safe zone: clean date card flashes above glowing edge node ring radiating a rule-update pulse.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "code_diff",
+        "on_screen_text": "Deployed in simulate mode only",
+        "visual_direction": "Center safe zone: config flag highlights green mode: simulate with subtle amber warning triangle pulsing beside it.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Simulate still executes the regex",
+        "visual_direction": "Center safe zone: request arrow bypasses Block box yet routes directly through a spinning CPU Regex Engine box.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "code_diff",
+        "on_screen_text": "Nested wildcard: .*(?:.*=.*)",
+        "visual_direction": "Center safe zone: regex zooms massive; nested .* quantifiers glow crimson with brackets snapping open repeatedly.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Catastrophic backtracking explodes",
+        "visual_direction": "Center safe zone: recursion tree branches exponentially across dark canvas, turning white-hot in seconds.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Edge CPUs hit 100% instantly",
+        "visual_direction": "Center safe zone: stacked CPU core meters slam flat against 100% redline simultaneously.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "27 minutes of global impact",
+        "visual_direction": "Center safe zone: minimalist outage timer counts 00:00 to 27:00 over dipping ~82% traffic drop graphic.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Shadow mode is never free",
+        "visual_direction": "Center safe zone: split card contrasts myth 'Log only = safe' crossed red vs 'Runs on prod CPU' amber.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Use linear-time RE2 or Rust",
+        "visual_direction": "Center safe zone: green shield swaps backtracking engine badge for O(n) linear-time regex engine badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Roll rules out via canary",
+        "visual_direction": "Center safe zone: rule pulse lights 1% edge node, pauses for green CPU check, then slowly expands.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Share with your security team",
+        "visual_direction": "Center safe zone: green check fades into crimson .*(?:.*=.*) string over the plummeting graph for seamless loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic analog pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "On July 2, 2019, a simulate-mode WAF rule with .*(?:.*=.*) pinned Cloudflare edge CPUs to 100% for 27 minutes (~82% traffic drop).\nShadow mode still runs in the hot path — tag the teammate who reviews your regex PRs.",
+    "hashtags": "#Cloudflare #DevSecOps #ReDoS #Outage #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 6,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-microservices-to-modular-monolith",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "MICROSERVICES TAXED",
+    "headline_accent": "YOUR SMALL TEAM",
+    "subtitle": "You traded one function call for fourteen network hops.",
+    "command": "1 in-process call  vs  14 HTTP/gRPC hops + retries",
+    "points": [
+      "Network boundaries add serialization, timeouts, retries, and partial failures.",
+      "Twelve engineers rarely need twelve independent deployment pipelines.",
+      "Build a modular monolith first, extract only proven bottlenecks."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You traded one function call for fourteen network hops and tripled your bill.",
+      "on_screen": "1 call became 14 hops"
+    },
+    "voiceover_script": "You traded one function call for fourteen network hops and tripled your bill. [pause] Teams with ten engineers split a clean app into twenty microservices before finding product-market fit. Now every simple bug requires distributed traces, four repos, TLS sidecars, and retry budgets. One deploy stalls five teams. [pause] A MODULAR monolith gives you crisp module boundaries, separate schemas, and zero network latency. One process, one transaction, one rollback button. [pause] You can always peel off a hot service when traffic truly forces your hand. Until then, check your architecture diagram before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 call became 14 network hops",
+        "visual_direction": "Center 60% 9:16 safe zone: single white arrow explodes into a chaotic web of 14 flashing amber hop lines.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "10 engineers, 20 microservices",
+        "visual_direction": "Center safe zone: small cluster of 10 avatar dots sits overwhelmed beneath 20 spinning service boxes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Every hop adds latency tax",
+        "visual_direction": "Center safe zone: invoice ticker climbs 3x while serialization, TLS, and retry badges stamp onto each line.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "One bug spans four repos",
+        "visual_direction": "Center safe zone: stacked trace spans cascade diagonally across auth, orders, billing, and notify services.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Distributed failures multiply pain",
+        "visual_direction": "Center safe zone: one amber node drops packets, triggering cascading red retry ripples across five neighbors.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Enter the modular monolith",
+        "visual_direction": "Center safe zone: tangled mesh collapses smoothly into one clean rounded box divided into four crisp internal modules.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "Strict boundaries, zero network",
+        "visual_direction": "Center safe zone: directory tree shows /billing, /orders, /users with clean interface borders glowing cyan.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "One transaction, one rollback",
+        "visual_direction": "Center safe zone: single green atomic ACID checkmark locks in above one deploy and rollback toggle.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Extract only proven hot paths",
+        "visual_direction": "Center safe zone: one hot red billing-pdf module detaches cleanly outward while the core stays calm and blue.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Org scale drives microservices",
+        "visual_direction": "Center safe zone: minimal verdict bar marks Microservices for 50+ devs, Modular Monolith for lean teams.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Team monolith or microservices?",
+        "visual_direction": "Center safe zone: clean box flickers back into the exploding 14-hop web to seamlessly loop into opening line.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving minimal electro beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Microservices solve organizational coupling, not early-stage code cleanliness.\nStart with a modular monolith and extract only real bottlenecks — hot take or hard truth? Drop your team size below.",
+    "hashtags": "#SystemDesign #Microservices #SoftwareArchitecture #Backend #DevOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

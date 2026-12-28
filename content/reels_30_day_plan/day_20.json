@@ -1,0 +1,598 @@
+[
+  {
+    "day": 20,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "k8s-kubelet-volume-mount-csi-lifecycle",
+    "pillar": "KUBERNETES",
+    "headline_top": "PVC TO CONTAINER",
+    "headline_accent": "THE 4 CSI HOPS",
+    "subtitle": "Where Kubernetes volume mounts actually hang during ContainerCreating.",
+    "command": "ControllerAttach -> NodeStage -> NodePublish -> rootfs bind-mount",
+    "points": [
+      "Attach-Detach Controller attaches the raw cloud disk to the target worker node.",
+      "NodeStage formats and mounts it once to a global host staging directory.",
+      "NodePublish bind-mounts that volume straight into the pod's container rootfs."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your pod stuck in ContainerCreating usually hangs in one CSI step.",
+      "on_screen": "STUCK IN CONTAINERCREATING?"
+    },
+    "voiceover_script": "Your pod stuck in ContainerCreating usually hangs in one CSI step. [pause] Follow the exact four-hop chain when Kubernetes mounts persistent storage. First, Controller Attach asks your cloud API to plug the raw disk onto the worker node. [pause] Second, Kubelet calls Node Stage to format and mount that device into one global host directory. Third, Node Publish bind-mounts it directly into your pod's container rootfs. Fourth, the container finally boots. [pause] Next time describe pod stalls on volume attach, you know WHICH hop broke. Save this map because that explains why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ContainerCreating? Check the 4 hops.",
+        "visual_direction": "Center 60% of 9:16 frame: yellow pod badge spins endlessly on ContainerCreating above 4 dim step dots.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 1: Controller Attach disk",
+        "visual_direction": "Center 60%: control-plane box sends API arrow plugging a glowing block disk into Worker Node 2.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Multi-Attach stalls right here",
+        "visual_direction": "Center 60%: red warning triangle flashes when the same RWO disk tries pulling between Node 1 and Node 2.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 2: Node Stage mounts globally",
+        "visual_direction": "Center 60%: Kubelet formats ext4 device and mounts it once inside a teal host box labeled globalmount.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 3: Node Publish bind-mounts pod",
+        "visual_direction": "Center 60%: crisp arrow bind-mounts globalmount folder straight into pod path /var/lib/data.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hop 4: Container rootfs sees data",
+        "visual_direction": "Center 60%: pod container tile lights bright green Running as mounted directory icon snaps inside rootfs.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Events reveal exact stalled hop",
+        "visual_direction": "Center 60%: terminal highlights kubectl describe pod Events lines: AttachVolume.Attach succeeded, MountVolume.SetUp failed.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same chain unwinds on terminate",
+        "visual_direction": "Center 60%: arrows reverse cleanly: Unpublish -> Unstage -> Detach, releasing disk back to pool.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Attach -> Stage -> Publish -> Boot",
+        "visual_direction": "Center 60%: four crisp teal cards glow left-to-right across the center band with zero clutter.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for K8s storage debugging",
+        "visual_direction": "Center 60%: bookmark pulse locks onto the 4-hop CSI ribbon, sweeping back toward ContainerCreating.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Knowing the CSI lifecycle turns stuck ContainerCreating pods from guesswork into a 30-second lookup.\nControllerAttach plugs the disk to the node, NodeStage mounts it globally once, and NodePublish bind-mounts it into the container rootfs.\nSave this 4-hop map before your next PVC outage.",
+    "hashtags": "#Kubernetes #CSI #K8s #Storage #CloudNative #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 20,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-k8s-secret-env-update-ignored",
+    "pillar": "KUBERNETES",
+    "headline_top": "SECRET UPDATED LIVE",
+    "headline_accent": "PODS IGNORE IT",
+    "subtitle": "You applied the new DB password, yet pods keep failing login.",
+    "command": "kubectl rollout restart deployment/api -n prod",
+    "points": [
+      "Environment variables injected via secretKeyRef are frozen when the process starts.",
+      "Applying a new Secret never live-reloads env vars inside running containers.",
+      "Restart pods or mount Secrets as volumes with app reload (or Reloader)."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You updated a Kubernetes Secret, yet running pods kept the old password.",
+      "on_screen": "UPDATED SECRET. OLD PASSWORD."
+    },
+    "voiceover_script": "You updated a Kubernetes Secret, yet running pods kept the old password. [pause] You run kubectl apply. The new database password is right there in etcd. Still, every running pod throws auth failed using the OLD string. [pause] Five seconds. Why? [pause] Comment your guess before the answer. [pause] Time. Your pods read that Secret as an ENVIRONMENT VARIABLE. Linux processes copy env vars once at startup—Kubernetes NEVER live-reloads them inside running containers. Run kubectl rollout restart, or mount Secrets as files and trigger reload. Remember that trap next time",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "New Secret applied. Login still fails.",
+        "visual_direction": "Center 60% of 9:16 frame: glowing Secret card flips from v1 to v2 while pod logs keep flashing RED AUTH FAILED.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "etcd holds the brand-new Secret",
+        "visual_direction": "Center 60%: dark terminal runs kubectl apply -f secret.yaml printing secret/db-creds configured in green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Running pods still send old password",
+        "visual_direction": "Center 60%: pod log window blinks password authentication failed for user app in harsh red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5s quiz: why was it ignored?",
+        "visual_direction": "Center 60%: ticking timer ring counts 5, 4, 3 beside an arrow bouncing off a locked container box.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Drop your answer in comments",
+        "visual_direction": "Center 60%: timer ring counts 2, 1, 0 with pulsing comment icon inviting answers.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Env vars freeze at process start",
+        "visual_direction": "Center 60%: glowing ice block labeled DB_PASS=v1 freezes inside container memory while Secret v2 floats outside.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "envFrom frozen vs volume sync",
+        "visual_direction": "Center 60%: top envFrom card locked gray; bottom mounted file updates v1 -> v2 (still needs app re-read).",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Fix: kubectl rollout restart deploy/api",
+        "visual_direction": "Center 60%: terminal triggers rollout restart; old v1 pods fade out as fresh green v2 pods start.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Automate with checksum or Reloader",
+        "visual_direction": "Center 60%: small annotation tag sha256-checksum triggers rolling restart automatically whenever Secret changes.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment SECRET if this bit you",
+        "visual_direction": "Center 60%: crisp comment chip glows beside badge, looping cleanly back to the v1-to-v2 Secret flip.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Kubernetes Secrets injected as environment variables are copied once when a container starts—they never live-reload when you run kubectl apply.\nTrigger a rollout restart (or automate it with checksum annotations / Reloader), or mount Secrets as files with app-side reload.\nComment SECRET if this one ever tripped your rotation.",
+    "hashtags": "#Kubernetes #Secrets #DevOps #K8s #Security #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 20,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-cicd-cosign-verify-image-digest",
+    "pillar": "DEVSECOPS",
+    "headline_top": "REJECT UNSIGNED IMAGES",
+    "headline_accent": "VERIFY BY DIGEST",
+    "subtitle": "Pin keyless cosign verify to your exact GitHub OIDC workflow.",
+    "command": "cosign verify <image@sha256:...> --certificate-oidc-issuer ...",
+    "points": [
+      "Always verify immutable @sha256 digests—tags like :latest can be swapped.",
+      "Pin both --certificate-oidc-issuer and exact workflow --certificate-identity-regexp.",
+      "Cosign checks the Rekor transparency log offline before CI deploys anything."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One untrusted container tag can sneak straight into production CI.",
+      "on_screen": "UNSIGNED IMAGE HIT PROD"
+    },
+    "voiceover_script": "One untrusted container tag can sneak straight into production CI. [pause] Stop verifying mutable tags like latest. Run keyless cosign verify against the immutable SHA-256 digest, pinned to GitHub's OIDC issuer and your exact workflow identity regex. Unsigned or tampered? Cosign fails closed right away: no signatures found. [pause] Next, sign keyless during your release job with cosign sign dash dash yes, minting an ephemeral cert and logging immutable proof inside Rekor. [pause] Re-run verify and watch claims plus transparency log pass offline. Bookmark these three commands so you never forget why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Anyone can overwrite a mutable tag",
+        "visual_direction": "Center 60% of 9:16 frame: green :prod tag label peels off revealing a glowing red tampered container underneath.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify pinned digest, issuer, workflow",
+        "visual_direction": "Center 60%: dark terminal runs cosign verify with @sha256 digest, --certificate-oidc-issuer, and identity-regexp.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Unsigned build fails closed",
+        "visual_direction": "Center 60%: red terminal line slams onscreen: Error: no signatures found — pipeline step blocked.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Pin exact repo workflow identity",
+        "visual_direction": "Center 60%: green lock links workflow release.yml@refs/heads/main directly to OIDC issuer token.actions.githubusercontent.com.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Sign keyless in release workflow",
+        "visual_direction": "Center 60%: terminal runs cosign sign --yes printing ephemeral key creation and Rekor tlog index.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Rekor logs immutable timestamp proof",
+        "visual_direction": "Center 60%: glowing receipt stamps tlog entry 14829301 into an append-only Rekor ledger row.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Re-verify: claims + tlog passed",
+        "visual_direction": "Center 60%: terminal prints bright green checks: cosign claims validated + transparency log verified offline.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Tag verify weak vs digest pinned",
+        "visual_direction": "Center 60%: red mutable :latest arrow shifts; green immutable @sha256 lock stays pinned solid.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Fail deploy step on bad exit",
+        "visual_direction": "Center 60%: clean CI YAML gate puts verify-image directly above deploy-prod with needs: [verify-image].",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this Cosign CI gate",
+        "visual_direction": "Center 60%: crisp copy badge glows beside bookmark icon, sweeping back into the peeling :prod tag.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "cosign verify ghcr.io/acme/api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08 --certificate-identity-regexp '^https://github\\.com/acme/api/\\.github/workflows/release\\.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+        "output": "Error: no signatures found"
+      },
+      {
+        "cmd": "cosign sign --yes ghcr.io/acme/api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "output": "Generating ephemeral keys...\nRetrieving signed certificate...\ntlog entry created with index: 14829301\nPushing signature to: ghcr.io/acme/api"
+      },
+      {
+        "cmd": "cosign verify ghcr.io/acme/api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08 --certificate-identity-regexp '^https://github\\.com/acme/api/\\.github/workflows/release\\.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+        "output": "Verification for ghcr.io/acme/api@sha256:9f86d081... --\nThe following checks were performed on each of these signatures:\n  - The cosign claims were validated\n  - Existence of the claims in the transparency log was verified offline"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp minimalist techno",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Tags move; SHA-256 digests do not. Pin keyless cosign verify to both GitHub's OIDC issuer and your exact release workflow identity.\nIf an image is unsigned or swapped, CI fails closed before anything ever touches your cluster.\nSave these 3 commands to harden your release pipeline.",
+    "hashtags": "#Cosign #Sigstore #DevSecOps #CICD #SupplyChain #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 20,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-slack-2021-tgw-autoscaler",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "AUTOSCALER SCALED DOWN",
+    "headline_accent": "DURING A 4H OUTAGE",
+    "subtitle": "How AWS Transit Gateway drops fooled Slack's CPU autoscaler.",
+    "command": "pps spike -> TGW drops packets -> CPU falls -> autoscaler scales DOWN",
+    "points": [
+      "On Jan 4, 2021, Slack suffered a ~4h major disruption after holiday traffic spiked.",
+      "Packet-per-second surges outpaced AWS Transit Gateway scaling, dropping packets.",
+      "Waiting threads dropped web-server CPU, fooling the autoscaler into scaling DOWN."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "During Slack's outage, its autoscaler panicked and deleted healthy servers.",
+      "on_screen": "AUTOSCALER SCALED DOWN IN OUTAGE"
+    },
+    "voiceover_script": "During Slack's outage, its autoscaler panicked and deleted healthy servers. [pause] On January fourth, twenty twenty-one, a post-holiday packets-per-second spike outpaced AWS Transit Gateway scaling, silently dropping network packets across the fleet. [pause] Web servers stalled waiting on dead connections, so CPU usage actually DROPPED while blocked worker threads exploded upward. [pause] Slack's CPU-driven autoscaler saw calm processors and SCALED DOWN right inside a roughly four-hour major disruption, making the bottleneck worse. [pause] Lesson: never autoscale solely on CPU alone—always pair it with queue depth, active threads, and real error rates. Follow for daily outage postmortems and remember what happened",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Traffic surged. Autoscaler removed pods.",
+        "visual_direction": "Center 60% of 9:16 frame: red traffic bar spikes upward while server tiles paradoxically blink out one by one.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Jan 4, 2021 | ~4h disruption",
+        "visual_direction": "Center 60%: clean incident banner pins Jan 4, 2021 beside a rising post-holiday traffic line.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "pps spike outpaced Transit Gateway",
+        "visual_direction": "Center 60%: packet swarm floods a narrow AWS Transit Gateway funnel faster than its walls can widen.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TGW silently dropped packets",
+        "visual_direction": "Center 60%: bright red packets peel off the gateway funnel and vanish while timers tick inside upstream servers.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Waiting servers show low CPU",
+        "visual_direction": "Center 60%: web server icon freezes waiting on sockets; CPU gauge gently falls from 65% into cool gray.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CPU falling while threads spike",
+        "visual_direction": "Center 60%: top CPU chart slopes down green; bottom Thread Queue chart spikes straight up red.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 26,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Autoscaler fooled into scale DOWN",
+        "visual_direction": "Center 60%: naive robot labeled CPU Autoscaler sees low gauge and clicks red minus button shrinking fleet.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 26,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fewer servers crushed remaining threads",
+        "visual_direction": "Center 60%: remaining smaller fleet instantly saturates red while disruption counter runs toward ~4h.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 33,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CPU-only vs multi-signal autoscaling",
+        "visual_direction": "Center 60%: left red single CPU gauge; right green dashboard pairing Threads, Queue Depth, and Error Rate.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 33,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Scale out on saturation, not CPU",
+        "visual_direction": "Center 60%: healthy green guardrail freezes scale-down whenever network drops or thread queues climb.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send to whoever owns your HPA",
+        "visual_direction": "Center 60%: share icon pulses beside @deploy.sys postmortem card, sweeping back into deleting server tiles.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark ambient tension pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "On Jan 4, 2021, a post-holiday pps spike outpaced AWS Transit Gateway scaling and dropped packets for ~4 hours at Slack.\nWaiting web servers looked idle on CPU while threads spiked—tricking the autoscaler into scaling DOWN mid-incident.\nShare this before trusting a CPU-only HPA in production.",
+    "hashtags": "#Slack #AWS #Autoscaling #SRE #Postmortem #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 20,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-chaos-engineering-before-ha-myth",
+    "pillar": "LINUX & SRE",
+    "headline_top": "SKIP CHAOS MESH",
+    "headline_accent": "UNTIL BASICS WORK",
+    "subtitle": "Injecting random failures without timeouts just creates free Sev-1s.",
+    "command": "Timeouts -> Health Checks -> Backups -> THEN Chaos Drills",
+    "points": [
+      "Chaos engineering validates existing resilience—it does not magically invent it.",
+      "Killing pods before setting timeouts, probes, and tested backups causes self-inflicted outages.",
+      "Earn Chaos Mesh only after boring basics pass every week."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Running Chaos Mesh before basic timeouts is just scheduling your own outage.",
+      "on_screen": "CHAOS WITHOUT BASICS = SEV-1"
+    },
+    "voiceover_script": "Running Chaos Mesh before basic timeouts is just scheduling your own outage. [pause] Teams install slick fault-injection tools to feel Netflix-ready while half their services still lack HTTP timeouts, honest readiness probes, and tested database restores. [pause] Chaos engineering does NOT create resilience. It verifies resilience you already built. Inject latency into a fragile stack and you did not run a game day—you just paged everyone for a self-inflicted Sev-one. [pause] Nail timeouts, health checks, and restore drills first. THEN break prod on purpose. Comment CHAOS if you have witnessed this, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Chaos Mesh without basics = Sev-1",
+        "visual_direction": "Center 60% of 9:16 frame: bold button labeled Inject Chaos slams down cracking a fragile wooden server rack.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Chasing Netflix without foundations",
+        "visual_direction": "Center 60%: flashy chaos dashboard sits precariously on three missing empty checklist slots below.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "code_diff",
+        "on_screen_text": "Missing HTTP timeouts and retries",
+        "visual_direction": "Center 60%: red missing-field tags flash over service box: timeout: NONE, readinessProbe: NONE, backup_test: NEVER.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Chaos verifies resilience. Never builds it.",
+        "visual_direction": "Center 60%: crisp high-contrast statement stamps cleanly onto the screen with bold underline.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Inject latency -> self-inflicted outage",
+        "visual_direction": "Center 60%: fault arrow pokes one service card; lack of timeout causes every neighbor card to cascade red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "1. Timeouts and bounded retries",
+        "visual_direction": "Center 60%: green foundation block labeled Timeouts + Jitter snaps solidly under the service stack.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2. Honest health checks + PDBs",
+        "visual_direction": "Center 60%: second sturdy green block labeled Readiness Probes + PDB locks neatly beside it.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3. Actually tested backup restores",
+        "visual_direction": "Center 60%: third green block labeled Verified Restores completes the solid concrete base.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "NOW run controlled chaos drills",
+        "visual_direction": "Center 60%: Chaos Mesh badge lands cleanly atop the green foundation; fault test bounces off harmlessly.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment CHAOS for your war story",
+        "visual_direction": "Center 60%: crisp comment badge glows cleanly above handle, sweeping straight back to the fragile rack.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Chaos engineering tests resilience you already built—it will not magically add timeouts, readiness probes, or working backups.\nFinish the boring high-availability fundamentals first, then unleash controlled fault injection.\nComment CHAOS if a game day ever turned into a real Sev-1.",
+    "hashtags": "#ChaosEngineering #SRE #Kubernetes #Reliability #DevOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

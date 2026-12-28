@@ -1,0 +1,602 @@
+[
+  {
+    "day": 13,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "envoy-l4-vs-l7-load-balancing",
+    "pillar": "NETWORKING",
+    "headline_top": "WHY 1 POD",
+    "headline_accent": "TAKES 100% GRPC",
+    "subtitle": "L4 pins persistent HTTP/2 connections; L7 multiplexes every request",
+    "command": "L4 TCP -> 1 pinned pod | L7 Envoy HTTP/2 -> per-request fan-out",
+    "points": [
+      "HTTP/2 and gRPC reuse one persistent TCP connection across thousands of RPCs.",
+      "L4 load balancers route per connection, pinning traffic onto one single pod.",
+      "L7 Envoy terminates HTTP/2 and distributes individual streams across healthy pods."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You scaled gRPC to ten pods, yet one pod takes every single request.",
+      "on_screen": "10 PODS. 1 TAKES 100%."
+    },
+    "voiceover_script": "You scaled gRPC to ten pods, yet one pod takes every single request. CPU melts on pod one while nine others sit idle. [pause] Why? gRPC runs over HTTP two, multiplexing thousands of requests inside ONE long-lived TCP connection. An L4 load balancer only reads TCP packets — it picks a pod once, then glues that connection there forever. Put Envoy at L7 instead. Envoy parses HTTP two frames, breaks open the stream, and sends each individual RPC cleanly across all ten pods. Remember the difference before blaming autoscaling when",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "10 pods running. 1 gets 100%.",
+        "visual_direction": "Center 60% of 9:16 frame: red traffic beam hammers Pod 1 while Pods 2-10 show 0% gray.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "gRPC reuses 1 TCP socket",
+        "visual_direction": "Center safe zone: bright cyan pipe labeled HTTP/2 TCP carries stacked tiny RPC arrows inside.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "L4 routes once per connection",
+        "visual_direction": "Center safe zone: L4 box inspects IP:port only, locks pipe onto Pod 1 with padlock icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "New replicas stay totally empty",
+        "visual_direction": "Center safe zone: HPA spawns Pods 6-10 glowing fresh green while red pipe still ignores them.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "L4 TCP vs L7 Envoy proxy",
+        "visual_direction": "Center safe zone: top track shows locked single pipe; bottom track reveals Envoy L7 box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Envoy unpacks HTTP/2 frames",
+        "visual_direction": "Center safe zone: single thick pipe enters Envoy and splits into distinct labeled request packets.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Per-request load balancing works",
+        "visual_direction": "Center safe zone: individual colored RPC arrows fan evenly across all 10 pods.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Same fix applies to HTTP/2",
+        "visual_direction": "Center safe zone: CPU meters across all 10 pods equalize smoothly around 30% green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "L7 adds small hop, huge balance",
+        "visual_direction": "Center safe zone: clean badge notes Envoy / Gateway API / headless DNS client-side LB.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment L7 for Envoy diagram",
+        "visual_direction": "Center safe zone: balanced lines collapse gently into frame 0 hammered Pod 1.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Focused dark electronica",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "HTTP/2 and gRPC reuse one TCP connection — so an L4 load balancer happily pins 100% of requests to one pod while HPA adds empty replicas.\nComment L7 for my Envoy vs client-side load balancing architecture notes.",
+    "hashtags": "#gRPC #Envoy #Kubernetes #Networking #LoadBalancing #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 13,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-cicd-docker-cache-stale-apt",
+    "pillar": "CI/CD",
+    "headline_top": "DOCKERFILE BROKE",
+    "headline_accent": "WITHOUT ONE EDIT",
+    "subtitle": "apt-get install starts throwing 404 on random Debian packages",
+    "command": "RUN apt-get update && apt-get install -y --no-install-recommends curl",
+    "points": [
+      "Splitting apt-get update into its own RUN lets Docker cache stale indexes.",
+      "Mirrors delete old package versions, turning cached indexes into sudden 404s.",
+      "Chain update, install, and apt list cleanup inside one atomic RUN layer."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Nobody touched the Dockerfile, yet apt-get install suddenly fails 404.",
+      "on_screen": "NO EDIT. SUDDEN APT 404."
+    },
+    "voiceover_script": "Nobody touched the Dockerfile, yet apt-get install suddenly fails 404. Yesterday's CI build passed green. Why does installing curl fail today? Five seconds — drop your guess. [pause] Five, four, three, two, one. Someone split apt-get update and apt-get install into TWO separate RUN lines. Docker cached that old apt index layer for weeks while the mirror dropped superseded package versions. When you add a package today, apt asks for a deleted URL and hits 404. Chain update, install, and list cleanup in ONE RUN layer, so you never ask why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "No Dockerfile change. 404 fail.",
+        "visual_direction": "Center 60% of 9:16 frame: green CI checkmark flips to flashing crimson 404 Not Found.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Err:4 deb.debian.org 404 Not Found",
+        "visual_direction": "Center safe zone: CI log shows apt-get install curl failing 404 on an old patch version.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Drop your guess in 5 seconds",
+        "visual_direction": "Center safe zone: circular timer lights up beside a blurred two-line Dockerfile card.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5, 4, 3, 2, 1",
+        "visual_direction": "Center safe zone: countdown digits pulse cleanly in center while Dockerfile sharpens behind.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "Split RUN cached old apt index",
+        "visual_direction": "Center safe zone: red bracket marks RUN apt-get update (CACHED) above separate RUN apt-get install.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Upstream mirror purged old .deb",
+        "visual_direction": "Center safe zone: cached index points to v1.0.1 slot on mirror that shows red GONE.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "Chain update + install + rm",
+        "visual_direction": "Center safe zone: single green RUN chains update && install --no-install-recommends && rm lists.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Smaller layer, fresh index always",
+        "visual_direction": "Center safe zone: atomic layer box shrinks slim and stamps fresh timestamp.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Extra win: run hadolint in CI",
+        "visual_direction": "Center safe zone: hadolint badge flags DL3009/DL3015 before broken Dockerfiles ever merge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save to fix flaky Docker builds",
+        "visual_direction": "Center safe zone: green build rewinds smoothly into frame 0 sudden 404 alert.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp rhythmic synth tick",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Splitting apt-get update and apt-get install into two RUN layers traps a stale package index in Docker cache until mirrors drop old versions.\nSave this fix — and comment APT if you have hit this exact CI ghost before.",
+    "hashtags": "#Docker #CICD #DevOps #BuildCache #Linux #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 13,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-disk-io-saturation-iotop",
+    "pillar": "LINUX & SRE",
+    "headline_top": "NVME AT 100%",
+    "headline_accent": "FIND THE PID FAST",
+    "subtitle": "Pinpoint I/O queue hogs with iostat, pidstat, and ionice",
+    "command": "iostat -xz 1 1 && pidstat -d 1 1 && ionice -c3 -p <pid>",
+    "points": [
+      "Check aqu-sz, await, and %util in iostat -xz to confirm queue saturation.",
+      "pidstat -d exposes the exact PID hammering reads or writes per second.",
+      "Throttle background batch jobs live with ionice -c3 instead of killing them."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "API latencies explode while CPU sits idle because one job maxes your NVMe.",
+      "on_screen": "CPU IDLE. NVME AT 100%."
+    },
+    "voiceover_script": "API latencies explode while CPU sits idle because one job maxes your NVMe. Stop guessing which container did it. [pause] Run iostat dash xz one one. Look at nvme0n1: await forty-two milliseconds, queue depth thirty-one, utilization pegged at 100 percent. Now run pidstat dash d one one to name the culprit. There it is: PID 4821, backup-tar, dumping 600 megabytes per second. Drop it to the idle I/O class with ionice dash c3 dash p 4821 — then verify with ionice dash p 4821. Zero killed backups, instant latency relief — because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CPU idle. NVMe pinned 100%.",
+        "visual_direction": "Center 60% of 9:16 frame: calm green CPU bar beside a violently red 100% NVMe bar.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Confirm saturation: iostat -xz",
+        "visual_direction": "Center safe zone: terminal runs iostat -xz 1 1 highlighting aqu-sz 31.4, await 42.8, %util 100.0.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Deep queue stalls foreground reads",
+        "visual_direction": "Center safe zone: API read requests get stuck behind huge yellow backup write blocks.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Expose top writer: pidstat -d",
+        "visual_direction": "Center safe zone: terminal executes pidstat -d 1 1 exposing PID 4821 backup-tar writing 598400 kB/s.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Do NOT kill running backups",
+        "visual_direction": "Center safe zone: red kill -9 icon crossed out next to green throttle dial icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Throttle live: ionice -c3 -p 4821",
+        "visual_direction": "Center safe zone: terminal runs ionice -c3 -p 4821 setting idle I/O scheduling class.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify class shows idle",
+        "visual_direction": "Center safe zone: terminal prints ionice -p 4821 returning crisp green idle.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "API requests jump ahead cleanly",
+        "visual_direction": "Center safe zone: foreground green reads breeze past yielded backup writes on NVMe lane.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Wrap future cron jobs with ionice",
+        "visual_direction": "Center safe zone: diff prefixes cron backup command with ionice -c3 for permanent protection.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this 3-command I/O triage",
+        "visual_direction": "Center safe zone: NVMe bar flashes smoothly back to frame 0 red saturation hook.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "iostat -xz 1 1",
+        "output": "Device   r/s  w/s   rkB/s    wkB/s  aqu-sz  await  %util\nnvme0n1  120 4800    1840   612000    31.4   42.8  100.0"
+      },
+      {
+        "cmd": "pidstat -d 1 1",
+        "output": "PID   kB_rd/s    kB_wr/s  kB_ccwr/s  iodelay  Command\n4821     0.00  598400.00       0.00       18  backup-tar"
+      },
+      {
+        "cmd": "ionice -c3 -p 4821",
+        "output": "(no output; exit 0)"
+      },
+      {
+        "cmd": "ionice -p 4821",
+        "output": "idle"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Industrial minimal beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Three Linux commands isolate disk-queue saturation without restarting anything: iostat -xz, pidstat -d, and ionice -c3.\nSave this triage sequence for the next time API latency spikes on an idle CPU.",
+    "hashtags": "#Linux #SRE #Performance #NVMe #SysAdmin #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 13,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-aws-s3-2024-empty-bucket-bill",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "$1,300 BILL ON",
+    "headline_accent": "EMPTY S3 BUCKET",
+    "subtitle": "How 100M unauthorized PUTs hit Maciej Pocwierz in April 2024",
+    "command": "default bucket name -> 100M 403 PUTs -> $1,300 bill -> AWS policy reversal",
+    "points": [
+      "In Apr 2024, Maciej Pocwierz got >$1,300 billed on an empty S3 bucket.",
+      "An open-source tool's default name sent ~100M unauthorized PUTs in one day.",
+      "AWS billed those 403 rejections until reversing the policy in May 2024."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "An empty private S3 bucket racked up over thirteen hundred dollars in one day.",
+      "on_screen": "$1,300 FOR AN EMPTY BUCKET"
+    },
+    "voiceover_script": "An empty private S3 bucket racked up over thirteen hundred dollars in one day. In April twenty twenty-four, engineer Maciej Pocwierz created a private bucket whose name happened to match an open-source tool's default bucket name. [pause] Within a single day, misconfigured clients hammered that empty bucket with roughly one hundred million unauthorized PUT requests. S3 blocked every single request with 403 Forbidden — yet AWS still billed the bucket owner for each rejected call. After widespread backlash, AWS reversed that billing policy in May twenty twenty-four. Still, always add unique suffixes to every new bucket name, before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Apr 2024: >$1,300 empty bucket",
+        "visual_direction": "Center 60% of 9:16 frame: empty S3 bucket icon sits beneath bold red >$1,300 invoice stamp.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Private bucket matches default name",
+        "visual_direction": "Center safe zone: Maciej's private bucket matches an open-source config default string glowing amber.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~100M PUT requests in 1 day",
+        "visual_direction": "Center safe zone: swarm of random client arrows slams PUT requests into the locked bucket.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "split_comparison",
+        "on_screen_text": "All blocked 403. Zero bytes saved.",
+        "visual_direction": "Center safe zone: shield bounces every request as 403 Forbidden; bucket storage stays 0 B.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Yet AWS billed every 403",
+        "visual_direction": "Center safe zone: billing counter spins upward on every bounced red 403 packet.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bill climbs past $1,300 overnight",
+        "visual_direction": "Center safe zone: invoice bar surges crimson past $1,300 mark as engineer checks console.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Public outcry spreads fast",
+        "visual_direction": "Center safe zone: community share arrows ripple outward around the empty bucket bill.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "May 2024: AWS reverses 403 billing",
+        "visual_direction": "Center safe zone: green policy badge switches unauthorized 403 charges to $0.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add random suffix to bucket names",
+        "visual_direction": "Center safe zone: bucket name gains account-ID/random suffix plus budget alert icon.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Set AWS Budgets anomaly alarms",
+        "visual_direction": "Center safe zone: bell alerts early on sudden API request surges across accounts.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Share this FinOps reminder",
+        "visual_direction": "Center safe zone: empty bucket fades cleanly into frame 0 red invoice stamp.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark minimalist pulse",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "In Apr 2024, ~100M unauthorized PUTs against an empty S3 bucket billed Maciej Pocwierz >$1,300 — forcing AWS to stop charging for unauthorized 403s in May 2024.\nSend this to a teammate who still names buckets without a random or account suffix.",
+    "hashtags": "#AWS #S3 #FinOps #CloudBill #Security #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 13,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-multi-cloud-myth-lowest-denominator",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "MULTI-CLOUD DOUBLES",
+    "headline_accent": "OUTAGE SURFACE AREA",
+    "subtitle": "Most teams fail at multi-AZ long before needing active-active clouds",
+    "command": "active-active multi-cloud -> 2x ops | multi-AZ + multi-region -> real resilience",
+    "points": [
+      "Active-active multi-cloud doubles IAM, networking, observability, and on-call surface area.",
+      "Portability layers lock you into lowest-common-denominator services and hidden egress fees.",
+      "Master multi-AZ and tested regional failover on one cloud first."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Multi-cloud active-active usually creates more outages than it ever prevents.",
+      "on_screen": "MULTI-CLOUD BACKFIRES FAST"
+    },
+    "voiceover_script": "Multi-cloud active-active usually creates more outages than it ever prevents. Leadership buys the glossy slide deck promising zero vendor lock-in and total uptime. [pause] Then engineering maintains twice the IAM, twice the networking, twice the monitoring, and twice the failure modes — plus heavy cross-cloud egress bills gluing them together. Worse, forced portability traps teams on the lowest common denominator instead of managed services that actually save sleep. Most real outages come from bad deploys and single-zone assumptions, not entire cloud extinction. Nail multi-AZ and tested regional failover on ONE cloud first, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Multi-cloud doubles your risk",
+        "visual_direction": "Center 60% of 9:16 frame: two cloud icons bridge together then crack with warning sparks.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Slide deck myth: zero lock-in",
+        "visual_direction": "Center safe zone: clean executive slide promise dissolves into tangled YAML wires.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2x IAM, VPC, DNS, alerts",
+        "visual_direction": "Center safe zone: stacked modules duplicate across left and right clouds simultaneously.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cross-cloud egress drains budget",
+        "visual_direction": "Center safe zone: bright red dollar pulses travel along the bridge connecting Cloud A and Cloud B.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Lowest common denominator tax",
+        "visual_direction": "Center safe zone: managed DB/queue badges dimmed while team manually runs DIY replacements.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Real culprits: deploys and single-AZ",
+        "visual_direction": "Center safe zone: deploy arrow and single AZ box light amber far above rare full-cloud icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Nail multi-AZ failover first",
+        "visual_direction": "Center safe zone: one cloud glows crisp green across AZ-a, AZ-b, and AZ-c with tested arrow.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Then drill multi-region recovery",
+        "visual_direction": "Center safe zone: Region 1 smoothly shifts DNS to warm Region 2 inside same cloud.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Pick clouds for strengths, not hype",
+        "visual_direction": "Center safe zone: crisp note marks valid case: best-of-breed workload, not mirrored active-active.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Agree or disagree? Comment below",
+        "visual_direction": "Center safe zone: multi-AZ cloud shifts cleanly back to frame 0 twin-cloud spark.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal pulse-driven lo-fi",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Active-active multi-cloud doubles IAM, network, and egress complexity while rarely beating tested multi-AZ + multi-region inside one cloud.\nAgree or disagree — has your team actually pulled off active-active multi-cloud?",
+    "hashtags": "#MultiCloud #FinOps #CloudArchitecture #AWS #SRE #DeploySys",
+    "media_type": "REELS"
+  }
+]

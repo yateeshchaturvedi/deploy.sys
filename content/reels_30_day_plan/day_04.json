@@ -1,0 +1,638 @@
+[
+  {
+    "day": 4,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "consistent-hashing-ring-failover",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "MODULO HASHING",
+    "headline_accent": "MELTS YOUR CACHE",
+    "subtitle": "One dead node remaps ~90% of modulo keys vs a hash ring",
+    "command": "hash(key) % N  vs  Consistent Hash Ring + Virtual Nodes",
+    "points": [
+      "Changing N in hash(key) % N remaps roughly 90% of keys across 10 nodes",
+      "Consistent hashing maps keys clockwise on a ring so only ~1/N keys move",
+      "Virtual nodes spread shards evenly so surviving servers don't melt"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One cache node died and ninety percent of your Redis keys just vanished.",
+      "on_screen": "1 NODE DEAD. 90% MISS."
+    },
+    "voiceover_script": "One cache node died and ninety percent of your Redis keys just vanished. If you shard with hash modulo N, dropping from ten nodes to nine shifts the remainder for ALMOST every key. [pause] Suddenly your database eats a brutal cache stampede. Consistent hashing solves this by bending servers and keys onto a single circle. Each key walks clockwise to the next node. Kill one node, and ONLY its own keys shift to the neighbor—leaving ninety percent untouched. Add virtual nodes so load splits evenly instead of crushing one survivor. [pause] Skip modulo math, or",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 NODE DEAD. 90% MISS.",
+        "visual_direction": "Center 60%: 1 of 10 Redis boxes blinks red; hit-rate gauge collapses from 98% straight to 10%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "code_diff",
+        "on_screen_text": "MODULO: hash(key) % 10",
+        "visual_direction": "Center 60%: clean formula highlights % 10 snapping to % 9 as colored key dots scramble wildly.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~90% OF KEYS REMAP",
+        "visual_direction": "Center 60%: 9 out of 10 bars flash bright red MISS while arrows criss-cross every server box.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "STAMPEDE HITS PRIMARY DB",
+        "visual_direction": "Center 60%: flood of red cache-miss arrows pours straight down onto sweating Postgres icon.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "BEND INTO A HASH RING",
+        "visual_direction": "Center 60%: linear row of servers smoothly curves into a glowing 0-to-2^32 circle with nodes spaced around.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KEYS WALK CLOCKWISE",
+        "visual_direction": "Center 60%: small cyan key dots land on the ring and snap clockwise to the very next node dot.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KILL NODE B: ONLY ~1/N MOVES",
+        "visual_direction": "Center 60%: Node B turns dark; ONLY its green arc slides clockwise to Node C while all other arcs stay locked.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "RAW RING vs VIRTUAL NODES",
+        "visual_direction": "Center 60%: left uneven ring overloads Node C; right adds small vnode markers balancing arc widths evenly.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "LOAD SPREADS SMOOTHLY",
+        "visual_direction": "Center 60%: failing Node B vnodes redistribute evenly to A, C, and D with flat balanced utilization bars.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "90% MISS vs 10% MISS",
+        "visual_direction": "Center 60%: red modulo bar towers at ~90% remap beside crisp green consistent-hashing bar at ~10%.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "STOP SHARDING WITH % N",
+        "visual_direction": "Center 60%: circle unrolls cleanly back into the red 90% MISS hit-rate collapse matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Sharding 10 cache nodes with `hash(key) % N` means losing 1 node remaps ~90% of keys and slams your database.\nConsistent hashing rings plus virtual nodes limit churn to roughly `1/N` and spread surviving load evenly.\nSave this breakdown for your next system design interview.",
+    "hashtags": "#SystemDesign #DistributedSystems #Caching #Redis #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 4,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-aws-s3-kms-cross-account-403",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "S3 GETOBJECT ALLOW",
+    "headline_accent": "STILL RETURNS 403",
+    "subtitle": "Cross-account IAM and bucket policy both say yes—what blocked you?",
+    "command": "IAM + Key Policy: kms:Decrypt (CMK, not aws/s3)",
+    "points": [
+      "SSE-KMS cross-account reads require both s3:GetObject and kms:Decrypt",
+      "Permissions must exist in BOTH caller IAM policy and KMS key policy",
+      "Default AWS-managed aws/s3 keys cannot be shared with external accounts"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your IAM policy allows S3 GetObject, yet cross-account read still fails 403.",
+      "on_screen": "GETOBJECT: ALLOW. ERROR: 403."
+    },
+    "voiceover_script": "Your IAM policy allows S3 GetObject, yet cross-account read still fails 403. You checked the bucket policy, the ARN matches, and there is no explicit deny anywhere. What did you miss? Comment now. Five seconds. [pause] Time is up. Missing KMS Decrypt. When objects use SSE-KMS encryption, reading the bucket isn't enough. The caller needs kms:Decrypt on the customer-managed key in BOTH their IAM policy AND the KMS key policy. And if it uses the default AWS-managed aws/s3 key, cross-account sharing is impossible. [pause] Forget that lock, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "GETOBJECT: ALLOW. ERROR: 403.",
+        "visual_direction": "Center 60%: green IAM Allow badge sits directly beside red 403 AccessDenied S3 response.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "code_diff",
+        "on_screen_text": "IAM + BUCKET POLICY: GREEN",
+        "visual_direction": "Center 60%: Account B IAM card and Account A bucket policy card both highlight s3:GetObject Allow.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "NO EXPLICIT DENY FOUND",
+        "visual_direction": "Center 60%: magnifier checks SCP and ACL layers, stamping green OK before hitting mystery red wall.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "COMMENT ANSWER: 5... 4... 3...",
+        "visual_direction": "Center 60%: ticking timer ring counts down 5 to 3 around locked encrypted S3 object cube.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... KMS DECRYPT!",
+        "visual_direction": "Center 60%: countdown unlocks flashing amber golden key icon labeled kms:Decrypt.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TWO DOORS: S3 AND KMS",
+        "visual_direction": "Center 60%: request opens S3 GetObject door cleanly then crashes into locked SSE-KMS vault door.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "IAM POLICY + KEY POLICY",
+        "visual_direction": "Center 60%: dual checklist ticks kms:Decrypt inside Account B IAM AND inside Account A KMS Key Policy.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CMK OK vs aws/s3 BLOCKED",
+        "visual_direction": "Center 60%: Customer-Managed Key glows green cross-account while default aws/s3 key shows red X.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "GETOBJECT RETURNS 200 OK",
+        "visual_direction": "Center 60%: aws s3 cp prints download complete in green after KMS grant flips active.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CHECK ENCRYPTION ON EVERY 403",
+        "visual_direction": "Center 60%: crisp rule card pairs s3:GetObject + kms:Decrypt side by side with green checkmark.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "DID KMS TRIP YOU UP?",
+        "visual_direction": "Center 60%: golden key locks shut snapping back into red 403 AccessDenied frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Cross-account S3 `403` with valid `s3:GetObject` almost always hides an SSE-KMS key grant.\nUse a Customer-Managed Key and grant `kms:Decrypt` in both the caller IAM policy and the KMS key policy.\nSave this before losing an hour to AWS IAM debugging.",
+    "hashtags": "#AWS #S3 #IAM #CloudSecurity #DevSecOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 4,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-linux-tcp-packet-drop-tshark",
+    "pillar": "NETWORKING",
+    "headline_top": "CATCH MYSTERY",
+    "headline_accent": "TCP RESETS FAST",
+    "subtitle": "Isolate flaky port retransmits and RST flags with ss and tcpdump",
+    "command": "sudo tcpdump -i any -nn 'tcp port 443 and (tcp[tcpflags] & tcp-rst != 0)' -c 5",
+    "points": [
+      "ss -tin reveals live per-socket RTT spikes and retransmit counts",
+      "tcpdump BPF filter isolates exact TCP RST packets without gigabytes of noise",
+      "Compare nstat TcpRetransSegs before and after fixing the flaky link"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Random API calls reset mid-flight, and your app logs just say connection dropped.",
+      "on_screen": "MYSTERY RST. BLIND LOGS."
+    },
+    "voiceover_script": "Random API calls reset mid-flight, and your app logs just say connection dropped. Skip guessing. First, run ss dash-tin dport equals 443. Look straight at retrans and rtt—eighteen retransmits on one peer means packet loss, not app code. [pause] Next, catch who sends the reset using tcpdump with a BPF flag filter matching ONLY tcp-rst on port 443. Instantly you see the exact peer IP firing R flags mid-handshake. [pause] Fix that MTU or idle firewall rule, then watch TcpRetransSegs stop climbing in nstat. Until then, you'll keep chasing",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "MYSTERY RST. BLIND LOGS.",
+        "visual_direction": "Center 60%: glowing HTTP stream snaps apart with crimson RST bolt while app log prints generic EOF.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "CHECK RETRANSMITS: ss -tin",
+        "visual_direction": "Center 60%: VHS terminal runs ss -tin dport = :443 highlighting rtt:142ms and retrans:0/18 in red.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "LOSS ON WIRE, NOT APP BUG",
+        "visual_direction": "Center 60%: clean green app box sits calm while red spark flickers on NIC link to peer IP.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "FILTER ONLY RST FLAGS",
+        "visual_direction": "Center 60%: terminal runs tcpdump -i any -nn 'tcp port 443 and (tcp[tcpflags] & tcp-rst != 0)' -c 5.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "EXACT SOURCE IP CAUGHT",
+        "visual_direction": "Center 60%: tcpdump prints Flags [R.] revealing peer 10.0.4.12 firing RST on port 443.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ZERO GIGABYTE PCAP DUMPS",
+        "visual_direction": "Center 60%: funnel drops 99% normal traffic while letting 3 red RST packets pass neatly.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CHECK MTU OR IDLE TIMEOUT",
+        "visual_direction": "Center 60%: twin checklist shows NAT/firewall idle timeout and oversized MTU fragment drops.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "VERIFY COUNTER STOPS CLIMBING",
+        "visual_direction": "Center 60%: terminal runs nstat -az TcpRetransSegs TcpEstabResets showing steady baseline after fix.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RTT DROPS. RESETS STOP.",
+        "visual_direction": "Center 60%: line chart plunges from 142ms jitter to flat green 11ms RTT line.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ss FIRST. tcpdump SECOND.",
+        "visual_direction": "Center 60%: crisp two-step badge locks 1) ss -tin then 2) tcpdump RST filter.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "STOP GUESSING PACKET DROPS",
+        "visual_direction": "Center 60%: steady green stream cracks back to the crimson RST bolt matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "ss -tin dport = :443",
+        "output": "ESTAB 0 0 10.0.1.8:51422 10.0.4.12:443\n  cubic rtt:142.4/38.1 retrans:0/18 bytes_retrans:26400"
+      },
+      {
+        "cmd": "sudo tcpdump -i any -nn 'tcp port 443 and (tcp[tcpflags] & tcp-rst != 0)' -c 5",
+        "output": "14:02:11.104 IP 10.0.4.12.443 > 10.0.1.8.51422: Flags [R.], seq 0, ack 1, win 0\n14:02:11.882 IP 10.0.4.12.443 > 10.0.1.8.51428: Flags [R], seq 4192, win 0"
+      },
+      {
+        "cmd": "nstat -az TcpRetransSegs TcpEstabResets",
+        "output": "TcpRetransSegs                  1842               0.0\nTcpEstabResets                  94                 0.0"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Stop staring at `connection reset by peer` app logs.\nRun `ss -tin dport = :443` to spot retransmits, then filter strictly for `tcp-rst` in `tcpdump` to catch which IP fired the reset.\nComment \"PCAP\" for my go-to tcpdump filter cheatsheet.",
+    "hashtags": "#Networking #Linux #TCP #Troubleshooting #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 4,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-gitlab-2017-rm-rf-backups",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "RM -RF ON DB1",
+    "headline_accent": "5 BACKUPS FAILED",
+    "subtitle": "How GitLab lost six hours of data across eighteen hours offline",
+    "command": "rm -rf db1 (~300GB -> 4.5GB) | 5 backup paths failed",
+    "points": [
+      "Jan 31, 2017: exhausted engineer ran rm -rf on primary db1, not secondary",
+      "Database dropped from ~300GB to 4.5GB before stopping the command",
+      "All 5 backup paths failed except a single 24-hour-old LVM snapshot"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "An exhausted engineer ran rm -rf on GitLab's primary database. Then five backups failed.",
+      "on_screen": "RM -RF DB1. 5 BACKUPS DEAD."
+    },
+    "voiceover_script": "An exhausted engineer ran rm -rf on GitLab's primary database. Then five backups failed. January 31, 2017. Trying to clear a stalled secondary, the engineer accidentally targeted primary db1. Before stopping the command, roughly three hundred gigabytes of data dropped straight to four point five. [pause] Then every backup and replication path failed: pg_dump failed over a 9.2 versus 9.6 mismatch, S3 was empty, Azure snapshots were off for databases, and replication was broken. [pause] ONLY one 24-hour LVM snapshot survived—leaving eighteen hours offline and six hours of database data lost. Untested backups mean zero backups, which explains how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "RM -RF DB1. 5 BACKUPS DEAD.",
+        "visual_direction": "Center 60%: dark terminal stamps Jan 31, 2017 beside red db1 primary alert and five cracked shield icons.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "TARGET: db2 | ACTUAL: db1",
+        "visual_direction": "Center 60%: cursor highlights secondary db2 then accidentally lands on glowing PRIMARY db1 terminal.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~300GB DROPPED TO 4.5GB",
+        "visual_direction": "Center 60%: storage cylinder drains violently downward from ~300GB green to 4.5GB sliver.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PATH 1: pg_dump 9.2 vs 9.6",
+        "visual_direction": "Center 60%: backup card 1 snaps red displaying version mismatch 9.2 vs 9.6 silent error.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PATH 2: S3 BUCKET EMPTY",
+        "visual_direction": "Center 60%: backup card 2 opens S3 folder icon showing blank empty space and 0 bytes.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PATH 3: AZURE SNAPSHOTS OFF",
+        "visual_direction": "Center 60%: backup card 3 shows Azure DB disk snapshot toggle switched OFF in gray.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PATH 4: BROKEN REPLICA",
+        "visual_direction": "Center 60%: backup card 4 flashes disconnected sync line beside stalled secondary.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PATH 5: 24H LVM SAVED REST",
+        "visual_direction": "Center 60%: lone amber shield labeled 24h LVM Snapshot stops the cascade, restoring partial data.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "~18H DOWN. ~6H DATA LOST.",
+        "visual_direction": "Center 60%: two stark metric badges lock side by side: ~18h downtime and ~6h DB data lost.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "UNTESTED BACKUP = NO BACKUP",
+        "visual_direction": "Center 60%: giant stamp presses Untested = Broken across unchecked backup rows.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "split_comparison",
+        "on_screen_text": "AUTOMATE RESTORE DRILLS",
+        "visual_direction": "Center 60%: weekly automated restore job turns green verifying checksum and row count.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "WHEN WAS YOUR LAST RESTORE?",
+        "visual_direction": "Center 60%: five backup icons crack red again returning straight to frame 0 terminal card.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Jan 31, 2017: an exhausted engineer ran `rm -rf` on GitLab's primary `db1` (~300GB → 4.5GB)—and every backup layer failed except a 24h LVM snapshot.\nResult: ~18h offline and ~6h of DB data lost. If you don't run automated restore tests, you don't have backups.\nSave this and schedule a restore drill this week.",
+    "hashtags": "#GitLab #Backups #PostgreSQL #Postmortem #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 4,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-karpenter-vs-cluster-autoscaler",
+    "pillar": "KUBERNETES",
+    "headline_top": "CLUSTER AUTOSCALER",
+    "headline_accent": "WASTES 30% COMPUTE",
+    "subtitle": "Static node groups burn cash while Karpenter bin-packs pod-first",
+    "command": "Cluster Autoscaler (Node Groups)  vs  Karpenter (Pod-First)",
+    "points": [
+      "Static node groups lock workloads into awkward fixed instance shapes",
+      "Mismatched pod requests strand roughly 30% idle paid CPU and RAM",
+      "Karpenter launches exact right-sized nodes directly and consolidates waste"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Cluster Autoscaler quietly wastes thirty percent of your Kubernetes bill on empty RAM.",
+      "on_screen": "30% PAID FOR NOTHING"
+    },
+    "voiceover_script": "Cluster Autoscaler quietly wastes thirty percent of your Kubernetes bill on empty RAM. Why? It scales rigid static node groups. Pick a fixed instance shape, and odd-sized pods strand big empty gaps you still pay for every hour. [pause] Karpenter flips scaling pod-first. Instead of juggling twenty auto-scaling groups, it reads unschedulable pods directly and launches the exact cheapest EC2 shape—Spot or On-Demand—in seconds. Better yet, automatic consolidation packs half-empty nodes tighter and terminates the leftovers right away. [pause] Still babysitting static ASGs in production? Stop paying extra, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "30% PAID FOR NOTHING",
+        "visual_direction": "Center 60%: glowing EC2 node bar shows 30% shaded red dollar signs sitting completely empty.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "STATIC ASG vs POD-FIRST",
+        "visual_direction": "Center 60%: left displays rigid stack of identical ASG boxes; right shows flexible puzzle shapes fitting tightly.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ODD PODS STRAND GAPS",
+        "visual_direction": "Center 60%: 3 CPU pods drop into fixed 8-CPU nodes leaving awkward red empty slots inside each box.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "20 NODE GROUPS TO BABYSIT",
+        "visual_direction": "Center 60%: cluttered stack of GPU, Spot, ARM, and On-Demand ASG cards vibrates across screen.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KARPENTER READS PENDING PODS",
+        "visual_direction": "Center 60%: Pending pod specs flow straight into Karpenter brain bypassing ASGs entirely.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RIGHT-SIZED NODE IN SECONDS",
+        "visual_direction": "Center 60%: Karpenter picks exact-fit EC2 box wrapping all pods tightly to 94% green utilization.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "ONE NODEPOOL: SPOT + ON-DEMAND",
+        "visual_direction": "Center 60%: sleek NodePool YAML card lists capacity-type [spot, on-demand] replacing 20 ASGs.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "AUTO CONSOLIDATION SHRINKS BILL",
+        "visual_direction": "Center 60%: pods from two half-empty nodes glide onto one tight node; empty node dissolves green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CHECK PDBs BEFORE CONSOLIDATING",
+        "visual_direction": "Center 60%: quick amber guard icon pairs PodDisruptionBudget with consolidation safety.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "LESS YAML. LOWER AWS BILL.",
+        "visual_direction": "Center 60%: spend bar ticks visibly downward beside crisp green Karpenter badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "STOP FEEDING EMPTY RAM",
+        "visual_direction": "Center 60%: tight green bin-pack flips back to the 30% red dollar gap matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Static node groups force awkward shapes—leaving roughly 30% of paid EKS compute stranded as gaps.\nKarpenter bin-packs directly from pending pods and consolidates underutilized nodes automatically (just keep healthy PDBs).\nStill running Cluster Autoscaler or already on Karpenter? Tell me below.",
+    "hashtags": "#Karpenter #Kubernetes #FinOps #AWS #CloudNative #DeploySys",
+    "media_type": "REELS"
+  }
+]

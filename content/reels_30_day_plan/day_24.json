@@ -1,0 +1,598 @@
+[
+  {
+    "day": 24,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "zero-trust-spiffe-svid-mtls-flow",
+    "pillar": "DEVSECOPS",
+    "headline_top": "KILL STATIC",
+    "headline_accent": "API SECRETS FAST",
+    "subtitle": "Auto-rotate cryptographic workload identity with SPIFFE and SPIRE.",
+    "command": "spiffe://prod.internal/ns/payments/sa/api  (auto-rotated X.509 SVID)",
+    "points": [
+      "SPIRE attests running workloads via kernel and Kubernetes metadata",
+      "Issues short-lived X.509 SVID certificates straight over local socket",
+      "Services verify mutual TLS cryptographically with zero shared secrets"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Static service API keys are a breach timer waiting inside your env vars.",
+      "on_screen": "STATIC KEYS = BREACH TIMER"
+    },
+    "voiceover_script": "Static service API keys are a breach timer waiting inside your env vars. Replace them with SPIFFE and SPIRE. When a pod boots, the local node SPIRE agent attests its real kernel and Kubernetes identity—namespace, service account, zero hardcoded passwords. [pause] Then it delivers a short-lived X.509 SVID certificate straight over a Unix socket, naming it spiffe://prod/ns/payments/sa/api. Services open mutual TLS, proving BOTH ends cryptographically. Before expiry, SPIRE rotates fresh certs silently in memory. No leaked secrets in Git, no manual rotation tickets. [pause] That is how modern teams stop pretending",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Static API key leaks from env vars",
+        "visual_direction": "Glowing red key card labeled 'API_KEY=sk_live_...' cracks open inside center 60% with ticking clock overlay.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SPIRE replaces secrets with workload ID",
+        "visual_direction": "Cracked key dissolves; clean cyan SPIFFE shield slides between Pod A and Node SPIRE Agent.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Agent attests pod namespace & SA",
+        "visual_direction": "Three green verification ticks light up next to pod: 'ns: payments', 'sa: api', 'kernel UID'.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Issues short-lived X.509 SVID cert",
+        "visual_direction": "Crisp certificate icon travels via Unix socket icon into pod memory stamped 'TTL: 1h'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "code_diff",
+        "on_screen_text": "Identity URI lives inside X.509 SAN",
+        "visual_direction": "Monospace card glows 'spiffe://prod.internal/ns/payments/sa/api' inside the SAN field.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Mutual TLS proves both caller and server",
+        "visual_direction": "Two glowing cyan arrows cross between API and DB pods creating a locked double-check emerald badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cert rotates silently before expiry",
+        "visual_direction": "Circular refresh arrow swaps 'SVID v1' for 'SVID v2' in memory with zero dropped packets.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Static key forever vs 1-hour SVID",
+        "visual_direction": "Top red bar stretches across 365 days; bottom green bar stays tiny sliver reading 'Auto-rotated'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero Git leaks. Zero secret-rotation tickets.",
+        "visual_direction": "Two clean badges cross out 'leaked .env' and '90-day Jira ticket' in center safe zone.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this Zero Trust blueprint",
+        "visual_direction": "Emerald shield zooms cleanly back into the red cracking API key of scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Cyber minimalist dark pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Shared service-to-service API keys live too long and leak too easily.\nSPIFFE and SPIRE attest running workloads and auto-rotate short-lived X.509 SVID certs for mutual TLS—no static secrets required.\nSave this architecture if your team is moving toward real Zero Trust.",
+    "hashtags": "#ZeroTrust #SPIFFE #DevSecOps #Kubernetes #mTLS #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 24,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-docker-alpine-musl-wheel-stall",
+    "pillar": "CONTAINERS",
+    "headline_top": "2S ON DEBIAN",
+    "headline_accent": "18M ON ALPINE",
+    "subtitle": "Same pip install, 540x slower build, random crash. Why?",
+    "command": "FROM python:3.12-slim  # glibc manylinux wheels install in seconds",
+    "points": [
+      "Most prebuilt PyPI C-extension wheels target Debian glibc (manylinux)",
+      "Missing musllinux wheels force pip to compile from source inside Alpine",
+      "Use python:3.12-slim for fast builds and predictable runtime behavior"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Same Python Dockerfile builds in two seconds on Debian, eighteen minutes on Alpine.",
+      "on_screen": "2 SEC VS 18 MIN BUILD"
+    },
+    "voiceover_script": "Same Python Dockerfile builds in two seconds on Debian, eighteen minutes on Alpine. Then it even segfaults in prod. Exact same requirements file. Five seconds—why? [pause] Drop your guess in the comments now. [pause] Time's up. Alpine uses musl libc instead of standard glibc. When a C-extension package lacks a matching musllinux wheel on PyPI, pip downloads source code and compiles everything with gcc inside your container—burning eighteen minutes, bloating build layers, and inviting subtle C crashes. Swap the base image to python:3.12-slim and watch prebuilt manylinux wheels land in two seconds flat. Never guess again why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Same pip install: 2s vs 18m",
+        "visual_direction": "Split stopwatch inside center 60%: left Debian freezes green '0:02', right Alpine spins red '18:04'.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "code_diff",
+        "on_screen_text": "Identical requirements.txt. Different base.",
+        "visual_direction": "Single diff line toggles FROM python:3.12-slim vs FROM python:3.12-alpine glowing amber.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "5... 4... 3... Name the mismatch",
+        "visual_direction": "Countdown arc ticks 5 to 3 around spinning Python whale logo.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2... 1... Comment your answer",
+        "visual_direction": "Arc completes 2 to 1 with speech-bubble comment icon pulsing right below.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Answer: musl libc vs glibc",
+        "visual_direction": "Two clean labeled blocks collide: Alpine 'musl' red puzzle vs PyPI 'manylinux (glibc)' blue slot.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "No musllinux wheel -> gcc builds source",
+        "visual_direction": "Scrolling mock gcc compilation lines blur fast while red thermometer bar climbs.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Slow CI + bloated layers + segfault risk",
+        "visual_direction": "Three warning chips slide down cleanly: '18m CI', '+300MB dev headers', 'subtle crashes'.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "code_diff",
+        "on_screen_text": "Fix: FROM python:3.12-slim",
+        "visual_direction": "Alpine line strikes red, slim line highlights emerald with 'manylinux wheel hit: 2s' badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Tiny base != smaller final Python image",
+        "visual_direction": "Size bars show Alpine+gcc layers outweighing clean python:3.12-slim wheel install.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment 'SLIM' if you switched already",
+        "visual_direction": "Size bars morph neatly back into the dual 2s vs 18m stopwatch of scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp ticking hip-hop tech beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Alpine looks smaller on paper—until pip misses a musllinux wheel and compiles C extensions from scratch for 18 minutes.\nDefaulting Python containers to python:3.12-slim hits prebuilt glibc manylinux wheels in seconds and avoids subtle runtime bugs.\nComment SLIM if Alpine bit your CI before.",
+    "hashtags": "#Docker #Python #Containers #DevOps #CICD #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 24,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-trivy-critical-cve-ci-gate",
+    "pillar": "DEVSECOPS",
+    "headline_top": "STOP 400-CVE",
+    "headline_accent": "CI ALERT FATIGUE",
+    "subtitle": "Gate pipelines strictly on fixable Critical CVEs with Trivy.",
+    "command": "trivy image --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 myapp:1.4.2",
+    "points": [
+      "Dumping 400 Low and unfixed CVEs trains devs to ignore scanners",
+      "Pass --ignore-unfixed --severity CRITICAL to keep signal actionable",
+      "Add --exit-code 1 so CI fails strictly when a real patch exists"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Dumping four hundred unfixable CVEs on every pull request guarantees developers ignore security.",
+      "on_screen": "412 CVES = IGNORED SCANNER"
+    },
+    "voiceover_script": "Dumping four hundred unfixable CVEs on every pull request guarantees developers ignore security. Watch the noise vanish in one Trivy command. [pause] First scan normally: four hundred twelve total findings—mostly Low noise nobody can patch today. Now narrow the CI gate: add scanners vuln, severity CRITICAL, ignore-unfixed, exit-code one, and no-progress. Suddenly only ONE real actionable Critical pops up with a fixed version right beside it—like upgrading log4j-core from 2.14.1 to 2.17.1. Patch, rebuild, rerun the gate: zero Criticals, exit code zero, green pipeline. [pause] Keep full reports async, never stop shipping because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "412 CVEs. Zero devs reading them.",
+        "visual_direction": "Wall of scrolling gray/yellow CVE rows floods center 60%, stamped red 'MUTED'.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 1: Default scan drowns real risk",
+        "visual_direction": "Trivy output prints 'Total: 412 (LOW: 280, MEDIUM: 112, HIGH: 18, CRITICAL: 2)' fading noisy rows.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Filter funnel keeps only fixable Criticals",
+        "visual_direction": "Clean funnel icon shakes away gray LOW/MEDIUM/UNFIXED pills; one glowing red CRITICAL drops through.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 2: Add --severity CRITICAL --ignore-unfixed",
+        "visual_direction": "Command highlights '--severity CRITICAL --ignore-unfixed --exit-code 1' in crisp cyan monospace.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Actionable hit: log4j-core 2.14.1 -> 2.17.1",
+        "visual_direction": "Single row flashes: 'CVE-2021-44228 | CRITICAL | 2.14.1 | 2.17.1' with exit-code 1 red dot.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "Bump dependency and rebuild tag 1.4.3",
+        "visual_direction": "Diff flips 2.14.1 red to 2.17.1 green, advancing image pill to 'myapp:1.4.3'.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 3: Re-run gate -> 0 Criticals",
+        "visual_direction": "Terminal prints 'Total: 0 (CRITICAL: 0)' stamped emerald 'EXIT 0 — MERGE ALLOWED'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "PR gate: Critical | Weekly report: full",
+        "visual_direction": "Split card pairs blocking PR gate (fixable Critical) with non-blocking weekly full scan.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Signal builds trust with dev teams",
+        "visual_direction": "Checkmark stamps beside clean green CI pipeline badge in center safe zone.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save this Trivy CI gate flag combo",
+        "visual_direction": "Clean gate collapses back into scrolling wall of 412 gray CVEs echoing scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "trivy image --scanners vuln -q myapp:1.4.2 | grep \"Total:\"",
+        "output": "Total: 412 (UNKNOWN: 0, LOW: 280, MEDIUM: 112, HIGH: 18, CRITICAL: 2)"
+      },
+      {
+        "cmd": "trivy image --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress myapp:1.4.2",
+        "output": "app.jar (jar)\nTotal: 1 (CRITICAL: 1)\nlog4j-core | CVE-2021-44228 | CRITICAL | 2.14.1 | 2.17.1"
+      },
+      {
+        "cmd": "trivy image --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress myapp:1.4.3",
+        "output": "myapp:1.4.3 (debian 12.7)\nTotal: 0 (CRITICAL: 0)"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Focused dark minimal electronic",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Blocking PRs on 412 noisy Low/unfixed CVEs only teaches engineers to ask for exceptions.\nGate CI with Trivy using --severity CRITICAL --ignore-unfixed --exit-code 1, and push the full noisy backlog to weekly reports.\nSave this flag combo for your pipeline template.",
+    "hashtags": "#Trivy #DevSecOps #ContainerSecurity #CICD #AppSec #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 24,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-equifax-2017-expired-tls-tool",
+    "pillar": "DEVSECOPS",
+    "headline_top": "EXPIRED CERT HID",
+    "headline_accent": "147.9M RECORDS",
+    "subtitle": "Unpatched Struts gave entry; one dead TLS cert hid the theft.",
+    "command": "CVE-2017-5638 + expired TLS inspection cert -> ~76 days blind",
+    "points": [
+      "Unpatched Apache Struts CVE-2017-5638 allowed initial entry in 2017",
+      "Expired SSL/TLS inspection cert blinded outbound traffic monitoring",
+      "147.9M records exposed ~76 days; renewal caught exfiltration immediately"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One expired TLS certificate hid the theft of 147.9 million Equifax records.",
+      "on_screen": "1 EXPIRED CERT. 76 DAYS BLIND."
+    },
+    "voiceover_script": "One expired TLS certificate hid the theft of 147.9 million Equifax records. In 2017, attackers got in through unpatched Apache Struts, CVE 2017 5638. [pause] Bad enough. Yet what stretched exposure to roughly seventy-six silent days was a basic operations failure: the SSL and TLS inspection certificate on their outbound traffic monitoring tool had expired. Encrypted exfiltration slipped straight past blind sensors day after day. The moment engineers renewed that certificate, monitoring spotted suspicious outbound traffic immediately. [pause] Patch management keeps attackers out, and certificate expiry alerts keep security tools awake. Skip automated renewal, and watch how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2017: 147.9M records exposed",
+        "visual_direction": "Crimson record counter rolls rapidly to '147.9M' behind a cracked gray padlock in center 60%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Entry: unpatched Apache Struts",
+        "visual_direction": "Exploit arrow stamped 'CVE-2017-5638' pierces a flashing amber web server tile.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Outbound traffic passes TLS inspector",
+        "visual_direction": "Encrypted packets travel outward toward an eye-shaped SSL/TLS inspection box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Inspection cert expired -> eye shuts",
+        "visual_direction": "Cert tag flashes red 'EXPIRED'; eye icon slams closed and dims to dark blind gray.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Exfiltration passes unseen past dead sensor",
+        "visual_direction": "Dark encrypted streams slide smoothly beneath the blindfolded monitor toward external cloud silhouette.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~76 days undetected inside network",
+        "visual_direction": "Calendar ticks across 76 rapid notches glowing amber over dark silent flatline chart.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 26,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cert renewed -> alarm fires immediately",
+        "visual_direction": "Fresh emerald cert snaps onto monitor; eye snaps wide open flashing crimson 'EXFIL DETECTED'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 26,
+        "end_sec": 30,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Blind sensor == no sensor at all",
+        "visual_direction": "Side-by-side cards compare green 'Heartbeat monitored' vs gray 'Silently expired'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "code_diff",
+        "on_screen_text": "Automate cert rotation + expiry alerts",
+        "visual_direction": "Two clean checks pop green: 'Patch SLA on CVEs' and 'Alert 30d before cert expiry'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Monitor your security tools themselves",
+        "visual_direction": "Small health-check ping loops around the security inspector icon verifying live visibility.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Follow for real security postmortems",
+        "visual_direction": "Eye icon blinks closed cleanly back into the red '147.9M' counter from scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low somber cinematic synth",
+      "bgm_volume_db": -22
+    },
+    "instagram_caption": "Unpatched Apache Struts CVE-2017-5638 opened the door in 2017.\nWhat kept 147.9M exposed records hidden for ~76 days was an expired SSL/TLS inspection cert blinding outbound monitoring—renewal immediately flagged the exfiltration.\nSave this reminder to monitor your security tools, not just your apps.",
+    "hashtags": "#Equifax #CyberSecurity #DevSecOps #TLS #Postmortem #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 24,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-wasm-wasi-vs-containers-edge",
+    "pillar": "CONTAINERS",
+    "headline_top": "WASM WONT KILL",
+    "headline_accent": "CONTAINERS IN PROD",
+    "subtitle": "Skip the hype—use ~1ms Wasm strictly for sandboxed edge plugins.",
+    "command": "Stateful apps -> Containers | Untrusted edge plugins -> Wasm / WASI",
+    "points": [
+      "Wasm will not replace containers for stateful APIs or databases",
+      "Sub-millisecond cold starts crush containers for short edge functions",
+      "Use WASI sandboxing to safely run untrusted customer plugins"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "WebAssembly is not replacing your Docker containers—stop believing conference keynotes.",
+      "on_screen": "WASM WON'T KILL DOCKER"
+    },
+    "voiceover_script": "WebAssembly is not replacing your Docker containers—stop believing conference keynotes. Running Postgres, Kafka, or sprawling enterprise APIs in Wasm still trades mature Linux tooling for immature ecosystem gaps. [pause] Where Wasm and WASI actually destroy containers? Cold starts and multi-tenant sandboxing. Booting a container takes hundreds of milliseconds; instantiating a Wasm module takes around one millisecond with tight memory isolation. Perfect for edge middleware, serverless hooks, and running untrusted customer plugins safely inside your proxy. [pause] Keep containers for long-lived services. Reach for Wasm when cold-start latency hurts, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "RIP Docker? Not even close.",
+        "visual_direction": "Blue Docker whale icon shrugs off glowing purple Wasm hexagon bouncing off harmlessly in center 60%.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Stateful apps still need Linux containers",
+        "visual_direction": "Three solid labels—Postgres, Kafka, Java/Go APIs—glow calm inside a container box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Where Wasm wins: ~1ms cold starts",
+        "visual_direction": "Dual launch bars race: Wasm flashes emerald at '1ms' while container climbs steadily to hundreds of ms.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Tiny footprint packs thousands per node",
+        "visual_direction": "Crisp purple Wasm micro-tiles pack neatly into one edge PoP grid filling cleanly.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Capability sandbox isolates untrusted code",
+        "visual_direction": "Untrusted plugin icon tries reaching disk/network and hits crisp glass WASI boundary wall.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Edge filters & plugins: Wasm dominates",
+        "visual_direction": "Edge proxy pops glowing plugin slots labeled 'Auth hook', 'Header rewrite', 'User script'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Pick the tool by workload lifetime",
+        "visual_direction": "Horizontal scale slider: 'Milliseconds -> Wasm' left, 'Hours/Months -> Containers' right.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Both run side by side cleanly",
+        "visual_direction": "Container icon and Wasm hexagon click neatly together as complementary gears.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "No blanket rewrite required in 2026",
+        "visual_direction": "Clean green banner stamps 'RIGHT TOOL > HYPE TOOL' in center frame.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Testing Wasm yet? Drop your use case",
+        "visual_direction": "Purple hexagon zooms gently back toward Docker whale icon from scene 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Bright minimalist futuristic beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "No, Wasm is not killing Docker for stateful services or mature APIs.\nWhere Wasm + WASI shine is ~1ms cold starts and tight sandboxing for edge plugins and untrusted user code.\nRunning Wasm in production yet? Drop your real use case in the comments.",
+    "hashtags": "#WebAssembly #WASI #Docker #Containers #EdgeComputing #DeploySys",
+    "media_type": "REELS"
+  }
+]

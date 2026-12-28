@@ -1,0 +1,570 @@
+[
+  {
+    "day": 26,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "cicd-merge-queue-speculative-checks",
+    "pillar": "CI/CD",
+    "headline_top": "TWO GREEN PRS",
+    "headline_accent": "STILL BREAK MAIN",
+    "subtitle": "How merge queue speculative rebasing kills semantic conflicts before merge",
+    "command": "PR A (green) + PR B (green) -> main (red) | Queue: rebase(main+A+B) -> CI -> merge",
+    "points": [
+      "Parallel PR checks validate against stale main, missing cross-PR semantic breakage.",
+      "Merge queues rebase queued PRs speculatively and run CI on the combined tree.",
+      "Failing PRs get evicted automatically so main stays green without manual freezes."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Two green pull requests just broke your main branch.",
+      "on_screen": "2 GREEN PRS -> RED MAIN"
+    },
+    "voiceover_script": "Two green pull requests just broke your main branch. [pause] Here is why standard CI lies. PR A renames a helper function. PR B still calls the OLD name. Both pass checks against the same outdated main commit, so GitHub happily marks both GREEN. Merge them back-to-back, and your build explodes. [pause] A merge queue fixes that with SPECULATIVE checks. Before advancing main, it builds a temporary branch combining main, PR A, and PR B, then runs CI on the REAL future state. If PR B fails, it gets evicted automatically. Main stays green, because without a merge queue,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2 green PRs broke main",
+        "visual_direction": "Center 60% of 9:16 frame: two glowing green PR badges slam together into a main branch node that flashes red and cracks.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Both tested on stale main",
+        "visual_direction": "Center safe zone: commit timeline splits from main commit a1b2c into two parallel lanes labeled PR A and PR B.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "PR A renames. PR B calls old.",
+        "visual_direction": "Split stacked diff inside center 60%: top shows -getUser() +fetchUser(), bottom shows new call to getUser() highlighted amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Zero git conflict. Broken build.",
+        "visual_direction": "Two green checkmarks stamp beside PR A and PR B, then fade as a red compile error toast appears above main.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Enter speculative merge queue",
+        "visual_direction": "Center safe zone: PR A and PR B slide into a vertical queue lane feeding a glowing temporary branch box named gh-readonly-queue.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CI tests main + A + B",
+        "visual_direction": "Animated nodes merge sequentially as main -> main+A -> main+A+B while a scanner bar runs CI checks across the combined tree.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PR B evicted. Queue continues.",
+        "visual_direction": "The main+A+B node flashes red on getUser(), ejects PR B sideways out of the lane, and promotes main+A with a green pulse.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Stale checks vs future state",
+        "visual_direction": "Top-bottom safe-zone card comparison: top red icon 'Tested on old main', bottom emerald icon 'Tested on exact merge commit'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Never trust stale green checks",
+        "visual_direction": "Zoom back to two colliding PR badges hovering before the red main crack, priming seamless cut back to frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Zero merge conflicts doesn't mean safe to merge—semantic breakage sneaks right past stale green checks.\nMerge queues test speculative combined branches (main + PR A + PR B) so broken combinations get evicted before touching main. Save this for your next CI pipeline review.",
+    "hashtags": "#CICD #GitHubActions #DevOps #PlatformEngineering #SoftwareEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 26,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-sre-alert-fatigue-missing-for",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "14 NIGHT PAGES",
+    "headline_accent": "ZERO REAL OUTAGES",
+    "subtitle": "Every alert clears in 90 seconds—spot the missing PromQL line",
+    "command": "alert: High5xx | expr: rate(http_5xx[1m]) > 0.05 | for: 5m",
+    "points": [
+      "Without a for: clause, one noisy scrape spike flips straight to firing.",
+      "Adding for: 5m holds transient blips in Pending state until failure persists.",
+      "Pair duration windows with SLO burn-rate rules to silence overnight alert fatigue."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "PagerDuty woke you fourteen times for zero real outages.",
+      "on_screen": "14 PAGES. 0 OUTAGES."
+    },
+    "voiceover_script": "PagerDuty woke you fourteen times for zero real outages. [pause] Every single alert fired at 2 AM and auto-resolved ninety seconds later. Graphs look healthy. Deploy logs are clean. Five seconds—drop your diagnosis in the comments before the reveal. [pause] Five. Four. Three. Two. One. [pause] Your PromQL alert is missing the FOR clause. Without a duration window, ONE transient scrape blip crosses the threshold and flips straight to firing. Adding for five minutes keeps brief spikes in PENDING state, waiting for sustained failure before paging humans. Fix that one line—skip it, and tonight",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "14 pages. All auto-resolved.",
+        "visual_direction": "Center 60% safe zone: phone-style alert stack slams down counting 14 firing badges at 02:00 AM, turning green 90s later.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Clean graphs. Clean deploys.",
+        "visual_direction": "Minimalist sparkline chart shows flat green baseline with tiny 1-minute vertical blips circled in amber.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "Spot the missing YAML line",
+        "visual_direction": "Center YAML alert card highlights expr: rate(http_5xx[1m]) > 0.05 with a blinking empty gap right below it.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment your fix: 5... 4... 3...",
+        "visual_direction": "Bold circular countdown ring ticks from 5 down to 3 inside center safe zone above subtle chat icon prompt.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... Reveal",
+        "visual_direction": "Countdown ring snaps from 2 to 1 and shatters open into the YAML rule card.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "code_diff",
+        "on_screen_text": "Missing: for: 5m clause",
+        "visual_direction": "Green diff line slides directly into the gap: + for: 5m, pulsing bright emerald in the center 60%.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Spike stays Pending, never pages",
+        "visual_direction": "State machine animates Inactive -> Pending (amber timer 0m..5m) and drops back to Inactive when the 90s blip ends.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Before: 14 pages. After: 0.",
+        "visual_direction": "Clean stacked bar comparison in center safe zone: noisy red spikes on top vs quiet flat line labeled Sustained Only below.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Skip it and sleep dies",
+        "visual_direction": "Dimmed YAML card zooms out into the glowing 02:00 AM alert badge priming the cut back to frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Flapping alerts don't protect uptime—they train on-call engineers to mute PagerDuty.\nAdding a `for: 5m` duration window holds transient scrape spikes in Pending state instead of waking you at 2 AM. Comment `FOR` if you've ever been paged by a 90-second blip.",
+    "hashtags": "#Prometheus #SRE #Observability #AlertFatigue #OnCall #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 26,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-aws-cloudwatch-log-retention-cut",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "NEVER EXPIRE",
+    "headline_accent": "CLOUDWATCH BILL",
+    "subtitle": "Find null-retention log groups and cap them to 14 days fast",
+    "command": "aws logs put-retention-policy --log-group-name <name> --retention-in-days 14",
+    "points": [
+      "New CloudWatch log groups default to Never expire and accumulate storage charges forever.",
+      "Filter retentionInDays==null with JMESPath to list every uncapped group and storedBytes.",
+      "Apply put-retention-policy with 14 days and lock the default inside Terraform or IaC."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "AWS silently bills you forever for dead CloudWatch logs.",
+      "on_screen": "CLOUDWATCH: NEVER EXPIRE"
+    },
+    "voiceover_script": "AWS silently bills you forever for dead CloudWatch logs. [pause] By default, new log groups ship with NO expiration, piling up gigabytes you never query. Run describe-log-groups with a null retention JMESPath filter to expose every leaking group and its stored bytes. [pause] Next, count the damage—production accounts routinely hide dozens of forgotten groups. Now run put-retention-policy with retention-in-days set to fourteen, or enforce it in Terraform so new groups inherit limits automatically. Re-run describe-log-groups to confirm the cap took hold. Cut waste fast, before your next invoice reminds you that",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Dead logs billed forever",
+        "visual_direction": "Center 60% safe zone: AWS CloudWatch icon sits beside an odometer-style GB counter spinning upward in red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Query null retention groups",
+        "visual_direction": "Dark terminal card in center frame types describe-log-groups with retentionInDays==null and highlights massive byte counts.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "3 groups hoarding 309 GB",
+        "visual_direction": "Zoom into terminal output lines for /aws/lambda/checkout-api, /ecs/payments-prod, and /aws/rds/instance/orders.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Count uncapped log groups",
+        "visual_direction": "Terminal executes length(logGroups[?retentionInDays==null]) and pops out bold amber number 47.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Cap retention to 14 days",
+        "visual_direction": "Terminal types aws logs put-retention-policy --retention-in-days 14 and blinks a crisp green exit 0 indicator.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "code_diff",
+        "on_screen_text": "Enforce default inside Terraform",
+        "visual_direction": "Clean HCL snippet in center safe zone highlights + retention_in_days = 14 inside aws_cloudwatch_log_group.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify 14-day cap applied",
+        "visual_direction": "Re-running describe-log-groups prints /aws/lambda/checkout-api followed by a glowing green 14.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Older logs expire asynchronously",
+        "visual_direction": "Simple timeline bar trims segments older than 14d to gray dust while keeping recent 14d active in emerald.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Audit before next invoice",
+        "visual_direction": "Terminal snaps back beside the red odometer counter pausing abruptly to loop into frame 0.",
+        "sfx": "glitch_hit"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "aws logs describe-log-groups --query \"logGroups[?retentionInDays==null].[logGroupName,storedBytes]\" --output text",
+        "output": "/aws/lambda/checkout-api\t84219041280\n/ecs/payments-prod\t194503110400\n/aws/rds/instance/orders\t31208448000"
+      },
+      {
+        "cmd": "aws logs describe-log-groups --query \"length(logGroups[?retentionInDays==null])\" --output text",
+        "output": "47"
+      },
+      {
+        "cmd": "aws logs put-retention-policy --log-group-name /aws/lambda/checkout-api --retention-in-days 14",
+        "output": "(no output; exit 0)"
+      },
+      {
+        "cmd": "aws logs describe-log-groups --log-group-name-prefix /aws/lambda/checkout-api --query \"logGroups[].[logGroupName,retentionInDays]\" --output text",
+        "output": "/aws/lambda/checkout-api\t14"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp muted tech breakbeat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "CloudWatch Logs keeps data forever unless you explicitly cap retention—most accounts hide dozens of silent storage leaks.\nRun that one JMESPath query today to find every `null` retention group, cap it to 14 days, and lock the default in Terraform. Bookmark this command set for FinOps cleanup.",
+    "hashtags": "#AWS #FinOps #CloudWatch #CloudCost #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 26,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-codecov-2021-bash-uploader",
+    "pillar": "CI/CD",
+    "headline_top": "TWO MONTHS",
+    "headline_accent": "POISONED CI SCRIPT",
+    "subtitle": "How a leaked GCS credential poisoned Codecov's Bash Uploader",
+    "command": "Leaked Docker layer GCS key -> Modified bash uploader -> curl | bash env exfil",
+    "points": [
+      "From Jan 31 to Apr 1, 2021, Codecov's Bash Uploader ran modified exfil code.",
+      "A leaked GCS credential inside a Docker image layer enabled the script swap.",
+      "A customer verifying the script checksum caught it—pin versions and verify hashes."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One curl-pipe-bash script quietly stole CI environment variables.",
+      "on_screen": "POISONED CURL | BASH"
+    },
+    "voiceover_script": "One curl-pipe-bash script quietly stole CI environment variables. [pause] Between January thirty-first and April first, 2021, attackers poisoned Codecov's Bash Uploader. They did not break in through some zero-day. A leaked Google Cloud Storage credential left inside a Docker image layer let them modify the hosted script directly. [pause] For OVER two months, every CI job piping that script straight into bash silently exported environment variables—tokens, keys, and credentials—to an external server. Nobody alerted on it. Detection only happened when a customer actually verified the script's SHA checksum and spotted a mismatch. Pin digests and verify hashes, because otherwise",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "One script stole CI secrets",
+        "visual_direction": "Center 60% safe zone: glowing curl | bash line fractures red as tiny env-var key icons siphon outward.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Jan 31 to Apr 1, 2021",
+        "visual_direction": "Horizontal timeline bar sweeps across Feb and Mar 2021 glowing crimson, labeled Codecov Bash Uploader.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "No zero-day exploit needed",
+        "visual_direction": "Shield icon labeled 'Zero-Day' fades away while a stacked Docker image layer diagram slides up in center frame.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Leaked GCS credential in layer",
+        "visual_direction": "Middle Docker layer cracks open exposing a small key badge labeled GCS Credential pointing toward a cloud bucket.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "Hosted uploader script altered",
+        "visual_direction": "Dark diff card flashes a single red added curl POST line sending env output outward.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Over 2 months undetected",
+        "visual_direction": "Calendar ticks silently through 60+ days while CI runner nodes fetch the same unpinned remote URL.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Env vars sent outside CI",
+        "visual_direction": "Masked token badges labeled CI_TOKEN and CLOUD_KEY stream out along an amber dashed arrow from the runner box.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Customer spotted shasum mismatch",
+        "visual_direction": "Side-by-side hash blocks in center safe zone flash mismatched characters in red: Expected vs Actual.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 34,
+        "visual_type": "code_diff",
+        "on_screen_text": "Verify SHA checksum before run",
+        "visual_direction": "Safe pattern card locks green: sha256sum -c uploader.sha256 before execution.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Never blindly pipe remote scripts",
+        "visual_direction": "X stamps over unpinned curl | bash while green pin badge locks onto an immutable version + digest.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Check hashes or risk secrets",
+        "visual_direction": "Checksum warning dissolves back into the red curl | bash hook line for seamless replay loop.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark documentary ambient pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Between Jan 31 and Apr 1, 2021, a leaked GCS credential in a Docker layer let attackers poison Codecov's Bash Uploader—staying undetected for over two months.\nDetection only happened because one customer checked the shasum. Send this to a teammate who still runs unpinned `curl | bash` in CI.",
+    "hashtags": "#SupplyChainSecurity #Codecov #CICD #DevSecOps #InfoSec #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 26,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-shift-left-security-scanner-fatigue",
+    "pillar": "DEVSECOPS",
+    "headline_top": "400 LOW CVES",
+    "headline_accent": "BREAKS SECURITY",
+    "subtitle": "Blocking PRs on noise trains developers to bypass every check",
+    "command": "Noisy Gate: block 400 Low CVEs -> bypasses | Smart Gate: block reachable fixable Criticals",
+    "points": [
+      "Dumping hundreds of unfixable Low alerts on PRs causes instant scanner fatigue.",
+      "Developers trained to hunt override flags ignore real Critical findings too.",
+      "Block only reachable, fixable Criticals and triage everything else asynchronously."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Blocking deploys on four hundred Low CVEs makes you LESS secure.",
+      "on_screen": "400 CVES = ZERO SECURITY"
+    },
+    "voiceover_script": "Blocking deploys on four hundred Low CVEs makes you LESS secure. [pause] Hot take: aggressive shift-left scanners destroy real security. Dump four hundred unfixable Low warnings on every pull request, and engineers stop reading findings completely. They hunt for ignore flags, beg for overrides, and treat red security checks like background noise. [pause] Mature teams invert the gate. Block PRs ONLY on reachable, fixable Critical vulnerabilities with known exploits. Push everything else to async triage dashboards with clear SLAs. Fewer false alarms means faster patches on threats that actually hurt. Keep shipping noisy gates, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "400 Low CVEs weaken security",
+        "visual_direction": "Center 60% safe zone: PR merge button disappears under an avalanche of 400 gray/yellow Low CVE pills.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Noisy scanners cause alert blindness",
+        "visual_direction": "Red warning banner repeats identically down a PR check list until every badge blurs dim.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "Engineers hunt ignore flags",
+        "visual_direction": "Snippet highlights quick escape hatches like --skip-check and .trivyignore growing line by line.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "1 real Critical hides inside",
+        "visual_direction": "399 gray warning dots swirl around 1 pulsing red dot marked Critical until the red dot gets swallowed.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Filter: Reachable + Fixable + Critical",
+        "visual_direction": "Three stacked funnel sieves in center frame drop 400 warnings down to 2 bright crimson actionable items.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "split_comparison",
+        "on_screen_text": "PR gate vs async triage",
+        "visual_direction": "Top emerald lane reads 'PR Gate: Reachable Fixable Critical'. Bottom slate lane reads 'Async SLA: Med / Low'.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Developers actually trust red checks",
+        "visual_direction": "Single sharp red gate icon halts a deploy cleanly; patch swaps in and check flips crisp green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "High signal beats zero noise",
+        "visual_direction": "Minimal signal-to-noise meter sweeps left-to-right into emerald optimal zone.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Stop blocking PRs on noise",
+        "visual_direction": "Calm funnel snaps back into the pile of 400 CVE pills priming the cut into frame 0.",
+        "sfx": "glitch_hit"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Security checks only work when engineers respect a red build.\nIf your CI blocks PRs on 400 unfixable Low CVEs, people will bypass the gate right when a real Critical lands. Agree or disagree—drop your team's CVE gating policy in the comments.",
+    "hashtags": "#DevSecOps #AppSec #ShiftLeft #ContainerSecurity #VulnerabilityManagement #DeploySys",
+    "media_type": "REELS"
+  }
+]

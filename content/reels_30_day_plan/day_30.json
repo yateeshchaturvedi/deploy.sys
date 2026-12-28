@@ -1,0 +1,570 @@
+[
+  {
+    "day": 30,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "ai-inference-vllm-paged-attention",
+    "pillar": "AI INFRA",
+    "headline_top": "KV CACHE WASTE",
+    "headline_accent": "SOLVED BY PAGING",
+    "subtitle": "How vLLM PagedAttention stops contiguous VRAM fragmentation",
+    "command": "Logical KV Tokens -> Block Table -> Non-Contiguous Physical VRAM Blocks",
+    "points": [
+      "Pre-allocating contiguous max-length KV caches strands huge VRAM in unused gaps.",
+      "PagedAttention divides KV cache into fixed blocks mapped via a per-request block table.",
+      "Non-contiguous blocks slash fragmentation and enable copy-on-write prefix sharing."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Naive LLM serving wastes massive GPU memory on empty placeholder boxes.",
+      "on_screen": "FIX KV-CACHE FRAGMENTATION"
+    },
+    "voiceover_script": "Naive LLM serving wastes massive GPU memory on empty placeholder boxes. [pause] Classic engines pre-allocate one giant CONTIGUOUS KV-cache slab per request assuming max sequence length. Half those slots sit empty—fragmenting HBM like a bad heap allocator and capping concurrent users. [pause] vLLM PagedAttention steals the smartest trick from operating systems: virtual memory paging. Each request's KV cache splits into fixed-size logical blocks. A block table maps them to ANY free physical VRAM block—zero contiguous slab needed. Bonus: identical system prompts share physical blocks copy-on-write. Without paging, your inference server hits OOM early because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Contiguous KV cache wastes VRAM",
+        "visual_direction": "Center 60% safe zone: HBM memory bar fills with oversized boxed slots mostly shaded hollow gray.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Max-length slab pre-allocated per prompt",
+        "visual_direction": "Short prompt token stream gets handed a huge contiguous rectangle reserved for 4096 future tokens.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Internal + external fragmentation builds",
+        "visual_direction": "Unusable dark gaps appear inside and between request slabs as a new request icon bounces off red FULL.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "vLLM steals OS virtual paging",
+        "visual_direction": "Slabs shatter into crisp uniform small blocks inside an organized physical VRAM grid.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Block table maps logical -> physical",
+        "visual_direction": "Request A tokens [0,1,2,3] wire through a compact Block Table to scattered physical slots #7, #2, #14, #9.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero contiguous allocation needed",
+        "visual_direction": "New Request B and Request C pack tightly into every remaining scattered block with glowing emerald fill.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Copy-on-write shares system prompts",
+        "visual_direction": "Two prompts point at identical physical prefix block #7, duplicating only when their next token diverges.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Higher batch concurrency, same GPU",
+        "visual_direction": "Legacy bar (sparse cyan slots, 3 requests) vs PagedAttention bar (packed emerald blocks, high batch).",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Stop reserving empty VRAM boxes",
+        "visual_direction": "Packed grid dissolves back into hollow oversized contiguous slabs priming seamless frame 0 cut.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Sleek minimal synthwave pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Pre-allocating contiguous KV-cache chunks turns GPU memory into Swiss cheese before your batch size even gets interesting.\nvLLM PagedAttention applies OS virtual-memory paging—fixed blocks, block tables, and copy-on-write prefix sharing—to pack far more requests per GPU. Save this visual breakdown.",
+    "hashtags": "#vLLM #PagedAttention #AIInfra #LLMInference #GPU #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 30,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-system-jwks-rotation-auth-drop",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "KEY ROTATED",
+    "headline_accent": "40% AUTH DROPPED",
+    "subtitle": "Valid JWTs fail 401 for 60 seconds after signing key rotation",
+    "command": "Unknown kid -> singleflight JWKS refresh (rate-limited) + key overlap window",
+    "points": [
+      "Cached JWKS maps miss newly rotated kid headers until the TTL timer expires.",
+      "Blindly refetching on every unknown kid causes a thundering-herd miss storm on IdP.",
+      "Use singleflight deduplicated refresh, rate limits, and overlapping old/new keys."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your auth provider rotated one key and forty percent of logins broke.",
+      "on_screen": "40% VALID JWTS -> 401"
+    },
+    "voiceover_script": "Your auth provider rotated one key and forty percent of logins broke. [pause] Tokens are completely valid, signatures match, yet your API gateway throws 401 for exactly sixty seconds. Five seconds—why? [pause] Five. Four. Three. Two. One. [pause] Stale JWKS cache plus a miss storm. Gateways cache signing keys on a sixty-second TTL and ignore the unknown key ID header until expiry. Fix it two ways: keep old and new keys overlapping in JWKS during rotation, and trigger ONE rate-limited singleflight refresh on unknown kid instead of letting every request hammer your provider. Skip that, and next rotation",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Valid tokens rejected 401 for 60s",
+        "visual_direction": "Center 60% safe zone: key icon flips from v1 to v2 while 40% of green JWT cards flash red 401.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "code_diff",
+        "on_screen_text": "JWT header carries new kid: v2",
+        "visual_direction": "Minimal decoded JWT header highlights kid: key-2026-v2 glowing amber above a locked gateway box.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Error spike clears after 60s",
+        "visual_direction": "401 graph leaps upward then drops flat straight back to 0 right at the 60-second tick mark.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Comment why: 5... 4... 3...",
+        "visual_direction": "Circular timer sweeps 5 down to 3 inside center safe zone over comment bubble prompt.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... Reveal",
+        "visual_direction": "Countdown snaps open showing stale cached key-v1 sitting beside incoming JWT kid v2.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Stale JWKS TTL + miss storm",
+        "visual_direction": "Gateway rejects kid v2 until TTL=0; uncoalesced arrows hammer the IdP icon red if naive refetch is added.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Publish v1 + v2 overlapping keys",
+        "visual_direction": "JWKS JSON card shows both key-v1 and key-v2 live side-by-side inside a glowing grace-window bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Singleflight refresh on unknown kid",
+        "visual_direction": "100 concurrent unknown-kid checks coalesce into 1 rate-limited IdP fetch; all JWTs flip green 200 OK.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Next rotation shouldn't page you",
+        "visual_direction": "Green 200 badges morph back into spinning key-v2 flipping 401 priming cut into frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tight dark electro pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "A 60-second auth outage right after key rotation almost always comes down to stale JWKS TTL—and naive refetching turns it into an IdP miss storm.\nPublish overlapping old + new keys and use a singleflight, rate-limited refresh on unknown `kid`. Comment `JWKS` if you've hit this in prod.",
+    "hashtags": "#JWT #JWKS #SystemDesign #APIsecurity #Auth #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 30,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-observability-promql-latency-histogram",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "48MS AVERAGE",
+    "headline_accent": "1.8S REAL P99",
+    "subtitle": "Stop averaging latency—fix fleet p99 with histogram_quantile and sum by (le)",
+    "command": "histogram_quantile(0.99, sum by (le) (rate(http_req_duration_seconds_bucket[5m])))",
+    "points": [
+      "Average latency hides severe tail spikes affecting your slowest paying users.",
+      "Omitting sum by (le) returns separate per-pod quantiles you cannot legally average.",
+      "Sum buckets by (le, route) before histogram_quantile to expose the exact slow endpoint."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your forty-eight millisecond latency dashboard is hiding a two-second outage.",
+      "on_screen": "AVG 48MS. REAL P99 1.84S."
+    },
+    "voiceover_script": "Your forty-eight millisecond latency dashboard is hiding a two-second outage. [pause] Users complain checkout freezes, yet sum-over-count average looks totally green at forty-eight milliseconds. Worse, calling histogram_quantile without sum by le returns twelve separate per-pod curves—and averaging percentiles is mathematically broken. [pause] Always aggregate buckets FIRST with sum by le around rate of bucket over five minutes. Now the true fleet p99 jumps straight out: one point eight four seconds! Add route into sum by le comma route with topk three to nail checkout immediately. Keep trusting averages, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Green 48ms avg hides 1.84s p99",
+        "visual_direction": "Center 60% safe zone: green gauge reading 48ms peels away revealing blazing crimson needle at 1.84s.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "sum/count query reads 0.048s",
+        "visual_direction": "Terminal queries Prometheus _sum/_count returning 0.048 with a misleading green checkmark.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "No sum by (le) = 12 series",
+        "visual_direction": "Query without sum by (le) prints jq length 12; warning badge reads CANNOT AVERAGE PERCENTILES.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Why averaging p99 breaks math",
+        "visual_direction": "12 mini pod histograms collapse awkwardly into wrong average, then realign cleanly into one merged bucket bar.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Fix: sum by (le) inside quantile",
+        "visual_direction": "Terminal highlights sum by (le) in bright cyan wrapping rate(http_req_duration_seconds_bucket[5m]).",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "True fleet p99 jumps to 1.84s",
+        "visual_direction": "JSON response line flashes bold crimson \"1.84\" right beside the old crossed-out 0.048.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Group by (le, route) + topk(3)",
+        "visual_direction": "Terminal prints /api/checkout 1.84s in red, /api/search 0.31s amber, /api/health 0.01s green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Always sum buckets before quantile",
+        "visual_direction": "Stacked PromQL rule card: Red crossed avg(_sum/_count) vs Emerald histogram_quantile(0.99, sum by (le)(...)).",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Averages lie to on-call teams",
+        "visual_direction": "1.84s crimson bar snaps back under the peeled-away green 48ms badge priming frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "curl -sG http://prom:9090/api/v1/query --data-urlencode 'query=sum(rate(http_req_duration_seconds_sum[5m])) / sum(rate(http_req_duration_seconds_count[5m]))'",
+        "output": "{\"status\":\"success\",\"data\":{\"result\":[{\"value\":[1735376400,\"0.048\"]}]}}"
+      },
+      {
+        "cmd": "curl -sG http://prom:9090/api/v1/query --data-urlencode 'query=histogram_quantile(0.99, rate(http_req_duration_seconds_bucket[5m]))' | jq -r '.data.result | length'",
+        "output": "12"
+      },
+      {
+        "cmd": "curl -sG http://prom:9090/api/v1/query --data-urlencode 'query=histogram_quantile(0.99, sum by (le) (rate(http_req_duration_seconds_bucket[5m])))'",
+        "output": "{\"status\":\"success\",\"data\":{\"result\":[{\"value\":[1735376400,\"1.84\"]}]}}"
+      },
+      {
+        "cmd": "curl -sG http://prom:9090/api/v1/query --data-urlencode 'query=topk(3, histogram_quantile(0.99, sum by (le, route) (rate(http_req_duration_seconds_bucket[5m]))))' | jq -r '.data.result[] | \"\\(.metric.route) \\(.value[1])s\"'",
+        "output": "/api/checkout 1.84s\n/api/search 0.31s\n/api/health 0.01s"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp precision synth tick",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "A 48ms average feels fast—right until you sum histogram buckets properly and discover checkout p99 is actually 1.84 seconds.\nAlways wrap `rate(..._bucket[5m])` in `sum by (le)` (and `route` to isolate slow endpoints) before calling `histogram_quantile`. Save this PromQL fix.",
+    "hashtags": "#PromQL #Prometheus #Observability #SRE #Monitoring #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 30,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-pattern-serverless-recursive-loop",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "INFINITE LAMBDA",
+    "headline_accent": "RECURSIVE LOOP",
+    "subtitle": "The classic serverless pattern that drains concurrency and bills overnight",
+    "command": "S3/SQS -> Lambda writes back -> S3/SQS -> ∞ (AWS 16-hit breaker, Jul 2023)",
+    "points": [
+      "Real-world failure pattern: Lambda triggered by S3/SQS writes back to the same source.",
+      "Self-triggers spawn exponential invocations draining concurrency and burning bills fast.",
+      "AWS added default 16-invocation recursive loop detection starting July 2023."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One serverless trigger writing back to itself explodes exponentially overnight.",
+      "on_screen": "SERVERLESS INFINITE LOOP"
+    },
+    "voiceover_script": "One serverless trigger writing back to itself explodes exponentially overnight. [pause] This is a classic real-world cloud failure pattern, not just one unlucky company. Picture a Lambda triggered by an S3 bucket or SQS queue. It processes an item, then writes output right back to the SAME bucket or queue without a separate prefix or destination. Every write re-triggers Lambda, spawning exponential invocations that drain account concurrency and burn cloud bills while nobody watches. [pause] It became common enough that starting July 2023, AWS added default sixteen-invocation recursive loop detection. Always split input and output paths, because otherwise",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "One Lambda loops forever",
+        "visual_direction": "Center 60% safe zone: S3/SQS icon fires arrow into Lambda which bends right back into S3/SQS glowing red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Common real-world failure pattern",
+        "visual_direction": "Subtle slate banner reads FAILURE PATTERN (NOT 1 COMPANY) above clean serverless flow diagram.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Trigger: S3 PUT or SQS message",
+        "visual_direction": "Single cyan object drops into /uploads bucket, launching one crisp Lambda execution icon.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Output written to SAME source",
+        "visual_direction": "Lambda saves resized file right back into /uploads with zero prefix filter or output bucket.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Exponential loop multiplies fast",
+        "visual_direction": "1 arrow becomes 2, 4, 8, 16 spiraling rings flooding the center safe zone in pulsing amber.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Concurrency drained. Bills spike.",
+        "visual_direction": "Concurrency gauge hits red ceiling while a dollar meter climbs rapidly beside sleeping moon icon.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "AWS breaker: Jul 2023 default",
+        "visual_direction": "Shield banner drops into center frame labeled AWS Recursive Loop Detection (Jul 2023).",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Stops loop after 16 invocations",
+        "visual_direction": "Counter ticks cleanly 1... 8... 16 and snaps shut with an amber circuit-breaker icon.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 34,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fix: separate input/output buckets",
+        "visual_direction": "Clean left-to-right flow: /in-bucket -> Lambda -> /out-bucket with reserved concurrency cap badge.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add prefix filters + max concurrency",
+        "visual_direction": "Compact config highlights green: separate output bucket + reserved_concurrent_executions + budget alarm.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Never write back to trigger",
+        "visual_direction": "Linear flow folds subtly back into the glowing red circular arrow priming cut into frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Pulsing minimal FinOps synth",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "Not one company—this is a classic serverless failure pattern: a Lambda triggered by S3 or SQS writes right back into the same source, spinning exponential invocations overnight.\nAWS added default 16-invocation recursive loop detection in July 2023, yet separate input/output buckets and concurrency caps are still non-negotiable. Share this with your serverless team.",
+    "hashtags": "#AWSLambda #Serverless #FinOps #CloudArchitecture #SQS #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 30,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-dora-metrics-goodhart-trap",
+    "pillar": "LINUX & SRE",
+    "headline_top": "DORA BONUSES",
+    "headline_accent": "BREAK ENGINEERING",
+    "subtitle": "Goodhart's Law turns Deployment Frequency targets into useless commits",
+    "command": "Metric -> Bonus Target -> 1 real fix sliced into 10 empty config deploys",
+    "points": [
+      "Goodhart's Law: once a metric becomes a target, it stops measuring real performance.",
+      "Bonus-tied Deployment Frequency slices one fix into ten pointless config commits.",
+      "Use DORA as diagnostic team trends—pair with customer reliability, never individual pay."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Tying bonuses to DORA metrics instantly destroys your shipping culture.",
+      "on_screen": "DORA BONUS = FAKE DEPLOYS"
+    },
+    "voiceover_script": "Tying bonuses to DORA metrics instantly destroys your shipping culture. [pause] Remember Goodhart's Law: when a measure becomes a target, it ceases to be a good measure. Attach executive bonuses to Deployment Frequency, and watch engineers slice ONE real bug fix into ten useless README and config commits overnight. Charts turn elite green while customer outages quietly climb. [pause] DORA works as a mirror, never a scorecard. Track trends to unblock slow pipelines—not to rank humans or gate pay. Pair flow with real reliability signals. Weaponize the dashboard instead, and you guarantee",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "DORA targets destroy engineering",
+        "visual_direction": "Center 60% safe zone: green Deploy Frequency bar shoots straight up while a red Outage meter rises beside it.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Goodhart's Law strikes fast",
+        "visual_direction": "Target crosshair snaps over a neutral speedometer icon, turning needle jittery red.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "code_diff",
+        "on_screen_text": "1 real fix sliced 10 ways",
+        "visual_direction": "One solid commit block splits into 10 tiny green badges labeled typo, README, bump-env, blank-line.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Elite green dashboard, angry users",
+        "visual_direction": "Top executive chart sparkles 'ELITE' while bottom user icon flashes red 500 error notifications.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Mirror for bottlenecks, not ranking",
+        "visual_direction": "Leaderboard trophy icon crosses out; clean magnifying glass hovers over CI wait-time bottleneck.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Team-level trends, never individual pay",
+        "visual_direction": "Individual avatar scores blur away into one calm aggregate team flow line over quarters.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 27,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Pair speed with real reliability",
+        "visual_direction": "Balanced card pairs Deployment Flow beside SLO Burn Rate and Customer Error Budget.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 27,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fix systems, stop gaming numbers",
+        "visual_direction": "Pipeline bottleneck clears smoothly; real feature deliveries light emerald without commit spam.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "That's day 30—stop gaming DORA",
+        "visual_direction": "Balanced card snaps back to crosshair-locked speedometer shooting skyward priming frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp closing lo-fi beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Goodhart's Law hits engineering metrics harder than any outage: tie bonuses to Deployment Frequency and teams slice one real fix into ten harmless config deploys.\nUse DORA as a team mirror to clear pipeline bottlenecks—never as a leaderboard. Follow @deploy.sys and comment `DAY30` if you made it through the full 30-day series.",
+    "hashtags": "#DORAMetrics #SRE #EngineeringLeadership #DevOps #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  }
+]

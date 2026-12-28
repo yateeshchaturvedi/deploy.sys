@@ -1,0 +1,607 @@
+[
+  {
+    "day": 18,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "iac-terraform-dag-dependency-graph",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "WHY TERRAFORM RUNS",
+    "headline_accent": "OUT OF FILE ORDER",
+    "subtitle": "Terraform ignores line numbers and executes a parallel dependency DAG.",
+    "command": "terraform graph -type=plan | dot -Tsvg > graph.svg",
+    "points": [
+      "HCL is declarative: Terraform parses references into a directed acyclic graph.",
+      "Independent resources run in parallel up to -parallelism=10 by default.",
+      "Implicit references serialize ordering; avoid overusing brittle depends_on."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Terraform never runs your HCL file from top to bottom.",
+      "on_screen": "TERRAFORM IGNORES LINE ORDER"
+    },
+    "voiceover_script": "Terraform never runs your HCL file from top to bottom. [pause] Reorder every resource block in main dot tf and nothing changes. Instead, Terraform reads references between attributes and builds a DIRECTED ACYCLIC GRAPH—a DAG. [pause] When a subnet references aws_vpc dot main dot id, Terraform draws a hard edge and waits for the VPC first. Meanwhile, ten unrelated S3 buckets or IAM roles fire in PARALLEL—default parallelism ten. [pause] Use implicit references for clean speed, and save depends_on only for hidden edges. Save this graph trick because that explains why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Line order means zero in HCL",
+        "visual_direction": "Center 60% of 9:16 frame: resource blocks inside main.tf shuffle vertically while a green checkmark stays locked.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "code_diff",
+        "on_screen_text": "Subnet placed above VPC still works",
+        "visual_direction": "Center 60%: clean HCL snippet places aws_subnet above aws_vpc with vpc_id reference glowing neon teal.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Parser turns references into a DAG",
+        "visual_direction": "Center 60%: HCL lines dissolve and snap into floating graph nodes connected by crisp directional arrows.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Implicit edge serializes VPC -> Subnet",
+        "visual_direction": "Center 60%: VPC node lights green first; arrow fires downward unlocking Subnet, then EC2 waits behind Subnet.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Unrelated nodes run in parallel",
+        "visual_direction": "Center 60%: 10 independent S3 and IAM node cards light up amber simultaneously on a parallel wave line.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Default worker pool: -parallelism=10",
+        "visual_direction": "Center 60%: dark terminal highlights terraform apply -parallelism=10 with 10 tiny green worker slots active.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Implicit ref vs noisy depends_on",
+        "visual_direction": "Center 60%: left fast wide DAG fans out cleanly; right over-chained depends_on forces slow single-file line.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Export plan DAG with terraform graph",
+        "visual_direction": "Center 60%: terminal runs terraform graph -type=plan | dot -Tsvg, snapping a clean SVG node tree onscreen.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cycles fail fast before apply",
+        "visual_direction": "Center 60%: two nodes arrowing into each other flash red Cycle detected, stopping execution safely at plan.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for faster terraform applies",
+        "visual_direction": "Center 60%: glowing DAG icon pulses beside bookmark prompt, sweeping back into the shuffling main.tf blocks.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "terraform graph -type=plan | head -n 4",
+        "output": "digraph {\n  \"aws_subnet.main\" -> \"aws_vpc.main\"\n  \"aws_instance.api\" -> \"aws_subnet.main\""
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimalist geometric synth",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Terraform ignores where you paste blocks in main.tf—it turns attribute references into a DAG and runs independent resources in parallel (default 10).\nRely on implicit references for fast plans and save depends_on only for hidden side-effect dependencies.\nSave this before your next slow terraform apply.",
+    "hashtags": "#Terraform #IaC #OpenTofu #DevOps #Cloud #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 18,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-devsecops-git-history-leaked-key",
+    "pillar": "DEVSECOPS",
+    "headline_top": "DELETED THE DOT ENV",
+    "headline_accent": "STILL GOT HACKED",
+    "subtitle": "You pushed a delete commit, yet attackers grabbed your AWS key.",
+    "command": "git log -p -S AKIA  # old commit still lives forever",
+    "points": [
+      "A follow-up git rm commit only hides the file from HEAD, never history.",
+      "Automated bots scrape public commits for AWS keys within seconds.",
+      "Rotate the credential first, then rewrite history with git filter-repo."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You deleted the dot env file, yet attackers stole your key anyway.",
+      "on_screen": "DELETED .ENV. STILL HACKED."
+    },
+    "voiceover_script": "You deleted the dot env file, yet attackers stole your key anyway. [pause] Panic sets in after pushing secrets. You run git rm dot env, commit, push, and breathe easy. Thirty seconds later, your AWS account explodes. [pause] Five seconds. How did they read a deleted file? [pause] Comment before the reveal. [pause] Time. Git history is IMMUTABLE. Your delete commit simply stacked a tombstone on top while the original commit holding AKIA stayed public—and bots scrape GitHub pushes in seconds. Rule one: ROTATE the key first. Then purge history. That is why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Deleted .env. Still drained AWS.",
+        "visual_direction": "Center 60% of 9:16 frame: glowing trash icon swallows .env while a red AWS alert siren flashes 30 SECONDS LATER.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "git rm .env && git push",
+        "visual_direction": "Center 60%: dark terminal shows rm .env, commit Remove secret, and green push bar succeeding.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bots hit AWS in 30 seconds",
+        "visual_direction": "Center 60%: red scanner beam sweeps pushed commit and extracts glowing AKIA key badge into an attacker node.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "5s quiz: where was the key?",
+        "visual_direction": "Center 60%: ticking timer ring flashes 5, 4, 3 above a faded .env ghost floating behind HEAD.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Drop your answer right now",
+        "visual_direction": "Center 60%: timer ring completes 2, 1, 0 with a crisp comment icon pulse teasing the Git commit chain.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "HEAD hides it. Old commit lives.",
+        "visual_direction": "Center 60%: three linked commit circles appear; top HEAD says no .env, middle commit glows bright red with AKIA.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "One command pulls old secret",
+        "visual_direction": "Center 60%: terminal runs git log -p -S AKIA showing the plain AWS_ACCESS_KEY_ID line still readable.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Step 1: REVOKE and rotate key",
+        "visual_direction": "Center 60%: giant green badge stamps 1. REVOKE KEY immediately, cutting the attacker node connection red.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 2: git filter-repo purge",
+        "visual_direction": "Center 60%: terminal highlights git filter-repo --path .env --invert-paths rewriting commit chain clean.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Tag a junior dev who needs this",
+        "visual_direction": "Center 60%: bold ROTATE FIRST reminder card pulses, looping back cleanly into the .env trash animation.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Running git rm .env in a follow-up commit never deletes a secret—it stays readable forever in immutable Git history.\nAssume any pushed key is already scraped: revoke and rotate it FIRST, then rewrite history with git filter-repo.\nTag a teammate who still trusts delete commits.",
+    "hashtags": "#DevSecOps #Git #Security #AWS #AppSec #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 18,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-k8s-ingress-tls-secret-mismatch",
+    "pillar": "KUBERNETES",
+    "headline_top": "FAKE INGRESS CERT",
+    "headline_accent": "FIND THE TYPO FAST",
+    "subtitle": "Stop guessing when Kubernetes serves the default fake TLS cert.",
+    "command": "kubectl get ingress app -n prod -o jsonpath='{.spec.tls[0].secretName}'",
+    "points": [
+      "Seeing Fake Certificate means the Ingress controller could not load your TLS secret.",
+      "Compare kubectl describe certificate against the Ingress spec.tls secretName.",
+      "Patch the typo and re-verify the live subject with openssl s_client."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your Kubernetes Ingress is serving a fake certificate right now.",
+      "on_screen": "FAKE INGRESS CERT IN PROD"
+    },
+    "voiceover_script": "Your Kubernetes Ingress is serving a fake certificate right now. [pause] Confirm with openssl s_client and read the subject line: Kubernetes Ingress Controller Fake Certificate. That means your controller FELL BACK because it could not load your TLS secret. [pause] Run kubectl describe certificate app-tls to verify cert-manager actually reports Ready True and prints the exact Secret Name. Now compare that against your Ingress spec dot tls secretName—bingo, a one-word typo pointing at app-tls-old. [pause] Patch that field to app-tls, re-run openssl, and watch your real domain return cleanly. Save this four-step debug chain before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Ingress serving FAKE cert",
+        "visual_direction": "Center 60% of 9:16 frame: bold browser warning flashes NET::ERR_CERT_AUTHORITY_INVALID over red CN=Fake Certificate text.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Confirm fallback cert with openssl",
+        "visual_direction": "Center 60%: terminal runs openssl s_client -servername app.example.com and highlights Fake Certificate in red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Missing secret triggers fake fallback",
+        "visual_direction": "Center 60%: Ingress controller icon searches for missing secret box, shrugs, and emits default gray fake cert.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Check cert-manager Certificate status",
+        "visual_direction": "Center 60%: terminal runs kubectl describe certificate app-tls -n prod showing Ready: True in crisp green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Inspect Ingress tls secretName",
+        "visual_direction": "Center 60%: jsonpath query prints app-tls-old underlined beside app-tls in bright yellow mismatch highlight.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "code_diff",
+        "on_screen_text": "Fix typo: app-tls-old -> app-tls",
+        "visual_direction": "Center 60%: clean YAML diff swaps red - secretName: app-tls-old for green + secretName: app-tls.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Patch Ingress secretName live",
+        "visual_direction": "Center 60%: terminal runs kubectl patch ingress app -n prod printing ingress.networking.k8s.io/app patched.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify live CN=app.example.com",
+        "visual_direction": "Center 60%: terminal re-runs openssl s_client and prints green subject=CN = app.example.com.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Match namespace + secretName always",
+        "visual_direction": "Center 60%: twin checkmarks lock Ingress, Secret, and Namespace into one neat green TLS triangle.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for Ingress TLS debugging",
+        "visual_direction": "Center 60%: crisp TLS debug checklist glows beside bookmark icon, looping back toward the red browser error.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "echo | openssl s_client -servername app.example.com -connect 203.0.113.10:443 2>/dev/null | openssl x509 -noout -subject",
+        "output": "subject=O = Acme Co, CN = Kubernetes Ingress Controller Fake Certificate"
+      },
+      {
+        "cmd": "kubectl describe certificate app-tls -n prod | grep -E \"Secret Name|Status|Message\"",
+        "output": "  Secret Name:  app-tls\n    Message:  Certificate is up to date and has not expired\n    Status:   True"
+      },
+      {
+        "cmd": "kubectl get ingress app -n prod -o jsonpath='{.spec.tls[0].secretName}'",
+        "output": "app-tls-old"
+      },
+      {
+        "cmd": "kubectl patch ingress app -n prod --type=json -p '[{\"op\":\"replace\",\"path\":\"/spec/tls/0/secretName\",\"value\":\"app-tls\"}]'",
+        "output": "ingress.networking.k8s.io/app patched"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp minimalist techno",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "When Kubernetes serves 'Fake Certificate', your Ingress controller could not find the TLS secret named in spec.tls.\nCheck kubectl describe certificate for the real Secret Name, diff it against the Ingress secretName, patch the mismatch, and re-verify with openssl.\nSave this debug chain for your next Ingress deploy.",
+    "hashtags": "#Kubernetes #Ingress #CertManager #TLS #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 18,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-gcp-2025-service-control-null",
+    "pillar": "SYSTEM DESIGN",
+    "headline_top": "ONE NULL FIELD",
+    "headline_accent": "CRASHED GCP GLOBALLY",
+    "subtitle": "How blank policy metadata triggered a 3-hour global crash loop.",
+    "command": "blank metadata -> missing null check (May 29) -> global crash loop",
+    "points": [
+      "On Jun 12, 2025, Google Cloud suffered ~3h of global disruption.",
+      "Blank policy metadata hit a May 29 Service Control path missing a null check.",
+      "Binaries crash-looped globally while us-central1 faced a recovery herd effect."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One blank metadata field crash-looped Google Cloud across the entire globe.",
+      "on_screen": "BLANK FIELD CRASHED GCP"
+    },
+    "voiceover_script": "One blank metadata field crash-looped Google Cloud across the entire globe. [pause] On June twelfth, twenty twenty-five, blank policy metadata replicated automatically into Service Control everywhere at once. [pause] That empty field hit a May twenty-ninth code path that lacked a single NULL CHECK. Binaries crash-looped simultaneously across regions, causing roughly three hours of global Google Cloud disruption. [pause] Even after the bad policy stopped, us-central1 suffered a brutal RECOVERY HERD effect as restarting systems flooded back in together. [pause] Lesson: validate blank inputs early, stage every config push, and stagger recovery traffic carefully. Follow for daily postmortems because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "One null value took GCP down",
+        "visual_direction": "Center 60% of 9:16 frame: glowing policy JSON shows \"metadata\": null cracking a globe icon in neon red.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Jun 12, 2025 | ~3h global impact",
+        "visual_direction": "Center 60%: clean incident banner stamps Jun 12, 2025 over region pins across continents blinking red.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Blank policy metadata replicates",
+        "visual_direction": "Center 60%: single empty white policy envelope duplicates instantaneously down arrows into every Service Control box.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "code_diff",
+        "on_screen_text": "May 29 code lacked null check",
+        "visual_direction": "Center 60%: code card stamped May 29 highlights a missing if-check beside a flashing NullPointer panic badge.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Service Control crash-loops globally",
+        "visual_direction": "Center 60%: circular crash-restart icons spin red simultaneously across regional Service Control nodes.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero staged blast-radius stop",
+        "visual_direction": "Center 60%: data replication wave sweeps straight past empty canary barrier into every region at once.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 26,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fix lands. Recovery begins.",
+        "visual_direction": "Center 60%: red bad-policy node gets cleared out; dozens of asleep service tiles begin waking together.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 26,
+        "end_sec": 30,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "us-central1 hit by herd effect",
+        "visual_direction": "Center 60%: massive crowd of green retry arrows floods one box labeled us-central1, turning it amber again.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 33,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Global blast vs jittered recovery",
+        "visual_direction": "Center 60%: red simultaneous wave top vs staggered smooth green ramp-up waves below.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 33,
+        "end_sec": 37,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Null-check, canary, stagger restarts",
+        "visual_direction": "Center 60%: three crisp shield icons snap in sequence: Schema Gate -> Regional Canary -> Backoff Restart.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save these 3 outage guards",
+        "visual_direction": "Center 60%: bookmark pill pulses under @deploy.sys postmortem stamp, looping straight back to \"metadata\": null.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark ambient tension pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "On Jun 12, 2025, blank policy metadata replicated into Google Cloud Service Control and tripped a May 29 code path missing a null check.\nGlobal binaries crash-looped for ~3 hours, and us-central1 then hit a recovery herd effect as traffic rushed back.\nComment NULL if a missing guard ever bit your prod deploy.",
+    "hashtags": "#GCP #GoogleCloud #SystemDesign #SRE #Outage #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 18,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-arm64-graviton-default-2026",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "STILL DEFAULTING X86",
+    "headline_accent": "BURNING 30% CLOUD CASH",
+    "subtitle": "Running stateless Go, Python, or Node on x86 wastes real margin.",
+    "command": "docker buildx build --platform linux/amd64,linux/arm64 --push",
+    "points": [
+      "Graviton ARM64 commonly delivers 20-40% better price-performance for stateless apps.",
+      "Modern Go, Node, and Python images build multi-arch cleanly in CI.",
+      "Default new services to ARM64; keep x86 strictly for legacy native dependencies."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Defaulting stateless services to x86 is lighting cloud money on fire.",
+      "on_screen": "X86 DEFAULT BURNS 20-40%"
+    },
+    "voiceover_script": "Defaulting stateless services to x86 is lighting cloud money on fire. [pause] If you run Go, Python, or Node APIs on AWS without checking Graviton ARM64, you leave roughly TWENTY to FORTY percent price-performance sitting on the table. [pause] Five years ago, missing wheels made ARM painful. Today? Buildx builds multi-arch images in minutes, Kubernetes mixes nodes cleanly, and managed databases already default to Graviton. [pause] Stop copying old Terraform instance strings from 2021. Benchmark ARM64 in staging this week and default forward. Comment ARM if you already migrated, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "x86 tax: 20-40% extra spend",
+        "visual_direction": "Center 60% of 9:16 frame: glowing dollar bill labeled x86 Default burns down 30% beside a green ARM64 chip.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Go, Python, Node fly on ARM64",
+        "visual_direction": "Center 60%: three crisp language badges slide effortlessly onto a teal Graviton CPU die with green checkmarks.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 10,
+        "visual_type": "split_comparison",
+        "on_screen_text": "20-40% better price-performance",
+        "visual_direction": "Center 60%: paired bar chart shows x86 cost tall and red while ARM64 bar drops 20-40% shorter in bright green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 10,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Old excuse: broken ARM packages",
+        "visual_direction": "Center 60%: dusty 2021 stamp fades off a broken wheel icon, replaced by clean green multi-arch manifest badges.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Multi-arch build takes one flag",
+        "visual_direction": "Center 60%: terminal highlights --platform linux/amd64,linux/arm64 inside docker buildx build command.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 21,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Same tag runs on mixed clusters",
+        "visual_direction": "Center 60%: single image manifest list routes amd64 pods to x86 nodes and arm64 pods to Graviton nodes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 21,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "Swap c6i.large -> c7g.large",
+        "visual_direction": "Center 60%: clean Terraform diff replaces red - instance_type = \"c6i.large\" with green + \"c7g.large\".",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Keep x86 only for legacy libs",
+        "visual_direction": "Center 60%: small corner box labeled Legacy C Binaries stays x86 while wide main fleet glows ARM64 green.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Benchmark one stateless service first",
+        "visual_direction": "Center 60%: staging load chart tracks p99 flat while monthly cost counter ticks smoothly downward.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment ARM if you migrated",
+        "visual_direction": "Center 60%: glowing ARM64 chip badge pulses above comment prompt, looping back into the burning x86 card.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Upbeat minimal electronic",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Defaulting stateless Go, Python, and Node workloads to x86 leaves 20-40% price-performance on the table compared to Graviton ARM64.\nMulti-arch builds are one buildx flag away—keep x86 strictly for services pinned to legacy native binaries.\nComment ARM if your fleet already runs Graviton.",
+    "hashtags": "#FinOps #AWS #Graviton #ARM64 #CloudCost #DeploySys",
+    "media_type": "REELS"
+  }
+]

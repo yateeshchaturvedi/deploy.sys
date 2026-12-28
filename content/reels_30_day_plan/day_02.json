@@ -1,0 +1,642 @@
+[
+  {
+    "day": 2,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "k8s-kubectl-apply-request-lifecycle",
+    "pillar": "KUBERNETES",
+    "headline_top": "AFTER KUBECTL",
+    "headline_accent": "APPLY HITS ENTER",
+    "subtitle": "Seven silent hops turn one YAML file into a running container",
+    "command": "kubectl -> API -> AuthN/Z -> Admission -> etcd -> Kubelet -> CRI",
+    "points": [
+      "API server validates AuthN, RBAC AuthZ, and admission before etcd write",
+      "Controllers watch etcd via informers instead of polling continuously",
+      "Kubelet never runs containers itself; it calls CRI like containerd"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "You think kubectl apply starts your container. It never even touches a node.",
+      "on_screen": "KUBECTL NEVER TOUCHES NODES"
+    },
+    "voiceover_script": "You think kubectl apply starts your container. It never even touches a node. The API server takes your request and runs THREE gates first: AuthN checks identity, AuthZ checks RBAC, and Admission controllers mutate or reject bad specs. [pause] Only then does the API server write desired state to etcd. Next, scheduler and controllers watching via informers assign a node. Kubelet sees the watch event, hands the spec over CRI to containerd, and containerd pulls and starts it. [pause] That whole chain explains why bad pods stall silently. And honestly,",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "KUBECTL NEVER TOUCHES NODES",
+        "visual_direction": "Center 60%: arrow from kubectl toward a worker node snaps off midair and redirects straight into kube-apiserver.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "GATE 1: AuthN CHECKS IDENTITY",
+        "visual_direction": "Center 60%: glowing YAML packet hits shield 1 labeled AuthN, verifying TLS client cert with green tick.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "GATE 2: AuthZ CHECKS RBAC",
+        "visual_direction": "Center 60%: packet passes shield 2 labeled AuthZ matching RoleBinding verbs create/patch in crisp cyan.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "GATE 3: ADMISSION WEBHOOKS",
+        "visual_direction": "Center 60%: Mutating webhook stamps default sidecar icon then Validating webhook clears schema check.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PERSISTED TO etcd FIRST",
+        "visual_direction": "Center 60%: validated spec locks inside glowing etcd cylinder before kubectl prints created on screen.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "INFORMERS WATCH STREAM EVENTS",
+        "visual_direction": "Center 60%: broadcast wave radiates from etcd through API server to Deployment Controller and Scheduler.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SCHEDULER BINDS NODE NAME",
+        "visual_direction": "Center 60%: kube-scheduler stamps nodeName: worker-02 onto the Pod object and writes back to etcd.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KUBELET WATCHES ITS NODE",
+        "visual_direction": "Center 60%: worker-02 Kubelet wakes up, pulls assigned pod spec, and forwards gRPC request downward.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CRI -> CONTAINERD STARTS POD",
+        "visual_direction": "Center 60%: CRI socket pipe hands spec to containerd, which pulls image layers and flips container green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "STUCK? CHECK WHICH HOP",
+        "visual_direction": "Center 60%: mini chain highlights red dot at RBAC (403), Scheduler (Pending), or CRI (ImagePullBackOff).",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "7 HOPS. ZERO MAGIC.",
+        "visual_direction": "Center 60%: chain compresses back into the single broken kubectl->node arrow from frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.",
+    "hashtags": "#Kubernetes #CloudNative #DevOps #SRE #SystemDesign #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 2,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-linux-ssh-slow-30s-login",
+    "pillar": "LINUX & SRE",
+    "headline_top": "1MS PING BUT",
+    "headline_accent": "30S SSH LOGIN",
+    "subtitle": "CPU is idle and ping is fast, yet sshd hangs 30s",
+    "command": "UseDNS no  # /etc/ssh/sshd_config",
+    "points": [
+      "Enabled UseDNS triggers a reverse PTR lookup on every connecting client IP",
+      "Broken or blocked DNS forces sshd to wait out the resolver timeout",
+      "Set UseDNS no and reload sshd—or fix your broken reverse DNS path"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Ping is one millisecond and CPU is idle, yet SSH hangs thirty seconds.",
+      "on_screen": "1MS PING. 30S SSH HANG."
+    },
+    "voiceover_script": "Ping is one millisecond and CPU is idle, yet SSH hangs thirty seconds. Packets fly instantly, load average sits near zero, yet the prompt freezes dead before asking for login. Think you know why? Comment now. Five seconds. [pause] Time is up. When sshd has UseDNS set to yes, it performs a reverse DNS lookup on your client IP before login. If DNS is unreachable or missing a PTR record, SSH blocks until resolver timeouts hit thirty seconds. Flip UseDNS to no, reload sshd, or fix DNS. [pause] Otherwise watch that clock stall again because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1MS PING. 30S SSH HANG.",
+        "visual_direction": "Center 60%: fast green 1ms ping pill contrasts with giant red 30.0s SSH spinner.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "CPU IDLE. NETWORK CLEAN.",
+        "visual_direction": "Center 60%: compact uptime and ping pane show load 0.04 and 0.9ms RTT, both glowing healthy green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "ssh -vvv STALLS PRE-PROMPT",
+        "visual_direction": "Center 60%: verbose SSH log freezes right before authentication methods line with blinking cursor.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "COMMENT GUESS: 5... 4... 3...",
+        "visual_direction": "Center 60%: circular ticking timer counts 5 to 3 over locked sshd icon.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... REVEAL!",
+        "visual_direction": "Center 60%: timer snaps zero and unlocks flashing amber DNS badge.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "UseDNS yes -> PTR LOOKUP",
+        "visual_direction": "Center 60%: sshd fires reverse DNS query packet for client IP toward unreachable resolver cloud.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RESOLVER TIMEOUT BLOCKS LOGIN",
+        "visual_direction": "Center 60%: retries tick 5s, 10s, 30s in red while client SSH terminal waits frozen.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "SET UseDNS no IN sshd_config",
+        "visual_direction": "Center 60%: config diff flips red UseDNS yes to green UseDNS no inside /etc/ssh/sshd_config.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "RELOAD sshd -> 0.2S LOGIN",
+        "visual_direction": "Center 60%: systemctl reload sshd flashes green followed by instant SSH banner in 0.2s.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "split_comparison",
+        "on_screen_text": "BONUS: ALSO CHECK GSSAPI",
+        "visual_direction": "Center 60%: subtle side note card lists GSSAPIAuthentication no as second common SSH stall culprit.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "SAVE FOR NEXT SLOW SSH",
+        "visual_direction": "Center 60%: instant login bar resets to the red 30S SSH HANG spinner matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic? Comment \"DNS\" if you got it.",
+    "hashtags": "#Linux #SSH #SRE #SysAdmin #Networking #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 2,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-k8s-rbac-auth-can-i-debug",
+    "pillar": "KUBERNETES",
+    "headline_top": "STOP USING",
+    "headline_accent": "CLUSTER-ADMIN FIXES",
+    "subtitle": "Impersonate any ServiceAccount to pinpoint and fix 403 RBAC errors",
+    "command": "kubectl auth can-i list pods -n prod --as=system:serviceaccount:prod:app-sa",
+    "points": [
+      "Test exact pod permissions with kubectl auth can-i --as impersonation",
+      "Never slap cluster-admin onto a ServiceAccount to silence 403 errors",
+      "Bind a minimal namespaced Role and re-verify until auth can-i prints yes"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Never give a pod cluster-admin just to stop a Forbidden error.",
+      "on_screen": "DON'T USE CLUSTER-ADMIN"
+    },
+    "voiceover_script": "Never give a pod cluster-admin just to stop a Forbidden error. Debug RBAC in seconds using impersonation. First, run kubectl auth can-i list pods with dash-dash-as system colon serviceaccount colon prod colon app-sa. It returns no. [pause] Now inspect existing RoleBindings in that namespace to spot the missing link. Instead of wildcard permissions, apply a least-privilege Role granting ONLY get and list on pods, paired with a RoleBinding. [pause] Re-run the exact auth can-i check. Seeing yes proves the fix without blasting security wide open. Remember that next time, and",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "DON'T USE CLUSTER-ADMIN",
+        "visual_direction": "Center 60%: bold red X slams across cluster-admin YAML snippet over amber 403 Forbidden alert.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "IMPERSONATE THE SERVICEACCOUNT",
+        "visual_direction": "Center 60%: VHS terminal runs kubectl auth can-i list pods -n prod --as=system:serviceaccount:prod:app-sa.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "RESULT: no (MISSING RBAC)",
+        "visual_direction": "Center 60%: single red word no zooms large beside padlock icon on pods API endpoint.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "CHECK NAMESPACE ROLEBINDINGS",
+        "visual_direction": "Center 60%: terminal runs kubectl get rolebinding -n prod returning No resources found in prod namespace.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "split_comparison",
+        "on_screen_text": "WILDCARD * vs LEAST PRIVILEGE",
+        "visual_direction": "Center 60%: red verbs: [*] card shakes beside crisp green verbs: [get, list] resources: [pods] card.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "DEFINE SCOPED ROLE + BINDING",
+        "visual_direction": "Center 60%: minimal YAML reveals Role pod-reader and RoleBinding pointing to app-sa in prod namespace.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "APPLY LEAST-PRIVILEGE MANIFEST",
+        "visual_direction": "Center 60%: terminal runs kubectl apply -f app-rbac.yaml showing role and rolebinding created.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "RE-TEST: yes",
+        "visual_direction": "Center 60%: terminal re-runs auth can-i command and highlights crisp green yes output.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SECRETS STILL LOCKED DOWN",
+        "visual_direction": "Center 60%: app-sa key unlocks pods list icon while secrets and delete icons stay padlocked.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ZERO EXEC. INSTANT PROOF.",
+        "visual_direction": "Center 60%: clean badge confirms debugging worked straight from laptop without exec-ing into pods.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "SAVE FOR YOUR NEXT 403",
+        "visual_direction": "Center 60%: padlock snaps back onto the red X over cluster-admin matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "kubectl auth can-i list pods -n prod --as=system:serviceaccount:prod:app-sa",
+        "output": "no"
+      },
+      {
+        "cmd": "kubectl get rolebinding -n prod",
+        "output": "No resources found in prod namespace."
+      },
+      {
+        "cmd": "kubectl apply -f app-rbac.yaml",
+        "output": "role.rbac.authorization.k8s.io/pod-reader created\nrolebinding.rbac.authorization.k8s.io/app-sa-pod-reader created"
+      },
+      {
+        "cmd": "kubectl auth can-i list pods -n prod --as=system:serviceaccount:prod:app-sa",
+        "output": "yes"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.",
+    "hashtags": "#Kubernetes #RBAC #DevSecOps #DevOps #K8s #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 2,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-crowdstrike-2024-channel-291",
+    "pillar": "LINUX & SRE",
+    "headline_top": "21 VS 20",
+    "headline_accent": "CRASHED 8.5M PCS",
+    "subtitle": "How CrowdStrike Channel File 291 trapped Windows hosts in boot loops",
+    "command": "Channel File 291: 21 inputs != 20 expected -> Kernel BSOD",
+    "points": [
+      "Jul 19, 2024 update crashed ~8.5 million Windows machines worldwide",
+      "Channel File 291 sent 21 input fields where kernel sensor expected 20",
+      "Delta cancelled ~7,000 flights with ~$500 million reported impact"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One extra input field crashed eight point five million Windows machines.",
+      "on_screen": "21 vs 20: 8.5M CRASHES"
+    },
+    "voiceover_script": "One extra input field crashed eight point five million Windows machines. July 19, 2024. CrowdStrike shipped Channel File 291 worldwide. It passed twenty-one input fields to a kernel sensor expecting ONLY twenty. [pause] That single mismatch caused kernel BSOD boot loops across millions of hosts, trapping machines before they could recover automatically. Delta alone cancelled around seven thousand flights, reporting roughly five hundred million dollars in impact. [pause] Content and config changes running inside the kernel deserve the exact same strict schema checks and staged canary rings as production code. Ship them globally without guardrails, and that is how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "21 vs 20: 8.5M CRASHES",
+        "visual_direction": "Center 60%: stark blue screen flash slams Jul 19, 2024 beside counter rolling to ~8.5M Windows machines.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CHANNEL FILE 291 PUSHED",
+        "visual_direction": "Center 60%: single glowing config card radiates simultaneously outward to global endpoint silhouettes.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "split_comparison",
+        "on_screen_text": "EXPECTED: 20 | SENT: 21",
+        "visual_direction": "Center 60%: 20 green input slots fill neatly; slot 21 bursts past red border flashing mismatch warning.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "KERNEL-MODE SENSOR FAILURE",
+        "visual_direction": "Center 60%: packet dives straight from user space into privileged Ring 0 Windows kernel box triggering red spark.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "INSTANT BSOD BOOT LOOPS",
+        "visual_direction": "Center 60%: grid of miniature monitor screens flips solid blue and loops reboot spinner endlessly.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "TOO BROKEN TO AUTO-HEAL",
+        "visual_direction": "Center 60%: incoming patched file bounces off crashing OS before network stack finishes loading.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DELTA: ~7,000 FLIGHTS CANCELLED",
+        "visual_direction": "Center 60%: departure board rows flip rapidly to CANCELLED beside crisp ~7,000 metric badge.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "~$500M REPORTED IMPACT",
+        "visual_direction": "Center 60%: minimal numeric card displays ~$500M reported Delta impact on stark black background.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "NO CANARY FOR CONTENT",
+        "visual_direction": "Center 60%: red global blast arrow contrasts with green staged rings (1% -> 5% -> 25% -> 100%).",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CONFIG = CODE IN PROD",
+        "visual_direction": "Center 60%: Channel File card gets stamped with Schema Validation and Canary Gate icons.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "RING 0 DEMANDS STAGED ROLLOUT",
+        "visual_direction": "Center 60%: Ring 0 box wrapped behind staged deployment shields stopping slot 21 at ring 1.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "21ST FIELD STOPPED THE WORLD",
+        "visual_direction": "Center 60%: red 21 slot zooms back into frame 0 blue crash flash seamlessly.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\nComment \"CANARY\" if you still roll out config changes globally.",
+    "hashtags": "#CrowdStrike #SRE #Postmortem #Cybersecurity #Windows #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 2,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-opentofu-vs-terraform-2026",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "OPENTOFU VS",
+    "headline_accent": "TERRAFORM NOW",
+    "subtitle": "BSL lock-in, encrypted state, and when staying put still makes sense",
+    "command": "tofu init  # MPL-2.0 + native AES-GCM state",
+    "points": [
+      "OpenTofu stays open-source MPL-2.0 while Terraform moved under BSL",
+      "Native client-side state encryption and early evaluation ship built-in",
+      "Stay on Terraform only if Terraform Enterprise contracts anchor you"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Still running Terraform by default? OpenTofu already won three battles that matter.",
+      "on_screen": "OPENTOFU ALREADY WON 3"
+    },
+    "voiceover_script": "Still running Terraform by default? OpenTofu already won three battles that matter. First, license risk: Terraform shifted to BSL, while OpenTofu stays open-source under the Linux Foundation. Second, native client-side state encryption keeps secrets encrypted inside your S3 bucket without bolt-on wrappers. [pause] Third, early evaluation lets you use variables right inside backend and module blocks. So when does Terraform STILL win? When you already run deep Terraform Cloud or Enterprise governance and switching brings zero ROI. [pause] New greenfield stack? OpenTofu is the smarter default. Otherwise you stay stuck asking why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "OPENTOFU ALREADY WON 3",
+        "visual_direction": "Center 60%: OpenTofu and Terraform badges square off as glowing counter hits 3 on OpenTofu side.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "1. MPL-2.0 vs BSL LICENSE",
+        "visual_direction": "Center 60%: green Open Source MPL-2.0 badge contrasts with amber BSL restriction padlock card.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "LINUX FOUNDATION GOVERNANCE",
+        "visual_direction": "Center 60%: vendor lock icon dissolves into community multi-org shield around OpenTofu.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "split_comparison",
+        "on_screen_text": "2. NATIVE STATE ENCRYPTION",
+        "visual_direction": "Center 60%: plaintext terraform.tfstate exposes password keys; tofu.tfstate wraps inside AES-GCM lock icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "code_diff",
+        "on_screen_text": "ENCRYPTED BEFORE S3 UPLOAD",
+        "visual_direction": "Center 60%: compact encryption block inside tofu config scrambles JSON payload before hitting S3 icon.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "code_diff",
+        "on_screen_text": "3. VARIABLES IN BACKEND BLOCKS",
+        "visual_direction": "Center 60%: backend s3 snippet lights up green with var.state_bucket accepted natively by OpenTofu.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "DROP-IN: tofu init / plan",
+        "visual_direction": "Center 60%: terminal swaps terraform plan to tofu plan with clean identical green diff.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "WHERE TERRAFORM STILL WINS",
+        "visual_direction": "Center 60%: amber Enterprise box highlights deep TFC/TFE policies, existing contracts, and zero-ROI migration.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DON'T MIGRATE FOR SPORT",
+        "visual_direction": "Center 60%: balanced scale weighs Migration Risk against Greenfield Freedom.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "GREENFIELD? PICK OPENTOFU.",
+        "visual_direction": "Center 60%: green checkmark locks next to OpenTofu for new repos; amber Stay badge next to legacy TFE.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "TOFU OR TERRAFORM?",
+        "visual_direction": "Center 60%: split badges snap back to the frame 0 face-off counter seamlessly.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"? Call your shot below.",
+    "hashtags": "#OpenTofu #Terraform #IaC #DevOps #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  }
+]

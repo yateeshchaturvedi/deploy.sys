@@ -1,0 +1,642 @@
+[
+  {
+    "day": 8,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "bgp-anycast-edge-packet-routing",
+    "pillar": "NETWORKING",
+    "headline_top": "ONE IP ADDRESS",
+    "headline_accent": "300 GLOBAL POPS",
+    "subtitle": "How BGP Anycast drops users onto the closest edge.",
+    "command": "Same /24 prefix -> BGP shortest AS-path -> nearest PoP",
+    "points": [
+      "Multiple global PoPs advertise the exact same IP prefix over BGP.",
+      "Internet routers pick the path with the shortest AS-path hop count.",
+      "If one PoP dies, BGP withdraws its route and shifts traffic automatically."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "How does one IP address answer users from Tokyo, London, and Dallas simultaneously?",
+      "on_screen": "1 IP, 300 cities"
+    },
+    "voiceover_script": "How does one IP address answer users from Tokyo, London, and Dallas simultaneously? [pause] It is NOT DNS magic. It is BGP ANYCAST. Dozens of edge data centers advertise the exact same IP prefix to the internet. Nearby routers compare BGP announcements and forward your packet along the shortest AS-path. Tokyo hits Tokyo. London hits London. [pause] Best part? Built-in failover. If Dallas goes dark, its routers stop announcing that prefix. Traffic shifts cleanly to the next nearest PoP in seconds. [pause] Zero client changes, automatic DDoS absorption, one tiny IP. Next time you wonder",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 IP serves the globe",
+        "visual_direction": "Center 60% 9:16 safe zone: glowing 1.1.1.1 badge pings outward simultaneously across stylized globe nodes.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Not DNS tricks: BGP Anycast",
+        "visual_direction": "Center safe zone: Unicast single-dot star fades red; Anycast multi-PoP crown lights bright cyan.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PoPs advertise identical IP prefix",
+        "visual_direction": "Center safe zone: Tokyo, London, and Dallas PoP nodes each broadcast identical /24 badge pulses.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Routers select shortest AS-path",
+        "visual_direction": "Center safe zone: transit router checks two candidate labels: 2 hops green vs 6 hops gray; picks 2 hops.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Users route to nearest edge",
+        "visual_direction": "Center safe zone: three colored packet trails snap straight from Tokyo->Tokyo, London->London, Dallas->Dallas.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Built-in PoP outage failover",
+        "visual_direction": "Center safe zone: Dallas PoP flashes crimson and snaps offline while nearby packets briefly pause.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "BGP withdraws the dead route",
+        "visual_direction": "Center safe zone: red WITHDRAW packet radiates out of Dallas; neighboring router removes Dallas entry.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Traffic reroutes automatically",
+        "visual_direction": "Center safe zone: Dallas packet stream bends smoothly west to next green PoP with zero DNS wait.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Absorbs DDoS floods locally",
+        "visual_direction": "Center safe zone: red attack spikes get pinned inside closest PoP rings instead of converging on one host.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "code_diff",
+        "on_screen_text": "No client config ever changes",
+        "visual_direction": "Center safe zone: single fixed IP badge glows green over rolling global PoP counters.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Follow for deep network visuals",
+        "visual_direction": "Center safe zone: PoP rings zoom back into the single glowing IP over the spinning globe for loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "BGP Anycast advertises one IP prefix from hundreds of PoPs so routers deliver every packet along the shortest AS-path.\nAutomatic locality, failover, and DDoS absorption — save this to explain Anycast cleanly in 30 seconds.",
+    "hashtags": "#BGP #Anycast #Networking #CDN #Cloudflare #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 8,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-tcp-nagle-delayed-ack-stall",
+    "pillar": "NETWORKING",
+    "headline_top": "EVERY RPC STALLS",
+    "headline_accent": "40MS TO 200MS",
+    "subtitle": "CPU is idle and network is clean. What's stalling?",
+    "command": "setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one))",
+    "points": [
+      "Nagle's algorithm buffers small writes until prior bytes get ACKed.",
+      "Delayed ACK waits 40ms on Linux (up to 200ms elsewhere) to piggyback.",
+      "Two back-to-back small writes deadlock until timeout; enable TCP_NODELAY."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Tiny JSON RPC calls suddenly stall forty milliseconds on an empty network.",
+      "on_screen": "Empty wire, 40ms stall"
+    },
+    "voiceover_script": "Tiny JSON RPC calls suddenly stall forty milliseconds on an empty network. [pause] CPU is idle, ping is sub-millisecond, zero packet loss. Yet every write-write-read cycle freezes exactly forty milliseconds on Linux, sometimes two hundred on Windows. Who is holding your packet? Comment now. Five seconds. [pause] [pause] [pause] Time's up. NAGLE'S algorithm met DELAYED ACK. Your app sends a tiny header, then a tiny body. Nagle refuses to send packet two until packet one is ACKed. Meanwhile, the receiver delays that ACK forty milliseconds waiting to piggyback data. [pause] Classic deadlock. Enable TCP_NODELAY on interactive sockets, or you will keep seeing why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Tiny RPC stalls 40ms-200ms",
+        "visual_direction": "Center 60% 9:16 safe zone: flatline latency graph suddenly spikes sharp red stairsteps at 40ms intervals.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "CPU idle, ping under 1ms",
+        "visual_direction": "Center safe zone: green badges check off CPU 5%, Ping 0.4ms, Loss 0% while RPC clock ticks amber.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Two tiny back-to-back writes",
+        "visual_direction": "Center safe zone: client fires small header JSON packet followed instantly by tiny body JSON block.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Your guess? 5...4...3...",
+        "visual_direction": "Center safe zone: crisp neon countdown ticks 5 to 3 beside pulsing packet icon stuck mid-wire.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2...1... reveal the deadlock",
+        "visual_direction": "Center safe zone: timer hits 0 and reveals two colliding labels: NAGLE vs DELAYED ACK.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Nagle holds packet #2 hostage",
+        "visual_direction": "Center safe zone: red barrier freezes packet #2 inside sender buffer with text Waiting for ACK.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Receiver waits 40ms for ACK",
+        "visual_direction": "Center safe zone: receiver holds green ACK badge behind a ticking 40ms countdown timer waiting to piggyback.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Sender waits, receiver waits",
+        "visual_direction": "Center safe zone: staring-contest arrows lock red between both ends until timer hits 40ms timeout.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Enable TCP_NODELAY on sockets",
+        "visual_direction": "Center safe zone: crisp C/Go socket flag line lights green setting TCP_NODELAY = 1.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Latency drops from 40ms to 0.5ms",
+        "visual_direction": "Center safe zone: spike graph collapses instantly to a flat glowing green 0.5ms line.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Got it right? Comment below",
+        "visual_direction": "Center safe zone: flat green line jumps straight back up to the 40ms red stairstep matching frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Nagle's algorithm holds your second small write waiting for an ACK while Delayed ACK pauses 40ms (up to 200ms) waiting for data.\nSet TCP_NODELAY or buffer into one write — comment NODELAY if this classic ever bit your prod service.",
+    "hashtags": "#TCP #Networking #Performance #Linux #Backend #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 8,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-opentofu-encrypted-state-migration",
+    "pillar": "INFRASTRUCTURE AS CODE",
+    "headline_top": "ENCRYPT STATE FILE",
+    "headline_accent": "WITH OPENTOFU",
+    "subtitle": "Migrate plaintext Terraform state to client-side AES-GCM.",
+    "command": "method \"aes_gcm\" \"primary\" { keys = key_provider.pbkdf2.state_key }",
+    "points": [
+      "OpenTofu encrypts state client-side before sending bytes to your backend.",
+      "Add fallback unencrypted method once so OpenTofu can read old state.",
+      "Run apply -refresh-only, verify ciphertext, then remove fallback and enforce."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your remote state file still holds database passwords in raw plaintext JSON.",
+      "on_screen": "Plaintext state leaks secrets"
+    },
+    "voiceover_script": "Your remote state file still holds database passwords in raw plaintext JSON. [pause] OpenTofu fixes this client-side with AES-GCM encryption before state ever hits S3. Add a terraform encryption block with a pbkdf2 key provider and an aes_gcm method. To migrate existing state, add one temporary unencrypted fallback block so OpenTofu can read your old file. [pause] Run tofu init, then tofu apply dash refresh-only. OpenTofu rewrites state encrypted without touching real cloud resources. Inspect the file to verify ciphertext, then delete the fallback and set enforced true. Save this migration before",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Plaintext secrets inside state",
+        "visual_direction": "Center 60% 9:16 safe zone: terraform.tfstate JSON reveals red glowing password field before lock slams over it.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Verify state currently plaintext",
+        "visual_direction": "Center safe zone: terminal peeks at head of local/remote state JSON showing readable version and outputs.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add pbkdf2 and aes_gcm blocks",
+        "visual_direction": "Center safe zone: clean HCL block highlights key_provider pbkdf2 and method aes_gcm in green.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add temporary unencrypted fallback",
+        "visual_direction": "Center safe zone: amber highlight focuses fallback { method = method.unencrypted.migrate } inside state block.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Run tofu init to configure",
+        "visual_direction": "Center safe zone: dark terminal runs tofu init cleanly, showing OpenTofu successfully initialized.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Run tofu apply -refresh-only",
+        "visual_direction": "Center safe zone: terminal runs tofu apply -refresh-only -auto-approve with zero resources changed.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Client encrypts before upload",
+        "visual_direction": "Center safe zone: JSON passes through green AES-GCM lock locally before scrambled bytes enter S3 bucket.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Confirm ciphertext in backend",
+        "visual_direction": "Center safe zone: state inspection shows serial + encrypted_data + encryption_version JSON keys.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "Remove fallback, set enforced = true",
+        "visual_direction": "Center safe zone: red strikes out fallback block; green inserts enforced = true inside state block.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Plaintext reads now hard-blocked",
+        "visual_direction": "Center safe zone: unencrypted JSON bounces off cyan shield stamp reading ENFORCED AES-GCM.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for your IaC rollout",
+        "visual_direction": "Center safe zone: encrypted blob cracks briefly back into red plaintext JSON preview bridging into opening hook.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "head -n 3 terraform.tfstate",
+        "output": "{\n  \"version\": 4,\n  \"terraform_version\": \"1.8.0\","
+      },
+      {
+        "cmd": "tofu init",
+        "output": "Initializing the backend...\nOpenTofu has been successfully initialized!"
+      },
+      {
+        "cmd": "tofu apply -refresh-only -auto-approve",
+        "output": "Apply complete! Resources: 0 added, 0 changed, 0 destroyed."
+      },
+      {
+        "cmd": "jq 'keys' terraform.tfstate",
+        "output": "[\"encrypted_data\", \"encryption_version\", \"lineage\", \"meta\", \"serial\"]"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "OpenTofu's encryption block encrypts state client-side with AES-GCM before bytes ever leave your runner.\nMigrate safely with a temporary fallback + tofu apply -refresh-only, then remove fallback and set enforced = true — comment TOFU for the full HCL snippet.",
+    "hashtags": "#OpenTofu #Terraform #IaC #DevSecOps #CloudSecurity #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 8,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-fastly-2021-vcl-bug",
+    "pillar": "NETWORKING",
+    "headline_top": "ONE VALID CONFIG",
+    "headline_accent": "85% GLOBAL 503S",
+    "subtitle": "How a dormant Fastly bug waited nearly a month to fire.",
+    "command": "May 12 latent bug  ->  Jun 8 valid VCL  ->  85% 503s",
+    "points": [
+      "The latent software bug shipped May 12 and stayed hidden for weeks.",
+      "One customer's completely valid VCL push finally hit the edge case.",
+      "Errors hit 85% globally with 95% recovered in 49 minutes."
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "One customer pushed a completely valid config and knocked Fastly offline globally.",
+      "on_screen": "Valid config, global 503s"
+    },
+    "voiceover_script": "One customer pushed a completely valid config and knocked Fastly offline globally. [pause] June eighth, twenty twenty-one. Fastly's error rate rocketed to roughly eighty-five percent, blanketing major sites with 503 errors. Did a hacker breach the edge? No. [pause] The real culprit had been sitting dormant since May twelfth inside a routine software release. For nearly a month, normal configs never touched that hidden code path. Then one customer updated a totally VALID VCL setting, waking the bug everywhere simultaneously. [pause] Engineers recovered ninety-five percent of traffic in forty-nine minutes. Latent bugs lie quiet until scale trips them, proving how",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Valid config triggered global 503s",
+        "visual_direction": "Center 60% 9:16 safe zone: green Valid VCL badge passes checkmark, then instantly flashes crimson 503 wall.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "June 8, 2021: 85% errors",
+        "visual_direction": "Center safe zone: clean date banner sits above global error meter rocketing straight up to 85%.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Major sites served HTTP 503",
+        "visual_direction": "Center safe zone: grid of generic storefront and media tiles flips green to amber to solid 503 red.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Not an attack, not typo",
+        "visual_direction": "Center safe zone: DDoS and Bad Syntax cards slide off crossed out; Dormant Bug silhouette glows dimly.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Bug shipped back on May 12",
+        "visual_direction": "Center safe zone: calendar flips backward to May 12; subtle red spark hides quietly inside one edge node.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Dormant for nearly four weeks",
+        "visual_direction": "Center safe zone: timeline sweeps May 12 to June 8 showing green traffic completely bypassing the hidden branch.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "Single valid VCL change pushed",
+        "visual_direction": "Center safe zone: clean green VCL config arrow enters edge pipeline and strikes the dormant red branch.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Global fleet tripped at once",
+        "visual_direction": "Center safe zone: ripple flash ignites all PoP icons across map simultaneously into red 503 rings.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "95% recovered in 49 minutes",
+        "visual_direction": "Center safe zone: stopwatch ticks to 49:00 as red global error meter plunges back down to green 5% line.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Separate latent code from triggers",
+        "visual_direction": "Center safe zone: timeline pins 'Shipped May 12' far left from 'Triggered Jun 8' on right.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Fuzz rare config combinations early",
+        "visual_direction": "Center safe zone: green shield scans multiple VCL paths catching the hidden branch before production.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for postmortem study",
+        "visual_direction": "Center safe zone: green VCL check snaps back into the crimson 503 wall bridging into frame 0.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic analog pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Fastly's June 8, 2021 outage (85% global errors, 95% recovered in 49 min) started with a latent bug shipped May 12 and woken by a valid customer VCL update.\nThe commit that caused your outage might already be in prod — share this with your infra team.",
+    "hashtags": "#Fastly #CDN #Networking #Outage #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 8,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-gpu-fractional-mig-vs-dedicated",
+    "pillar": "AI INFRA",
+    "headline_top": "STOP GIVING DEVS",
+    "headline_accent": "FULL 80GB H100S",
+    "subtitle": "Most notebooks leave 80% of that VRAM completely idle.",
+    "command": "1x H100 (80GB)  ->  7x MIG slices (1g.10gb isolated)",
+    "points": [
+      "Dev notebooks and small models rarely touch an entire 80GB GPU.",
+      "NVIDIA MIG partitions one H100 into up to seven hardware slices.",
+      "Time-slicing works for bursty dev workloads without hard isolation."
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Handing every dev notebook a full 80-gig H100 burns eighty percent idle.",
+      "on_screen": "80% of H100 sits idle"
+    },
+    "voiceover_script": "Handing every dev notebook a full 80-gig H100 burns eighty percent idle. [pause] Teams spin up dedicated GPU nodes per Jupyter pod, then stare at utilization graphs hovering around twelve percent VRAM. Cloud bills explode while hardware sleeps. [pause] Use NVIDIA MIG slicing instead. One H100 splits into up to SEVEN hardware-isolated instances with dedicated memory and compute. Need even lighter sharing for bursty dev work? Kubernetes GPU time-slicing stacks multiple pods on one card. [pause] Reserve full cards for real training runs and heavy serving. Otherwise your GPU spend shows why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "80% of your H100 sits idle",
+        "visual_direction": "Center 60% 9:16 safe zone: giant sleek 80GB H100 memory bar lights tiny 16GB sliver green; 64GB blinks dark empty.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "One Jupyter pod per GPU",
+        "visual_direction": "Center safe zone: four expensive GPU server icons each run a single tiny blue notebook dot.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Cloud bill spikes, VRAM empty",
+        "visual_direction": "Center safe zone: amber dollar counter climbs fast while GPU utilization needle drifts down near 12%.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Stop paying for sleeping silicon",
+        "visual_direction": "Center safe zone: red stamp slaps WASTED over empty VRAM gap across three idle cards.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "MIG slices H100 into 7",
+        "visual_direction": "Center safe zone: one glowing H100 chip lasers cleanly into seven equal isolated green slice blocks.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Hardware-isolated memory and compute",
+        "visual_direction": "Center safe zone: seven notebook icons land one per slice with bold divider walls blocking noisy neighbors.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "Add time-slicing for bursty dev",
+        "visual_direction": "Center safe zone: clean K8s device-plugin YAML highlights replicas: 4 for lightweight time-slicing.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "split_comparison",
+        "on_screen_text": "MIG vs time-slicing trade-off",
+        "visual_direction": "Center safe zone: crisp two-row matrix marks MIG = hard isolation, Time-slice = bursty dev sharing.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Full H100s for training only",
+        "visual_direction": "Center safe zone: distributed training bar lights 100% VRAM solid cyan on reserved full-card pool.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Slash idle GPU spend fast",
+        "visual_direction": "Center safe zone: four GPU boxes collapse cleanly down into one fully packed green H100 box.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Send to your ML infra lead",
+        "visual_direction": "Center safe zone: seven green slices merge back into the lonely 80% empty H100 bar for seamless loop.",
+        "sfx": "bass_drop"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Driving minimal electro beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Giving every dev notebook a dedicated 80GB H100 turns into a massive idle-VRAM tax.\nUse NVIDIA MIG for up to 7 hardware-isolated slices or time-slicing for bursty dev pods — save this before renewing your GPU reservation.",
+    "hashtags": "#AIInfra #GPU #Kubernetes #FinOps #MLOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

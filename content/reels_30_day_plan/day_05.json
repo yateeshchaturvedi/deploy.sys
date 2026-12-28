@@ -1,0 +1,642 @@
+[
+  {
+    "day": 5,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "container-namespaces-cgroups-unionfs",
+    "pillar": "CONTAINERS",
+    "headline_top": "CONTAINERS ARE",
+    "headline_accent": "NOT MINI VMS",
+    "subtitle": "Namespaces, cgroups, and OverlayFS wrapping one ordinary Linux process",
+    "command": "Namespaces (view) + cgroups (limits) + OverlayFS (files) -> 1 Kernel",
+    "points": [
+      "Containers share the host Linux kernel with zero guest OS hypervisor",
+      "Namespaces isolate what a process sees: PIDs, mounts, network, and users",
+      "cgroups enforce CPU/RAM caps while OverlayFS stacks copy-on-write layers"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "A container is not a mini VM. It is just one trick process.",
+      "on_screen": "CONTAINER = 1 LINUX PROCESS"
+    },
+    "voiceover_script": "A container is not a mini VM. It is just one trick process. There is no hypervisor and NO separate kernel booting inside. Docker simply wraps a regular Linux process in three kernel features. First, namespaces control what it can SEE—giving it fake PID one, its own network, and mount view. [pause] Second, cgroups control what it can USE, capping CPU and memory so neighbors survive. Third, OverlayFS stacks read-only image layers beneath one thin writable top layer. All sharing ONE host kernel. [pause] Remember that illusion next time someone claims",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "CONTAINER = 1 LINUX PROCESS",
+        "visual_direction": "Center 60%: glowing Docker box shatters open revealing a single ordinary Linux PID icon inside.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "VM (GUEST OS) vs CONTAINER",
+        "visual_direction": "Center 60%: left stacks Hypervisor + Guest Kernel + App; right drops straight onto one shared Host Kernel.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3 KERNEL PRIMITIVES",
+        "visual_direction": "Center 60%: three crisp glowing rings orbit the process labeled Namespaces, cgroups, and OverlayFS.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "1. NAMESPACES = VISIBILITY",
+        "visual_direction": "Center 60%: frosted glass wall slides around process labeling PID, NET, MNT, UTS, IPC, USER.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "split_comparison",
+        "on_screen_text": "INSIDE: PID 1 | HOST: PID 8412",
+        "visual_direction": "Center 60%: container goggles see PID 1 while outer host view shows the exact same process as PID 8412.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2. cgroups = RESOURCE CAPS",
+        "visual_direction": "Center 60%: glowing steel ceiling clamps tightly above process labeled CPU: 2 cores, RAM: 512MB.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "NOISY NEIGHBORS CONTAINED",
+        "visual_direction": "Center 60%: spiking memory arrow bounces harmlessly off cgroup lid keeping sibling container green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3. OverlayFS = LAYERED FILES",
+        "visual_direction": "Center 60%: read-only lowerdir image slices stack neatly under one thin green writable upperdir.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "COPY-ON-WRITE SAVES DISK",
+        "visual_direction": "Center 60%: ten containers share identical blue lowerdir layers while writing tiny separate upperdirs.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "ONE SHARED HOST KERNEL",
+        "visual_direction": "Center 60%: single glowing Linux kernel foundation lights underneath every isolated container pill.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "NO MAGIC. JUST LINUX.",
+        "visual_direction": "Center 60%: three rings re-form into Docker cube cracking back to frame 0 PID icon seamlessly.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Low-fi tech pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Strip away the marketing and a container is just a regular Linux process inside namespaces (visibility), cgroups (limits), and OverlayFS (copy-on-write layers).\nBecause it shares the host kernel, kernel exploits matter way more than on true VMs.\nSave this breakdown for your next Docker deep dive.",
+    "hashtags": "#Docker #Linux #Containers #Kernel #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 5,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-linux-zombie-processes-fork-fail",
+    "pillar": "LINUX & SRE",
+    "headline_top": "60GB RAM FREE",
+    "headline_accent": "STILL CAN'T FORK",
+    "subtitle": "SSH and cron die with Resource temporarily unavailable—what ran out?",
+    "command": "ps -eo stat,ppid,cmd | grep '^Z'",
+    "points": [
+      "Zombie processes hold zero RAM yet still occupy entries in the PID table",
+      "Hitting pid_max or cgroup pids.max blocks fork() with EAGAIN errors",
+      "Killing zombies does nothing; fix or restart the parent leaking wait()"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Sixty gigabytes free, empty disk, yet SSH fails Resource temporarily unavailable.",
+      "on_screen": "60GB FREE. FORK FAILS."
+    },
+    "voiceover_script": "Sixty gigabytes free, empty disk, yet SSH fails Resource temporarily unavailable. Cron jobs stall and even ls cannot spawn. What invisible limit ran out? Comment now. Five seconds. [pause] Time is up. The PID table is FULL of zombie processes. A dead child whose parent never called wait stays as a defunct Z entry—using zero RAM, yet still hoarding a process slot. Hit pid_max or cgroup pids.max and fork fails instantly. Kill minus-nine on a zombie does NOTHING. Restart the leaky parent. [pause] Next time you see",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "60GB FREE. FORK FAILS.",
+        "visual_direction": "Center 60%: healthy green RAM 60GB gauge slams beside red fork: Resource temporarily unavailable.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "EVEN ls CANNOT SPAWN",
+        "visual_direction": "Center 60%: terminal shows -bash: fork: retry: Resource temporarily unavailable in crisp red.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "split_comparison",
+        "on_screen_text": "RAM: OK | DISK: OK | INODES: OK",
+        "visual_direction": "Center 60%: three green gauges rule out memory, disk, and inodes before pointing to mystery slot counter.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "GUESS IN COMMENTS: 5... 4... 3...",
+        "visual_direction": "Center 60%: ticking timer ring sweeps 5 down to 3 above cryptic Z letter silhouette.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 15,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2... 1... ZOMBIE PID TABLE!",
+        "visual_direction": "Center 60%: timer snaps zero unveiling red 32768 / 32768 pid_max gauge overflowing with Z icons.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ZERO RAM. STILL TAKES A PID.",
+        "visual_direction": "Center 60%: defunct gray <defunct> ghost occupies full process-table slot while RAM meter stays near zero.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "PARENT SKIPPED wait() REAPING",
+        "visual_direction": "Center 60%: parent app icon spawns children that turn into stacked Z zombies piling beside it.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "FIND THE PARENT PPID",
+        "visual_direction": "Center 60%: ps -eo stat,ppid,cmd | grep ^Z highlights repeating PPID 4109 in bright amber.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "split_comparison",
+        "on_screen_text": "kill -9 ZOMBIE = NO EFFECT",
+        "visual_direction": "Center 60%: red X cancels kill -9 zombie; green arrow restarts parent PPID 4109 clearing entire table.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "FIX: USE PROPER PID 1 REAPER",
+        "visual_direction": "Center 60%: tiny init/tini badge sits above app reaping exited children immediately to zero.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "CHECK pid_max BEFORE BLAMING RAM",
+        "visual_direction": "Center 60%: empty PID table refills with Z ghosts flashing back to frame 0 error banner.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Zombies burn zero RAM—yet each `<defunct>` entry holds a PID slot until its parent reaps it with `wait()`.\nWhen `pid_max` or cgroup `pids.max` fills, `fork()` dies with `Resource temporarily unavailable`. Find the parent PPID instead of running `kill -9` on zombies.\nComment \"ZOMBIE\" if you've hit this in prod.",
+    "hashtags": "#Linux #SRE #Processes #SysAdmin #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 5,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-git-secret-purge-filter-repo",
+    "pillar": "DEVSECOPS",
+    "headline_top": "PURGE LEAKED",
+    "headline_accent": "GIT KEYS RIGHT",
+    "subtitle": "Deleting a secret in a new commit leaves it forever in history",
+    "command": "git filter-repo --path config/.env --invert-paths --force",
+    "points": [
+      "Deleting a committed key does NOT erase it from earlier Git history",
+      "Scan full commit history with gitleaks and rewrite via git filter-repo",
+      "Always rotate and revoke the exposed key—assume scrapers grabbed it"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Deleting a leaked API key in a new commit still leaves it exposed.",
+      "on_screen": "GIT RM != SECRET DELETED"
+    },
+    "voiceover_script": "Deleting a leaked API key in a new commit still leaves it exposed. Automated bots scrape public Git history in seconds. First, scan every past commit with gitleaks detect dash-dash-source dot. It flags the exact commit holding config slash dot-env. [pause] Next, rewrite history cleanly with git filter-repo dash-dash-path config slash dot-env dash-dash-invert-paths dash-dash-force. Re-run gitleaks right after to verify zero leaks remain anywhere in git. [pause] Last step—never skip it: revoke that key immediately in IAM and rotate a fresh credential. Force-pushing alone never revokes access, because",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "GIT RM != SECRET DELETED",
+        "visual_direction": "Center 60%: red AKIA key hides inside glowing older commit node below green delete-file HEAD commit.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "SCAN HISTORY WITH gitleaks",
+        "visual_direction": "Center 60%: VHS terminal runs gitleaks detect --source . --no-banner revealing aws-access-token leak.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "SCRAPERS READ OLD COMMITS",
+        "visual_direction": "Center 60%: git log chain exposes commit 4f91a glowing crimson despite clean HEAD above it.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "REWRITE VIA git filter-repo",
+        "visual_direction": "Center 60%: terminal runs git filter-repo --path config/.env --invert-paths --force cleanly.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "OLD FILE WIPED ALL COMMITS",
+        "visual_direction": "Center 60%: glowing sweep passes every commit node scrubbing red config/.env icon out permanently.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "RE-SCAN: no leaks found",
+        "visual_direction": "Center 60%: terminal re-runs gitleaks detect --source . --no-banner printing green no leaks found.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "STEP 4: REVOKE KEY NOW!",
+        "visual_direction": "Center 60%: siren amber badge locks onto screen reminding viewers key is already burned once pushed.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "DEACTIVATE KEY IN AWS IAM",
+        "visual_direction": "Center 60%: terminal runs aws iam update-access-key --status Inactive killing leaked token immediately.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "code_diff",
+        "on_screen_text": "RE-ADD REMOTE & FORCE-PUSH",
+        "visual_direction": "Center 60%: crisp note reminds filter-repo removes origin for safety before coordinated force push.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ADD PRE-COMMIT gitleaks HOOK",
+        "visual_direction": "Center 60%: green pre-commit shield blocks future .env files straight on developer laptop.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "PURGE, PUSH, AND ROTATE",
+        "visual_direction": "Center 60%: clean green history snaps back to hidden red commit key matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "gitleaks detect --source . --no-banner",
+        "output": "Finding:     AKIAIOSFODNN7EXAMPLE\nRuleID:      aws-access-token\nFile:        config/.env\nCommit:      4f91a2c8d3e0b7"
+      },
+      {
+        "cmd": "git filter-repo --path config/.env --invert-paths --force",
+        "output": "Parsed 418 commits\nNew history written in 0.24 seconds; now repacking/cleaning...\nCompletely finished after 0.61 seconds."
+      },
+      {
+        "cmd": "gitleaks detect --source . --no-banner",
+        "output": "INF 418 commits scanned.\nINF no leaks found"
+      },
+      {
+        "cmd": "aws iam update-access-key --access-key-id AKIAIOSFODNN7EXAMPLE --status Inactive",
+        "output": ""
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "If you ever commit a secret and run `git rm`, it's still sitting in history for anyone to read.\nScan with `gitleaks`, scrub history via `git filter-repo` (re-add `origin` before coordinated force-push), and ALWAYS rotate/revoke the key.\nBookmark this emergency checklist before you ever need it.",
+    "hashtags": "#Git #DevSecOps #Security #Secrets #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 5,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-knight-capital-2012-8th-server",
+    "pillar": "CI/CD",
+    "headline_top": "1 MISSED SERVER",
+    "headline_accent": "COST $440 MILLION",
+    "subtitle": "How a manual deploy woke dead trading code for 45 catastrophic minutes",
+    "command": "Deploy: 7/8 SMARS servers -> 8th woke Power Peg",
+    "points": [
+      "Aug 1, 2012: manual rollout skipped 1 of 8 SMARS trading servers",
+      "Repurposed flag revived dormant dead Power Peg code across 154 stocks",
+      "45 minutes burned ~$440M (later finalized above $460M by the SEC)"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "Skipping one server during a manual deploy cost four hundred forty million dollars.",
+      "on_screen": "1 MISSED SERVER = ~$440M"
+    },
+    "voiceover_script": "Skipping one server during a manual deploy cost four hundred forty million dollars. August 1, 2012. Knight Capital deployed new trading software manually across eight SMARS servers. Seven got updated. The eighth was MISSED. [pause] That release repurposed an old config flag. On the un-updated eighth server, that flag woke dormant Power Peg test code that nobody had deleted in years. When markets opened, it fired erroneous orders across one hundred fifty-four stocks for forty-five minutes. [pause] Losses hit roughly four hundred forty million—later finalized above four hundred sixty million by the SEC. Manual deploys burn cash, just like",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "1 MISSED SERVER = ~$440M",
+        "visual_direction": "Center 60%: dark ledger stamps Aug 1, 2012 beside glowing red ~$440M ticker counter.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "8 SMARS PRODUCTION SERVERS",
+        "visual_direction": "Center 60%: neat 4x2 grid draws eight identical SMARS server tiles glowing neutral gray.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "MANUAL DEPLOY: 7 OF 8 UPDATED",
+        "visual_direction": "Center 60%: green checkmarks land manually one-by-one on tiles 1 through 7; tile 8 stays dim gray.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "SERVER 8 WAS MISSED",
+        "visual_direction": "Center 60%: camera zooms onto lone gray Server 8 flashing bright amber STALE CODE badge.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "code_diff",
+        "on_screen_text": "OLD CONFIG FLAG REPURPOSED",
+        "visual_direction": "Center 60%: flag toggle flips ON routing into dormant Power Peg module still sitting on Server 8.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DORMANT DEAD CODE WOKE UP",
+        "visual_direction": "Center 60%: dusty gray POWER PEG box cracks bright crimson sparks when market bell hits OPEN.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "154 STOCKS. ERRONEOUS ORDERS.",
+        "visual_direction": "Center 60%: cascade of red order arrows fires wildly across scrolling tickers labeled 154 stocks.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "45 MIN: ~$440M LOSS",
+        "visual_direction": "Center 60%: 45-minute stopwatch sweeps red while loss climbs past ~$440M (note: >$460M SEC final).",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "MANUAL SSH vs IMMUTABLE CI/CD",
+        "visual_direction": "Center 60%: red hand-copied server checklist contrasts with green automated fleet rollout verification.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "DELETE DEAD CODE. NEVER REUSE.",
+        "visual_direction": "Center 60%: trash icon removes dormant flag block cleanly before release check turns green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 36,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "AUTOMATE + VERIFY ALL 8/8",
+        "visual_direction": "Center 60%: automated health gate lights all 8 SMARS server tiles synchronized bright green.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 36,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "ONE MISSED HOST KILLS",
+        "visual_direction": "Center 60%: tile 8 dims back out snapping directly into the red ~$440M frame 0 card.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Aug 1, 2012: a manual rollout skipped 1 of 8 SMARS servers, a repurposed flag woke dead Power Peg code across 154 stocks, and 45 minutes wiped out ~$440M (>$460M finalized by the SEC).\nAutomate deploys, verify fleet parity, and delete dead code instead of reusing flags.\nShare this with anyone still SSH-deploying by hand.",
+    "hashtags": "#CICD #Postmortem #DevOps #SRE #SoftwareEngineering #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 5,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-observability-bill-exceeds-compute",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "MONITORING COSTS",
+    "headline_accent": "MORE THAN COMPUTE",
+    "subtitle": "High-cardinality labels and chatty INFO logs silently wreck your SaaS bill",
+    "command": "OTel Collector -> drop user_id tag + sample noisy INFO logs",
+    "points": [
+      "Unbounded labels like user_id or request_id explode custom metric cardinality",
+      "Chatty INFO logs in hot paths rack up massive monthly ingest charges",
+      "Move IDs into traces, drop bad tags in OTel, and sample routine logs"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your observability bill just beat your EC2 bill. That means you monitor wrong.",
+      "on_screen": "DATADOG > EC2 = BROKEN"
+    },
+    "voiceover_script": "Your observability bill just beat your EC2 bill. That means you monitor wrong. Watching servers should never cost MORE than running them. Ninety percent of the time, TWO culprits torch your budget. First: high-cardinality metric tags like user_id, order_id, or pod IP multiplying every single counter into millions of billed time series. [pause] Second: firing chatty INFO logs inside hot request loops. Put high-cardinality IDs in traces, NOT metrics. Drop useless tags inside an OpenTelemetry Collector and sample routine success logs. [pause] Ignore cardinality hygiene, and watch how fast",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "DATADOG > EC2 = BROKEN",
+        "visual_direction": "Center 60%: amber monitoring invoice bar rockets taller than blue EC2 compute bar with flashing alert.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 6,
+        "visual_type": "split_comparison",
+        "on_screen_text": "2 SILENT BILL KILLERS",
+        "visual_direction": "Center 60%: twin crimson cards slam open labeled High-Cardinality Tags and Chatty INFO Logs.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 6,
+        "end_sec": 9,
+        "visual_type": "code_diff",
+        "on_screen_text": "NEVER TAG METRICS WITH user_id",
+        "visual_direction": "Center 60%: metric line http_requests{user_id=\"...\"} flashes red explosion multiplier icon.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 9,
+        "end_sec": 12,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "1 METRIC -> MILLIONS OF SERIES",
+        "visual_direction": "Center 60%: one innocent counter splits exponentially into a dense grid of billed custom time series.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 12,
+        "end_sec": 16,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "HOT-LOOP INFO LOG SPAM",
+        "visual_direction": "Center 60%: scrolling flood of identical INFO Request succeeded lines racks up gigabyte ingest counter.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 16,
+        "end_sec": 19,
+        "visual_type": "split_comparison",
+        "on_screen_text": "METRICS = LOW | TRACES = HIGH",
+        "visual_direction": "Center 60%: route splits status/route labels to Metrics box and user_id/request_id to Traces box.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "FILTER IN OTel COLLECTOR",
+        "visual_direction": "Center 60%: OpenTelemetry Collector funnel strips high-cardinality labels before vendor export pipe.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "code_diff",
+        "on_screen_text": "KEEP 100% ERRORS. SAMPLE 200s.",
+        "visual_direction": "Center 60%: policy keeps every 5xx/error span green while sampling routine 200 INFO noise down.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 28,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "ZERO VISIBILITY LOST",
+        "visual_direction": "Center 60%: crisp incident graph still pinpoints exact failing trace while spend bar shrinks sharply.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 28,
+        "end_sec": 31,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "AUDIT TOP 5 METRICS TODAY",
+        "visual_direction": "Center 60%: compact card spotlights top custom-metric cardinality culprits with green check.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 31,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "STOP PAYING FOR NOISE",
+        "visual_direction": "Center 60%: shrunk invoice bar snaps right back up towering over EC2 matching frame 0.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Observability shouldn't outspend the compute it monitors.\nStrip unbounded tags (`user_id`, `request_id`) from custom metrics, push IDs into traces, and sample chatty `INFO` logs inside an OTel Collector.\nComment \"OTEL\" if your monitoring invoice has ever scared finance.",
+    "hashtags": "#Observability #OpenTelemetry #FinOps #SRE #DevOps #DeploySys",
+    "media_type": "REELS"
+  }
+]

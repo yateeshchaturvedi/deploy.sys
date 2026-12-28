@@ -1,0 +1,607 @@
+[
+  {
+    "day": 21,
+    "slot": 1,
+    "recommended_post_time": "09:00",
+    "format_archetype": "visual_architecture",
+    "id": "otel-collector-pipeline-flow",
+    "pillar": "OBSERVABILITY",
+    "headline_top": "STOP VENDOR",
+    "headline_accent": "LOCK-IN TELEMETRY",
+    "subtitle": "Route logs, metrics, and traces once through the OTel Collector.",
+    "command": "receivers: [otlp] -> processors: [memory_limiter, batch, attributes] -> exporters: [otlphttp]",
+    "points": [
+      "Put memory_limiter first so traffic spikes never OOM-kill your collector",
+      "Batch and redact PII once before data leaves your cluster",
+      "Switch observability vendors in YAML without re-instrumenting services"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Hardcoding vendor SDKs inside fifty microservices traps your observability bill forever.",
+      "on_screen": "50 SERVICES TRAPPED"
+    },
+    "voiceover_script": "Hardcoding vendor SDKs inside fifty microservices traps your observability bill forever. [pause] Put an OpenTelemetry Collector in the middle instead. Every app pushes traces, metrics, and logs over one standard OTLP protocol into RECEIVERS. Next, traffic hits PROCESSORS in exact order: memory_limiter drops backpressure before your pod OOM-kills, batch shrinks thousands of network calls into tight chunks, and attributes strips tokens or emails before anything exits your VPC. [pause] Finally, EXPORTERS fan out to any backend you pick—swap Datadog for ClickHouse in YAML, zero app redeploys. That is the whole reason you should stop",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "50 microservices locked to one vendor",
+        "visual_direction": "Center 60% shows red padlock icons clamping onto 5 microservices wired directly to one pricey vendor logo, pulsing on beat.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Drop OTel Collector in the middle",
+        "visual_direction": "Padlocks shatter; a glowing dark-slate OTel Collector box slides into center safe zone absorbing three colored streams: Traces, Metrics, Logs.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Stage 1: OTLP Receivers ingest once",
+        "visual_direction": "Arrows labeled OTLP gRPC :4317 converge cleanly from App A, App B, and App C into the highlighted RECEIVERS lane.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Stage 2a: memory_limiter blocks OOM spikes",
+        "visual_direction": "Traffic spike floods the center gauge; memory_limiter shield turns amber and safely sheds excess before pod memory hits red.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Stage 2b: batch compresses network calls",
+        "visual_direction": "Dozens of tiny scattered span packets snap together into one crisp stacked cube traveling smoothly rightward.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "code_diff",
+        "on_screen_text": "Stage 2c: redact secrets in-flight",
+        "visual_direction": "Center card displays JSON payload where authorization Bearer token and email address strike through and swap to [REDACTED].",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Stage 3: Exporters fan out anywhere",
+        "visual_direction": "Single clean pipeline splits from EXPORTERS into two parallel outputs labeled Tempo and ClickHouse with green checkmarks.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "code_diff",
+        "on_screen_text": "Swap backends in YAML, not code",
+        "visual_direction": "Diff highlights exporters line switching vendor-a to otlphttp/clickhouse while microservice boxes stay untouched.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "1 collector beats 50 SDK rewrites",
+        "visual_direction": "Top half shows 50 red redeploy badges; bottom half shows 1 green Collector config reload badge in center frame.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save for your next OTel migration",
+        "visual_direction": "Minimal pipeline glyph pulses around 'SAVE THIS PIPELINE' tag, zooming back toward red padlock silhouette for seamless loop.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Minimal dark synthwave pulse",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Stop coupling 50 services directly to one observability vendor SDK.\nThe OTel Collector lets you limit memory, batch spans, scrub PII, and reroute backends in one YAML file.\nSave this architecture before your next vendor renewal negotiation.",
+    "hashtags": "#OpenTelemetry #Observability #CloudNative #SRE #DevOps #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 21,
+    "slot": 2,
+    "recommended_post_time": "12:00",
+    "format_archetype": "interview_quiz",
+    "id": "quiz-aws-ebs-gp2-burst-credit-cliff",
+    "pillar": "FINOPS & CLOUD",
+    "headline_top": "DB LATENCY",
+    "headline_accent": "10X AT 2PM",
+    "subtitle": "Traffic is flat and CPU is idle. What just died?",
+    "command": "aws ec2 modify-volume --volume-id vol-0123abcd --volume-type gp3",
+    "points": [
+      "gp2 baseline is 3 IOPS per GiB, bursting on finite credits",
+      "When BurstBalance hits zero, storage throttles hard mid-day",
+      "Upgrade gp2 to gp3 online for 3,000 baseline IOPS cheaper"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Your Postgres latency just ten-X'd at two PM with flat traffic.",
+      "on_screen": "LATENCY 10X. FLAT TRAFFIC."
+    },
+    "voiceover_script": "Your Postgres latency just ten-X'd at two PM with flat traffic. CPU sits at twelve percent, RAM has headroom, zero deploys shipped. You have five seconds—what broke? [pause] Drop your guess in the comments right now. [pause] Time's up. Check your AWS EBS volume type. On a hundred-gigabyte GP2 disk, you only get three hundred baseline IOPS—it borrows three thousand from a finite burst credit bucket. Once BurstBalance hits zero, reads hit a brick wall. Fix it live without downtime: convert to GP3 for three thousand baseline IOPS, zero burst cliff, and twenty percent lower cost. Never forget why",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "2:00 PM: p99 spikes 10x",
+        "visual_direction": "Latency line chart rockets vertically red in center 60% safe zone while QPS bar stays dead flat below.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "split_comparison",
+        "on_screen_text": "CPU 12% | RAM fine | No deploy",
+        "visual_direction": "Three calm green metric tiles stack neatly in the middle frame with subtle pulse—contradicting the red latency alarm above.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "5... 4... 3... Name the culprit",
+        "visual_direction": "Bold circular countdown ring ticks from 5 down to 3 around a question-mark EBS disk icon in center frame.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "2... 1... Comment your answer",
+        "visual_direction": "Ring closes from 2 to 1 with subtle speech-bubble prompt pulsing cleanly beneath the disk silhouette.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Answer: gp2 burst credits hit 0%",
+        "visual_direction": "Battery-like BurstBalance gauge drains from 100% straight to flashing 0% red, slamming IOPS needle down to 300.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "split_comparison",
+        "on_screen_text": "gp2: 300 base | gp3: 3,000 base",
+        "visual_direction": "Side-by-side meters inside center frame compare 100 GiB gp2 cliff drop against steady flat gp3 3,000 IOPS bar.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Modify volume live: gp2 to gp3",
+        "visual_direction": "Crisp monospace command line highlights --volume-type gp3 with green 'modifying (online)' badge below.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Zero downtime. ~20% cheaper storage.",
+        "visual_direction": "Latency chart snaps right back down to green baseline while monthly cost tag ticks downward.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Audit BurstBalance before paging DBAs",
+        "visual_direction": "Checklist tile illuminates two checks: CloudWatch BurstBalance and volume type gp2 vs gp3.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Comment 'GP3' if you spotted it",
+        "visual_direction": "Badge zooms smoothly into the flat red 2PM clock icon echoing scene 0 for a tight loop.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "aws ec2 modify-volume --volume-id vol-0123abcd --volume-type gp3",
+        "output": "VolumeModification: vol-0123abcd\nTargetVolumeType: gp3 (3000 IOPS baseline)\nModificationState: modifying"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Subtle ticking tension beat",
+      "bgm_volume_db": -23
+    },
+    "instagram_caption": "Flat traffic, idle CPU, 10x Postgres latency at 2PM.\nThat classic gp2 burst-credit cliff vanishes the second you flip the volume online to gp3—faster baseline IOPS and cheaper per GiB.\nComment GP3 if you nailed this interview question before the reveal.",
+    "hashtags": "#AWS #FinOps #PostgreSQL #CloudComputing #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 21,
+    "slot": 3,
+    "recommended_post_time": "15:00",
+    "format_archetype": "terminal_fix",
+    "id": "fix-aws-ec2-imdsv2-enforce-audit",
+    "pillar": "DEVSECOPS",
+    "headline_top": "LOCK DOWN",
+    "headline_accent": "EC2 IMDSV1 NOW",
+    "subtitle": "Find exposed instances and require session tokens in 30 seconds.",
+    "command": "aws ec2 modify-instance-metadata-options --http-tokens required",
+    "points": [
+      "Audit every EC2 still allowing HttpTokens optional right now",
+      "Require IMDSv2 tokens and hop limit 1 to block SSRF",
+      "Verify legacy unauthenticated curl requests return HTTP 401"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "One SSRF bug steals your EC2 IAM keys if IMDSv1 stays on.",
+      "on_screen": "IMDSV1 = FREE IAM KEYS"
+    },
+    "voiceover_script": "One SSRF bug steals your EC2 IAM keys if IMDSv1 stays on. Watch how fast you kill it. First, list every instance where http-tokens is still optional—that means unauthenticated GET requests dump live credentials. [pause] Next, lock the instance down with modify-instance-metadata-options, setting http-tokens required and hop-limit one so bridge containers cannot hijack host creds. Check with describe-instances to confirm required and enabled. Finally, run curl against 169.254.169.254 from the box—HTTP 401 proves plain IMDSv1 is dead. [pause] Test staging apps first so old SDKs stay happy, because leaving optional enabled means",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "One curl leaks live IAM keys",
+        "visual_direction": "Warning red terminal overlay flashes 169.254.169.254 returning blurred JSON credentials in center safe zone.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 1: Find http-tokens=optional boxes",
+        "visual_direction": "VHS terminal runs describe-instances filter; two instance IDs light up amber with 'optional' highlighted.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "IMDSv1 accepts bare HTTP GET",
+        "visual_direction": "Simple packet arrow labeled SSRF GET skips past WAF straight into metadata box and pops IAM key icon.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 2: Enforce --http-tokens required",
+        "visual_direction": "Command types fast in center terminal emphasizing --http-tokens required and --http-put-response-hop-limit 1.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Applied live with zero reboot",
+        "visual_direction": "JSON output highlights HttpTokens: required and State: applied glowing crisp emerald.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 3: Confirm via describe-instances",
+        "visual_direction": "Query output prints 'required  enabled' cleanly in center 60% monospace card.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "terminal_demo",
+        "on_screen_text": "Step 4: Bare curl now returns 401",
+        "visual_direction": "curl status prints large red-bordered '401' stamped with a green shield icon: IMDSv1 BLOCKED.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Hop limit 1 vs 2 for containers",
+        "visual_direction": "Quick split box: EC2 app -> hop-limit 1; containerized pods needing IAM -> prefer IRSA or hop-limit 2.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "code_diff",
+        "on_screen_text": "Audit staging SDKs before prod enforcement",
+        "visual_direction": "Checklist tick marks boto3/AWS SDK v2 support before flipping prod account default.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Save these 4 AWS security commands",
+        "visual_direction": "Four command pills stack neatly and compress back into red 169.254.169.254 warning banner.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [
+      {
+        "cmd": "aws ec2 describe-instances --filters \"Name=metadata-options.http-tokens,Values=optional\" --query \"Reservations[].Instances[].[InstanceId,MetadataOptions.HttpTokens]\" --output text",
+        "output": "i-0a9f2c1e8b4d7721\toptional\ni-04c81e7b2a9d3f10\toptional"
+      },
+      {
+        "cmd": "aws ec2 modify-instance-metadata-options --instance-id i-0a9f2c1e8b4d7721 --http-tokens required --http-endpoint enabled --http-put-response-hop-limit 1",
+        "output": "{\n  \"InstanceId\": \"i-0a9f2c1e8b4d7721\",\n  \"InstanceMetadataOptions\": { \"HttpTokens\": \"required\", \"State\": \"applied\" }\n}"
+      },
+      {
+        "cmd": "aws ec2 describe-instances --instance-ids i-0a9f2c1e8b4d7721 --query \"Reservations[0].Instances[0].MetadataOptions.[HttpTokens,HttpEndpoint]\" --output text",
+        "output": "required\tenabled"
+      },
+      {
+        "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://169.254.169.254/latest/meta-data/",
+        "output": "401"
+      }
+    ],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Dark driving lo-fi tech pulse",
+      "bgm_volume_db": -25
+    },
+    "instagram_caption": "If any EC2 still accepts IMDSv1, a single SSRF bug hands out live IAM role credentials.\nRun these four AWS CLI commands to find optional instances, require session tokens, and verify bare curls return 401.\nBookmark this audit checklist for your next security sprint.",
+    "hashtags": "#AWS #DevSecOps #CloudSecurity #EC2 #InfoSec #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 21,
+    "slot": 4,
+    "recommended_post_time": "18:30",
+    "format_archetype": "outage_story",
+    "id": "outage-aws-dec-2021-network-congestion",
+    "pillar": "NETWORKING",
+    "headline_top": "7-HOUR AWS",
+    "headline_accent": "BLIND RETRY STORM",
+    "subtitle": "How routine scaling congested us-east-1 and blinded its own telemetry.",
+    "command": "timeout + exponential backoff + full jitter -> prevent retry collapse",
+    "points": [
+      "Dec 7, 2021 routine scaling surged traffic across internal network devices",
+      "Client and service retry storms kept congestion pinned for roughly 7 hours",
+      "Blinded monitoring telemetry slowed diagnosis right when engineers needed it most"
+    ],
+    "target_duration_sec": 40,
+    "hook_0_3s": {
+      "spoken": "On December seventh, 2021, routine AWS scaling locked up us-east-1 for seven hours.",
+      "on_screen": "DEC 7, 2021: 7H BLACKOUT"
+    },
+    "voiceover_script": "On December seventh, 2021, routine AWS scaling locked up us-east-1 for seven hours. An automated scaling change triggered an unexpected surge across devices connecting the internal network to the main network. [pause] Packets started dropping, API calls slowed, and then the multiplier hit: retry storms. Every failing caller slammed those exact same congested links harder, keeping saturation pinned red. Worse, that congestion blinded live monitoring telemetry—the dashboards operators needed to pinpoint the blast radius. [pause] Lesson for your stack? Out-of-band telemetry and jittered backoff are survival gear, not nice-to-haves. Because without them, it feels just like what happened",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Dec 7, 2021 — ~7h us-east-1 outage",
+        "visual_direction": "Date stamp locks bold in center 60% over a dark map pin on us-east-1 pulsing crimson.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Trigger: Routine automated scaling action",
+        "visual_direction": "Green autoscaler icon fires a routine scaling pulse from left toward internal network cluster.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Unexpected surge hits border network gear",
+        "visual_direction": "Thin bridge labeled 'internal -> main network' swells bright amber as packets jam shoulder to shoulder.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 15,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Packet drops trigger API timeouts",
+        "visual_direction": "Dropped red squares scatter off the bridge as API response meters flip red across the frame.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 15,
+        "end_sec": 19,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Retry storms keep congestion pinned",
+        "visual_direction": "Three-way arrows bounce backward and triple in thickness, hammering the choked bridge repeatedly.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 19,
+        "end_sec": 23,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Live monitoring telemetry goes blind",
+        "visual_direction": "Center dashboard panel glitches to flat gray bars marked 'NO TELEMETRY' right as alarms flash.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 23,
+        "end_sec": 26,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "~7 hours of impaired API availability",
+        "visual_direction": "Clean horizontal timeline bar fills from 0h to ~7h glowing amber with label 'Recovery under congestion'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 26,
+        "end_sec": 30,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Blind retries vs jittered backoff",
+        "visual_direction": "Top lane shows synchronized hammer waves; bottom lane shows staggered spaced dots slipping cleanly through.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 30,
+        "end_sec": 34,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Decouple telemetry from the data plane",
+        "visual_direction": "Separate glowing dashed path bypasses the congested bridge directly into an independent monitoring screen.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 34,
+        "end_sec": 37,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Circuit breakers stop self-inflicted DDoS",
+        "visual_direction": "Switch icon flips open gracefully on overload, keeping retry rate bounded in center frame.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 37,
+        "end_sec": 40,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Follow for real outage postmortems",
+        "visual_direction": "Minimal pin zooms back over dark US map heading directly into Dec 7, 2021 kinetic title.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Tense cinematic ambient drone",
+      "bgm_volume_db": -22
+    },
+    "instagram_caption": "Dec 7, 2021: routine automated scaling saturated internal-to-main network devices in us-east-1 for ~7 hours.\nRetry storms held the bridge pinned while blinded monitoring telemetry slowed every decision.\nShare this with the engineer who still writes infinite retries with zero jitter.",
+    "hashtags": "#AWS #Postmortem #Networking #DistributedSystems #SRE #DeploySys",
+    "media_type": "REELS"
+  },
+  {
+    "day": 21,
+    "slot": 5,
+    "recommended_post_time": "21:00",
+    "format_archetype": "contrarian_trend",
+    "id": "trend-feature-flags-replace-release-branches",
+    "pillar": "CI/CD",
+    "headline_top": "DELETE YOUR",
+    "headline_accent": "RELEASE BRANCHES",
+    "subtitle": "Deploy is not release. Ship dark behind flags from main.",
+    "command": "trunk-based main -> deploy continuously -> toggle flag (0% -> 10% -> 100%)",
+    "points": [
+      "Long-lived release branches guarantee painful Friday merge conflicts",
+      "Feature flags separate code deployment from customer exposure",
+      "Always set an expiration date or flags become permanent dead code"
+    ],
+    "target_duration_sec": 35,
+    "hook_0_3s": {
+      "spoken": "Long-lived release branches are quietly manufacturing your worst Friday merge conflicts.",
+      "on_screen": "RELEASE BRANCHES = MERGE HELL"
+    },
+    "voiceover_script": "Long-lived release branches are quietly manufacturing your worst Friday merge conflicts. Teams still hold features on git branches for three weeks pretending it makes shipping safer. [pause] Instead, it saves every conflict into one terrifying release-day detonation. High-velocity teams merge tiny commits straight to main behind a feature flag. Code ships to production DARK—zero users see it. Release becomes a runtime toggle: one percent, ten percent, kill-switch in seconds with zero rollback deploy. [pause] Just delete stale flags every sprint, or you trade branch debt for if-else soup. Remember that next week when you notice",
+    "scenes": [
+      {
+        "start_sec": 0,
+        "end_sec": 3,
+        "visual_type": "kinetic_hook",
+        "on_screen_text": "Release branches breed Friday disasters",
+        "visual_direction": "Tangled git branch lines collide in center frame triggering a crisp red '42 MERGE CONFLICTS' stamp.",
+        "sfx": "bass_drop"
+      },
+      {
+        "start_sec": 3,
+        "end_sec": 7,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "3-week drift explodes on merge day",
+        "visual_direction": "Two parallel branches diverge wider and wider across center 60%, then smash into red sparks.",
+        "sfx": "error_buzz"
+      },
+      {
+        "start_sec": 7,
+        "end_sec": 11,
+        "visual_type": "split_comparison",
+        "on_screen_text": "Deploy != Release",
+        "visual_direction": "Bold equals-sign slashes into red != separating left tile 'CI Deploy' from right tile 'User Toggle'.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 11,
+        "end_sec": 14,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Trunk-based: small commits hit main daily",
+        "visual_direction": "Single straight emerald line flows left-to-right with crisp tiny dots merging smoothly every second.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 14,
+        "end_sec": 18,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Ship dark behind a flag: 0% exposure",
+        "visual_direction": "Feature box enters prod container grayed out behind a crisp OFF switch icon—zero user arrows touch it.",
+        "sfx": "whoosh"
+      },
+      {
+        "start_sec": 18,
+        "end_sec": 22,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Ramp 1% -> 10% -> 100% live",
+        "visual_direction": "Slider smoothly drags right lighting up thin percentage slices of user dots in crisp cyan.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 22,
+        "end_sec": 25,
+        "visual_type": "diagram_animation",
+        "on_screen_text": "Instant kill-switch beats CI rollback",
+        "visual_direction": "Bug flash triggers switch flipping back OFF instantly—traffic turns green again in under a second.",
+        "sfx": "glitch_hit"
+      },
+      {
+        "start_sec": 25,
+        "end_sec": 29,
+        "visual_type": "code_diff",
+        "on_screen_text": "Warning: expire old flags fast",
+        "visual_direction": "Diff deletes nested if(flag_v1) dead branch leaving clean linear production code behind.",
+        "sfx": "keystroke_burst"
+      },
+      {
+        "start_sec": 29,
+        "end_sec": 32,
+        "visual_type": "split_comparison",
+        "on_screen_text": "GitFlow waits. Trunk ships safely.",
+        "visual_direction": "Clean contrast card: GitFlow red clock icon vs Trunk + Flags green lightning bolt.",
+        "sfx": "success_chime"
+      },
+      {
+        "start_sec": 32,
+        "end_sec": 35,
+        "visual_type": "cta_loop",
+        "on_screen_text": "Team release-branch or team flags?",
+        "visual_direction": "Toggle badge splits cleanly back toward colliding red branch icon for loop continuity.",
+        "sfx": "whoosh"
+      }
+    ],
+    "terminal_vhs_commands": [],
+    "audio_spec": {
+      "voice_style": "Crisp, fast-paced senior engineer narrator (conversational, zero hype)",
+      "speech_rate": "1.1x",
+      "bgm_vibe": "Crisp upbeat minimal electro",
+      "bgm_volume_db": -24
+    },
+    "instagram_caption": "Three-week release branches don't reduce risk—they batch every conflict into one Friday meltdown.\nMerge tiny commits straight to main behind feature flags, roll out gradually, and delete dead flags every sprint.\nComment FLAGS or BRANCHES—where does your team sit?",
+    "hashtags": "#CICD #DevOps #FeatureFlags #GitFlow #PlatformEngineering #DeploySys",
+    "media_type": "REELS"
+  }
+]
