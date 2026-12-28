@@ -110,7 +110,7 @@
       "bgm_vibe": "Warm analog tech groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Without CloudFront Origin Shield, simultaneous cache misses across global PoPs can slam your origin all at once.\nFunneling regional caches through Origin Shield collapses identical misses into one origin fetch and lowers egress spend.\nSave this architecture flow for your next high-traffic launch.",
+    "instagram_caption": "Without CloudFront Origin Shield, simultaneous cache misses across global PoPs can slam your origin all at once.\nFunneling regional caches through Origin Shield collapses identical misses into one origin fetch and lowers egress spend.\nSave this architecture flow for your next high-traffic launch.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/aws-cloudfront-origin-shield-cache-flow",
     "hashtags": "#AWS #CloudFront #FinOps #CDN #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "RFC DNS rules forbid placing a CNAME alongside SOA, NS, or MX records at the zone apex—so one root CNAME can break corporate email.\nUse Route 53 Alias, ALIAS/ANAME, or CNAME flattening instead so the DNS server returns A/AAAA records cleanly.\nShare this with whoever manages your DNS zone files!",
+    "instagram_caption": "RFC DNS rules forbid placing a CNAME alongside SOA, NS, or MX records at the zone apex—so one root CNAME can break corporate email.\nUse Route 53 Alias, ALIAS/ANAME, or CNAME flattening instead so the DNS server returns A/AAAA records cleanly.\nShare this with whoever manages your DNS zone files!\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-dns-cname-at-zone-apex",
     "hashtags": "#DNS #Networking #SRE #DevOps #Email #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Minimal industrial pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When Postgres dead tuples climb past millions, an idle-in-transaction PID is often holding back autovacuum.\nTerminate the stuck backend via pg_terminate_backend, then build missing indexes using CREATE INDEX CONCURRENTLY so writes stay online.\nSave these 4 queries for your next database fire.",
+    "instagram_caption": "When Postgres dead tuples climb past millions, an idle-in-transaction PID is often holding back autovacuum.\nTerminate the stuck backend via pg_terminate_backend, then build missing indexes using CREATE INDEX CONCURRENTLY so writes stay online.\nSave these 4 queries for your next database fire.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-postgres-bloat-dead-tuples-index",
     "hashtags": "#PostgreSQL #Databases #SystemDesign #SRE #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Nov 18, 2025, a ClickHouse permission change duplicated Bot Management feature rows past a hardcoded 200-feature limit.\nCloudflare's edge proxy panicked every 5-minute regeneration cycle, triggering roughly 3.5-6 hours of global 5xx errors.\nComment 200 if you have ever found a hidden magic constant in prod.",
+    "instagram_caption": "On Nov 18, 2025, a ClickHouse permission change duplicated Bot Management feature rows past a hardcoded 200-feature limit.\nCloudflare's edge proxy panicked every 5-minute regeneration cycle, triggering roughly 3.5-6 hours of global 5xx errors.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2025-bot-200-limit",
     "hashtags": "#Cloudflare #Observability #ClickHouse #SRE #Outage #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Dockerfiles drift every time upstream base tags or apt mirrors update—Nix flakes hash every input for true bit-for-bit reproducibility.\nStill, the onboarding cost is real: pin @sha256 digests and lockfiles first, and adopt Nix when reproducible builds truly pay off.\nVote NIX or DOCKER in the comments.",
+    "instagram_caption": "Dockerfiles drift every time upstream base tags or apt mirrors update—Nix flakes hash every input for true bit-for-bit reproducibility.\nStill, the onboarding cost is real: pin @sha256 digests and lockfiles first, and adopt Nix when reproducible builds truly pay off.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-nix-reproducible-builds-vs-docker",
     "hashtags": "#Nix #Docker #Containers #DevOps #Builds #DeploySys",
     "media_type": "REELS"
   }

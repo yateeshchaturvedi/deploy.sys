@@ -139,14 +139,17 @@ PROMPT_EXCLUDED_56 = {
 }
 
 
-def load_banned_ids() -> set[str]:
+def load_banned_ids(plan_ids: set[str] | None = None) -> set[str]:
     banned = set(PROMPT_EXCLUDED_56)
     topics_path = REPO_ROOT / "content" / "topics.json"
     history_path = REPO_ROOT / "content" / "history.json"
     if topics_path.exists():
         banned |= {x["id"] for x in json.loads(topics_path.read_text(encoding="utf-8"))}
     if history_path.exists():
-        banned |= {x["topic_id"] for x in json.loads(history_path.read_text(encoding="utf-8"))["posted"]}
+        hist_ids = {x["topic_id"] for x in json.loads(history_path.read_text(encoding="utf-8"))["posted"]}
+        if plan_ids:
+            hist_ids -= plan_ids
+        banned |= hist_ids
     return banned
 
 
@@ -323,13 +326,14 @@ def validate_reel(reel: dict, expected_day: int, expected_slot: int, banned: set
 
 
 def main(args: list[str]) -> int:
-    banned = load_banned_ids()
     bp_path = ROOT / "blueprint.json"
     bp_map = {}
     if bp_path.exists():
         for entry in json.loads(bp_path.read_text(encoding="utf-8")):
             for item in entry["reels"]:
                 bp_map[(item["day"], item["slot"])] = item
+    plan_ids = {item["id"] for item in bp_map.values()}
+    banned = load_banned_ids(plan_ids)
 
     if args:
         day_nums = [int(a) for a in args]

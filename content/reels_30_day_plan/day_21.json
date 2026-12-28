@@ -110,7 +110,7 @@
       "bgm_vibe": "Minimal dark synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Stop coupling 50 services directly to one observability vendor SDK.\nThe OTel Collector lets you limit memory, batch spans, scrub PII, and reroute backends in one YAML file.\nSave this architecture before your next vendor renewal negotiation.",
+    "instagram_caption": "Stop coupling 50 services directly to one observability vendor SDK.\nThe OTel Collector lets you limit memory, batch spans, scrub PII, and reroute backends in one YAML file.\nSave this architecture before your next vendor renewal negotiation.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/otel-collector-pipeline-flow",
     "hashtags": "#OpenTelemetry #Observability #CloudNative #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -230,7 +230,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Flat traffic, idle CPU, 10x Postgres latency at 2PM.\nThat classic gp2 burst-credit cliff vanishes the second you flip the volume online to gp3—faster baseline IOPS and cheaper per GiB.\nComment GP3 if you nailed this interview question before the reveal.",
+    "instagram_caption": "Flat traffic, idle CPU, 10x Postgres latency at 2PM.\nThat classic gp2 burst-credit cliff vanishes the second you flip the volume online to gp3—faster baseline IOPS and cheaper per GiB.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-aws-ebs-gp2-burst-credit-cliff",
     "hashtags": "#AWS #FinOps #PostgreSQL #CloudComputing #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -362,7 +362,7 @@
       "bgm_vibe": "Dark driving lo-fi tech pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "If any EC2 still accepts IMDSv1, a single SSRF bug hands out live IAM role credentials.\nRun these four AWS CLI commands to find optional instances, require session tokens, and verify bare curls return 401.\nBookmark this audit checklist for your next security sprint.",
+    "instagram_caption": "If any EC2 still accepts IMDSv1, a single SSRF bug hands out live IAM role credentials.\nRun these four AWS CLI commands to find optional instances, require session tokens, and verify bare curls return 401.\nBookmark this audit checklist for your next security sprint.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-aws-ec2-imdsv2-enforce-audit",
     "hashtags": "#AWS #DevSecOps #CloudSecurity #EC2 #InfoSec #DeploySys",
     "media_type": "REELS"
   },
@@ -485,7 +485,7 @@
       "bgm_vibe": "Tense cinematic ambient drone",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Dec 7, 2021: routine automated scaling saturated internal-to-main network devices in us-east-1 for ~7 hours.\nRetry storms held the bridge pinned while blinded monitoring telemetry slowed every decision.\nShare this with the engineer who still writes infinite retries with zero jitter.",
+    "instagram_caption": "Dec 7, 2021: routine automated scaling saturated internal-to-main network devices in us-east-1 for ~7 hours.\nRetry storms held the bridge pinned while blinded monitoring telemetry slowed every decision.\nShare this with the engineer who still writes infinite retries with zero jitter.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-dec-2021-network-congestion",
     "hashtags": "#AWS #Postmortem #Networking #DistributedSystems #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -600,7 +600,7 @@
       "bgm_vibe": "Crisp upbeat minimal electro",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Three-week release branches don't reduce risk—they batch every conflict into one Friday meltdown.\nMerge tiny commits straight to main behind feature flags, roll out gradually, and delete dead flags every sprint.\nComment FLAGS or BRANCHES—where does your team sit?",
+    "instagram_caption": "Three-week release branches don't reduce risk—they batch every conflict into one Friday meltdown.\nMerge tiny commits straight to main behind feature flags, roll out gradually, and delete dead flags every sprint.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-feature-flags-replace-release-branches",
     "hashtags": "#CICD #DevOps #FeatureFlags #GitFlow #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   }

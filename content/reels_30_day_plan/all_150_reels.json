@@ -118,7 +118,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\nComment \"SYN\" and I'll send my kernel backlog checklist.",
+    "instagram_caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/tcp-three-way-handshake-syn-backlog",
     "hashtags": "#Networking #Linux #TCP #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.",
+    "instagram_caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-image-pull-local-vs-cluster",
     "hashtags": "#Kubernetes #Containerd #Docker #DevOps #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.",
+    "instagram_caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-systemd-oom-slice-limit",
     "hashtags": "#Linux #Systemd #SRE #DevOps #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.",
+    "instagram_caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2017-typo",
     "hashtags": "#AWS #Cloud #Postmortem #SRE #DistributedSystems #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth? Drop \"K8S\" or \"COMPOSE\" in the comments.",
+    "instagram_caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-you-dont-need-kubernetes",
     "hashtags": "#Kubernetes #DevOps #Startups #CloudNative #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -758,7 +758,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.",
+    "instagram_caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-kubectl-apply-request-lifecycle",
     "hashtags": "#Kubernetes #CloudNative #DevOps #SRE #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -881,7 +881,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic? Comment \"DNS\" if you got it.",
+    "instagram_caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-ssh-slow-30s-login",
     "hashtags": "#Linux #SSH #SRE #SysAdmin #Networking #DeploySys",
     "media_type": "REELS"
   },
@@ -1021,7 +1021,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.",
+    "instagram_caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-rbac-auth-can-i-debug",
     "hashtags": "#Kubernetes #RBAC #DevSecOps #DevOps #K8s #DeploySys",
     "media_type": "REELS"
   },
@@ -1152,7 +1152,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\nComment \"CANARY\" if you still roll out config changes globally.",
+    "instagram_caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-crowdstrike-2024-channel-291",
     "hashtags": "#CrowdStrike #SRE #Postmortem #Cybersecurity #Windows #DeploySys",
     "media_type": "REELS"
   },
@@ -1275,7 +1275,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"? Call your shot below.",
+    "instagram_caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-opentofu-vs-terraform-2026",
     "hashtags": "#OpenTofu #Terraform #IaC #DevOps #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -1398,7 +1398,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "HTTP/2 fixed application-layer head-of-line blocking—then slammed straight into TCP's transport-layer version.\nQUIC over UDP keeps streams independent so one lost packet only pauses one stream.\nSave this visual next time someone asks why HTTP/3 ditched TCP.",
+    "instagram_caption": "HTTP/2 fixed application-layer head-of-line blocking—then slammed straight into TCP's transport-layer version.\nQUIC over UDP keeps streams independent so one lost packet only pauses one stream.\nSave this visual next time someone asks why HTTP/3 ditched TCP.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/http3-quic-vs-tcp-hol-blocking",
     "hashtags": "#Networking #HTTP3 #QUIC #TCP #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -1521,7 +1521,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Postgres refuses writes BEFORE transaction ID wraparound hits—even with 40% disk free—to prevent silent data loss.\nAlert on `max(age(datfrozenxid))` and kill stale `idle in transaction` blockers before autovacuum falls behind.\nComment \"XID\" if you've seen this emergency in prod.",
+    "instagram_caption": "Postgres refuses writes BEFORE transaction ID wraparound hits—even with 40% disk free—to prevent silent data loss.\nAlert on `max(age(datfrozenxid))` and kill stale `idle in transaction` blockers before autovacuum falls behind.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-postgres-wraparound-read-only",
     "hashtags": "#PostgreSQL #Databases #SRE #SystemDesign #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -1657,7 +1657,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "`docker ps` shows zero bloat while BuildKit cache quietly eats 60GB+ on your laptop or CI runner.\nCheck `docker system df -v`, then prune only stale cache with `docker buildx prune --filter until=168h -f` so recent builds stay warm.\nSave this before your next \"no space left on device\" error.",
+    "instagram_caption": "`docker ps` shows zero bloat while BuildKit cache quietly eats 60GB+ on your laptop or CI runner.\nCheck `docker system df -v`, then prune only stale cache with `docker buildx prune --filter until=168h -f` so recent builds stay warm.\nSave this before your next \"no space left on device\" error.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-docker-disk-bloat-buildx-prune",
     "hashtags": "#Docker #Containers #CICD #DevOps #Linux #DeploySys",
     "media_type": "REELS"
   },
@@ -1788,7 +1788,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Oct 4, 2021: a backbone command slipped past a buggy audit tool, triggered authoritative DNS BGP withdrawal, and erased Meta for ~6–7 hours.\nEven worse, internal remote access rode the same broken backbone—always keep out-of-band recovery truly separate.\nShare this with the engineer who designs your VPN access.",
+    "instagram_caption": "Oct 4, 2021: a backbone command slipped past a buggy audit tool, triggered authoritative DNS BGP withdrawal, and erased Meta for ~6–7 hours.\nEven worse, internal remote access rode the same broken backbone—always keep out-of-band recovery truly separate.\nShare this with the engineer who designs your VPN access.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-meta-2021-bgp-withdrawal",
     "hashtags": "#BGP #DNS #Networking #Postmortem #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -1911,7 +1911,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Detecting a reverse shell in Slack 10 seconds later doesn't un-steal your secrets.\nCilium Tetragon uses eBPF to inspect syscalls and enforce `Sigkill` inside the Linux kernel—just run in audit mode before enforcing.\nComment \"EBPF\" for a starter TracingPolicy pattern.",
+    "instagram_caption": "Detecting a reverse shell in Slack 10 seconds later doesn't un-steal your secrets.\nCilium Tetragon uses eBPF to inspect syscalls and enforce `Sigkill` inside the Linux kernel—just run in audit mode before enforcing.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-ebpf-cilium-tetragon-runtime",
     "hashtags": "#eBPF #Cilium #DevSecOps #Kubernetes #Linux #DeploySys",
     "media_type": "REELS"
   },
@@ -2034,7 +2034,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Sharding 10 cache nodes with `hash(key) % N` means losing 1 node remaps ~90% of keys and slams your database.\nConsistent hashing rings plus virtual nodes limit churn to roughly `1/N` and spread surviving load evenly.\nSave this breakdown for your next system design interview.",
+    "instagram_caption": "Sharding 10 cache nodes with `hash(key) % N` means losing 1 node remaps ~90% of keys and slams your database.\nConsistent hashing rings plus virtual nodes limit churn to roughly `1/N` and spread surviving load evenly.\nSave this breakdown for your next system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/consistent-hashing-ring-failover",
     "hashtags": "#SystemDesign #DistributedSystems #Caching #Redis #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -2157,7 +2157,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Cross-account S3 `403` with valid `s3:GetObject` almost always hides an SSE-KMS key grant.\nUse a Customer-Managed Key and grant `kms:Decrypt` in both the caller IAM policy and the KMS key policy.\nSave this before losing an hour to AWS IAM debugging.",
+    "instagram_caption": "Cross-account S3 `403` with valid `s3:GetObject` almost always hides an SSE-KMS key grant.\nUse a Customer-Managed Key and grant `kms:Decrypt` in both the caller IAM policy and the KMS key policy.\nSave this before losing an hour to AWS IAM debugging.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-aws-s3-kms-cross-account-403",
     "hashtags": "#AWS #S3 #IAM #CloudSecurity #DevSecOps #DeploySys",
     "media_type": "REELS"
   },
@@ -2293,7 +2293,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Stop staring at `connection reset by peer` app logs.\nRun `ss -tin dport = :443` to spot retransmits, then filter strictly for `tcp-rst` in `tcpdump` to catch which IP fired the reset.\nComment \"PCAP\" for my go-to tcpdump filter cheatsheet.",
+    "instagram_caption": "Stop staring at `connection reset by peer` app logs.\nRun `ss -tin dport = :443` to spot retransmits, then filter strictly for `tcp-rst` in `tcpdump` to catch which IP fired the reset.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-tcp-packet-drop-tshark",
     "hashtags": "#Networking #Linux #TCP #Troubleshooting #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -2424,7 +2424,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Jan 31, 2017: an exhausted engineer ran `rm -rf` on GitLab's primary `db1` (~300GB → 4.5GB)—and every backup layer failed except a 24h LVM snapshot.\nResult: ~18h offline and ~6h of DB data lost. If you don't run automated restore tests, you don't have backups.\nSave this and schedule a restore drill this week.",
+    "instagram_caption": "Jan 31, 2017: an exhausted engineer ran `rm -rf` on GitLab's primary `db1` (~300GB → 4.5GB)—and every backup layer failed except a 24h LVM snapshot.\nResult: ~18h offline and ~6h of DB data lost. If you don't run automated restore tests, you don't have backups.\nSave this and schedule a restore drill this week.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-gitlab-2017-rm-rf-backups",
     "hashtags": "#GitLab #Backups #PostgreSQL #Postmortem #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -2547,7 +2547,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Static node groups force awkward shapes—leaving roughly 30% of paid EKS compute stranded as gaps.\nKarpenter bin-packs directly from pending pods and consolidates underutilized nodes automatically (just keep healthy PDBs).\nStill running Cluster Autoscaler or already on Karpenter? Tell me below.",
+    "instagram_caption": "Static node groups force awkward shapes—leaving roughly 30% of paid EKS compute stranded as gaps.\nKarpenter bin-packs directly from pending pods and consolidates underutilized nodes automatically (just keep healthy PDBs).\nStill running Cluster Autoscaler or already on Karpenter? Tell me below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-karpenter-vs-cluster-autoscaler",
     "hashtags": "#Karpenter #Kubernetes #FinOps #AWS #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -2670,7 +2670,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Strip away the marketing and a container is just a regular Linux process inside namespaces (visibility), cgroups (limits), and OverlayFS (copy-on-write layers).\nBecause it shares the host kernel, kernel exploits matter way more than on true VMs.\nSave this breakdown for your next Docker deep dive.",
+    "instagram_caption": "Strip away the marketing and a container is just a regular Linux process inside namespaces (visibility), cgroups (limits), and OverlayFS (copy-on-write layers).\nBecause it shares the host kernel, kernel exploits matter way more than on true VMs.\nSave this breakdown for your next Docker deep dive.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/container-namespaces-cgroups-unionfs",
     "hashtags": "#Docker #Linux #Containers #Kernel #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -2793,7 +2793,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Zombies burn zero RAM—yet each `<defunct>` entry holds a PID slot until its parent reaps it with `wait()`.\nWhen `pid_max` or cgroup `pids.max` fills, `fork()` dies with `Resource temporarily unavailable`. Find the parent PPID instead of running `kill -9` on zombies.\nComment \"ZOMBIE\" if you've hit this in prod.",
+    "instagram_caption": "Zombies burn zero RAM—yet each `<defunct>` entry holds a PID slot until its parent reaps it with `wait()`.\nWhen `pid_max` or cgroup `pids.max` fills, `fork()` dies with `Resource temporarily unavailable`. Find the parent PPID instead of running `kill -9` on zombies.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-zombie-processes-fork-fail",
     "hashtags": "#Linux #SRE #Processes #SysAdmin #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -2933,7 +2933,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "If you ever commit a secret and run `git rm`, it's still sitting in history for anyone to read.\nScan with `gitleaks`, scrub history via `git filter-repo` (re-add `origin` before coordinated force-push), and ALWAYS rotate/revoke the key.\nBookmark this emergency checklist before you ever need it.",
+    "instagram_caption": "If you ever commit a secret and run `git rm`, it's still sitting in history for anyone to read.\nScan with `gitleaks`, scrub history via `git filter-repo` (re-add `origin` before coordinated force-push), and ALWAYS rotate/revoke the key.\nBookmark this emergency checklist before you ever need it.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-git-secret-purge-filter-repo",
     "hashtags": "#Git #DevSecOps #Security #Secrets #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -3064,7 +3064,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Aug 1, 2012: a manual rollout skipped 1 of 8 SMARS servers, a repurposed flag woke dead Power Peg code across 154 stocks, and 45 minutes wiped out ~$440M (>$460M finalized by the SEC).\nAutomate deploys, verify fleet parity, and delete dead code instead of reusing flags.\nShare this with anyone still SSH-deploying by hand.",
+    "instagram_caption": "Aug 1, 2012: a manual rollout skipped 1 of 8 SMARS servers, a repurposed flag woke dead Power Peg code across 154 stocks, and 45 minutes wiped out ~$440M (>$460M finalized by the SEC).\nAutomate deploys, verify fleet parity, and delete dead code instead of reusing flags.\nShare this with anyone still SSH-deploying by hand.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-knight-capital-2012-8th-server",
     "hashtags": "#CICD #Postmortem #DevOps #SRE #SoftwareEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -3187,7 +3187,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Observability shouldn't outspend the compute it monitors.\nStrip unbounded tags (`user_id`, `request_id`) from custom metrics, push IDs into traces, and sample chatty `INFO` logs inside an OTel Collector.\nComment \"OTEL\" if your monitoring invoice has ever scared finance.",
+    "instagram_caption": "Observability shouldn't outspend the compute it monitors.\nStrip unbounded tags (`user_id`, `request_id`) from custom metrics, push IDs into traces, and sample chatty `INFO` logs inside an OTel Collector.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-observability-bill-exceeds-compute",
     "hashtags": "#Observability #OpenTelemetry #FinOps #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -3310,7 +3310,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "TLS 1.3 eliminates an entire round trip by packing key_share inside the first ClientHello.\nLess latency, stronger ciphers, zero legacy handshake bloat — comment TLS and I'll send the Nginx/Envoy checklist.",
+    "instagram_caption": "TLS 1.3 eliminates an entire round trip by packing key_share inside the first ClientHello.\nLess latency, stronger ciphers, zero legacy handshake bloat.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/tls13-1rtt-vs-tls12-2rtt-handshake",
     "hashtags": "#TLS13 #Networking #HTTPS #SRE #CloudEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -3433,7 +3433,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "concurrencyPolicy: Forbid plus one hung pod equals zero future CronJob runs and zero pod-crash alerts.\nAlways set activeDeadlineSeconds and alert on lastSuccessfulTime staleness — did you nail it before the reveal?",
+    "instagram_caption": "concurrencyPolicy: Forbid plus one hung pod equals zero future CronJob runs and zero pod-crash alerts.\nAlways set activeDeadlineSeconds and alert on lastSuccessfulTime staleness — did you nail it before the reveal?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-cronjob-forbid-stuck-silent",
     "hashtags": "#Kubernetes #CronJob #DevOps #SRE #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -3573,7 +3573,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "CoreDNS CrashLoopBackOff with plugin/loop almost always traces back to systemd-resolved putting 127.0.0.53 in /etc/resolv.conf.\nFix kubelet's resolvConf instead of stripping the safety plugin — save this 4-command recovery for node rebuilds.",
+    "instagram_caption": "CoreDNS CrashLoopBackOff with plugin/loop almost always traces back to systemd-resolved putting 127.0.0.53 in /etc/resolv.conf.\nFix kubelet's resolvConf instead of stripping the safety plugin — save this 4-command recovery for node rebuilds.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-coredns-loop-crash-debug",
     "hashtags": "#CoreDNS #Kubernetes #Linux #DNS #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -3704,7 +3704,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On July 2, 2019, a simulate-mode WAF rule with .*(?:.*=.*) pinned Cloudflare edge CPUs to 100% for 27 minutes (~82% traffic drop).\nShadow mode still runs in the hot path — tag the teammate who reviews your regex PRs.",
+    "instagram_caption": "On July 2, 2019, a simulate-mode WAF rule with.*(?:.*=.*) pinned Cloudflare edge CPUs to 100% for 27 minutes (~82% traffic drop).\nShadow mode still runs in the hot path — tag the teammate who reviews your regex PRs.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2019-regex-redos",
     "hashtags": "#Cloudflare #DevSecOps #ReDoS #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -3827,7 +3827,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Microservices solve organizational coupling, not early-stage code cleanliness.\nStart with a modular monolith and extract only real bottlenecks — hot take or hard truth? Drop your team size below.",
+    "instagram_caption": "Microservices solve organizational coupling, not early-stage code cleanliness.\nStart with a modular monolith and extract only real bottlenecks — hot take or hard truth?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-microservices-to-modular-monolith",
     "hashtags": "#SystemDesign #Microservices #SoftwareArchitecture #Backend #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -3950,7 +3950,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "read() + write() forces 4 data copies and 4 context switches just to move static bytes from disk to NIC.\nsendfile() with scatter-gather DMA skips user space completely — save this diagram for your next systems interview.",
+    "instagram_caption": "read() + write() forces 4 data copies and 4 context switches just to move static bytes from disk to NIC.\nsendfile() with scatter-gather DMA skips user space completely — save this diagram for your next systems interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/zero-copy-sendfile-vs-read-write",
     "hashtags": "#Linux #SystemsEngineering #Performance #Nginx #Kafka #DeploySys",
     "media_type": "REELS"
   },
@@ -4073,7 +4073,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Docker's legacy default bridge skips the embedded 127.0.0.11 DNS server completely — only user-defined networks resolve container names.\nDid you catch that in 5 seconds? Comment BRIDGE if you want our container networking cheat sheet.",
+    "instagram_caption": "Docker's legacy default bridge skips the embedded 127.0.0.11 DNS server completely — only user-defined networks resolve container names.\nDid you catch that in 5 seconds?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-docker-dns-bridge-vs-user-network",
     "hashtags": "#Docker #Containers #Networking #DevOps #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -4213,7 +4213,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "DNSSEC key mismatch looks like a total outage until dig +cd returns your IP immediately.\nVerify with dig +trace +nodnssec and compare parent DS vs live DNSKEY before opening a P1 bridge — save this runbook.",
+    "instagram_caption": "DNSSEC key mismatch looks like a total outage until dig +cd returns your IP immediately.\nVerify with dig +trace +nodnssec and compare parent DS vs live DNSKEY before opening a P1 bridge — save this runbook.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-dns-dig-trace-servfail",
     "hashtags": "#DNS #DNSSEC #Networking #Linux #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -4344,7 +4344,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On Nov 25, 2020, a small AWS Kinesis front-end capacity addition crossed the OS max thread limit due to peer-to-peer shard-map cache threads (~17h impact until 22:23 PST).\nAll-to-all meshes scale quadratically — where is the hidden O(N^2) limit in your stack?",
+    "instagram_caption": "On Nov 25, 2020, a small AWS Kinesis front-end capacity addition crossed the OS max thread limit due to peer-to-peer shard-map cache threads (~17h impact until 22:23 PST).\nAll-to-all meshes scale quadratically — where is the hidden O(N^2) limit in your stack?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-kinesis-2020-os-threads",
     "hashtags": "#AWS #Kinesis #Linux #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -4467,7 +4467,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Postgres FOR UPDATE SKIP LOCKED + UNLOGGED tables let lean teams run reliable queues and ephemeral caches with zero extra brokers.\nAre you team Just Use Postgres or dedicated Redis/Kafka from day one? Tell me below.",
+    "instagram_caption": "Postgres FOR UPDATE SKIP LOCKED + UNLOGGED tables let lean teams run reliable queues and ephemeral caches with zero extra brokers.\nAre you team Just Use Postgres or dedicated Redis/Kafka from day one? Tell me below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-postgres-replaces-redis-queues",
     "hashtags": "#PostgreSQL #Redis #Kafka #SystemDesign #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -4590,7 +4590,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "BGP Anycast advertises one IP prefix from hundreds of PoPs so routers deliver every packet along the shortest AS-path.\nAutomatic locality, failover, and DDoS absorption — save this to explain Anycast cleanly in 30 seconds.",
+    "instagram_caption": "BGP Anycast advertises one IP prefix from hundreds of PoPs so routers deliver every packet along the shortest AS-path.\nAutomatic locality, failover, and DDoS absorption — save this to explain Anycast cleanly in 30 seconds.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/bgp-anycast-edge-packet-routing",
     "hashtags": "#BGP #Anycast #Networking #CDN #Cloudflare #DeploySys",
     "media_type": "REELS"
   },
@@ -4713,7 +4713,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Nagle's algorithm holds your second small write waiting for an ACK while Delayed ACK pauses 40ms (up to 200ms) waiting for data.\nSet TCP_NODELAY or buffer into one write — comment NODELAY if this classic ever bit your prod service.",
+    "instagram_caption": "Nagle's algorithm holds your second small write waiting for an ACK while Delayed ACK pauses 40ms (up to 200ms) waiting for data.\nSet TCP_NODELAY or buffer into one write.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-tcp-nagle-delayed-ack-stall",
     "hashtags": "#TCP #Networking #Performance #Linux #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -4853,7 +4853,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "OpenTofu's encryption block encrypts state client-side with AES-GCM before bytes ever leave your runner.\nMigrate safely with a temporary fallback + tofu apply -refresh-only, then remove fallback and set enforced = true — comment TOFU for the full HCL snippet.",
+    "instagram_caption": "OpenTofu's encryption block encrypts state client-side with AES-GCM before bytes ever leave your runner.\nMigrate safely with a temporary fallback + tofu apply -refresh-only, then remove fallback and set enforced = true.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-opentofu-encrypted-state-migration",
     "hashtags": "#OpenTofu #Terraform #IaC #DevSecOps #CloudSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -4984,7 +4984,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Fastly's June 8, 2021 outage (85% global errors, 95% recovered in 49 min) started with a latent bug shipped May 12 and woken by a valid customer VCL update.\nThe commit that caused your outage might already be in prod — share this with your infra team.",
+    "instagram_caption": "Fastly's June 8, 2021 outage (85% global errors, 95% recovered in 49 min) started with a latent bug shipped May 12 and woken by a valid customer VCL update.\nThe commit that caused your outage might already be in prod — share this with your infra team.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-fastly-2021-vcl-bug",
     "hashtags": "#Fastly #CDN #Networking #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -5107,7 +5107,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Giving every dev notebook a dedicated 80GB H100 turns into a massive idle-VRAM tax.\nUse NVIDIA MIG for up to 7 hardware-isolated slices or time-slicing for bursty dev pods — save this before renewing your GPU reservation.",
+    "instagram_caption": "Giving every dev notebook a dedicated 80GB H100 turns into a massive idle-VRAM tax.\nUse NVIDIA MIG for up to 7 hardware-isolated slices or time-slicing for bursty dev pods — save this before renewing your GPU reservation.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-gpu-fractional-mig-vs-dedicated",
     "hashtags": "#AIInfra #GPU #Kubernetes #FinOps #MLOps #DeploySys",
     "media_type": "REELS"
   },
@@ -5230,7 +5230,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "LLM prefill saturates GPU compute in parallel; decode stalls on HBM memory bandwidth moving weights and growing KV-cache per token.\nSave this mental model before sizing your next vLLM or TGI cluster.",
+    "instagram_caption": "LLM prefill saturates GPU compute in parallel; decode stalls on HBM memory bandwidth moving weights and growing KV-cache per token.\nSave this mental model before sizing your next vLLM or TGI cluster.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/llm-prefill-vs-decode-kv-cache",
     "hashtags": "#AIInfra #LLM #GPU #vLLM #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -5353,7 +5353,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "sensitive = true hides values in terraform plan output, NOT inside terraform.tfstate — every DB password still lands in raw JSON.\nTreat state like a secrets vault with tight IAM and client-side encryption — comment STATE if this ever surprised your team.",
+    "instagram_caption": "sensitive = true hides values in terraform plan output, NOT inside terraform.tfstate — every DB password still lands in raw JSON.\nTreat state like a secrets vault with tight IAM and client-side encryption.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-terraform-sensitive-in-state",
     "hashtags": "#Terraform #OpenTofu #DevSecOps #IaC #CloudSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -5489,7 +5489,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When app logs are spotless during random 500ms stalls, drop straight to kernel space with opensnoop-bpfcc -T -x and bpftrace fsync probes.\nNo restarts, no instrumentation rebuilds — bookmark these one-liners for your next mystery lag spike.",
+    "instagram_caption": "When app logs are spotless during random 500ms stalls, drop straight to kernel space with opensnoop-bpfcc -T -x and bpftrace fsync probes.\nNo restarts, no instrumentation rebuilds — bookmark these one-liners for your next mystery lag spike.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-ebpf-bpftrace-slow-syscall",
     "hashtags": "#eBPF #bpftrace #Linux #SRE #Observability #DeploySys",
     "media_type": "REELS"
   },
@@ -5620,7 +5620,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On Oct 21, 2018, a 43-second East Coast partition triggered Orchestrator to promote West Coast MySQL replicas — reconciling diverged writes stretched GitHub's incident to 24h 11m.\nSplit-brain fencing always beats hair-trigger failover — save this classic distributed systems lesson.",
+    "instagram_caption": "On Oct 21, 2018, a 43-second East Coast partition triggered Orchestrator to promote West Coast MySQL replicas — reconciling diverged writes stretched GitHub's incident to 24h 11m.\nSplit-brain fencing always beats hair-trigger failover — save this classic distributed systems lesson.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-github-2018-43s-mysql-split",
     "hashtags": "#GitHub #MySQL #DistributedSystems #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -5743,7 +5743,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Sidecarless Istio Ambient replaces 1,000 per-pod Envoy proxies with a shared Rust ztunnel for L4 mTLS plus optional L7 waypoints.\nLower RAM tax and proxy upgrades without restarting apps — are you migrating off sidecars in 2026?",
+    "instagram_caption": "Sidecarless Istio Ambient replaces 1,000 per-pod Envoy proxies with a shared Rust ztunnel for L4 mTLS plus optional L7 waypoints.\nLower RAM tax and proxy upgrades without restarting apps — are you migrating off sidecars in 2026?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-sidecarless-istio-ambient-mesh",
     "hashtags": "#Istio #ServiceMesh #Kubernetes #Networking #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -5866,7 +5866,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Raft quorum is floor(N/2)+1 — so 2 etcd nodes still need 2 votes, giving zero fault tolerance with twice the failure probability.\nStick to 3 or 5 nodes spread across separate AZs — save this before your next CKA exam or HA cluster build.",
+    "instagram_caption": "Raft quorum is floor(N/2)+1 — so 2 etcd nodes still need 2 votes, giving zero fault tolerance with twice the failure probability.\nStick to 3 or 5 nodes spread across separate AZs — save this before your next CKA exam or HA cluster build.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-etcd-raft-quorum-split",
     "hashtags": "#Kubernetes #etcd #Raft #DistributedSystems #CKA #DeploySys",
     "media_type": "REELS"
   },
@@ -5989,7 +5989,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "With externalTrafficPolicy: Local, cloud LBs health-check around empty nodes — but internal pods hitting the LB IP can drop on Local routing or hairpin NAT.\nRoute pod-to-pod traffic via ClusterIP DNS instead; did you catch it before the countdown ended?",
+    "instagram_caption": "With externalTrafficPolicy: Local, cloud LBs health-check around empty nodes — but internal pods hitting the LB IP can drop on Local routing or hairpin NAT.\nRoute pod-to-pod traffic via ClusterIP DNS instead; did you catch it before the countdown ended?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-service-nodeport-hairpin",
     "hashtags": "#Kubernetes #Networking #LoadBalancer #DevOps #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -6129,7 +6129,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Killed CI jobs leave Helm stuck in pending-upgrade — but helm rollback bypasses the lock that blocks helm upgrade.\nCheck history, verify the stuck Secret, then roll back with --wait --timeout 3m. Save this before anyone runs uninstall in prod.",
+    "instagram_caption": "Killed CI jobs leave Helm stuck in pending-upgrade — but helm rollback bypasses the lock that blocks helm upgrade.\nCheck history, verify the stuck Secret, then roll back with --wait --timeout 3m. Save this before anyone runs uninstall in prod.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-helm-stuck-pending-upgrade",
     "hashtags": "#Helm #Kubernetes #CICD #DevOps #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -6260,7 +6260,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "In Feb 2024, a 4-day DDoS pulled ~190 TB (60.7 TB peak day) of one 3.44 MB audio file on a free-tier Netlify site — generating a $104,500 bill (5%/$5,225 offered first, then waived by CEO Matt Biilmann).\nAlways check whether your platform has hard egress caps — tag a dev hosting side projects on free tiers.",
+    "instagram_caption": "In Feb 2024, a 4-day DDoS pulled ~190 TB (60.7 TB peak day) of one 3.44 MB audio file on a free-tier Netlify site — generating a $104,500 bill (5%/$5,225 offered first, then waived by CEO Matt Biilmann).\nAlways check whether your platform has hard egress caps — tag a dev hosting side projects on free tiers.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-netlify-2024-104k-ddos-bill",
     "hashtags": "#FinOps #Netlify #DDoS #CloudBilling #WebDev #DeploySys",
     "media_type": "REELS"
   },
@@ -6383,7 +6383,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Lucene inverted indexes shine for full-text search, not 100TB/mo append-only log archives.\nColumnar ClickHouse typically compresses logs 5-10x while keeping time/service filters fast — comment LOGS if your observability bill beats your compute bill.",
+    "instagram_caption": "Lucene inverted indexes shine for full-text search, not 100TB/mo append-only log archives.\nColumnar ClickHouse typically compresses logs 5-10x while keeping time/service filters fast.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-clickhouse-vs-elasticsearch-logs",
     "hashtags": "#ClickHouse #Elasticsearch #Observability #SRE #FinOps #DeploySys",
     "media_type": "REELS"
   },
@@ -6498,7 +6498,7 @@
       "bgm_vibe": "Minimal dark synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Postgres protects readers and crash recovery by writing to WAL first and keeping old row versions as dead tuples.\nComment WAL and I will send the autovacuum tuning checklist I keep in prod runbooks.",
+    "instagram_caption": "Postgres protects readers and crash recovery by writing to WAL first and keeping old row versions as dead tuples.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/postgres-wal-mvcc-vacuum-flow",
     "hashtags": "#PostgreSQL #DatabaseInternals #SystemDesign #BackendEngineering #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -6613,7 +6613,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Identical secrets and valid signatures still throw 401 when one node clock drifts behind and rejects fresh iat/nbf claims.\nSave this for your next SRE interview — and drop CLOCK if you guessed it before the reveal.",
+    "instagram_caption": "Identical secrets and valid signatures still throw 401 when one node clock drifts behind and rejects fresh iat/nbf claims.\nSave this for your next SRE interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-clock-skew-jwt-401",
     "hashtags": "#Linux #SRE #Kubernetes #Debugging #DevOpsInterview #DeploySys",
     "media_type": "REELS"
   },
@@ -6745,7 +6745,7 @@
       "bgm_vibe": "Crisp dark electronic pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Legacy CN is dead in modern TLS and mTLS — always inspect and verify Subject Alternative Name directly.\nSave this 4-command OpenSSL sequence for your next x509 mismatch incident.",
+    "instagram_caption": "Legacy CN is dead in modern TLS and mTLS — always inspect and verify Subject Alternative Name directly.\nSave this 4-command OpenSSL sequence for your next x509 mismatch incident.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-tls-mtls-openssl-verify-san",
     "hashtags": "#TLS #mTLS #OpenSSL #DevSecOps #Networking #DeploySys",
     "media_type": "REELS"
   },
@@ -6868,7 +6868,7 @@
       "bgm_vibe": "Tense low-frequency ambient underscore",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "On Dec 11, 2024, a telemetry rollout triggered cluster-scaled kube-apiserver load — and local DNS cache expiry collapsed CoreDNS for ~4 hours.\nSend this to your platform team before shipping your next node-level DaemonSet.",
+    "instagram_caption": "On Dec 11, 2024, a telemetry rollout triggered cluster-scaled kube-apiserver load — and local DNS cache expiry collapsed CoreDNS for ~4 hours.\nSend this to your platform team before shipping your next node-level DaemonSet.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-openai-2024-k8s-telemetry",
     "hashtags": "#Kubernetes #OutageStory #CoreDNS #SRE #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -6983,7 +6983,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Serverless shines on spiky, idle-heavy jobs and loses fast once steady RPS keeps functions running 24/7.\nComment TEAM with your pick for hot APIs: serverless or containers?",
+    "instagram_caption": "Serverless shines on spiky, idle-heavy jobs and loses fast once steady RPS keeps functions running 24/7.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-serverless-cost-crossover-point",
     "hashtags": "#FinOps #Serverless #CloudCost #Containers #Architecture #DeploySys",
     "media_type": "REELS"
   },
@@ -7098,7 +7098,7 @@
       "bgm_vibe": "Warm minimal electronic arpeggio",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Root and TLD nameservers never return your site IP — they hand referrals down the chain until the authoritative server answers.\nSave this 5-hop map so DNS propagation and TTL bugs click immediately.",
+    "instagram_caption": "Root and TLD nameservers never return your site IP — they hand referrals down the chain until the authoritative server answers.\nSave this 5-hop map so DNS propagation and TTL bugs click immediately.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/dns-recursive-lookup-resolution-path",
     "hashtags": "#DNS #Networking #InternetInternals #SRE #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -7213,7 +7213,7 @@
       "bgm_vibe": "Tight percussive tech pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "One KEYS * or giant HGETALL freezes Redis's single command thread and makes every cheap GET time out behind it.\nComment BIGKEY if you nailed it before the timer — or save this for interview prep.",
+    "instagram_caption": "One KEYS * or giant HGETALL freezes Redis's single command thread and makes every cheap GET time out behind it.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-redis-bigkey-event-loop-freeze",
     "hashtags": "#Redis #SystemDesign #Caching #Performance #BackendEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -7345,7 +7345,7 @@
       "bgm_vibe": "Clean dark techno pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Never slap AdministratorAccess on an S3 403 — simulate-principal-policy tells you immediately if an SCP issued an explicitDeny.\nComment SCP if you want the KMS + bucket policy debug cheat sheet.",
+    "instagram_caption": "Never slap AdministratorAccess on an S3 403 — simulate-principal-policy tells you immediately if an SCP issued an explicitDeny.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-aws-s3-access-denied-policy-sim",
     "hashtags": "#AWS #IAM #CloudSecurity #S3 #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -7468,7 +7468,7 @@
       "bgm_vibe": "Moody analog tension bed",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "On Mar 8, 2023, Ubuntu unattended-upgrades bypassed staged rollouts, restarted systemd-networkd v249 globally, wiped Cilium rules, and triggered >24h blackout (~$5M lost revenue).\nSave this and check whether your cluster nodes auto-patch network packages.",
+    "instagram_caption": "On Mar 8, 2023, Ubuntu unattended-upgrades bypassed staged rollouts, restarted systemd-networkd v249 globally, wiped Cilium rules, and triggered >24h blackout (~$5M lost revenue).\nSave this and check whether your cluster nodes auto-patch network packages.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-datadog-2023-systemd-cilium",
     "hashtags": "#Cilium #Kubernetes #OutageStory #Linux #Containers #DeploySys",
     "media_type": "REELS"
   },
@@ -7583,7 +7583,7 @@
       "bgm_vibe": "Dry minimal synth groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "DRY abstractions shine in app code and quietly ambush reviewers in stateful infrastructure.\nComment HCL or CODE — which one do you trust for production databases?",
+    "instagram_caption": "DRY abstractions shine in app code and quietly ambush reviewers in stateful infrastructure.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-iac-pulumi-cdk-vs-hcl",
     "hashtags": "#Terraform #OpenTofu #Pulumi #IaC #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -7698,7 +7698,7 @@
       "bgm_vibe": "Focused dark electronica",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "HTTP/2 and gRPC reuse one TCP connection — so an L4 load balancer happily pins 100% of requests to one pod while HPA adds empty replicas.\nComment L7 for my Envoy vs client-side load balancing architecture notes.",
+    "instagram_caption": "HTTP/2 and gRPC reuse one TCP connection — so an L4 load balancer happily pins 100% of requests to one pod while HPA adds empty replicas.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/envoy-l4-vs-l7-load-balancing",
     "hashtags": "#gRPC #Envoy #Kubernetes #Networking #LoadBalancing #DeploySys",
     "media_type": "REELS"
   },
@@ -7813,7 +7813,7 @@
       "bgm_vibe": "Crisp rhythmic synth tick",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Splitting apt-get update and apt-get install into two RUN layers traps a stale package index in Docker cache until mirrors drop old versions.\nSave this fix — and comment APT if you have hit this exact CI ghost before.",
+    "instagram_caption": "Splitting apt-get update and apt-get install into two RUN layers traps a stale package index in Docker cache until mirrors drop old versions.\nSave this fix.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-cicd-docker-cache-stale-apt",
     "hashtags": "#Docker #CICD #DevOps #BuildCache #Linux #DeploySys",
     "media_type": "REELS"
   },
@@ -7945,7 +7945,7 @@
       "bgm_vibe": "Industrial minimal beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Three Linux commands isolate disk-queue saturation without restarting anything: iostat -xz, pidstat -d, and ionice -c3.\nSave this triage sequence for the next time API latency spikes on an idle CPU.",
+    "instagram_caption": "Three Linux commands isolate disk-queue saturation without restarting anything: iostat -xz, pidstat -d, and ionice -c3.\nSave this triage sequence for the next time API latency spikes on an idle CPU.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-disk-io-saturation-iotop",
     "hashtags": "#Linux #SRE #Performance #NVMe #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -8068,7 +8068,7 @@
       "bgm_vibe": "Dark minimalist pulse",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "In Apr 2024, ~100M unauthorized PUTs against an empty S3 bucket billed Maciej Pocwierz >$1,300 — forcing AWS to stop charging for unauthorized 403s in May 2024.\nSend this to a teammate who still names buckets without a random or account suffix.",
+    "instagram_caption": "In Apr 2024, ~100M unauthorized PUTs against an empty S3 bucket billed Maciej Pocwierz >$1,300 — forcing AWS to stop charging for unauthorized 403s in May 2024.\nSend this to a teammate who still names buckets without a random or account suffix.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2024-empty-bucket-bill",
     "hashtags": "#AWS #S3 #FinOps #CloudBill #Security #DeploySys",
     "media_type": "REELS"
   },
@@ -8183,7 +8183,7 @@
       "bgm_vibe": "Minimal pulse-driven lo-fi",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Active-active multi-cloud doubles IAM, network, and egress complexity while rarely beating tested multi-AZ + multi-region inside one cloud.\nAgree or disagree — has your team actually pulled off active-active multi-cloud?",
+    "instagram_caption": "Active-active multi-cloud doubles IAM, network, and egress complexity while rarely beating tested multi-AZ + multi-region inside one cloud.\nAgree or disagree — has your team actually pulled off active-active multi-cloud?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-multi-cloud-myth-lowest-denominator",
     "hashtags": "#MultiCloud #FinOps #CloudArchitecture #AWS #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -8298,7 +8298,7 @@
       "bgm_vibe": "Crisp dark synth groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Touch one byte of a file baked into an image layer and OverlayFS copies the entire file into writable upperdir first.\nComment COPYUP for my container storage and read-only rootfs checklist.",
+    "instagram_caption": "Touch one byte of a file baked into an image layer and OverlayFS copies the entire file into writable upperdir first.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/docker-overlayfs-copy-up-penalty",
     "hashtags": "#Docker #OverlayFS #Containers #Linux #Kubernetes #DeploySys",
     "media_type": "REELS"
   },
@@ -8413,7 +8413,7 @@
       "bgm_vibe": "Electric ticking minimal beat",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "One missing .item() or torch.no_grad() keeps step 1's entire autograd graph pinned inside VRAM until step 2 crashes CUDA OOM.\nSave this before burning another GPU hour — and comment VRAM if you caught it fast.",
+    "instagram_caption": "One missing.item() or torch.no_grad() keeps step 1's entire autograd graph pinned inside VRAM until step 2 crashes CUDA OOM.\nSave this before burning another GPU hour.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-gpu-nvidia-smi-vram-leak-oom",
     "hashtags": "#AIInfra #PyTorch #CUDA #MLOps #GPU #DeploySys",
     "media_type": "REELS"
   },
@@ -8545,7 +8545,7 @@
       "bgm_vibe": "Minimal dark techno pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "An etcd backup you never verified with etcdutl snapshot status and a temp restore is pure hope.\nSave this exact 4-step sequence — and comment ETCD if you want a CronJob verification template.",
+    "instagram_caption": "An etcd backup you never verified with etcdutl snapshot status and a temp restore is pure hope.\nSave this exact 4-step sequence.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-etcd-snapshot-restore-verify",
     "hashtags": "#Kubernetes #etcd #SRE #DisasterRecovery #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -8668,7 +8668,7 @@
       "bgm_vibe": "Somber atmospheric tension pulse",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Between Apr 5 and Apr 18, 2022, feeding site IDs instead of legacy app IDs deleted 883 Atlassian sites (775 customers) in 23 minutes — and DR mirrored the deletes.\nSend this to your team before the next bulk cleanup script goes near prod.",
+    "instagram_caption": "Between Apr 5 and Apr 18, 2022, feeding site IDs instead of legacy app IDs deleted 883 Atlassian sites (775 customers) in 23 minutes — and DR mirrored the deletes.\nSend this to your team before the next bulk cleanup script goes near prod.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-atlassian-2022-delete-script",
     "hashtags": "#Atlassian #OutageStory #SystemDesign #DisasterRecovery #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -8783,7 +8783,7 @@
       "bgm_vibe": "Crisp minimal hip-hop beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Alpine's musl libc breaks prebuilt wheels and still leaves a shell and package manager in prod.\nComment your current default base image: Alpine, Debian slim, Distroless, or Chainguard?",
+    "instagram_caption": "Alpine's musl libc breaks prebuilt wheels and still leaves a shell and package manager in prod.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-alpine-vs-distroless-vs-chainguard",
     "hashtags": "#Docker #Distroless #Chainguard #DevSecOps #Containers #DeploySys",
     "media_type": "REELS"
   },
@@ -8898,7 +8898,7 @@
       "bgm_vibe": "Driving dark synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Kafka turns disk into an advantage using sequential append-only logs, zero-copy sendfile(), and consumer offset pointers that never destroy data.\nComment KAFKA and I will share the partition sizing cheat sheet.",
+    "instagram_caption": "Kafka turns disk into an advantage using sequential append-only logs, zero-copy sendfile(), and consumer offset pointers that never destroy data.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/kafka-zero-copy-partition-consumer-flow",
     "hashtags": "#Kafka #SystemDesign #EventStreaming #DistributedSystems #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -9013,7 +9013,7 @@
       "bgm_vibe": "Tense minimal pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "High load average with 4% user CPU means check uninterruptible D-state waits — kswapd0 swap thrashing will freeze a box faster than CPU ever will.\nSave this for SRE interviews, and comment SWAP if you guessed it before the countdown.",
+    "instagram_caption": "High load average with 4% user CPU means check uninterruptible D-state waits — kswapd0 swap thrashing will freeze a box faster than CPU ever will.\nSave this for SRE interviews.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-swap-thrash-high-load-low-cpu",
     "hashtags": "#Linux #SRE #SwapThrash #Performance #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -9145,7 +9145,7 @@
       "bgm_vibe": "Sharp dark breakbeat pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Using --privileged to silence EPERM gives a container host-level keys — strace -f -Z finds the exact syscall so you can drop ALL and add back only what it needs.\nComment CAPS for my Docker + Kubernetes seccomp/capability audit sheet.",
+    "instagram_caption": "Using --privileged to silence EPERM gives a container host-level keys — strace -f -Z finds the exact syscall so you can drop ALL and add back only what it needs.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-container-seccomp-strace-eperm",
     "hashtags": "#DevSecOps #Docker #Seccomp #Linux #ContainerSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -9268,7 +9268,7 @@
       "bgm_vibe": "Tense cinematic electronic bed",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "On Jun 21, 2022, putting REJECT-THE-REST above ADV-SITE-LOCALS withdrew Cloudflare's BGP prefixes at 19 PoPs (~50% global traffic) for ~62-75 min.\nSend this to your netops team — rule order and out-of-band access matter more than config syntax.",
+    "instagram_caption": "On Jun 21, 2022, putting REJECT-THE-REST above ADV-SITE-LOCALS withdrew Cloudflare's BGP prefixes at 19 PoPs (~50% global traffic) for ~62-75 min.\nSend this to your netops team — rule order and out-of-band access matter more than config syntax.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2022-bgp-policy",
     "hashtags": "#BGP #Cloudflare #Networking #OutageStory #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -9383,7 +9383,7 @@
       "bgm_vibe": "Modern minimal dark synth",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "AI SRE agents are awesome at read-only triage — summarizing logs, deploys, and ranked hypotheses fast — not holding unguarded prod write credentials.\nWould you ever let an autonomous agent run kubectl delete at 3 AM? Tell me YES or NO below.",
+    "instagram_caption": "AI SRE agents are awesome at read-only triage — summarizing logs, deploys, and ranked hypotheses fast — not holding unguarded prod write credentials.\nWould you ever let an autonomous agent run kubectl delete at 3 AM? Tell me YES or NO below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-ai-sre-agents-wont-replace-oncall",
     "hashtags": "#AIInfra #SRE #Kubernetes #AIOps #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -9503,7 +9503,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "10,000 idle sockets will choke a thread-per-request server with stack RAM and context-switch overhead.\nLinux epoll wakes a single non-blocking event loop only for sockets with real data ready.\nSave this before your next backend or SRE system design interview.",
+    "instagram_caption": "10,000 idle sockets will choke a thread-per-request server with stack RAM and context-switch overhead.\nLinux epoll wakes a single non-blocking event loop only for sockets with real data ready.\nSave this before your next backend or SRE system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/linux-epoll-vs-thread-per-request",
     "hashtags": "#Linux #SystemsEngineering #Backend #SRE #C10K #DeploySys",
     "media_type": "REELS"
   },
@@ -9618,7 +9618,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Growing a cloud disk does not always grow the ext4/xfs filesystem mounted inside your pod.\nCheck kubectl describe pvc for FileSystemResizePending, restart the pod to trigger NodeExpandVolume, then verify df -h.\nComment PVC if this trap ever bit your on-call shift!",
+    "instagram_caption": "Growing a cloud disk does not always grow the ext4/xfs filesystem mounted inside your pod.\nCheck kubectl describe pvc for FileSystemResizePending, restart the pod to trigger NodeExpandVolume, then verify df -h.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-pv-resize-pod-still-full",
     "hashtags": "#Kubernetes #DevOps #K8s #Storage #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -9750,7 +9750,7 @@
       "bgm_vibe": "Crisp minimalist techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Stop relying on calendar reminders for TLS renewals—openssl x509 -checkend 1209600 returns exit 1 whenever a cert expires within 14 days.\nAlways pass -servername so SNI pulls the real virtual-host certificate before alerting or renewing.\nSave this snippet for your production cron checks.",
+    "instagram_caption": "Stop relying on calendar reminders for TLS renewals—openssl x509 -checkend 1209600 returns exit 1 whenever a cert expires within 14 days.\nAlways pass -servername so SNI pulls the real virtual-host certificate before alerting or renewing.\nSave this snippet for your production cron checks.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-cert-expiry-cron-audit",
     "hashtags": "#DevSecOps #OpenSSL #TLS #Linux #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -9873,7 +9873,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Oct 19-20, 2025, a delayed DynamoDB DNS Enactor overwrote a newer Route 53 plan, leaving dynamodb.us-east-1.amazonaws.com empty for 14h 32m.\nThat race triggered cleanup removal of active IPs and cascaded into EC2 and NLB retry storms.\nShare this with the engineer who designs your automation fencing tokens.",
+    "instagram_caption": "On Oct 19-20, 2025, a delayed DynamoDB DNS Enactor overwrote a newer Route 53 plan, leaving dynamodb.us-east-1.amazonaws.com empty for 14h 32m.\nThat race triggered cleanup removal of active IPs and cascaded into EC2 and NLB retry storms.\nShare this with the engineer who designs your automation fencing tokens.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-dynamodb-2025-dns-race",
     "hashtags": "#AWS #DynamoDB #DNS #SRE #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -9988,7 +9988,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Wrapping 400 lines of fragile Helm templates inside a shiny catalog UI does not remove developer cognitive load.\nReal golden paths take a small intent spec and generate manifests, RBAC, and alerts with safe defaults underneath.\nComment YAML if your internal portal still leaks templates.",
+    "instagram_caption": "Wrapping 400 lines of fragile Helm templates inside a shiny catalog UI does not remove developer cognitive load.\nReal golden paths take a small intent spec and generate manifests, RBAC, and alerts with safe defaults underneath.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-platform-eng-golden-paths-vs-yaml",
     "hashtags": "#PlatformEngineering #CICD #Kubernetes #Helm #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -10103,7 +10103,7 @@
       "bgm_vibe": "Warm analog tech groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Without CloudFront Origin Shield, simultaneous cache misses across global PoPs can slam your origin all at once.\nFunneling regional caches through Origin Shield collapses identical misses into one origin fetch and lowers egress spend.\nSave this architecture flow for your next high-traffic launch.",
+    "instagram_caption": "Without CloudFront Origin Shield, simultaneous cache misses across global PoPs can slam your origin all at once.\nFunneling regional caches through Origin Shield collapses identical misses into one origin fetch and lowers egress spend.\nSave this architecture flow for your next high-traffic launch.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/aws-cloudfront-origin-shield-cache-flow",
     "hashtags": "#AWS #CloudFront #FinOps #CDN #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -10218,7 +10218,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "RFC DNS rules forbid placing a CNAME alongside SOA, NS, or MX records at the zone apex—so one root CNAME can break corporate email.\nUse Route 53 Alias, ALIAS/ANAME, or CNAME flattening instead so the DNS server returns A/AAAA records cleanly.\nShare this with whoever manages your DNS zone files!",
+    "instagram_caption": "RFC DNS rules forbid placing a CNAME alongside SOA, NS, or MX records at the zone apex—so one root CNAME can break corporate email.\nUse Route 53 Alias, ALIAS/ANAME, or CNAME flattening instead so the DNS server returns A/AAAA records cleanly.\nShare this with whoever manages your DNS zone files!\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-dns-cname-at-zone-apex",
     "hashtags": "#DNS #Networking #SRE #DevOps #Email #DeploySys",
     "media_type": "REELS"
   },
@@ -10350,7 +10350,7 @@
       "bgm_vibe": "Minimal industrial pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When Postgres dead tuples climb past millions, an idle-in-transaction PID is often holding back autovacuum.\nTerminate the stuck backend via pg_terminate_backend, then build missing indexes using CREATE INDEX CONCURRENTLY so writes stay online.\nSave these 4 queries for your next database fire.",
+    "instagram_caption": "When Postgres dead tuples climb past millions, an idle-in-transaction PID is often holding back autovacuum.\nTerminate the stuck backend via pg_terminate_backend, then build missing indexes using CREATE INDEX CONCURRENTLY so writes stay online.\nSave these 4 queries for your next database fire.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-postgres-bloat-dead-tuples-index",
     "hashtags": "#PostgreSQL #Databases #SystemDesign #SRE #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -10473,7 +10473,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Nov 18, 2025, a ClickHouse permission change duplicated Bot Management feature rows past a hardcoded 200-feature limit.\nCloudflare's edge proxy panicked every 5-minute regeneration cycle, triggering roughly 3.5-6 hours of global 5xx errors.\nComment 200 if you have ever found a hidden magic constant in prod.",
+    "instagram_caption": "On Nov 18, 2025, a ClickHouse permission change duplicated Bot Management feature rows past a hardcoded 200-feature limit.\nCloudflare's edge proxy panicked every 5-minute regeneration cycle, triggering roughly 3.5-6 hours of global 5xx errors.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2025-bot-200-limit",
     "hashtags": "#Cloudflare #Observability #ClickHouse #SRE #Outage #DeploySys",
     "media_type": "REELS"
   },
@@ -10588,7 +10588,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Dockerfiles drift every time upstream base tags or apt mirrors update—Nix flakes hash every input for true bit-for-bit reproducibility.\nStill, the onboarding cost is real: pin @sha256 digests and lockfiles first, and adopt Nix when reproducible builds truly pay off.\nVote NIX or DOCKER in the comments.",
+    "instagram_caption": "Dockerfiles drift every time upstream base tags or apt mirrors update—Nix flakes hash every input for true bit-for-bit reproducibility.\nStill, the onboarding cost is real: pin @sha256 digests and lockfiles first, and adopt Nix when reproducible builds truly pay off.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-nix-reproducible-builds-vs-docker",
     "hashtags": "#Nix #Docker #Containers #DevOps #Builds #DeploySys",
     "media_type": "REELS"
   },
@@ -10708,7 +10708,7 @@
       "bgm_vibe": "Minimalist geometric synth",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Terraform ignores where you paste blocks in main.tf—it turns attribute references into a DAG and runs independent resources in parallel (default 10).\nRely on implicit references for fast plans and save depends_on only for hidden side-effect dependencies.\nSave this before your next slow terraform apply.",
+    "instagram_caption": "Terraform ignores where you paste blocks in main.tf—it turns attribute references into a DAG and runs independent resources in parallel (default 10).\nRely on implicit references for fast plans and save depends_on only for hidden side-effect dependencies.\nSave this before your next slow terraform apply.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/iac-terraform-dag-dependency-graph",
     "hashtags": "#Terraform #IaC #OpenTofu #DevOps #Cloud #DeploySys",
     "media_type": "REELS"
   },
@@ -10823,7 +10823,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Running git rm .env in a follow-up commit never deletes a secret—it stays readable forever in immutable Git history.\nAssume any pushed key is already scraped: revoke and rotate it FIRST, then rewrite history with git filter-repo.\nTag a teammate who still trusts delete commits.",
+    "instagram_caption": "Running git rm.env in a follow-up commit never deletes a secret—it stays readable forever in immutable Git history.\nAssume any pushed key is already scraped: revoke and rotate it FIRST, then rewrite history with git filter-repo.\nTag a teammate who still trusts delete commits.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-devsecops-git-history-leaked-key",
     "hashtags": "#DevSecOps #Git #Security #AWS #AppSec #DeploySys",
     "media_type": "REELS"
   },
@@ -10955,7 +10955,7 @@
       "bgm_vibe": "Crisp minimalist techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When Kubernetes serves 'Fake Certificate', your Ingress controller could not find the TLS secret named in spec.tls.\nCheck kubectl describe certificate for the real Secret Name, diff it against the Ingress secretName, patch the mismatch, and re-verify with openssl.\nSave this debug chain for your next Ingress deploy.",
+    "instagram_caption": "When Kubernetes serves 'Fake Certificate', your Ingress controller could not find the TLS secret named in spec.tls.\nCheck kubectl describe certificate for the real Secret Name, diff it against the Ingress secretName, patch the mismatch, and re-verify with openssl.\nSave this debug chain for your next Ingress deploy.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-ingress-tls-secret-mismatch",
     "hashtags": "#Kubernetes #Ingress #CertManager #TLS #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -11078,7 +11078,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Jun 12, 2025, blank policy metadata replicated into Google Cloud Service Control and tripped a May 29 code path missing a null check.\nGlobal binaries crash-looped for ~3 hours, and us-central1 then hit a recovery herd effect as traffic rushed back.\nComment NULL if a missing guard ever bit your prod deploy.",
+    "instagram_caption": "On Jun 12, 2025, blank policy metadata replicated into Google Cloud Service Control and tripped a May 29 code path missing a null check.\nGlobal binaries crash-looped for ~3 hours, and us-central1 then hit a recovery herd effect as traffic rushed back.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-gcp-2025-service-control-null",
     "hashtags": "#GCP #GoogleCloud #SystemDesign #SRE #Outage #DeploySys",
     "media_type": "REELS"
   },
@@ -11193,7 +11193,7 @@
       "bgm_vibe": "Upbeat minimal electronic",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Defaulting stateless Go, Python, and Node workloads to x86 leaves 20-40% price-performance on the table compared to Graviton ARM64.\nMulti-arch builds are one buildx flag away—keep x86 strictly for services pinned to legacy native binaries.\nComment ARM if your fleet already runs Graviton.",
+    "instagram_caption": "Defaulting stateless Go, Python, and Node workloads to x86 leaves 20-40% price-performance on the table compared to Graviton ARM64.\nMulti-arch builds are one buildx flag away—keep x86 strictly for services pinned to legacy native binaries.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-arm64-graviton-default-2026",
     "hashtags": "#FinOps #AWS #Graviton #ARM64 #CloudCost #DeploySys",
     "media_type": "REELS"
   },
@@ -11308,7 +11308,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Managing long-lived private signing keys in CI secrets is a leak waiting to happen.\nKeyless Cosign pairs CI OIDC tokens with short-lived Fulcio certs, logs immutable proof in Rekor, and lets Kubernetes reject unsigned digests automatically.\nSave this Sigstore flow for your supply-chain roadmap.",
+    "instagram_caption": "Managing long-lived private signing keys in CI secrets is a leak waiting to happen.\nKeyless Cosign pairs CI OIDC tokens with short-lived Fulcio certs, logs immutable proof in Rekor, and lets Kubernetes reject unsigned digests automatically.\nSave this Sigstore flow for your supply-chain roadmap.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/cicd-slsa-artifact-signing-cosign-flow",
     "hashtags": "#DevSecOps #Sigstore #Cosign #SLSA #Kubernetes #DeploySys",
     "media_type": "REELS"
   },
@@ -11423,7 +11423,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "HTTP libraries propagate W3C traceparent headers automatically—plain Kafka producers rarely do, leaving consumers orphaned under brand-new trace IDs.\nInject trace context into Kafka record headers on produce and extract it on consume to keep your OpenTelemetry waterfall intact.\nComment OTEL if you spotted this immediately.",
+    "instagram_caption": "HTTP libraries propagate W3C traceparent headers automatically—plain Kafka producers rarely do, leaving consumers orphaned under brand-new trace IDs.\nInject trace context into Kafka record headers on produce and extract it on consume to keep your OpenTelemetry waterfall intact.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-otel-trace-context-broken-kafka",
     "hashtags": "#OpenTelemetry #Kafka #Observability #Tracing #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -11555,7 +11555,7 @@
       "bgm_vibe": "Minimal industrial pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On multi-socket servers, cross-NUMA memory hops silently spike tail latency even when CPU looks calm.\nInspect topology with numactl --hardware, measure cache misses via perf stat, and pin hot workers with taskset -cp (or numactl --membind at launch).\nSave these commands for your next Linux performance hunt.",
+    "instagram_caption": "On multi-socket servers, cross-NUMA memory hops silently spike tail latency even when CPU looks calm.\nInspect topology with numactl --hardware, measure cache misses via perf stat, and pin hot workers with taskset -cp (or numactl --membind at launch).\nSave these commands for your next Linux performance hunt.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-numa-perf-cache-miss",
     "hashtags": "#Linux #Performance #NUMA #SRE #SystemsEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -11678,7 +11678,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Oct 29, 2025 (15:41-00:05 UTC), valid tenant configs spanning two control-plane builds hit a latent Azure Front Door data-plane crash bug.\nEven worse, Last Known Good fallback snapshots were poisoned too—extending recovery to 8h 24m.\nSave this reminder: never promote a snapshot to LKG until it passes live canary verification.",
+    "instagram_caption": "On Oct 29, 2025 (15:41-00:05 UTC), valid tenant configs spanning two control-plane builds hit a latent Azure Front Door data-plane crash bug.\nEven worse, Last Known Good fallback snapshots were poisoned too—extending recovery to 8h 24m.\nSave this reminder: never promote a snapshot to LKG until it passes live canary verification.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-azure-front-door-2025-config",
     "hashtags": "#Azure #FrontDoor #Networking #SRE #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -11793,7 +11793,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Open weights feel free until your rented GPU cluster sits mostly idle overnight billing every second—while API tokens drop to zero.\nFactor in ops overhead and cold-start VRAM loads: self-host vLLM once sustained utilization or compliance actually beats token math.\nDrop GPU or API below with what you run today.",
+    "instagram_caption": "Open weights feel free until your rented GPU cluster sits mostly idle overnight billing every second—while API tokens drop to zero.\nFactor in ops overhead and cold-start VRAM loads: self-host vLLM once sustained utilization or compliance actually beats token math.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-self-hosted-inference-vs-api-tokens",
     "hashtags": "#AIInfra #vLLM #LLM #FinOps #GPUs #DeploySys",
     "media_type": "REELS"
   },
@@ -11908,7 +11908,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Knowing the CSI lifecycle turns stuck ContainerCreating pods from guesswork into a 30-second lookup.\nControllerAttach plugs the disk to the node, NodeStage mounts it globally once, and NodePublish bind-mounts it into the container rootfs.\nSave this 4-hop map before your next PVC outage.",
+    "instagram_caption": "Knowing the CSI lifecycle turns stuck ContainerCreating pods from guesswork into a 30-second lookup.\nControllerAttach plugs the disk to the node, NodeStage mounts it globally once, and NodePublish bind-mounts it into the container rootfs.\nSave this 4-hop map before your next PVC outage.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-kubelet-volume-mount-csi-lifecycle",
     "hashtags": "#Kubernetes #CSI #K8s #Storage #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -12023,7 +12023,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Kubernetes Secrets injected as environment variables are copied once when a container starts—they never live-reload when you run kubectl apply.\nTrigger a rollout restart (or automate it with checksum annotations / Reloader), or mount Secrets as files with app-side reload.\nComment SECRET if this one ever tripped your rotation.",
+    "instagram_caption": "Kubernetes Secrets injected as environment variables are copied once when a container starts—they never live-reload when you run kubectl apply.\nTrigger a rollout restart (or automate it with checksum annotations / Reloader), or mount Secrets as files with app-side reload.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-secret-env-update-ignored",
     "hashtags": "#Kubernetes #Secrets #DevOps #K8s #Security #DeploySys",
     "media_type": "REELS"
   },
@@ -12151,7 +12151,7 @@
       "bgm_vibe": "Crisp minimalist techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Tags move; SHA-256 digests do not. Pin keyless cosign verify to both GitHub's OIDC issuer and your exact release workflow identity.\nIf an image is unsigned or swapped, CI fails closed before anything ever touches your cluster.\nSave these 3 commands to harden your release pipeline.",
+    "instagram_caption": "Tags move; SHA-256 digests do not. Pin keyless cosign verify to both GitHub's OIDC issuer and your exact release workflow identity.\nIf an image is unsigned or swapped, CI fails closed before anything ever touches your cluster.\nSave these 3 commands to harden your release pipeline.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-cicd-cosign-verify-image-digest",
     "hashtags": "#Cosign #Sigstore #DevSecOps #CICD #SupplyChain #DeploySys",
     "media_type": "REELS"
   },
@@ -12274,7 +12274,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Jan 4, 2021, a post-holiday pps spike outpaced AWS Transit Gateway scaling and dropped packets for ~4 hours at Slack.\nWaiting web servers looked idle on CPU while threads spiked—tricking the autoscaler into scaling DOWN mid-incident.\nShare this before trusting a CPU-only HPA in production.",
+    "instagram_caption": "On Jan 4, 2021, a post-holiday pps spike outpaced AWS Transit Gateway scaling and dropped packets for ~4 hours at Slack.\nWaiting web servers looked idle on CPU while threads spiked—tricking the autoscaler into scaling DOWN mid-incident.\nShare this before trusting a CPU-only HPA in production.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-slack-2021-tgw-autoscaler",
     "hashtags": "#Slack #AWS #Autoscaling #SRE #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -12389,7 +12389,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Chaos engineering tests resilience you already built—it will not magically add timeouts, readiness probes, or working backups.\nFinish the boring high-availability fundamentals first, then unleash controlled fault injection.\nComment CHAOS if a game day ever turned into a real Sev-1.",
+    "instagram_caption": "Chaos engineering tests resilience you already built—it will not magically add timeouts, readiness probes, or working backups.\nFinish the boring high-availability fundamentals first, then unleash controlled fault injection.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-chaos-engineering-before-ha-myth",
     "hashtags": "#ChaosEngineering #SRE #Kubernetes #Reliability #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -12504,7 +12504,7 @@
       "bgm_vibe": "Minimal dark synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Stop coupling 50 services directly to one observability vendor SDK.\nThe OTel Collector lets you limit memory, batch spans, scrub PII, and reroute backends in one YAML file.\nSave this architecture before your next vendor renewal negotiation.",
+    "instagram_caption": "Stop coupling 50 services directly to one observability vendor SDK.\nThe OTel Collector lets you limit memory, batch spans, scrub PII, and reroute backends in one YAML file.\nSave this architecture before your next vendor renewal negotiation.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/otel-collector-pipeline-flow",
     "hashtags": "#OpenTelemetry #Observability #CloudNative #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -12624,7 +12624,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Flat traffic, idle CPU, 10x Postgres latency at 2PM.\nThat classic gp2 burst-credit cliff vanishes the second you flip the volume online to gp3—faster baseline IOPS and cheaper per GiB.\nComment GP3 if you nailed this interview question before the reveal.",
+    "instagram_caption": "Flat traffic, idle CPU, 10x Postgres latency at 2PM.\nThat classic gp2 burst-credit cliff vanishes the second you flip the volume online to gp3—faster baseline IOPS and cheaper per GiB.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-aws-ebs-gp2-burst-credit-cliff",
     "hashtags": "#AWS #FinOps #PostgreSQL #CloudComputing #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -12756,7 +12756,7 @@
       "bgm_vibe": "Dark driving lo-fi tech pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "If any EC2 still accepts IMDSv1, a single SSRF bug hands out live IAM role credentials.\nRun these four AWS CLI commands to find optional instances, require session tokens, and verify bare curls return 401.\nBookmark this audit checklist for your next security sprint.",
+    "instagram_caption": "If any EC2 still accepts IMDSv1, a single SSRF bug hands out live IAM role credentials.\nRun these four AWS CLI commands to find optional instances, require session tokens, and verify bare curls return 401.\nBookmark this audit checklist for your next security sprint.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-aws-ec2-imdsv2-enforce-audit",
     "hashtags": "#AWS #DevSecOps #CloudSecurity #EC2 #InfoSec #DeploySys",
     "media_type": "REELS"
   },
@@ -12879,7 +12879,7 @@
       "bgm_vibe": "Tense cinematic ambient drone",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Dec 7, 2021: routine automated scaling saturated internal-to-main network devices in us-east-1 for ~7 hours.\nRetry storms held the bridge pinned while blinded monitoring telemetry slowed every decision.\nShare this with the engineer who still writes infinite retries with zero jitter.",
+    "instagram_caption": "Dec 7, 2021: routine automated scaling saturated internal-to-main network devices in us-east-1 for ~7 hours.\nRetry storms held the bridge pinned while blinded monitoring telemetry slowed every decision.\nShare this with the engineer who still writes infinite retries with zero jitter.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-dec-2021-network-congestion",
     "hashtags": "#AWS #Postmortem #Networking #DistributedSystems #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -12994,7 +12994,7 @@
       "bgm_vibe": "Crisp upbeat minimal electro",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Three-week release branches don't reduce risk—they batch every conflict into one Friday meltdown.\nMerge tiny commits straight to main behind feature flags, roll out gradually, and delete dead flags every sprint.\nComment FLAGS or BRANCHES—where does your team sit?",
+    "instagram_caption": "Three-week release branches don't reduce risk—they batch every conflict into one Friday meltdown.\nMerge tiny commits straight to main behind feature flags, roll out gradually, and delete dead flags every sprint.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-feature-flags-replace-release-branches",
     "hashtags": "#CICD #DevOps #FeatureFlags #GitFlow #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -13114,7 +13114,7 @@
       "bgm_vibe": "Futuristic low-end synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Fast tensor cores still sit idle when distributed training stalls waiting on gradient sync.\nPCIe funnels through host switches (~64 GB/s bidir on Gen4), while H100 NVLink hits up to 900 GB/s peer-to-peer.\nSave this before your next multi-GPU instance quote.",
+    "instagram_caption": "Fast tensor cores still sit idle when distributed training stalls waiting on gradient sync.\nPCIe funnels through host switches (~64 GB/s bidir on Gen4), while H100 NVLink hits up to 900 GB/s peer-to-peer.\nSave this before your next multi-GPU instance quote.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/gpu-nvlink-vs-pcie-allreduce-flow",
     "hashtags": "#AIInfra #GPU #NVIDIA #MachineLearning #SystemsEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -13234,7 +13234,7 @@
       "bgm_vibe": "Subtle mechanical ticking beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "80% free disk, root privileges, rw permissions—yet writes fail with Read-only file system.\nls -la never shows VFS mount state; ext4's errors=remount-ro flipped the disk read-only to stop silent corruption.\nComment EXT4 if you caught the mount flag before the reveal.",
+    "instagram_caption": "80% free disk, root privileges, rw permissions—yet writes fail with Read-only file system.\nls -la never shows VFS mount state; ext4's errors=remount-ro flipped the disk read-only to stop silent corruption.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-readonly-remount-ext4",
     "hashtags": "#Linux #SRE #SysAdmin #Troubleshooting #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -13366,7 +13366,7 @@
       "bgm_vibe": "Minimal dark techno groove",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Stop burning Nginx CPU fighting garbage half-open connections.\nCount the backlog with ss, rate-limit pure SYNs inside the Linux kernel via nftables, and keep tcp_syncookies on (use per-IP sets in high-volume prod).\nSave this snippet before your next traffic spike.",
+    "instagram_caption": "Stop burning Nginx CPU fighting garbage half-open connections.\nCount the backlog with ss, rate-limit pure SYNs inside the Linux kernel via nftables, and keep tcp_syncookies on (use per-IP sets in high-volume prod).\nSave this snippet before your next traffic spike.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-nftables-rate-limit-syn",
     "hashtags": "#Linux #Networking #nftables #Security #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -13489,7 +13489,7 @@
       "bgm_vibe": "Dark atmospheric documentary pulse",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Nov 2–4, 2023: Flexential PDX-04 was running on generators without notifying Cloudflare, hit a ground fault, and UPS lasted ~4 min instead of 10.\nAn untested full-facility loss exposed a hidden Kafka/ClickHouse pin—driving ~40h of control-plane/analytics impact.\nSend this to the teammate who thinks your untested DR doc works.",
+    "instagram_caption": "Nov 2–4, 2023: Flexential PDX-04 was running on generators without notifying Cloudflare, hit a ground fault, and UPS lasted ~4 min instead of 10.\nAn untested full-facility loss exposed a hidden Kafka/ClickHouse pin—driving ~40h of control-plane/analytics impact.\nSend this to the teammate who thinks your untested DR doc works.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2023-pdx-power",
     "hashtags": "#Cloudflare #SRE #Postmortem #DisasterRecovery #DataCenter #DeploySys",
     "media_type": "REELS"
   },
@@ -13604,7 +13604,7 @@
       "bgm_vibe": "Sleek minimal analog bass groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Prometheus is unbeatable as a scraper and query language—not as a 64GB single-node long-term TSDB.\nRun Prometheus in agent mode and remote_write into VictoriaMetrics or Grafana Mimir to slash RAM and store years of metrics cheaply.\nComment PROM or VM—which backend runs your cluster right now?",
+    "instagram_caption": "Prometheus is unbeatable as a scraper and query language—not as a 64GB single-node long-term TSDB.\nRun Prometheus in agent mode and remote_write into VictoriaMetrics or Grafana Mimir to slash RAM and store years of metrics cheaply.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-victoria-metrics-vs-prometheus-scale",
     "hashtags": "#Prometheus #VictoriaMetrics #Observability #Grafana #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -13719,7 +13719,7 @@
       "bgm_vibe": "Clean cerebral synthwave beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Every nonexistent key lookup in RocksDB or Cassandra would hammer disk SSTables without a Bloom filter.\nOne tiny RAM bit array guarantees 0% false negatives—if any hashed bit is 0, stop immediately.\nSave this mental model for your next system design interview.",
+    "instagram_caption": "Every nonexistent key lookup in RocksDB or Cassandra would hammer disk SSTables without a Bloom filter.\nOne tiny RAM bit array guarantees 0% false negatives—if any hashed bit is 0, stop immediately.\nSave this mental model for your next system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/bloom-filter-vs-db-lookup-path",
     "hashtags": "#SystemDesign #Databases #RocksDB #Cassandra #BackendEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -13834,7 +13834,7 @@
       "bgm_vibe": "Tense pulsing lo-fi synth",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "One digit changed in cidr_block—32 production resources queued for destruction.\nAWS subnets are ForceNew, so implicit subnet.id references cascade destroys straight into NAT gateways, EKS, and RDS.\nSave this reminder before anyone hits apply without reading the full plan.",
+    "instagram_caption": "One digit changed in cidr_block—32 production resources queued for destruction.\nAWS subnets are ForceNew, so implicit subnet.id references cascade destroys straight into NAT gateways, EKS, and RDS.\nSave this reminder before anyone hits apply without reading the full plan.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-iac-tf-cidr-forcenew-ripple",
     "hashtags": "#Terraform #IaC #AWS #DevOps #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -13966,7 +13966,7 @@
       "bgm_vibe": "Crisp underground minimal techno",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "SSH closed on a NotReady worker node? Skip the bastion hunt.\nkubectl debug node with --profile=sysadmin mounts the host at /host so you can read kubelet logs fast—just delete the debug pod when done.\nBookmark this before your next late-night K8s page.",
+    "instagram_caption": "SSH closed on a NotReady worker node? Skip the bastion hunt.\nkubectl debug node with --profile=sysadmin mounts the host at /host so you can read kubelet logs fast—just delete the debug pod when done.\nBookmark this before your next late-night K8s page.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-kubectl-debug-node-host",
     "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -14089,7 +14089,7 @@
       "bgm_vibe": "Dark minimalist suspense pulse",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Jul 10, 2019: two stalled DB nodes triggered a 3-month-old minor version election bug—27 minutes down.\nRolling back election code against newer config then caused a worse 93-minute CPU cascade (2 hours total).\nShare this with anyone who assumes rollback is always zero risk.",
+    "instagram_caption": "Jul 10, 2019: two stalled DB nodes triggered a 3-month-old minor version election bug—27 minutes down.\nRolling back election code against newer config then caused a worse 93-minute CPU cascade (2 hours total).\nShare this with anyone who assumes rollback is always zero risk.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-stripe-2019-rollback-trap",
     "hashtags": "#Stripe #Postmortem #DistributedSystems #SRE #Database #DeploySys",
     "media_type": "REELS"
   },
@@ -14204,7 +14204,7 @@
       "bgm_vibe": "Punchy dark synthwave groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Running Postgres in Kubernetes via an Operator looks dead simple—until a stuck PVC or split-brain hits at peak load.\nOperators only pay off when your team genuinely owns deep storage and database SRE skills.\nHot take check: comment MANAGED or OPERATOR below.",
+    "instagram_caption": "Running Postgres in Kubernetes via an Operator looks dead simple—until a stuck PVC or split-brain hits at peak load.\nOperators only pay off when your team genuinely owns deep storage and database SRE skills.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-kubernetes-operators-overengineering",
     "hashtags": "#Kubernetes #PostgreSQL #SRE #PlatformEngineering #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -14319,7 +14319,7 @@
       "bgm_vibe": "Cyber minimalist dark pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Shared service-to-service API keys live too long and leak too easily.\nSPIFFE and SPIRE attest running workloads and auto-rotate short-lived X.509 SVID certs for mutual TLS—no static secrets required.\nSave this architecture if your team is moving toward real Zero Trust.",
+    "instagram_caption": "Shared service-to-service API keys live too long and leak too easily.\nSPIFFE and SPIRE attest running workloads and auto-rotate short-lived X.509 SVID certs for mutual TLS—no static secrets required.\nSave this architecture if your team is moving toward real Zero Trust.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/zero-trust-spiffe-svid-mtls-flow",
     "hashtags": "#ZeroTrust #SPIFFE #DevSecOps #Kubernetes #mTLS #DeploySys",
     "media_type": "REELS"
   },
@@ -14434,7 +14434,7 @@
       "bgm_vibe": "Crisp ticking hip-hop tech beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Alpine looks smaller on paper—until pip misses a musllinux wheel and compiles C extensions from scratch for 18 minutes.\nDefaulting Python containers to python:3.12-slim hits prebuilt glibc manylinux wheels in seconds and avoids subtle runtime bugs.\nComment SLIM if Alpine bit your CI before.",
+    "instagram_caption": "Alpine looks smaller on paper—until pip misses a musllinux wheel and compiles C extensions from scratch for 18 minutes.\nDefaulting Python containers to python:3.12-slim hits prebuilt glibc manylinux wheels in seconds and avoids subtle runtime bugs.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-docker-alpine-musl-wheel-stall",
     "hashtags": "#Docker #Python #Containers #DevOps #CICD #DeploySys",
     "media_type": "REELS"
   },
@@ -14562,7 +14562,7 @@
       "bgm_vibe": "Focused dark minimal electronic",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Blocking PRs on 412 noisy Low/unfixed CVEs only teaches engineers to ask for exceptions.\nGate CI with Trivy using --severity CRITICAL --ignore-unfixed --exit-code 1, and push the full noisy backlog to weekly reports.\nSave this flag combo for your pipeline template.",
+    "instagram_caption": "Blocking PRs on 412 noisy Low/unfixed CVEs only teaches engineers to ask for exceptions.\nGate CI with Trivy using --severity CRITICAL --ignore-unfixed --exit-code 1, and push the full noisy backlog to weekly reports.\nSave this flag combo for your pipeline template.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-trivy-critical-cve-ci-gate",
     "hashtags": "#Trivy #DevSecOps #ContainerSecurity #CICD #AppSec #DeploySys",
     "media_type": "REELS"
   },
@@ -14685,7 +14685,7 @@
       "bgm_vibe": "Low somber cinematic synth",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Unpatched Apache Struts CVE-2017-5638 opened the door in 2017.\nWhat kept 147.9M exposed records hidden for ~76 days was an expired SSL/TLS inspection cert blinding outbound monitoring—renewal immediately flagged the exfiltration.\nSave this reminder to monitor your security tools, not just your apps.",
+    "instagram_caption": "Unpatched Apache Struts CVE-2017-5638 opened the door in 2017.\nWhat kept 147.9M exposed records hidden for ~76 days was an expired SSL/TLS inspection cert blinding outbound monitoring—renewal immediately flagged the exfiltration.\nSave this reminder to monitor your security tools, not just your apps.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-equifax-2017-expired-tls-tool",
     "hashtags": "#Equifax #CyberSecurity #DevSecOps #TLS #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -14800,7 +14800,7 @@
       "bgm_vibe": "Bright minimalist futuristic beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "No, Wasm is not killing Docker for stateful services or mature APIs.\nWhere Wasm + WASI shine is ~1ms cold starts and tight sandboxing for edge plugins and untrusted user code.\nRunning Wasm in production yet? Drop your real use case in the comments.",
+    "instagram_caption": "No, Wasm is not killing Docker for stateful services or mature APIs.\nWhere Wasm + WASI shine is ~1ms cold starts and tight sandboxing for edge plugins and untrusted user code.\nRunning Wasm in production yet?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-wasm-wasi-vs-containers-edge",
     "hashtags": "#WebAssembly #WASI #Docker #Containers #EdgeComputing #DeploySys",
     "media_type": "REELS"
   },
@@ -14920,7 +14920,7 @@
       "bgm_vibe": "Crisp dark synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Microsecond disk writes are usually Linux RAM page cache doing its magic—bytes sit flagged 'dirty' until kernel writeback flushes them to NVMe.\nCrash before fsync(), and those dirty RAM pages disappear completely.\nSave this before tuning vm.dirty_ratio on your next database host.",
+    "instagram_caption": "Microsecond disk writes are usually Linux RAM page cache doing its magic—bytes sit flagged 'dirty' until kernel writeback flushes them to NVMe.\nCrash before fsync(), and those dirty RAM pages disappear completely.\nSave this before tuning vm.dirty_ratio on your next database host.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/linux-page-cache-writeback-dirty-pages",
     "hashtags": "#Linux #Kernel #SystemsEngineering #Databases #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -15040,7 +15040,7 @@
       "bgm_vibe": "Subtle pulsing minimal breakbeat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Every other packet dropped, zero firewall rules, switch lights glowing calm green.\nA duplicate IPv4 on the same subnet makes the ARP cache flip between two MAC addresses—catch it immediately with arping -D.\nComment ARP if you nailed this networking quiz.",
+    "instagram_caption": "Every other packet dropped, zero firewall rules, switch lights glowing calm green.\nA duplicate IPv4 on the same subnet makes the ARP cache flip between two MAC addresses—catch it immediately with arping -D.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-networking-duplicate-ip-arp-flap",
     "hashtags": "#Networking #Linux #SysAdmin #Troubleshooting #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -15172,7 +15172,7 @@
       "bgm_vibe": "Fast crisp minimal techno",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Root disk at 98% on a quiet server? Check journalctl --disk-usage before deleting app files.\nVacuum instantly with --vacuum-size=500M, then lock SystemMaxUse=500M inside /etc/systemd/journald.conf.d/size.conf so it never balloons again.\nSave this fix for your next disk-full page.",
+    "instagram_caption": "Root disk at 98% on a quiet server? Check journalctl --disk-usage before deleting app files.\nVacuum instantly with --vacuum-size=500M, then lock SystemMaxUse=500M inside /etc/systemd/journald.conf.d/size.conf so it never balloons again.\nSave this fix for your next disk-full page.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-journald-disk-bloat-vacuum",
     "hashtags": "#Linux #systemd #SRE #SysAdmin #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -15295,7 +15295,7 @@
       "bgm_vibe": "Dark investigative ambient pulse",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "In 2019, a misconfigured ModSecurity WAF let SSRF reach IMDSv1 (169.254.169.254), returning temp creds for an overprivileged IAM role reading S3 buckets—impacting >100M people.\nIt directly catalyzed AWS IMDSv2 session tokens. Audit your accounts today.\nSend this to a teammate who still leaves IMDSv1 optional.",
+    "instagram_caption": "In 2019, a misconfigured ModSecurity WAF let SSRF reach IMDSv1 (169.254.169.254), returning temp creds for an overprivileged IAM role reading S3 buckets—impacting >100M people.\nIt directly catalyzed AWS IMDSv2 session tokens. Audit your accounts today.\nSend this to a teammate who still leaves IMDSv1 optional.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-capital-one-2019-ssrf-imdsv1",
     "hashtags": "#CapitalOne #AWS #CloudSecurity #DevSecOps #IMDSv2 #DeploySys",
     "media_type": "REELS"
   },
@@ -15410,7 +15410,7 @@
       "bgm_vibe": "Sharp upbeat minimal synth",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "If a 90-day static key leaks on day 1, automated scanners abuse it before lunch—compliance rotation doesn't save you.\nMove CI to OIDC federation and clusters to SPIFFE/SPIRE so credentials die in minutes.\nStill storing AWS_ACCESS_KEY_ID in CI secrets? Comment OIDC if you want the trust policy.",
+    "instagram_caption": "If a 90-day static key leaks on day 1, automated scanners abuse it before lunch—compliance rotation doesn't save you.\nMove CI to OIDC federation and clusters to SPIFFE/SPIRE so credentials die in minutes.\nStill storing AWS_ACCESS_KEY_ID in CI secrets?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-workload-identity-kills-static-keys",
     "hashtags": "#DevSecOps #OIDC #SPIFFE #AWS #CloudSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -15517,7 +15517,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Zero merge conflicts doesn't mean safe to merge—semantic breakage sneaks right past stale green checks.\nMerge queues test speculative combined branches (main + PR A + PR B) so broken combinations get evicted before touching main. Save this for your next CI pipeline review.",
+    "instagram_caption": "Zero merge conflicts doesn't mean safe to merge—semantic breakage sneaks right past stale green checks.\nMerge queues test speculative combined branches (main + PR A + PR B) so broken combinations get evicted before touching main. Save this for your next CI pipeline review.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/cicd-merge-queue-speculative-checks",
     "hashtags": "#CICD #GitHubActions #DevOps #PlatformEngineering #SoftwareEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -15624,7 +15624,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Flapping alerts don't protect uptime—they train on-call engineers to mute PagerDuty.\nAdding a `for: 5m` duration window holds transient scrape spikes in Pending state instead of waking you at 2 AM. Comment `FOR` if you've ever been paged by a 90-second blip.",
+    "instagram_caption": "Flapping alerts don't protect uptime—they train on-call engineers to mute PagerDuty.\nAdding a `for: 5m` duration window holds transient scrape spikes in Pending state instead of waking you at 2 AM.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-sre-alert-fatigue-missing-for",
     "hashtags": "#Prometheus #SRE #Observability #AlertFatigue #OnCall #DeploySys",
     "media_type": "REELS"
   },
@@ -15748,7 +15748,7 @@
       "bgm_vibe": "Crisp muted tech breakbeat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "CloudWatch Logs keeps data forever unless you explicitly cap retention—most accounts hide dozens of silent storage leaks.\nRun that one JMESPath query today to find every `null` retention group, cap it to 14 days, and lock the default in Terraform. Bookmark this command set for FinOps cleanup.",
+    "instagram_caption": "CloudWatch Logs keeps data forever unless you explicitly cap retention—most accounts hide dozens of silent storage leaks.\nRun that one JMESPath query today to find every `null` retention group, cap it to 14 days, and lock the default in Terraform. Bookmark this command set for FinOps cleanup.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-aws-cloudwatch-log-retention-cut",
     "hashtags": "#AWS #FinOps #CloudWatch #CloudCost #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -15871,7 +15871,7 @@
       "bgm_vibe": "Dark documentary ambient pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Between Jan 31 and Apr 1, 2021, a leaked GCS credential in a Docker layer let attackers poison Codecov's Bash Uploader—staying undetected for over two months.\nDetection only happened because one customer checked the shasum. Send this to a teammate who still runs unpinned `curl | bash` in CI.",
+    "instagram_caption": "Between Jan 31 and Apr 1, 2021, a leaked GCS credential in a Docker layer let attackers poison Codecov's Bash Uploader—staying undetected for over two months.\nDetection only happened because one customer checked the shasum. Send this to a teammate who still runs unpinned `curl | bash` in CI.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-codecov-2021-bash-uploader",
     "hashtags": "#SupplyChainSecurity #Codecov #CICD #DevSecOps #InfoSec #DeploySys",
     "media_type": "REELS"
   },
@@ -15978,7 +15978,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Security checks only work when engineers respect a red build.\nIf your CI blocks PRs on 400 unfixable Low CVEs, people will bypass the gate right when a real Critical lands. Agree or disagree—drop your team's CVE gating policy in the comments.",
+    "instagram_caption": "Security checks only work when engineers respect a red build.\nIf your CI blocks PRs on 400 unfixable Low CVEs, people will bypass the gate right when a real Critical lands. Agree or disagree.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-shift-left-security-scanner-fatigue",
     "hashtags": "#DevSecOps #AppSec #ShiftLeft #ContainerSecurity #VulnerabilityManagement #DeploySys",
     "media_type": "REELS"
   },
@@ -16085,7 +16085,7 @@
       "bgm_vibe": "Crisp modular synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Every Pending pod is really a failed elimination tournament inside `kube-scheduler`.\nFilter kills unschedulable nodes with hard rules, Score ranks survivors 0–100 across spreading and locality, and Bind commits `spec.nodeName`. Save this architecture breakdown for your next scheduling bug.",
+    "instagram_caption": "Every Pending pod is really a failed elimination tournament inside `kube-scheduler`.\nFilter kills unschedulable nodes with hard rules, Score ranks survivors 0–100 across spreading and locality, and Bind commits `spec.nodeName`. Save this architecture breakdown for your next scheduling bug.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-scheduler-filter-score-binding",
     "hashtags": "#Kubernetes #K8s #CloudNative #PlatformEngineering #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -16192,7 +16192,7 @@
       "bgm_vibe": "Subtle pulsing minimal techno",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "`DESIRED: 48, READY: 48` looks totally green—until an incident hits and you realize your control planes had zero log agents running.\nAdd the `node-role.kubernetes.io/control-plane:NoSchedule` toleration when a DaemonSet truly belongs on every node. Comment `TAINT` if you got it before the countdown hit zero.",
+    "instagram_caption": "`DESIRED: 48, READY: 48` looks totally green—until an incident hits and you realize your control planes had zero log agents running.\nAdd the `node-role.kubernetes.io/control-plane:NoSchedule` toleration when a DaemonSet truly belongs on every node.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-daemonset-missing-control-plane",
     "hashtags": "#Kubernetes #DaemonSet #K8sInterview #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -16316,7 +16316,7 @@
       "bgm_vibe": "Tight industrial ambient groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "`<unknown>/50%` means your HPA won't scale even when traffic doubles.\nCheck `apiservice v1beta1.metrics.k8s.io` and metrics-server logs first—it's usually kubelet TLS verification failing (use proper CA-signed serving certs in prod). Save these 4 commands before your next traffic surge.",
+    "instagram_caption": "`<unknown>/50%` means your HPA won't scale even when traffic doubles.\nCheck `apiservice v1beta1.metrics.k8s.io` and metrics-server logs first—it's usually kubelet TLS verification failing (use proper CA-signed serving certs in prod). Save these 4 commands before your next traffic surge.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-hpa-metrics-api-unavailable",
     "hashtags": "#Kubernetes #HPA #MetricsServer #Troubleshooting #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -16439,7 +16439,7 @@
       "bgm_vibe": "Tense cinematic synth underscore",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Sep 30, 2021, Let's Encrypt's DST Root CA X3 expired—and modern stacks silently hopped to ISRG Root X1.\nLegacy OpenSSL 1.0.2 clients couldn't evaluate the alternate chain and broke with `certificate has expired`. Tag an engineer who still remembers patching `ca-certificates` that week.",
+    "instagram_caption": "On Sep 30, 2021, Let's Encrypt's DST Root CA X3 expired—and modern stacks silently hopped to ISRG Root X1.\nLegacy OpenSSL 1.0.2 clients couldn't evaluate the alternate chain and broke with `certificate has expired`. Tag an engineer who still remembers patching `ca-certificates` that week.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-lets-encrypt-2021-dst-root",
     "hashtags": "#TLS #OpenSSL #LetsEncrypt #DevSecOps #CyberSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -16546,7 +16546,7 @@
       "bgm_vibe": "Minimalist electronic bass groove",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Comparing raw leased server boxes to unoptimized on-demand cloud pricing leaves out the most expensive line items.\nRepatriation only works when load is flat AND your team genuinely wants 3 AM hardware ops. Where's your break-even point—cloud or colo? Debate below.",
+    "instagram_caption": "Comparing raw leased server boxes to unoptimized on-demand cloud pricing leaves out the most expensive line items.\nRepatriation only works when load is flat AND your team genuinely wants 3 AM hardware ops. Where's your break-even point—cloud or colo? Debate below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-cloud-exit-bare-metal-math",
     "hashtags": "#FinOps #BareMetal #CloudComputing #Infrastructure #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -16653,7 +16653,7 @@
       "bgm_vibe": "Crisp ambient synth arpeggio",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "A `100 req/min` fixed-window limiter actually permits 200 requests in 2 seconds across the minute edge.\nToken bucket gives you bounded bursts with smooth refill; sliding windows enforce strict rolling caps without edge cliffs. Save this for your next system design interview.",
+    "instagram_caption": "A `100 req/min` fixed-window limiter actually permits 200 requests in 2 seconds across the minute edge.\nToken bucket gives you bounded bursts with smooth refill; sliding windows enforce strict rolling caps without edge cliffs. Save this for your next system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/rate-limiter-token-bucket-vs-sliding-window",
     "hashtags": "#SystemDesign #RateLimiting #DistributedSystems #BackendEngineering #API #DeploySys",
     "media_type": "REELS"
   },
@@ -16760,7 +16760,7 @@
       "bgm_vibe": "Sparse dark glitch pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "`pull_request_target` + checking out the fork's `head.sha` is the classic GitHub Actions pwn-request vulnerability.\nIt executes untrusted PR code inside your base repo with full secrets and write permissions. Comment `PWN` if you've seen someone suggest this shortcut in a PR review.",
+    "instagram_caption": "`pull_request_target` + checking out the fork's `head.sha` is the classic GitHub Actions pwn-request vulnerability.\nIt executes untrusted PR code inside your base repo with full secrets and write permissions.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-cicd-pr-fork-target-pwn-trap",
     "hashtags": "#GitHubActions #DevSecOps #CICD #AppSec #SupplyChain #DeploySys",
     "media_type": "REELS"
   },
@@ -16884,7 +16884,7 @@
       "bgm_vibe": "High-tempo muted synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "NCCL rarely throws a loud error when InfiniBand fails—it quietly falls back to TCP sockets and burns GPU hours.\nCheck `nvidia-smi topo -m` and grep `NCCL_DEBUG=INFO` for `NET/` and `Using network` before every multi-node run (mount `--device=/dev/infiniband` into containers). Save this GPU checklist.",
+    "instagram_caption": "NCCL rarely throws a loud error when InfiniBand fails—it quietly falls back to TCP sockets and burns GPU hours.\nCheck `nvidia-smi topo -m` and grep `NCCL_DEBUG=INFO` for `NET/` and `Using network` before every multi-node run (mount `--device=/dev/infiniband` into containers). Save this GPU checklist.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-gpu-nccl-ib-debug-bandwidth",
     "hashtags": "#AIInfra #NCCL #MultiGPU #InfiniBand #PyTorch #DeploySys",
     "media_type": "REELS"
   },
@@ -17007,7 +17007,7 @@
       "bgm_vibe": "Minimal eerie synth bed",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Feb 29, 2012, Azure Guest Agent generated transfer certificates with `Year + 1`—creating the nonexistent date Feb 29, 2013.\nEvery crash triggered a live migration onto another host that hit the exact same bug. Save this reminder to always test leap-day and DST edge cases in CI.",
+    "instagram_caption": "On Feb 29, 2012, Azure Guest Agent generated transfer certificates with `Year + 1`—creating the nonexistent date Feb 29, 2013.\nEvery crash triggered a live migration onto another host that hit the exact same bug. Save this reminder to always test leap-day and DST edge cases in CI.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-azure-2012-leap-year-cert",
     "hashtags": "#Azure #OutageStory #SRE #SoftwareBugs #LeapYear #DeploySys",
     "media_type": "REELS"
   },
@@ -17114,7 +17114,7 @@
       "bgm_vibe": "Bright lo-fi synthwave drive",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Nothing kills shipping velocity faster than Slack messages asking who just overwrote shared staging.\nEphemeral per-PR preview environments isolate branches automatically and delete themselves on PR close so cloud bills stay lean. Still stuck on shared staging or already on previews? Tell me below.",
+    "instagram_caption": "Nothing kills shipping velocity faster than Slack messages asking who just overwrote shared staging.\nEphemeral per-PR preview environments isolate branches automatically and delete themselves on PR close so cloud bills stay lean. Still stuck on shared staging or already on previews? Tell me below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-ephemeral-pr-environments-vs-staging",
     "hashtags": "#PlatformEngineering #CICD #DevOps #Kubernetes #DeveloperExperience #DeploySys",
     "media_type": "REELS"
   },
@@ -17221,7 +17221,7 @@
       "bgm_vibe": "Clean futuristic ambient techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Legacy hypervisors made your host CPU handle networking, storage I/O, and management—quietly taxing every vCPU you paid for.\nAWS Nitro pushed those planes onto dedicated PCIe ASIC cards so a razor-thin hypervisor returns nearly all host compute to your app. Save this for your next cloud architecture interview.",
+    "instagram_caption": "Legacy hypervisors made your host CPU handle networking, storage I/O, and management—quietly taxing every vCPU you paid for.\nAWS Nitro pushed those planes onto dedicated PCIe ASIC cards so a razor-thin hypervisor returns nearly all host compute to your app. Save this for your next cloud architecture interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/aws-nitro-vs-traditional-hypervisor",
     "hashtags": "#AWS #AWSNitro #CloudArchitecture #EC2 #SystemsEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -17328,7 +17328,7 @@
       "bgm_vibe": "Driving minimal synth tension",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Full VRAM never means busy compute—model weights stay parked in HBM even when your H100s are starving for the next batch.\nCheck CPU DataLoader workers, enable `pin_memory=True`, and stage sequential shards on local NVMe before buying more GPUs. Bookmark this before your next training run.",
+    "instagram_caption": "Full VRAM never means busy compute—model weights stay parked in HBM even when your H100s are starving for the next batch.\nCheck CPU DataLoader workers, enable `pin_memory=True`, and stage sequential shards on local NVMe before buying more GPUs. Bookmark this before your next training run.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-ai-gpu-util-6pct-dataloader-starve",
     "hashtags": "#AIInfra #H100 #PyTorch #MLOps #GPUOptimization #DeploySys",
     "media_type": "REELS"
   },
@@ -17452,7 +17452,7 @@
       "bgm_vibe": "Crisp mechanical minimal beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "You don't need a maintenance window or unmount to save a 100%-full production XFS volume on LVM.\nChain `pvresize`, `lvextend -l +100%FREE`, and `xfs_growfs <mount-point>` (never the device path—and note XFS cannot shrink). Send this to your on-call channel so nobody ever reboots for disk growth.",
+    "instagram_caption": "You don't need a maintenance window or unmount to save a 100%-full production XFS volume on LVM.\nChain `pvresize`, `lvextend -l +100%FREE`, and `xfs_growfs <mount-point>` (never the device path—and note XFS cannot shrink). Send this to your on-call channel so nobody ever reboots for disk growth.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-lvm-live-extend-xfs",
     "hashtags": "#Linux #LVM #XFS #SRE #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -17575,7 +17575,7 @@
       "bgm_vibe": "Analog suspense synth pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Mar 22, 2016, unpublishing 11 lines of `left-pad` broke React, Babel, and Node builds worldwide for ~2 hours—no exploit required.\nnpm banned unpublishing depended-on versions afterward, yet private registry mirrors and committed lockfiles remain mandatory. Comment `LEFTPAD` if you lived through that day.",
+    "instagram_caption": "On Mar 22, 2016, unpublishing 11 lines of `left-pad` broke React, Babel, and Node builds worldwide for ~2 hours—no exploit required.\nnpm banned unpublishing depended-on versions afterward, yet private registry mirrors and committed lockfiles remain mandatory.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-npm-left-pad-2016-unpublish",
     "hashtags": "#JavaScript #npm #SupplyChain #CICD #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -17682,7 +17682,7 @@
       "bgm_vibe": "Warm minimal electronic beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Preemption only scares teams that checkpoint synchronously or never test automated resume.\nPair async object-store checkpoints with termination handlers, and steeply discounted Spot GPUs crush reserved pricing for bursty training. Team Spot or Team Reserved—drop your stack below.",
+    "instagram_caption": "Preemption only scares teams that checkpoint synchronously or never test automated resume.\nPair async object-store checkpoints with termination handlers, and steeply discounted Spot GPUs crush reserved pricing for bursty training. Team Spot or Team Reserved.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-spot-gpus-vs-reserved-training",
     "hashtags": "#AIInfra #SpotInstances #FinOps #MLOps #GPUTraining #DeploySys",
     "media_type": "REELS"
   },
@@ -17789,7 +17789,7 @@
       "bgm_vibe": "Sleek minimal synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Pre-allocating contiguous KV-cache chunks turns GPU memory into Swiss cheese before your batch size even gets interesting.\nvLLM PagedAttention applies OS virtual-memory paging—fixed blocks, block tables, and copy-on-write prefix sharing—to pack far more requests per GPU. Save this visual breakdown.",
+    "instagram_caption": "Pre-allocating contiguous KV-cache chunks turns GPU memory into Swiss cheese before your batch size even gets interesting.\nvLLM PagedAttention applies OS virtual-memory paging—fixed blocks, block tables, and copy-on-write prefix sharing—to pack far more requests per GPU. Save this visual breakdown.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/ai-inference-vllm-paged-attention",
     "hashtags": "#vLLM #PagedAttention #AIInfra #LLMInference #GPU #DeploySys",
     "media_type": "REELS"
   },
@@ -17896,7 +17896,7 @@
       "bgm_vibe": "Tight dark electro pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "A 60-second auth outage right after key rotation almost always comes down to stale JWKS TTL—and naive refetching turns it into an IdP miss storm.\nPublish overlapping old + new keys and use a singleflight, rate-limited refresh on unknown `kid`. Comment `JWKS` if you've hit this in prod.",
+    "instagram_caption": "A 60-second auth outage right after key rotation almost always comes down to stale JWKS TTL—and naive refetching turns it into an IdP miss storm.\nPublish overlapping old + new keys and use a singleflight, rate-limited refresh on unknown `kid`.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-system-jwks-rotation-auth-drop",
     "hashtags": "#JWT #JWKS #SystemDesign #APIsecurity #Auth #DeploySys",
     "media_type": "REELS"
   },
@@ -18020,7 +18020,7 @@
       "bgm_vibe": "Crisp precision synth tick",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "A 48ms average feels fast—right until you sum histogram buckets properly and discover checkout p99 is actually 1.84 seconds.\nAlways wrap `rate(..._bucket[5m])` in `sum by (le)` (and `route` to isolate slow endpoints) before calling `histogram_quantile`. Save this PromQL fix.",
+    "instagram_caption": "A 48ms average feels fast—right until you sum histogram buckets properly and discover checkout p99 is actually 1.84 seconds.\nAlways wrap `rate(..._bucket[5m])` in `sum by (le)` (and `route` to isolate slow endpoints) before calling `histogram_quantile`. Save this PromQL fix.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-observability-promql-latency-histogram",
     "hashtags": "#PromQL #Prometheus #Observability #SRE #Monitoring #DeploySys",
     "media_type": "REELS"
   },
@@ -18143,7 +18143,7 @@
       "bgm_vibe": "Pulsing minimal FinOps synth",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Not one company—this is a classic serverless failure pattern: a Lambda triggered by S3 or SQS writes right back into the same source, spinning exponential invocations overnight.\nAWS added default 16-invocation recursive loop detection in July 2023, yet separate input/output buckets and concurrency caps are still non-negotiable. Share this with your serverless team.",
+    "instagram_caption": "Not one company—this is a classic serverless failure pattern: a Lambda triggered by S3 or SQS writes right back into the same source, spinning exponential invocations overnight.\nAWS added default 16-invocation recursive loop detection in July 2023, yet separate input/output buckets and concurrency caps are still non-negotiable. Share this with your serverless team.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-pattern-serverless-recursive-loop",
     "hashtags": "#AWSLambda #Serverless #FinOps #CloudArchitecture #SQS #DeploySys",
     "media_type": "REELS"
   },
@@ -18250,7 +18250,7 @@
       "bgm_vibe": "Crisp closing lo-fi beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Goodhart's Law hits engineering metrics harder than any outage: tie bonuses to Deployment Frequency and teams slice one real fix into ten harmless config deploys.\nUse DORA as a team mirror to clear pipeline bottlenecks—never as a leaderboard. Follow @deploy.sys and comment `DAY30` if you made it through the full 30-day series.",
+    "instagram_caption": "Goodhart's Law hits engineering metrics harder than any outage: tie bonuses to Deployment Frequency and teams slice one real fix into ten harmless config deploys.\nUse DORA as a team mirror to clear pipeline bottlenecks—never as a leaderboard. Follow @deploy.sys.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-dora-metrics-goodhart-trap",
     "hashtags": "#DORAMetrics #SRE #EngineeringLeadership #DevOps #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   }

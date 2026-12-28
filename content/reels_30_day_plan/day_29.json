@@ -102,7 +102,7 @@
       "bgm_vibe": "Clean futuristic ambient techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Legacy hypervisors made your host CPU handle networking, storage I/O, and management—quietly taxing every vCPU you paid for.\nAWS Nitro pushed those planes onto dedicated PCIe ASIC cards so a razor-thin hypervisor returns nearly all host compute to your app. Save this for your next cloud architecture interview.",
+    "instagram_caption": "Legacy hypervisors made your host CPU handle networking, storage I/O, and management—quietly taxing every vCPU you paid for.\nAWS Nitro pushed those planes onto dedicated PCIe ASIC cards so a razor-thin hypervisor returns nearly all host compute to your app. Save this for your next cloud architecture interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/aws-nitro-vs-traditional-hypervisor",
     "hashtags": "#AWS #AWSNitro #CloudArchitecture #EC2 #SystemsEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -209,7 +209,7 @@
       "bgm_vibe": "Driving minimal synth tension",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Full VRAM never means busy compute—model weights stay parked in HBM even when your H100s are starving for the next batch.\nCheck CPU DataLoader workers, enable `pin_memory=True`, and stage sequential shards on local NVMe before buying more GPUs. Bookmark this before your next training run.",
+    "instagram_caption": "Full VRAM never means busy compute—model weights stay parked in HBM even when your H100s are starving for the next batch.\nCheck CPU DataLoader workers, enable `pin_memory=True`, and stage sequential shards on local NVMe before buying more GPUs. Bookmark this before your next training run.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-ai-gpu-util-6pct-dataloader-starve",
     "hashtags": "#AIInfra #H100 #PyTorch #MLOps #GPUOptimization #DeploySys",
     "media_type": "REELS"
   },
@@ -333,7 +333,7 @@
       "bgm_vibe": "Crisp mechanical minimal beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "You don't need a maintenance window or unmount to save a 100%-full production XFS volume on LVM.\nChain `pvresize`, `lvextend -l +100%FREE`, and `xfs_growfs <mount-point>` (never the device path—and note XFS cannot shrink). Send this to your on-call channel so nobody ever reboots for disk growth.",
+    "instagram_caption": "You don't need a maintenance window or unmount to save a 100%-full production XFS volume on LVM.\nChain `pvresize`, `lvextend -l +100%FREE`, and `xfs_growfs <mount-point>` (never the device path—and note XFS cannot shrink). Send this to your on-call channel so nobody ever reboots for disk growth.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-lvm-live-extend-xfs",
     "hashtags": "#Linux #LVM #XFS #SRE #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -456,7 +456,7 @@
       "bgm_vibe": "Analog suspense synth pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Mar 22, 2016, unpublishing 11 lines of `left-pad` broke React, Babel, and Node builds worldwide for ~2 hours—no exploit required.\nnpm banned unpublishing depended-on versions afterward, yet private registry mirrors and committed lockfiles remain mandatory. Comment `LEFTPAD` if you lived through that day.",
+    "instagram_caption": "On Mar 22, 2016, unpublishing 11 lines of `left-pad` broke React, Babel, and Node builds worldwide for ~2 hours—no exploit required.\nnpm banned unpublishing depended-on versions afterward, yet private registry mirrors and committed lockfiles remain mandatory.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-npm-left-pad-2016-unpublish",
     "hashtags": "#JavaScript #npm #SupplyChain #CICD #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -563,7 +563,7 @@
       "bgm_vibe": "Warm minimal electronic beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Preemption only scares teams that checkpoint synchronously or never test automated resume.\nPair async object-store checkpoints with termination handlers, and steeply discounted Spot GPUs crush reserved pricing for bursty training. Team Spot or Team Reserved—drop your stack below.",
+    "instagram_caption": "Preemption only scares teams that checkpoint synchronously or never test automated resume.\nPair async object-store checkpoints with termination handlers, and steeply discounted Spot GPUs crush reserved pricing for bursty training. Team Spot or Team Reserved.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-spot-gpus-vs-reserved-training",
     "hashtags": "#AIInfra #SpotInstances #FinOps #MLOps #GPUTraining #DeploySys",
     "media_type": "REELS"
   }

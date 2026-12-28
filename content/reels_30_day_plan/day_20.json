@@ -110,7 +110,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Knowing the CSI lifecycle turns stuck ContainerCreating pods from guesswork into a 30-second lookup.\nControllerAttach plugs the disk to the node, NodeStage mounts it globally once, and NodePublish bind-mounts it into the container rootfs.\nSave this 4-hop map before your next PVC outage.",
+    "instagram_caption": "Knowing the CSI lifecycle turns stuck ContainerCreating pods from guesswork into a 30-second lookup.\nControllerAttach plugs the disk to the node, NodeStage mounts it globally once, and NodePublish bind-mounts it into the container rootfs.\nSave this 4-hop map before your next PVC outage.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-kubelet-volume-mount-csi-lifecycle",
     "hashtags": "#Kubernetes #CSI #K8s #Storage #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Kubernetes Secrets injected as environment variables are copied once when a container starts—they never live-reload when you run kubectl apply.\nTrigger a rollout restart (or automate it with checksum annotations / Reloader), or mount Secrets as files with app-side reload.\nComment SECRET if this one ever tripped your rotation.",
+    "instagram_caption": "Kubernetes Secrets injected as environment variables are copied once when a container starts—they never live-reload when you run kubectl apply.\nTrigger a rollout restart (or automate it with checksum annotations / Reloader), or mount Secrets as files with app-side reload.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-secret-env-update-ignored",
     "hashtags": "#Kubernetes #Secrets #DevOps #K8s #Security #DeploySys",
     "media_type": "REELS"
   },
@@ -353,7 +353,7 @@
       "bgm_vibe": "Crisp minimalist techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Tags move; SHA-256 digests do not. Pin keyless cosign verify to both GitHub's OIDC issuer and your exact release workflow identity.\nIf an image is unsigned or swapped, CI fails closed before anything ever touches your cluster.\nSave these 3 commands to harden your release pipeline.",
+    "instagram_caption": "Tags move; SHA-256 digests do not. Pin keyless cosign verify to both GitHub's OIDC issuer and your exact release workflow identity.\nIf an image is unsigned or swapped, CI fails closed before anything ever touches your cluster.\nSave these 3 commands to harden your release pipeline.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-cicd-cosign-verify-image-digest",
     "hashtags": "#Cosign #Sigstore #DevSecOps #CICD #SupplyChain #DeploySys",
     "media_type": "REELS"
   },
@@ -476,7 +476,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Jan 4, 2021, a post-holiday pps spike outpaced AWS Transit Gateway scaling and dropped packets for ~4 hours at Slack.\nWaiting web servers looked idle on CPU while threads spiked—tricking the autoscaler into scaling DOWN mid-incident.\nShare this before trusting a CPU-only HPA in production.",
+    "instagram_caption": "On Jan 4, 2021, a post-holiday pps spike outpaced AWS Transit Gateway scaling and dropped packets for ~4 hours at Slack.\nWaiting web servers looked idle on CPU while threads spiked—tricking the autoscaler into scaling DOWN mid-incident.\nShare this before trusting a CPU-only HPA in production.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-slack-2021-tgw-autoscaler",
     "hashtags": "#Slack #AWS #Autoscaling #SRE #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -591,7 +591,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Chaos engineering tests resilience you already built—it will not magically add timeouts, readiness probes, or working backups.\nFinish the boring high-availability fundamentals first, then unleash controlled fault injection.\nComment CHAOS if a game day ever turned into a real Sev-1.",
+    "instagram_caption": "Chaos engineering tests resilience you already built—it will not magically add timeouts, readiness probes, or working backups.\nFinish the boring high-availability fundamentals first, then unleash controlled fault injection.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-chaos-engineering-before-ha-myth",
     "hashtags": "#ChaosEngineering #SRE #Kubernetes #Reliability #DevOps #DeploySys",
     "media_type": "REELS"
   }

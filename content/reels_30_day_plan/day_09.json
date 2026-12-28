@@ -118,7 +118,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "LLM prefill saturates GPU compute in parallel; decode stalls on HBM memory bandwidth moving weights and growing KV-cache per token.\nSave this mental model before sizing your next vLLM or TGI cluster.",
+    "instagram_caption": "LLM prefill saturates GPU compute in parallel; decode stalls on HBM memory bandwidth moving weights and growing KV-cache per token.\nSave this mental model before sizing your next vLLM or TGI cluster.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/llm-prefill-vs-decode-kv-cache",
     "hashtags": "#AIInfra #LLM #GPU #vLLM #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "sensitive = true hides values in terraform plan output, NOT inside terraform.tfstate — every DB password still lands in raw JSON.\nTreat state like a secrets vault with tight IAM and client-side encryption — comment STATE if this ever surprised your team.",
+    "instagram_caption": "sensitive = true hides values in terraform plan output, NOT inside terraform.tfstate — every DB password still lands in raw JSON.\nTreat state like a secrets vault with tight IAM and client-side encryption.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-terraform-sensitive-in-state",
     "hashtags": "#Terraform #OpenTofu #DevSecOps #IaC #CloudSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -377,7 +377,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When app logs are spotless during random 500ms stalls, drop straight to kernel space with opensnoop-bpfcc -T -x and bpftrace fsync probes.\nNo restarts, no instrumentation rebuilds — bookmark these one-liners for your next mystery lag spike.",
+    "instagram_caption": "When app logs are spotless during random 500ms stalls, drop straight to kernel space with opensnoop-bpfcc -T -x and bpftrace fsync probes.\nNo restarts, no instrumentation rebuilds — bookmark these one-liners for your next mystery lag spike.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-ebpf-bpftrace-slow-syscall",
     "hashtags": "#eBPF #bpftrace #Linux #SRE #Observability #DeploySys",
     "media_type": "REELS"
   },
@@ -508,7 +508,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On Oct 21, 2018, a 43-second East Coast partition triggered Orchestrator to promote West Coast MySQL replicas — reconciling diverged writes stretched GitHub's incident to 24h 11m.\nSplit-brain fencing always beats hair-trigger failover — save this classic distributed systems lesson.",
+    "instagram_caption": "On Oct 21, 2018, a 43-second East Coast partition triggered Orchestrator to promote West Coast MySQL replicas — reconciling diverged writes stretched GitHub's incident to 24h 11m.\nSplit-brain fencing always beats hair-trigger failover — save this classic distributed systems lesson.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-github-2018-43s-mysql-split",
     "hashtags": "#GitHub #MySQL #DistributedSystems #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -631,7 +631,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Sidecarless Istio Ambient replaces 1,000 per-pod Envoy proxies with a shared Rust ztunnel for L4 mTLS plus optional L7 waypoints.\nLower RAM tax and proxy upgrades without restarting apps — are you migrating off sidecars in 2026?",
+    "instagram_caption": "Sidecarless Istio Ambient replaces 1,000 per-pod Envoy proxies with a shared Rust ztunnel for L4 mTLS plus optional L7 waypoints.\nLower RAM tax and proxy upgrades without restarting apps — are you migrating off sidecars in 2026?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-sidecarless-istio-ambient-mesh",
     "hashtags": "#Istio #ServiceMesh #Kubernetes #Networking #CloudNative #DeploySys",
     "media_type": "REELS"
   }

@@ -24,18 +24,25 @@ from upload_to_github import build_raw_url, _get_github_target, stage_and_push_i
 
 
 def build_reel_caption(topic: dict[str, Any]) -> str:
-    """Use scripted Instagram caption when provided, falling back to legacy template."""
+    """Use scripted Instagram caption with direct DevOpstick Reel link (no duplicates)."""
     custom = str(topic.get("instagram_caption", "")).strip()
     tags = str(topic.get("hashtags", "")).strip()
+    tid = str(topic.get("id", "")).strip()
+    site_url = str(topic.get("site_url", "")).strip() or (
+        f"https://devopstick.cloudplatformlabs.dev/reel/{tid}" if tid else ""
+    )
     if custom:
-        return f"{custom}\n\n{tags}".strip() if tags else custom
-    points = "\n".join(f"→ {pt}" for pt in topic.get("points", []))
-    return (
-        f"{topic['headline_top'].title()} {topic['headline_accent'].lower()}\n\n"
-        f"{topic['subtitle']}.\n\n"
-        f"{points}\n\n"
-        f"{tags}"
-    ).strip()
+        body = custom
+    else:
+        points = "\n".join(f"→ {pt}" for pt in topic.get("points", []))
+        body = (
+            f"{topic['headline_top'].title()} {topic['headline_accent'].lower()}\n\n"
+            f"{topic['subtitle']}.\n\n"
+            f"{points}"
+        ).strip()
+    if site_url and site_url not in body:
+        body = f"{body}\n\nFull deep-dive & code breakdown:\n{site_url}"
+    return f"{body}\n\n{tags}".strip() if tags else body
 
 
 def stage_remotion_day(

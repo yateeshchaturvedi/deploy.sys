@@ -118,7 +118,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "read() + write() forces 4 data copies and 4 context switches just to move static bytes from disk to NIC.\nsendfile() with scatter-gather DMA skips user space completely — save this diagram for your next systems interview.",
+    "instagram_caption": "read() + write() forces 4 data copies and 4 context switches just to move static bytes from disk to NIC.\nsendfile() with scatter-gather DMA skips user space completely — save this diagram for your next systems interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/zero-copy-sendfile-vs-read-write",
     "hashtags": "#Linux #SystemsEngineering #Performance #Nginx #Kafka #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Docker's legacy default bridge skips the embedded 127.0.0.11 DNS server completely — only user-defined networks resolve container names.\nDid you catch that in 5 seconds? Comment BRIDGE if you want our container networking cheat sheet.",
+    "instagram_caption": "Docker's legacy default bridge skips the embedded 127.0.0.11 DNS server completely — only user-defined networks resolve container names.\nDid you catch that in 5 seconds?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-docker-dns-bridge-vs-user-network",
     "hashtags": "#Docker #Containers #Networking #DevOps #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "DNSSEC key mismatch looks like a total outage until dig +cd returns your IP immediately.\nVerify with dig +trace +nodnssec and compare parent DS vs live DNSKEY before opening a P1 bridge — save this runbook.",
+    "instagram_caption": "DNSSEC key mismatch looks like a total outage until dig +cd returns your IP immediately.\nVerify with dig +trace +nodnssec and compare parent DS vs live DNSKEY before opening a P1 bridge — save this runbook.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-dns-dig-trace-servfail",
     "hashtags": "#DNS #DNSSEC #Networking #Linux #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On Nov 25, 2020, a small AWS Kinesis front-end capacity addition crossed the OS max thread limit due to peer-to-peer shard-map cache threads (~17h impact until 22:23 PST).\nAll-to-all meshes scale quadratically — where is the hidden O(N^2) limit in your stack?",
+    "instagram_caption": "On Nov 25, 2020, a small AWS Kinesis front-end capacity addition crossed the OS max thread limit due to peer-to-peer shard-map cache threads (~17h impact until 22:23 PST).\nAll-to-all meshes scale quadratically — where is the hidden O(N^2) limit in your stack?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-kinesis-2020-os-threads",
     "hashtags": "#AWS #Kinesis #Linux #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Postgres FOR UPDATE SKIP LOCKED + UNLOGGED tables let lean teams run reliable queues and ephemeral caches with zero extra brokers.\nAre you team Just Use Postgres or dedicated Redis/Kafka from day one? Tell me below.",
+    "instagram_caption": "Postgres FOR UPDATE SKIP LOCKED + UNLOGGED tables let lean teams run reliable queues and ephemeral caches with zero extra brokers.\nAre you team Just Use Postgres or dedicated Redis/Kafka from day one? Tell me below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-postgres-replaces-redis-queues",
     "hashtags": "#PostgreSQL #Redis #Kafka #SystemDesign #Backend #DeploySys",
     "media_type": "REELS"
   }

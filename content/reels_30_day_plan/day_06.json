@@ -118,7 +118,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "TLS 1.3 eliminates an entire round trip by packing key_share inside the first ClientHello.\nLess latency, stronger ciphers, zero legacy handshake bloat — comment TLS and I'll send the Nginx/Envoy checklist.",
+    "instagram_caption": "TLS 1.3 eliminates an entire round trip by packing key_share inside the first ClientHello.\nLess latency, stronger ciphers, zero legacy handshake bloat.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/tls13-1rtt-vs-tls12-2rtt-handshake",
     "hashtags": "#TLS13 #Networking #HTTPS #SRE #CloudEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "concurrencyPolicy: Forbid plus one hung pod equals zero future CronJob runs and zero pod-crash alerts.\nAlways set activeDeadlineSeconds and alert on lastSuccessfulTime staleness — did you nail it before the reveal?",
+    "instagram_caption": "concurrencyPolicy: Forbid plus one hung pod equals zero future CronJob runs and zero pod-crash alerts.\nAlways set activeDeadlineSeconds and alert on lastSuccessfulTime staleness — did you nail it before the reveal?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-cronjob-forbid-stuck-silent",
     "hashtags": "#Kubernetes #CronJob #DevOps #SRE #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "CoreDNS CrashLoopBackOff with plugin/loop almost always traces back to systemd-resolved putting 127.0.0.53 in /etc/resolv.conf.\nFix kubelet's resolvConf instead of stripping the safety plugin — save this 4-command recovery for node rebuilds.",
+    "instagram_caption": "CoreDNS CrashLoopBackOff with plugin/loop almost always traces back to systemd-resolved putting 127.0.0.53 in /etc/resolv.conf.\nFix kubelet's resolvConf instead of stripping the safety plugin — save this 4-command recovery for node rebuilds.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-coredns-loop-crash-debug",
     "hashtags": "#CoreDNS #Kubernetes #Linux #DNS #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On July 2, 2019, a simulate-mode WAF rule with .*(?:.*=.*) pinned Cloudflare edge CPUs to 100% for 27 minutes (~82% traffic drop).\nShadow mode still runs in the hot path — tag the teammate who reviews your regex PRs.",
+    "instagram_caption": "On July 2, 2019, a simulate-mode WAF rule with.*(?:.*=.*) pinned Cloudflare edge CPUs to 100% for 27 minutes (~82% traffic drop).\nShadow mode still runs in the hot path — tag the teammate who reviews your regex PRs.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2019-regex-redos",
     "hashtags": "#Cloudflare #DevSecOps #ReDoS #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Microservices solve organizational coupling, not early-stage code cleanliness.\nStart with a modular monolith and extract only real bottlenecks — hot take or hard truth? Drop your team size below.",
+    "instagram_caption": "Microservices solve organizational coupling, not early-stage code cleanliness.\nStart with a modular monolith and extract only real bottlenecks — hot take or hard truth?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-microservices-to-modular-monolith",
     "hashtags": "#SystemDesign #Microservices #SoftwareArchitecture #Backend #DevOps #DeploySys",
     "media_type": "REELS"
   }

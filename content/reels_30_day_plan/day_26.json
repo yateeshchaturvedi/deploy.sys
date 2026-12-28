@@ -102,7 +102,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Zero merge conflicts doesn't mean safe to merge—semantic breakage sneaks right past stale green checks.\nMerge queues test speculative combined branches (main + PR A + PR B) so broken combinations get evicted before touching main. Save this for your next CI pipeline review.",
+    "instagram_caption": "Zero merge conflicts doesn't mean safe to merge—semantic breakage sneaks right past stale green checks.\nMerge queues test speculative combined branches (main + PR A + PR B) so broken combinations get evicted before touching main. Save this for your next CI pipeline review.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/cicd-merge-queue-speculative-checks",
     "hashtags": "#CICD #GitHubActions #DevOps #PlatformEngineering #SoftwareEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -209,7 +209,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Flapping alerts don't protect uptime—they train on-call engineers to mute PagerDuty.\nAdding a `for: 5m` duration window holds transient scrape spikes in Pending state instead of waking you at 2 AM. Comment `FOR` if you've ever been paged by a 90-second blip.",
+    "instagram_caption": "Flapping alerts don't protect uptime—they train on-call engineers to mute PagerDuty.\nAdding a `for: 5m` duration window holds transient scrape spikes in Pending state instead of waking you at 2 AM.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-sre-alert-fatigue-missing-for",
     "hashtags": "#Prometheus #SRE #Observability #AlertFatigue #OnCall #DeploySys",
     "media_type": "REELS"
   },
@@ -333,7 +333,7 @@
       "bgm_vibe": "Crisp muted tech breakbeat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "CloudWatch Logs keeps data forever unless you explicitly cap retention—most accounts hide dozens of silent storage leaks.\nRun that one JMESPath query today to find every `null` retention group, cap it to 14 days, and lock the default in Terraform. Bookmark this command set for FinOps cleanup.",
+    "instagram_caption": "CloudWatch Logs keeps data forever unless you explicitly cap retention—most accounts hide dozens of silent storage leaks.\nRun that one JMESPath query today to find every `null` retention group, cap it to 14 days, and lock the default in Terraform. Bookmark this command set for FinOps cleanup.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-aws-cloudwatch-log-retention-cut",
     "hashtags": "#AWS #FinOps #CloudWatch #CloudCost #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -456,7 +456,7 @@
       "bgm_vibe": "Dark documentary ambient pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Between Jan 31 and Apr 1, 2021, a leaked GCS credential in a Docker layer let attackers poison Codecov's Bash Uploader—staying undetected for over two months.\nDetection only happened because one customer checked the shasum. Send this to a teammate who still runs unpinned `curl | bash` in CI.",
+    "instagram_caption": "Between Jan 31 and Apr 1, 2021, a leaked GCS credential in a Docker layer let attackers poison Codecov's Bash Uploader—staying undetected for over two months.\nDetection only happened because one customer checked the shasum. Send this to a teammate who still runs unpinned `curl | bash` in CI.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-codecov-2021-bash-uploader",
     "hashtags": "#SupplyChainSecurity #Codecov #CICD #DevSecOps #InfoSec #DeploySys",
     "media_type": "REELS"
   },
@@ -563,7 +563,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Security checks only work when engineers respect a red build.\nIf your CI blocks PRs on 400 unfixable Low CVEs, people will bypass the gate right when a real Critical lands. Agree or disagree—drop your team's CVE gating policy in the comments.",
+    "instagram_caption": "Security checks only work when engineers respect a red build.\nIf your CI blocks PRs on 400 unfixable Low CVEs, people will bypass the gate right when a real Critical lands. Agree or disagree.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-shift-left-security-scanner-fatigue",
     "hashtags": "#DevSecOps #AppSec #ShiftLeft #ContainerSecurity #VulnerabilityManagement #DeploySys",
     "media_type": "REELS"
   }

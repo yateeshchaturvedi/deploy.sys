@@ -110,7 +110,7 @@
       "bgm_vibe": "Driving dark synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Kafka turns disk into an advantage using sequential append-only logs, zero-copy sendfile(), and consumer offset pointers that never destroy data.\nComment KAFKA and I will share the partition sizing cheat sheet.",
+    "instagram_caption": "Kafka turns disk into an advantage using sequential append-only logs, zero-copy sendfile(), and consumer offset pointers that never destroy data.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/kafka-zero-copy-partition-consumer-flow",
     "hashtags": "#Kafka #SystemDesign #EventStreaming #DistributedSystems #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Tense minimal pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "High load average with 4% user CPU means check uninterruptible D-state waits — kswapd0 swap thrashing will freeze a box faster than CPU ever will.\nSave this for SRE interviews, and comment SWAP if you guessed it before the countdown.",
+    "instagram_caption": "High load average with 4% user CPU means check uninterruptible D-state waits — kswapd0 swap thrashing will freeze a box faster than CPU ever will.\nSave this for SRE interviews.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-swap-thrash-high-load-low-cpu",
     "hashtags": "#Linux #SRE #SwapThrash #Performance #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Sharp dark breakbeat pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Using --privileged to silence EPERM gives a container host-level keys — strace -f -Z finds the exact syscall so you can drop ALL and add back only what it needs.\nComment CAPS for my Docker + Kubernetes seccomp/capability audit sheet.",
+    "instagram_caption": "Using --privileged to silence EPERM gives a container host-level keys — strace -f -Z finds the exact syscall so you can drop ALL and add back only what it needs.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-container-seccomp-strace-eperm",
     "hashtags": "#DevSecOps #Docker #Seccomp #Linux #ContainerSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Tense cinematic electronic bed",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "On Jun 21, 2022, putting REJECT-THE-REST above ADV-SITE-LOCALS withdrew Cloudflare's BGP prefixes at 19 PoPs (~50% global traffic) for ~62-75 min.\nSend this to your netops team — rule order and out-of-band access matter more than config syntax.",
+    "instagram_caption": "On Jun 21, 2022, putting REJECT-THE-REST above ADV-SITE-LOCALS withdrew Cloudflare's BGP prefixes at 19 PoPs (~50% global traffic) for ~62-75 min.\nSend this to your netops team — rule order and out-of-band access matter more than config syntax.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2022-bgp-policy",
     "hashtags": "#BGP #Cloudflare #Networking #OutageStory #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Modern minimal dark synth",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "AI SRE agents are awesome at read-only triage — summarizing logs, deploys, and ranked hypotheses fast — not holding unguarded prod write credentials.\nWould you ever let an autonomous agent run kubectl delete at 3 AM? Tell me YES or NO below.",
+    "instagram_caption": "AI SRE agents are awesome at read-only triage — summarizing logs, deploys, and ranked hypotheses fast — not holding unguarded prod write credentials.\nWould you ever let an autonomous agent run kubectl delete at 3 AM? Tell me YES or NO below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-ai-sre-agents-wont-replace-oncall",
     "hashtags": "#AIInfra #SRE #Kubernetes #AIOps #DevOps #DeploySys",
     "media_type": "REELS"
   }

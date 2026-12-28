@@ -102,7 +102,7 @@
       "bgm_vibe": "Sleek minimal synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Pre-allocating contiguous KV-cache chunks turns GPU memory into Swiss cheese before your batch size even gets interesting.\nvLLM PagedAttention applies OS virtual-memory paging—fixed blocks, block tables, and copy-on-write prefix sharing—to pack far more requests per GPU. Save this visual breakdown.",
+    "instagram_caption": "Pre-allocating contiguous KV-cache chunks turns GPU memory into Swiss cheese before your batch size even gets interesting.\nvLLM PagedAttention applies OS virtual-memory paging—fixed blocks, block tables, and copy-on-write prefix sharing—to pack far more requests per GPU. Save this visual breakdown.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/ai-inference-vllm-paged-attention",
     "hashtags": "#vLLM #PagedAttention #AIInfra #LLMInference #GPU #DeploySys",
     "media_type": "REELS"
   },
@@ -209,7 +209,7 @@
       "bgm_vibe": "Tight dark electro pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "A 60-second auth outage right after key rotation almost always comes down to stale JWKS TTL—and naive refetching turns it into an IdP miss storm.\nPublish overlapping old + new keys and use a singleflight, rate-limited refresh on unknown `kid`. Comment `JWKS` if you've hit this in prod.",
+    "instagram_caption": "A 60-second auth outage right after key rotation almost always comes down to stale JWKS TTL—and naive refetching turns it into an IdP miss storm.\nPublish overlapping old + new keys and use a singleflight, rate-limited refresh on unknown `kid`.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-system-jwks-rotation-auth-drop",
     "hashtags": "#JWT #JWKS #SystemDesign #APIsecurity #Auth #DeploySys",
     "media_type": "REELS"
   },
@@ -333,7 +333,7 @@
       "bgm_vibe": "Crisp precision synth tick",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "A 48ms average feels fast—right until you sum histogram buckets properly and discover checkout p99 is actually 1.84 seconds.\nAlways wrap `rate(..._bucket[5m])` in `sum by (le)` (and `route` to isolate slow endpoints) before calling `histogram_quantile`. Save this PromQL fix.",
+    "instagram_caption": "A 48ms average feels fast—right until you sum histogram buckets properly and discover checkout p99 is actually 1.84 seconds.\nAlways wrap `rate(..._bucket[5m])` in `sum by (le)` (and `route` to isolate slow endpoints) before calling `histogram_quantile`. Save this PromQL fix.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-observability-promql-latency-histogram",
     "hashtags": "#PromQL #Prometheus #Observability #SRE #Monitoring #DeploySys",
     "media_type": "REELS"
   },
@@ -456,7 +456,7 @@
       "bgm_vibe": "Pulsing minimal FinOps synth",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Not one company—this is a classic serverless failure pattern: a Lambda triggered by S3 or SQS writes right back into the same source, spinning exponential invocations overnight.\nAWS added default 16-invocation recursive loop detection in July 2023, yet separate input/output buckets and concurrency caps are still non-negotiable. Share this with your serverless team.",
+    "instagram_caption": "Not one company—this is a classic serverless failure pattern: a Lambda triggered by S3 or SQS writes right back into the same source, spinning exponential invocations overnight.\nAWS added default 16-invocation recursive loop detection in July 2023, yet separate input/output buckets and concurrency caps are still non-negotiable. Share this with your serverless team.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-pattern-serverless-recursive-loop",
     "hashtags": "#AWSLambda #Serverless #FinOps #CloudArchitecture #SQS #DeploySys",
     "media_type": "REELS"
   },
@@ -563,7 +563,7 @@
       "bgm_vibe": "Crisp closing lo-fi beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Goodhart's Law hits engineering metrics harder than any outage: tie bonuses to Deployment Frequency and teams slice one real fix into ten harmless config deploys.\nUse DORA as a team mirror to clear pipeline bottlenecks—never as a leaderboard. Follow @deploy.sys and comment `DAY30` if you made it through the full 30-day series.",
+    "instagram_caption": "Goodhart's Law hits engineering metrics harder than any outage: tie bonuses to Deployment Frequency and teams slice one real fix into ten harmless config deploys.\nUse DORA as a team mirror to clear pipeline bottlenecks—never as a leaderboard. Follow @deploy.sys.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-dora-metrics-goodhart-trap",
     "hashtags": "#DORAMetrics #SRE #EngineeringLeadership #DevOps #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   }

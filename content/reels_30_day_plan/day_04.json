@@ -118,7 +118,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Sharding 10 cache nodes with `hash(key) % N` means losing 1 node remaps ~90% of keys and slams your database.\nConsistent hashing rings plus virtual nodes limit churn to roughly `1/N` and spread surviving load evenly.\nSave this breakdown for your next system design interview.",
+    "instagram_caption": "Sharding 10 cache nodes with `hash(key) % N` means losing 1 node remaps ~90% of keys and slams your database.\nConsistent hashing rings plus virtual nodes limit churn to roughly `1/N` and spread surviving load evenly.\nSave this breakdown for your next system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/consistent-hashing-ring-failover",
     "hashtags": "#SystemDesign #DistributedSystems #Caching #Redis #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Cross-account S3 `403` with valid `s3:GetObject` almost always hides an SSE-KMS key grant.\nUse a Customer-Managed Key and grant `kms:Decrypt` in both the caller IAM policy and the KMS key policy.\nSave this before losing an hour to AWS IAM debugging.",
+    "instagram_caption": "Cross-account S3 `403` with valid `s3:GetObject` almost always hides an SSE-KMS key grant.\nUse a Customer-Managed Key and grant `kms:Decrypt` in both the caller IAM policy and the KMS key policy.\nSave this before losing an hour to AWS IAM debugging.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-aws-s3-kms-cross-account-403",
     "hashtags": "#AWS #S3 #IAM #CloudSecurity #DevSecOps #DeploySys",
     "media_type": "REELS"
   },
@@ -377,7 +377,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Stop staring at `connection reset by peer` app logs.\nRun `ss -tin dport = :443` to spot retransmits, then filter strictly for `tcp-rst` in `tcpdump` to catch which IP fired the reset.\nComment \"PCAP\" for my go-to tcpdump filter cheatsheet.",
+    "instagram_caption": "Stop staring at `connection reset by peer` app logs.\nRun `ss -tin dport = :443` to spot retransmits, then filter strictly for `tcp-rst` in `tcpdump` to catch which IP fired the reset.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-tcp-packet-drop-tshark",
     "hashtags": "#Networking #Linux #TCP #Troubleshooting #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -508,7 +508,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Jan 31, 2017: an exhausted engineer ran `rm -rf` on GitLab's primary `db1` (~300GB → 4.5GB)—and every backup layer failed except a 24h LVM snapshot.\nResult: ~18h offline and ~6h of DB data lost. If you don't run automated restore tests, you don't have backups.\nSave this and schedule a restore drill this week.",
+    "instagram_caption": "Jan 31, 2017: an exhausted engineer ran `rm -rf` on GitLab's primary `db1` (~300GB → 4.5GB)—and every backup layer failed except a 24h LVM snapshot.\nResult: ~18h offline and ~6h of DB data lost. If you don't run automated restore tests, you don't have backups.\nSave this and schedule a restore drill this week.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-gitlab-2017-rm-rf-backups",
     "hashtags": "#GitLab #Backups #PostgreSQL #Postmortem #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -631,7 +631,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Static node groups force awkward shapes—leaving roughly 30% of paid EKS compute stranded as gaps.\nKarpenter bin-packs directly from pending pods and consolidates underutilized nodes automatically (just keep healthy PDBs).\nStill running Cluster Autoscaler or already on Karpenter? Tell me below.",
+    "instagram_caption": "Static node groups force awkward shapes—leaving roughly 30% of paid EKS compute stranded as gaps.\nKarpenter bin-packs directly from pending pods and consolidates underutilized nodes automatically (just keep healthy PDBs).\nStill running Cluster Autoscaler or already on Karpenter? Tell me below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-karpenter-vs-cluster-autoscaler",
     "hashtags": "#Karpenter #Kubernetes #FinOps #AWS #CloudNative #DeploySys",
     "media_type": "REELS"
   }

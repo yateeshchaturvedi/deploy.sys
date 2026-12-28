@@ -118,7 +118,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\nComment \"SYN\" and I'll send my kernel backlog checklist.",
+    "instagram_caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/tcp-three-way-handshake-syn-backlog",
     "hashtags": "#Networking #Linux #TCP #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.",
+    "instagram_caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-image-pull-local-vs-cluster",
     "hashtags": "#Kubernetes #Containerd #Docker #DevOps #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.",
+    "instagram_caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-systemd-oom-slice-limit",
     "hashtags": "#Linux #Systemd #SRE #DevOps #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.",
+    "instagram_caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2017-typo",
     "hashtags": "#AWS #Cloud #Postmortem #SRE #DistributedSystems #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth? Drop \"K8S\" or \"COMPOSE\" in the comments.",
+    "instagram_caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-you-dont-need-kubernetes",
     "hashtags": "#Kubernetes #DevOps #Startups #CloudNative #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   }

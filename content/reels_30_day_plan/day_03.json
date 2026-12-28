@@ -118,7 +118,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "HTTP/2 fixed application-layer head-of-line blocking—then slammed straight into TCP's transport-layer version.\nQUIC over UDP keeps streams independent so one lost packet only pauses one stream.\nSave this visual next time someone asks why HTTP/3 ditched TCP.",
+    "instagram_caption": "HTTP/2 fixed application-layer head-of-line blocking—then slammed straight into TCP's transport-layer version.\nQUIC over UDP keeps streams independent so one lost packet only pauses one stream.\nSave this visual next time someone asks why HTTP/3 ditched TCP.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/http3-quic-vs-tcp-hol-blocking",
     "hashtags": "#Networking #HTTP3 #QUIC #TCP #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Postgres refuses writes BEFORE transaction ID wraparound hits—even with 40% disk free—to prevent silent data loss.\nAlert on `max(age(datfrozenxid))` and kill stale `idle in transaction` blockers before autovacuum falls behind.\nComment \"XID\" if you've seen this emergency in prod.",
+    "instagram_caption": "Postgres refuses writes BEFORE transaction ID wraparound hits—even with 40% disk free—to prevent silent data loss.\nAlert on `max(age(datfrozenxid))` and kill stale `idle in transaction` blockers before autovacuum falls behind.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-postgres-wraparound-read-only",
     "hashtags": "#PostgreSQL #Databases #SRE #SystemDesign #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -377,7 +377,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "`docker ps` shows zero bloat while BuildKit cache quietly eats 60GB+ on your laptop or CI runner.\nCheck `docker system df -v`, then prune only stale cache with `docker buildx prune --filter until=168h -f` so recent builds stay warm.\nSave this before your next \"no space left on device\" error.",
+    "instagram_caption": "`docker ps` shows zero bloat while BuildKit cache quietly eats 60GB+ on your laptop or CI runner.\nCheck `docker system df -v`, then prune only stale cache with `docker buildx prune --filter until=168h -f` so recent builds stay warm.\nSave this before your next \"no space left on device\" error.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-docker-disk-bloat-buildx-prune",
     "hashtags": "#Docker #Containers #CICD #DevOps #Linux #DeploySys",
     "media_type": "REELS"
   },
@@ -508,7 +508,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Oct 4, 2021: a backbone command slipped past a buggy audit tool, triggered authoritative DNS BGP withdrawal, and erased Meta for ~6–7 hours.\nEven worse, internal remote access rode the same broken backbone—always keep out-of-band recovery truly separate.\nShare this with the engineer who designs your VPN access.",
+    "instagram_caption": "Oct 4, 2021: a backbone command slipped past a buggy audit tool, triggered authoritative DNS BGP withdrawal, and erased Meta for ~6–7 hours.\nEven worse, internal remote access rode the same broken backbone—always keep out-of-band recovery truly separate.\nShare this with the engineer who designs your VPN access.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-meta-2021-bgp-withdrawal",
     "hashtags": "#BGP #DNS #Networking #Postmortem #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -631,7 +631,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Detecting a reverse shell in Slack 10 seconds later doesn't un-steal your secrets.\nCilium Tetragon uses eBPF to inspect syscalls and enforce `Sigkill` inside the Linux kernel—just run in audit mode before enforcing.\nComment \"EBPF\" for a starter TracingPolicy pattern.",
+    "instagram_caption": "Detecting a reverse shell in Slack 10 seconds later doesn't un-steal your secrets.\nCilium Tetragon uses eBPF to inspect syscalls and enforce `Sigkill` inside the Linux kernel—just run in audit mode before enforcing.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-ebpf-cilium-tetragon-runtime",
     "hashtags": "#eBPF #Cilium #DevSecOps #Kubernetes #Linux #DeploySys",
     "media_type": "REELS"
   }

@@ -118,7 +118,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.",
+    "instagram_caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-kubectl-apply-request-lifecycle",
     "hashtags": "#Kubernetes #CloudNative #DevOps #SRE #SystemDesign #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic? Comment \"DNS\" if you got it.",
+    "instagram_caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-ssh-slow-30s-login",
     "hashtags": "#Linux #SSH #SRE #SysAdmin #Networking #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.",
+    "instagram_caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-rbac-auth-can-i-debug",
     "hashtags": "#Kubernetes #RBAC #DevSecOps #DevOps #K8s #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\nComment \"CANARY\" if you still roll out config changes globally.",
+    "instagram_caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-crowdstrike-2024-channel-291",
     "hashtags": "#CrowdStrike #SRE #Postmortem #Cybersecurity #Windows #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"? Call your shot below.",
+    "instagram_caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-opentofu-vs-terraform-2026",
     "hashtags": "#OpenTofu #Terraform #IaC #DevOps #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   }

@@ -110,7 +110,7 @@
       "bgm_vibe": "Clean cerebral synthwave beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Every nonexistent key lookup in RocksDB or Cassandra would hammer disk SSTables without a Bloom filter.\nOne tiny RAM bit array guarantees 0% false negatives—if any hashed bit is 0, stop immediately.\nSave this mental model for your next system design interview.",
+    "instagram_caption": "Every nonexistent key lookup in RocksDB or Cassandra would hammer disk SSTables without a Bloom filter.\nOne tiny RAM bit array guarantees 0% false negatives—if any hashed bit is 0, stop immediately.\nSave this mental model for your next system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/bloom-filter-vs-db-lookup-path",
     "hashtags": "#SystemDesign #Databases #RocksDB #Cassandra #BackendEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Tense pulsing lo-fi synth",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "One digit changed in cidr_block—32 production resources queued for destruction.\nAWS subnets are ForceNew, so implicit subnet.id references cascade destroys straight into NAT gateways, EKS, and RDS.\nSave this reminder before anyone hits apply without reading the full plan.",
+    "instagram_caption": "One digit changed in cidr_block—32 production resources queued for destruction.\nAWS subnets are ForceNew, so implicit subnet.id references cascade destroys straight into NAT gateways, EKS, and RDS.\nSave this reminder before anyone hits apply without reading the full plan.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-iac-tf-cidr-forcenew-ripple",
     "hashtags": "#Terraform #IaC #AWS #DevOps #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Crisp underground minimal techno",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "SSH closed on a NotReady worker node? Skip the bastion hunt.\nkubectl debug node with --profile=sysadmin mounts the host at /host so you can read kubelet logs fast—just delete the debug pod when done.\nBookmark this before your next late-night K8s page.",
+    "instagram_caption": "SSH closed on a NotReady worker node? Skip the bastion hunt.\nkubectl debug node with --profile=sysadmin mounts the host at /host so you can read kubelet logs fast—just delete the debug pod when done.\nBookmark this before your next late-night K8s page.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-kubectl-debug-node-host",
     "hashtags": "#Kubernetes #K8s #DevOps #SRE #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Dark minimalist suspense pulse",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Jul 10, 2019: two stalled DB nodes triggered a 3-month-old minor version election bug—27 minutes down.\nRolling back election code against newer config then caused a worse 93-minute CPU cascade (2 hours total).\nShare this with anyone who assumes rollback is always zero risk.",
+    "instagram_caption": "Jul 10, 2019: two stalled DB nodes triggered a 3-month-old minor version election bug—27 minutes down.\nRolling back election code against newer config then caused a worse 93-minute CPU cascade (2 hours total).\nShare this with anyone who assumes rollback is always zero risk.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-stripe-2019-rollback-trap",
     "hashtags": "#Stripe #Postmortem #DistributedSystems #SRE #Database #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Punchy dark synthwave groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Running Postgres in Kubernetes via an Operator looks dead simple—until a stuck PVC or split-brain hits at peak load.\nOperators only pay off when your team genuinely owns deep storage and database SRE skills.\nHot take check: comment MANAGED or OPERATOR below.",
+    "instagram_caption": "Running Postgres in Kubernetes via an Operator looks dead simple—until a stuck PVC or split-brain hits at peak load.\nOperators only pay off when your team genuinely owns deep storage and database SRE skills.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-kubernetes-operators-overengineering",
     "hashtags": "#Kubernetes #PostgreSQL #SRE #PlatformEngineering #CloudNative #DeploySys",
     "media_type": "REELS"
   }

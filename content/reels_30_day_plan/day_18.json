@@ -115,7 +115,7 @@
       "bgm_vibe": "Minimalist geometric synth",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Terraform ignores where you paste blocks in main.tf—it turns attribute references into a DAG and runs independent resources in parallel (default 10).\nRely on implicit references for fast plans and save depends_on only for hidden side-effect dependencies.\nSave this before your next slow terraform apply.",
+    "instagram_caption": "Terraform ignores where you paste blocks in main.tf—it turns attribute references into a DAG and runs independent resources in parallel (default 10).\nRely on implicit references for fast plans and save depends_on only for hidden side-effect dependencies.\nSave this before your next slow terraform apply.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/iac-terraform-dag-dependency-graph",
     "hashtags": "#Terraform #IaC #OpenTofu #DevOps #Cloud #DeploySys",
     "media_type": "REELS"
   },
@@ -230,7 +230,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Running git rm .env in a follow-up commit never deletes a secret—it stays readable forever in immutable Git history.\nAssume any pushed key is already scraped: revoke and rotate it FIRST, then rewrite history with git filter-repo.\nTag a teammate who still trusts delete commits.",
+    "instagram_caption": "Running git rm.env in a follow-up commit never deletes a secret—it stays readable forever in immutable Git history.\nAssume any pushed key is already scraped: revoke and rotate it FIRST, then rewrite history with git filter-repo.\nTag a teammate who still trusts delete commits.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-devsecops-git-history-leaked-key",
     "hashtags": "#DevSecOps #Git #Security #AWS #AppSec #DeploySys",
     "media_type": "REELS"
   },
@@ -362,7 +362,7 @@
       "bgm_vibe": "Crisp minimalist techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "When Kubernetes serves 'Fake Certificate', your Ingress controller could not find the TLS secret named in spec.tls.\nCheck kubectl describe certificate for the real Secret Name, diff it against the Ingress secretName, patch the mismatch, and re-verify with openssl.\nSave this debug chain for your next Ingress deploy.",
+    "instagram_caption": "When Kubernetes serves 'Fake Certificate', your Ingress controller could not find the TLS secret named in spec.tls.\nCheck kubectl describe certificate for the real Secret Name, diff it against the Ingress secretName, patch the mismatch, and re-verify with openssl.\nSave this debug chain for your next Ingress deploy.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-ingress-tls-secret-mismatch",
     "hashtags": "#Kubernetes #Ingress #CertManager #TLS #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -485,7 +485,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Jun 12, 2025, blank policy metadata replicated into Google Cloud Service Control and tripped a May 29 code path missing a null check.\nGlobal binaries crash-looped for ~3 hours, and us-central1 then hit a recovery herd effect as traffic rushed back.\nComment NULL if a missing guard ever bit your prod deploy.",
+    "instagram_caption": "On Jun 12, 2025, blank policy metadata replicated into Google Cloud Service Control and tripped a May 29 code path missing a null check.\nGlobal binaries crash-looped for ~3 hours, and us-central1 then hit a recovery herd effect as traffic rushed back.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-gcp-2025-service-control-null",
     "hashtags": "#GCP #GoogleCloud #SystemDesign #SRE #Outage #DeploySys",
     "media_type": "REELS"
   },
@@ -600,7 +600,7 @@
       "bgm_vibe": "Upbeat minimal electronic",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Defaulting stateless Go, Python, and Node workloads to x86 leaves 20-40% price-performance on the table compared to Graviton ARM64.\nMulti-arch builds are one buildx flag away—keep x86 strictly for services pinned to legacy native binaries.\nComment ARM if your fleet already runs Graviton.",
+    "instagram_caption": "Defaulting stateless Go, Python, and Node workloads to x86 leaves 20-40% price-performance on the table compared to Graviton ARM64.\nMulti-arch builds are one buildx flag away—keep x86 strictly for services pinned to legacy native binaries.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-arm64-graviton-default-2026",
     "hashtags": "#FinOps #AWS #Graviton #ARM64 #CloudCost #DeploySys",
     "media_type": "REELS"
   }

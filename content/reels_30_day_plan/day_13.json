@@ -110,7 +110,7 @@
       "bgm_vibe": "Focused dark electronica",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "HTTP/2 and gRPC reuse one TCP connection — so an L4 load balancer happily pins 100% of requests to one pod while HPA adds empty replicas.\nComment L7 for my Envoy vs client-side load balancing architecture notes.",
+    "instagram_caption": "HTTP/2 and gRPC reuse one TCP connection — so an L4 load balancer happily pins 100% of requests to one pod while HPA adds empty replicas.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/envoy-l4-vs-l7-load-balancing",
     "hashtags": "#gRPC #Envoy #Kubernetes #Networking #LoadBalancing #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Crisp rhythmic synth tick",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Splitting apt-get update and apt-get install into two RUN layers traps a stale package index in Docker cache until mirrors drop old versions.\nSave this fix — and comment APT if you have hit this exact CI ghost before.",
+    "instagram_caption": "Splitting apt-get update and apt-get install into two RUN layers traps a stale package index in Docker cache until mirrors drop old versions.\nSave this fix.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-cicd-docker-cache-stale-apt",
     "hashtags": "#Docker #CICD #DevOps #BuildCache #Linux #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Industrial minimal beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Three Linux commands isolate disk-queue saturation without restarting anything: iostat -xz, pidstat -d, and ionice -c3.\nSave this triage sequence for the next time API latency spikes on an idle CPU.",
+    "instagram_caption": "Three Linux commands isolate disk-queue saturation without restarting anything: iostat -xz, pidstat -d, and ionice -c3.\nSave this triage sequence for the next time API latency spikes on an idle CPU.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-disk-io-saturation-iotop",
     "hashtags": "#Linux #SRE #Performance #NVMe #SysAdmin #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Dark minimalist pulse",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "In Apr 2024, ~100M unauthorized PUTs against an empty S3 bucket billed Maciej Pocwierz >$1,300 — forcing AWS to stop charging for unauthorized 403s in May 2024.\nSend this to a teammate who still names buckets without a random or account suffix.",
+    "instagram_caption": "In Apr 2024, ~100M unauthorized PUTs against an empty S3 bucket billed Maciej Pocwierz >$1,300 — forcing AWS to stop charging for unauthorized 403s in May 2024.\nSend this to a teammate who still names buckets without a random or account suffix.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2024-empty-bucket-bill",
     "hashtags": "#AWS #S3 #FinOps #CloudBill #Security #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Minimal pulse-driven lo-fi",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Active-active multi-cloud doubles IAM, network, and egress complexity while rarely beating tested multi-AZ + multi-region inside one cloud.\nAgree or disagree — has your team actually pulled off active-active multi-cloud?",
+    "instagram_caption": "Active-active multi-cloud doubles IAM, network, and egress complexity while rarely beating tested multi-AZ + multi-region inside one cloud.\nAgree or disagree — has your team actually pulled off active-active multi-cloud?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-multi-cloud-myth-lowest-denominator",
     "hashtags": "#MultiCloud #FinOps #CloudArchitecture #AWS #SRE #DeploySys",
     "media_type": "REELS"
   }

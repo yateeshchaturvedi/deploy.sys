@@ -118,7 +118,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Raft quorum is floor(N/2)+1 — so 2 etcd nodes still need 2 votes, giving zero fault tolerance with twice the failure probability.\nStick to 3 or 5 nodes spread across separate AZs — save this before your next CKA exam or HA cluster build.",
+    "instagram_caption": "Raft quorum is floor(N/2)+1 — so 2 etcd nodes still need 2 votes, giving zero fault tolerance with twice the failure probability.\nStick to 3 or 5 nodes spread across separate AZs — save this before your next CKA exam or HA cluster build.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-etcd-raft-quorum-split",
     "hashtags": "#Kubernetes #etcd #Raft #DistributedSystems #CKA #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "With externalTrafficPolicy: Local, cloud LBs health-check around empty nodes — but internal pods hitting the LB IP can drop on Local routing or hairpin NAT.\nRoute pod-to-pod traffic via ClusterIP DNS instead; did you catch it before the countdown ended?",
+    "instagram_caption": "With externalTrafficPolicy: Local, cloud LBs health-check around empty nodes — but internal pods hitting the LB IP can drop on Local routing or hairpin NAT.\nRoute pod-to-pod traffic via ClusterIP DNS instead; did you catch it before the countdown ended?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-service-nodeport-hairpin",
     "hashtags": "#Kubernetes #Networking #LoadBalancer #DevOps #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Killed CI jobs leave Helm stuck in pending-upgrade — but helm rollback bypasses the lock that blocks helm upgrade.\nCheck history, verify the stuck Secret, then roll back with --wait --timeout 3m. Save this before anyone runs uninstall in prod.",
+    "instagram_caption": "Killed CI jobs leave Helm stuck in pending-upgrade — but helm rollback bypasses the lock that blocks helm upgrade.\nCheck history, verify the stuck Secret, then roll back with --wait --timeout 3m. Save this before anyone runs uninstall in prod.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-helm-stuck-pending-upgrade",
     "hashtags": "#Helm #Kubernetes #CICD #DevOps #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "In Feb 2024, a 4-day DDoS pulled ~190 TB (60.7 TB peak day) of one 3.44 MB audio file on a free-tier Netlify site — generating a $104,500 bill (5%/$5,225 offered first, then waived by CEO Matt Biilmann).\nAlways check whether your platform has hard egress caps — tag a dev hosting side projects on free tiers.",
+    "instagram_caption": "In Feb 2024, a 4-day DDoS pulled ~190 TB (60.7 TB peak day) of one 3.44 MB audio file on a free-tier Netlify site — generating a $104,500 bill (5%/$5,225 offered first, then waived by CEO Matt Biilmann).\nAlways check whether your platform has hard egress caps — tag a dev hosting side projects on free tiers.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-netlify-2024-104k-ddos-bill",
     "hashtags": "#FinOps #Netlify #DDoS #CloudBilling #WebDev #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Lucene inverted indexes shine for full-text search, not 100TB/mo append-only log archives.\nColumnar ClickHouse typically compresses logs 5-10x while keeping time/service filters fast — comment LOGS if your observability bill beats your compute bill.",
+    "instagram_caption": "Lucene inverted indexes shine for full-text search, not 100TB/mo append-only log archives.\nColumnar ClickHouse typically compresses logs 5-10x while keeping time/service filters fast.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-clickhouse-vs-elasticsearch-logs",
     "hashtags": "#ClickHouse #Elasticsearch #Observability #SRE #FinOps #DeploySys",
     "media_type": "REELS"
   }

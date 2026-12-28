@@ -110,7 +110,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Managing long-lived private signing keys in CI secrets is a leak waiting to happen.\nKeyless Cosign pairs CI OIDC tokens with short-lived Fulcio certs, logs immutable proof in Rekor, and lets Kubernetes reject unsigned digests automatically.\nSave this Sigstore flow for your supply-chain roadmap.",
+    "instagram_caption": "Managing long-lived private signing keys in CI secrets is a leak waiting to happen.\nKeyless Cosign pairs CI OIDC tokens with short-lived Fulcio certs, logs immutable proof in Rekor, and lets Kubernetes reject unsigned digests automatically.\nSave this Sigstore flow for your supply-chain roadmap.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/cicd-slsa-artifact-signing-cosign-flow",
     "hashtags": "#DevSecOps #Sigstore #Cosign #SLSA #Kubernetes #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "HTTP libraries propagate W3C traceparent headers automatically—plain Kafka producers rarely do, leaving consumers orphaned under brand-new trace IDs.\nInject trace context into Kafka record headers on produce and extract it on consume to keep your OpenTelemetry waterfall intact.\nComment OTEL if you spotted this immediately.",
+    "instagram_caption": "HTTP libraries propagate W3C traceparent headers automatically—plain Kafka producers rarely do, leaving consumers orphaned under brand-new trace IDs.\nInject trace context into Kafka record headers on produce and extract it on consume to keep your OpenTelemetry waterfall intact.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-otel-trace-context-broken-kafka",
     "hashtags": "#OpenTelemetry #Kafka #Observability #Tracing #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Minimal industrial pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "On multi-socket servers, cross-NUMA memory hops silently spike tail latency even when CPU looks calm.\nInspect topology with numactl --hardware, measure cache misses via perf stat, and pin hot workers with taskset -cp (or numactl --membind at launch).\nSave these commands for your next Linux performance hunt.",
+    "instagram_caption": "On multi-socket servers, cross-NUMA memory hops silently spike tail latency even when CPU looks calm.\nInspect topology with numactl --hardware, measure cache misses via perf stat, and pin hot workers with taskset -cp (or numactl --membind at launch).\nSave these commands for your next Linux performance hunt.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-numa-perf-cache-miss",
     "hashtags": "#Linux #Performance #NUMA #SRE #SystemsEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Oct 29, 2025 (15:41-00:05 UTC), valid tenant configs spanning two control-plane builds hit a latent Azure Front Door data-plane crash bug.\nEven worse, Last Known Good fallback snapshots were poisoned too—extending recovery to 8h 24m.\nSave this reminder: never promote a snapshot to LKG until it passes live canary verification.",
+    "instagram_caption": "On Oct 29, 2025 (15:41-00:05 UTC), valid tenant configs spanning two control-plane builds hit a latent Azure Front Door data-plane crash bug.\nEven worse, Last Known Good fallback snapshots were poisoned too—extending recovery to 8h 24m.\nSave this reminder: never promote a snapshot to LKG until it passes live canary verification.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-azure-front-door-2025-config",
     "hashtags": "#Azure #FrontDoor #Networking #SRE #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Open weights feel free until your rented GPU cluster sits mostly idle overnight billing every second—while API tokens drop to zero.\nFactor in ops overhead and cold-start VRAM loads: self-host vLLM once sustained utilization or compliance actually beats token math.\nDrop GPU or API below with what you run today.",
+    "instagram_caption": "Open weights feel free until your rented GPU cluster sits mostly idle overnight billing every second—while API tokens drop to zero.\nFactor in ops overhead and cold-start VRAM loads: self-host vLLM once sustained utilization or compliance actually beats token math.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-self-hosted-inference-vs-api-tokens",
     "hashtags": "#AIInfra #vLLM #LLM #FinOps #GPUs #DeploySys",
     "media_type": "REELS"
   }

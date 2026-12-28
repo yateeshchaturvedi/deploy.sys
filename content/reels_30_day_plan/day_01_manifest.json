@@ -9,7 +9,7 @@
     "cover_local_path": "C:\\Users\\yatee\\.gemini\\antigravity\\worktrees\\instapost\\deploysys_instagram_reels_content\\media\\2026-12-28\\tcp_three_way_handshake_syn_backlog_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/tcp_three_way_handshake_syn_backlog_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/tcp_three_way_handshake_syn_backlog_cover.jpg",
-    "caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\nComment \"SYN\" and I'll send my kernel backlog checklist.\n\n#Networking #Linux #TCP #SRE #DevOps #DeploySys",
+    "caption": "When Linux runs out of SYN queue or accept queue slots, clients timeout while your app logs look spotless.\nWatch Recv-Q vs Send-Q in `ss -lnt` and `nstat -az TcpExtListenDrops` before blaming nginx.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/tcp-three-way-handshake-syn-backlog\n\n#Networking #Linux #TCP #SRE #DevOps #DeploySys",
     "site_url": "https://devopstick.cloudplatformlabs.dev/reel/tcp-three-way-handshake-syn-backlog"
   },
   {
@@ -22,7 +22,7 @@
     "cover_local_path": "C:\\Users\\yatee\\.gemini\\antigravity\\worktrees\\instapost\\deploysys_instagram_reels_content\\media\\2026-12-28\\quiz_k8s_image_pull_local_vs_cluster_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/quiz_k8s_image_pull_local_vs_cluster_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/quiz_k8s_image_pull_local_vs_cluster_cover.jpg",
-    "caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.\n\n#Kubernetes #Containerd #Docker #DevOps #SRE #DeploySys",
+    "caption": "Docker's image store and containerd's `k8s.io` namespace do not share layers.\nIf you test locally without a registry, import into `k8s.io` (or `kind load`) and set `imagePullPolicy: IfNotPresent`.\nDid you guess it before the timer hit zero? Save this for your next K8s interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-image-pull-local-vs-cluster\n\n#Kubernetes #Containerd #Docker #DevOps #SRE #DeploySys",
     "site_url": "https://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-image-pull-local-vs-cluster"
   },
   {
@@ -35,7 +35,7 @@
     "cover_local_path": "C:\\Users\\yatee\\.gemini\\antigravity\\worktrees\\instapost\\deploysys_instagram_reels_content\\media\\2026-12-28\\fix_linux_systemd_oom_slice_limit_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/fix_linux_systemd_oom_slice_limit_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/fix_linux_systemd_oom_slice_limit_cover.jpg",
-    "caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.\n\n#Linux #Systemd #SRE #DevOps #SysAdmin #DeploySys",
+    "caption": "Default systemd units run with `MemoryMax=infinity`, meaning one runaway job can get Postgres OOM-killed.\nSpot it with `systemd-cgtop -b -n 1 -m` and lock its ceiling live with `systemctl set-property`.\nBookmark this before your next 3 AM memory alert.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-systemd-oom-slice-limit\n\n#Linux #Systemd #SRE #DevOps #SysAdmin #DeploySys",
     "site_url": "https://devopstick.cloudplatformlabs.dev/reel/fix-linux-systemd-oom-slice-limit"
   },
   {
@@ -48,7 +48,7 @@
     "cover_local_path": "C:\\Users\\yatee\\.gemini\\antigravity\\worktrees\\instapost\\deploysys_instagram_reels_content\\media\\2026-12-28\\outage_aws_s3_2017_typo_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/outage_aws_s3_2017_typo_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/outage_aws_s3_2017_typo_cover.jpg",
-    "caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.\n\n#AWS #Cloud #Postmortem #SRE #DistributedSystems #DeploySys",
+    "caption": "Feb 28, 2017: a billing playbook typo in AWS S3 `us-east-1` removed far too many servers backing Index and Placement.\nThe real lesson wasn't the typo—it was that cold restarts took ~4h because they hadn't been run in years.\nTag the teammate who still trusts untested recovery playbooks.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2017-typo\n\n#AWS #Cloud #Postmortem #SRE #DistributedSystems #DeploySys",
     "site_url": "https://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2017-typo"
   },
   {
@@ -61,7 +61,7 @@
     "cover_local_path": "C:\\Users\\yatee\\.gemini\\antigravity\\worktrees\\instapost\\deploysys_instagram_reels_content\\media\\2026-12-28\\trend_you_dont_need_kubernetes_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/trend_you_dont_need_kubernetes_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/trend_you_dont_need_kubernetes_cover.jpg",
-    "caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth? Drop \"K8S\" or \"COMPOSE\" in the comments.\n\n#Kubernetes #DevOps #Startups #CloudNative #PlatformEngineering #DeploySys",
+    "caption": "Kubernetes is brilliant at multi-team scheduling—and dead weight when 5 engineers run 3 services.\nEarn the upgrade churn after your team actually outgrows managed containers or Compose.\nUnpopular opinion or hard truth?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-you-dont-need-kubernetes\n\n#Kubernetes #DevOps #Startups #CloudNative #PlatformEngineering #DeploySys",
     "site_url": "https://devopstick.cloudplatformlabs.dev/reel/trend-you-dont-need-kubernetes"
   }
 ]

@@ -141,6 +141,11 @@ function buildCaptionsText(reels, inputFileName) {
     const fileName = `${reel.id}.mp4`;
     const postTime = reel.recommended_post_time || 'TBD';
     const slotLabel = reel.slot ? `Slot ${reel.slot} (${reel.format_archetype || 'reel'})` : `Reel ${idx + 1}`;
+    const rawCaption = (reel.instagram_caption || '').trim();
+    const reelUrl = `https://devopstick.cloudplatformlabs.dev/reel/${reel.id}`;
+    const captionWithLink = rawCaption.includes(reelUrl)
+      ? rawCaption
+      : `${rawCaption}\n\nFull deep-dive & code breakdown:\n${reelUrl}`.trim();
     return [
       `================================================================`,
       `FILE: ${fileName}`,
@@ -148,7 +153,7 @@ function buildCaptionsText(reels, inputFileName) {
       `RECOMMENDED POST TIME: ${postTime}`,
       `PILLAR: ${reel.pillar || 'DEVOPS'}`,
       `----------------------------------------------------------------`,
-      (reel.instagram_caption || '').trim(),
+      captionWithLink,
       '',
       (reel.hashtags || '').trim(),
       '',

@@ -118,7 +118,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "BGP Anycast advertises one IP prefix from hundreds of PoPs so routers deliver every packet along the shortest AS-path.\nAutomatic locality, failover, and DDoS absorption — save this to explain Anycast cleanly in 30 seconds.",
+    "instagram_caption": "BGP Anycast advertises one IP prefix from hundreds of PoPs so routers deliver every packet along the shortest AS-path.\nAutomatic locality, failover, and DDoS absorption — save this to explain Anycast cleanly in 30 seconds.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/bgp-anycast-edge-packet-routing",
     "hashtags": "#BGP #Anycast #Networking #CDN #Cloudflare #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Nagle's algorithm holds your second small write waiting for an ACK while Delayed ACK pauses 40ms (up to 200ms) waiting for data.\nSet TCP_NODELAY or buffer into one write — comment NODELAY if this classic ever bit your prod service.",
+    "instagram_caption": "Nagle's algorithm holds your second small write waiting for an ACK while Delayed ACK pauses 40ms (up to 200ms) waiting for data.\nSet TCP_NODELAY or buffer into one write.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-tcp-nagle-delayed-ack-stall",
     "hashtags": "#TCP #Networking #Performance #Linux #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "OpenTofu's encryption block encrypts state client-side with AES-GCM before bytes ever leave your runner.\nMigrate safely with a temporary fallback + tofu apply -refresh-only, then remove fallback and set enforced = true — comment TOFU for the full HCL snippet.",
+    "instagram_caption": "OpenTofu's encryption block encrypts state client-side with AES-GCM before bytes ever leave your runner.\nMigrate safely with a temporary fallback + tofu apply -refresh-only, then remove fallback and set enforced = true.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-opentofu-encrypted-state-migration",
     "hashtags": "#OpenTofu #Terraform #IaC #DevSecOps #CloudSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Tense cinematic analog pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Fastly's June 8, 2021 outage (85% global errors, 95% recovered in 49 min) started with a latent bug shipped May 12 and woken by a valid customer VCL update.\nThe commit that caused your outage might already be in prod — share this with your infra team.",
+    "instagram_caption": "Fastly's June 8, 2021 outage (85% global errors, 95% recovered in 49 min) started with a latent bug shipped May 12 and woken by a valid customer VCL update.\nThe commit that caused your outage might already be in prod — share this with your infra team.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-fastly-2021-vcl-bug",
     "hashtags": "#Fastly #CDN #Networking #Outage #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Driving minimal electro beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Giving every dev notebook a dedicated 80GB H100 turns into a massive idle-VRAM tax.\nUse NVIDIA MIG for up to 7 hardware-isolated slices or time-slicing for bursty dev pods — save this before renewing your GPU reservation.",
+    "instagram_caption": "Giving every dev notebook a dedicated 80GB H100 turns into a massive idle-VRAM tax.\nUse NVIDIA MIG for up to 7 hardware-isolated slices or time-slicing for bursty dev pods — save this before renewing your GPU reservation.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-gpu-fractional-mig-vs-dedicated",
     "hashtags": "#AIInfra #GPU #Kubernetes #FinOps #MLOps #DeploySys",
     "media_type": "REELS"
   }

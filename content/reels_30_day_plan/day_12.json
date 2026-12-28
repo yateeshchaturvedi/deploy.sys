@@ -110,7 +110,7 @@
       "bgm_vibe": "Warm minimal electronic arpeggio",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Root and TLD nameservers never return your site IP — they hand referrals down the chain until the authoritative server answers.\nSave this 5-hop map so DNS propagation and TTL bugs click immediately.",
+    "instagram_caption": "Root and TLD nameservers never return your site IP — they hand referrals down the chain until the authoritative server answers.\nSave this 5-hop map so DNS propagation and TTL bugs click immediately.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/dns-recursive-lookup-resolution-path",
     "hashtags": "#DNS #Networking #InternetInternals #SRE #Backend #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Tight percussive tech pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "One KEYS * or giant HGETALL freezes Redis's single command thread and makes every cheap GET time out behind it.\nComment BIGKEY if you nailed it before the timer — or save this for interview prep.",
+    "instagram_caption": "One KEYS * or giant HGETALL freezes Redis's single command thread and makes every cheap GET time out behind it.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-redis-bigkey-event-loop-freeze",
     "hashtags": "#Redis #SystemDesign #Caching #Performance #BackendEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Clean dark techno pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Never slap AdministratorAccess on an S3 403 — simulate-principal-policy tells you immediately if an SCP issued an explicitDeny.\nComment SCP if you want the KMS + bucket policy debug cheat sheet.",
+    "instagram_caption": "Never slap AdministratorAccess on an S3 403 — simulate-principal-policy tells you immediately if an SCP issued an explicitDeny.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-aws-s3-access-denied-policy-sim",
     "hashtags": "#AWS #IAM #CloudSecurity #S3 #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Moody analog tension bed",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "On Mar 8, 2023, Ubuntu unattended-upgrades bypassed staged rollouts, restarted systemd-networkd v249 globally, wiped Cilium rules, and triggered >24h blackout (~$5M lost revenue).\nSave this and check whether your cluster nodes auto-patch network packages.",
+    "instagram_caption": "On Mar 8, 2023, Ubuntu unattended-upgrades bypassed staged rollouts, restarted systemd-networkd v249 globally, wiped Cilium rules, and triggered >24h blackout (~$5M lost revenue).\nSave this and check whether your cluster nodes auto-patch network packages.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-datadog-2023-systemd-cilium",
     "hashtags": "#Cilium #Kubernetes #OutageStory #Linux #Containers #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Dry minimal synth groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "DRY abstractions shine in app code and quietly ambush reviewers in stateful infrastructure.\nComment HCL or CODE — which one do you trust for production databases?",
+    "instagram_caption": "DRY abstractions shine in app code and quietly ambush reviewers in stateful infrastructure.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-iac-pulumi-cdk-vs-hcl",
     "hashtags": "#Terraform #OpenTofu #Pulumi #IaC #DevOps #DeploySys",
     "media_type": "REELS"
   }

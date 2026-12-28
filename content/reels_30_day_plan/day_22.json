@@ -115,7 +115,7 @@
       "bgm_vibe": "Futuristic low-end synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Fast tensor cores still sit idle when distributed training stalls waiting on gradient sync.\nPCIe funnels through host switches (~64 GB/s bidir on Gen4), while H100 NVLink hits up to 900 GB/s peer-to-peer.\nSave this before your next multi-GPU instance quote.",
+    "instagram_caption": "Fast tensor cores still sit idle when distributed training stalls waiting on gradient sync.\nPCIe funnels through host switches (~64 GB/s bidir on Gen4), while H100 NVLink hits up to 900 GB/s peer-to-peer.\nSave this before your next multi-GPU instance quote.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/gpu-nvlink-vs-pcie-allreduce-flow",
     "hashtags": "#AIInfra #GPU #NVIDIA #MachineLearning #SystemsEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -235,7 +235,7 @@
       "bgm_vibe": "Subtle mechanical ticking beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "80% free disk, root privileges, rw permissions—yet writes fail with Read-only file system.\nls -la never shows VFS mount state; ext4's errors=remount-ro flipped the disk read-only to stop silent corruption.\nComment EXT4 if you caught the mount flag before the reveal.",
+    "instagram_caption": "80% free disk, root privileges, rw permissions—yet writes fail with Read-only file system.\nls -la never shows VFS mount state; ext4's errors=remount-ro flipped the disk read-only to stop silent corruption.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-readonly-remount-ext4",
     "hashtags": "#Linux #SRE #SysAdmin #Troubleshooting #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -367,7 +367,7 @@
       "bgm_vibe": "Minimal dark techno groove",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Stop burning Nginx CPU fighting garbage half-open connections.\nCount the backlog with ss, rate-limit pure SYNs inside the Linux kernel via nftables, and keep tcp_syncookies on (use per-IP sets in high-volume prod).\nSave this snippet before your next traffic spike.",
+    "instagram_caption": "Stop burning Nginx CPU fighting garbage half-open connections.\nCount the backlog with ss, rate-limit pure SYNs inside the Linux kernel via nftables, and keep tcp_syncookies on (use per-IP sets in high-volume prod).\nSave this snippet before your next traffic spike.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-nftables-rate-limit-syn",
     "hashtags": "#Linux #Networking #nftables #Security #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -490,7 +490,7 @@
       "bgm_vibe": "Dark atmospheric documentary pulse",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Nov 2–4, 2023: Flexential PDX-04 was running on generators without notifying Cloudflare, hit a ground fault, and UPS lasted ~4 min instead of 10.\nAn untested full-facility loss exposed a hidden Kafka/ClickHouse pin—driving ~40h of control-plane/analytics impact.\nSend this to the teammate who thinks your untested DR doc works.",
+    "instagram_caption": "Nov 2–4, 2023: Flexential PDX-04 was running on generators without notifying Cloudflare, hit a ground fault, and UPS lasted ~4 min instead of 10.\nAn untested full-facility loss exposed a hidden Kafka/ClickHouse pin—driving ~40h of control-plane/analytics impact.\nSend this to the teammate who thinks your untested DR doc works.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-cloudflare-2023-pdx-power",
     "hashtags": "#Cloudflare #SRE #Postmortem #DisasterRecovery #DataCenter #DeploySys",
     "media_type": "REELS"
   },
@@ -605,7 +605,7 @@
       "bgm_vibe": "Sleek minimal analog bass groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Prometheus is unbeatable as a scraper and query language—not as a 64GB single-node long-term TSDB.\nRun Prometheus in agent mode and remote_write into VictoriaMetrics or Grafana Mimir to slash RAM and store years of metrics cheaply.\nComment PROM or VM—which backend runs your cluster right now?",
+    "instagram_caption": "Prometheus is unbeatable as a scraper and query language—not as a 64GB single-node long-term TSDB.\nRun Prometheus in agent mode and remote_write into VictoriaMetrics or Grafana Mimir to slash RAM and store years of metrics cheaply.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-victoria-metrics-vs-prometheus-scale",
     "hashtags": "#Prometheus #VictoriaMetrics #Observability #Grafana #SRE #DeploySys",
     "media_type": "REELS"
   }

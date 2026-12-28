@@ -110,7 +110,7 @@
       "bgm_vibe": "Crisp dark synth groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Touch one byte of a file baked into an image layer and OverlayFS copies the entire file into writable upperdir first.\nComment COPYUP for my container storage and read-only rootfs checklist.",
+    "instagram_caption": "Touch one byte of a file baked into an image layer and OverlayFS copies the entire file into writable upperdir first.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/docker-overlayfs-copy-up-penalty",
     "hashtags": "#Docker #OverlayFS #Containers #Linux #Kubernetes #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Electric ticking minimal beat",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "One missing .item() or torch.no_grad() keeps step 1's entire autograd graph pinned inside VRAM until step 2 crashes CUDA OOM.\nSave this before burning another GPU hour — and comment VRAM if you caught it fast.",
+    "instagram_caption": "One missing.item() or torch.no_grad() keeps step 1's entire autograd graph pinned inside VRAM until step 2 crashes CUDA OOM.\nSave this before burning another GPU hour.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-gpu-nvidia-smi-vram-leak-oom",
     "hashtags": "#AIInfra #PyTorch #CUDA #MLOps #GPU #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Minimal dark techno pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "An etcd backup you never verified with etcdutl snapshot status and a temp restore is pure hope.\nSave this exact 4-step sequence — and comment ETCD if you want a CronJob verification template.",
+    "instagram_caption": "An etcd backup you never verified with etcdutl snapshot status and a temp restore is pure hope.\nSave this exact 4-step sequence.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-etcd-snapshot-restore-verify",
     "hashtags": "#Kubernetes #etcd #SRE #DisasterRecovery #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Somber atmospheric tension pulse",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Between Apr 5 and Apr 18, 2022, feeding site IDs instead of legacy app IDs deleted 883 Atlassian sites (775 customers) in 23 minutes — and DR mirrored the deletes.\nSend this to your team before the next bulk cleanup script goes near prod.",
+    "instagram_caption": "Between Apr 5 and Apr 18, 2022, feeding site IDs instead of legacy app IDs deleted 883 Atlassian sites (775 customers) in 23 minutes — and DR mirrored the deletes.\nSend this to your team before the next bulk cleanup script goes near prod.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-atlassian-2022-delete-script",
     "hashtags": "#Atlassian #OutageStory #SystemDesign #DisasterRecovery #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Crisp minimal hip-hop beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Alpine's musl libc breaks prebuilt wheels and still leaves a shell and package manager in prod.\nComment your current default base image: Alpine, Debian slim, Distroless, or Chainguard?",
+    "instagram_caption": "Alpine's musl libc breaks prebuilt wheels and still leaves a shell and package manager in prod.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-alpine-vs-distroless-vs-chainguard",
     "hashtags": "#Docker #Distroless #Chainguard #DevSecOps #Containers #DeploySys",
     "media_type": "REELS"
   }

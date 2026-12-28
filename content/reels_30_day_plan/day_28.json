@@ -102,7 +102,7 @@
       "bgm_vibe": "Crisp ambient synth arpeggio",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "A `100 req/min` fixed-window limiter actually permits 200 requests in 2 seconds across the minute edge.\nToken bucket gives you bounded bursts with smooth refill; sliding windows enforce strict rolling caps without edge cliffs. Save this for your next system design interview.",
+    "instagram_caption": "A `100 req/min` fixed-window limiter actually permits 200 requests in 2 seconds across the minute edge.\nToken bucket gives you bounded bursts with smooth refill; sliding windows enforce strict rolling caps without edge cliffs. Save this for your next system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/rate-limiter-token-bucket-vs-sliding-window",
     "hashtags": "#SystemDesign #RateLimiting #DistributedSystems #BackendEngineering #API #DeploySys",
     "media_type": "REELS"
   },
@@ -209,7 +209,7 @@
       "bgm_vibe": "Sparse dark glitch pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "`pull_request_target` + checking out the fork's `head.sha` is the classic GitHub Actions pwn-request vulnerability.\nIt executes untrusted PR code inside your base repo with full secrets and write permissions. Comment `PWN` if you've seen someone suggest this shortcut in a PR review.",
+    "instagram_caption": "`pull_request_target` + checking out the fork's `head.sha` is the classic GitHub Actions pwn-request vulnerability.\nIt executes untrusted PR code inside your base repo with full secrets and write permissions.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-cicd-pr-fork-target-pwn-trap",
     "hashtags": "#GitHubActions #DevSecOps #CICD #AppSec #SupplyChain #DeploySys",
     "media_type": "REELS"
   },
@@ -333,7 +333,7 @@
       "bgm_vibe": "High-tempo muted synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "NCCL rarely throws a loud error when InfiniBand fails—it quietly falls back to TCP sockets and burns GPU hours.\nCheck `nvidia-smi topo -m` and grep `NCCL_DEBUG=INFO` for `NET/` and `Using network` before every multi-node run (mount `--device=/dev/infiniband` into containers). Save this GPU checklist.",
+    "instagram_caption": "NCCL rarely throws a loud error when InfiniBand fails—it quietly falls back to TCP sockets and burns GPU hours.\nCheck `nvidia-smi topo -m` and grep `NCCL_DEBUG=INFO` for `NET/` and `Using network` before every multi-node run (mount `--device=/dev/infiniband` into containers). Save this GPU checklist.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-gpu-nccl-ib-debug-bandwidth",
     "hashtags": "#AIInfra #NCCL #MultiGPU #InfiniBand #PyTorch #DeploySys",
     "media_type": "REELS"
   },
@@ -456,7 +456,7 @@
       "bgm_vibe": "Minimal eerie synth bed",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Feb 29, 2012, Azure Guest Agent generated transfer certificates with `Year + 1`—creating the nonexistent date Feb 29, 2013.\nEvery crash triggered a live migration onto another host that hit the exact same bug. Save this reminder to always test leap-day and DST edge cases in CI.",
+    "instagram_caption": "On Feb 29, 2012, Azure Guest Agent generated transfer certificates with `Year + 1`—creating the nonexistent date Feb 29, 2013.\nEvery crash triggered a live migration onto another host that hit the exact same bug. Save this reminder to always test leap-day and DST edge cases in CI.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-azure-2012-leap-year-cert",
     "hashtags": "#Azure #OutageStory #SRE #SoftwareBugs #LeapYear #DeploySys",
     "media_type": "REELS"
   },
@@ -563,7 +563,7 @@
       "bgm_vibe": "Bright lo-fi synthwave drive",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Nothing kills shipping velocity faster than Slack messages asking who just overwrote shared staging.\nEphemeral per-PR preview environments isolate branches automatically and delete themselves on PR close so cloud bills stay lean. Still stuck on shared staging or already on previews? Tell me below.",
+    "instagram_caption": "Nothing kills shipping velocity faster than Slack messages asking who just overwrote shared staging.\nEphemeral per-PR preview environments isolate branches automatically and delete themselves on PR close so cloud bills stay lean. Still stuck on shared staging or already on previews? Tell me below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-ephemeral-pr-environments-vs-staging",
     "hashtags": "#PlatformEngineering #CICD #DevOps #Kubernetes #DeveloperExperience #DeploySys",
     "media_type": "REELS"
   }

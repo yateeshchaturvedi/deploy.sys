@@ -118,7 +118,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Strip away the marketing and a container is just a regular Linux process inside namespaces (visibility), cgroups (limits), and OverlayFS (copy-on-write layers).\nBecause it shares the host kernel, kernel exploits matter way more than on true VMs.\nSave this breakdown for your next Docker deep dive.",
+    "instagram_caption": "Strip away the marketing and a container is just a regular Linux process inside namespaces (visibility), cgroups (limits), and OverlayFS (copy-on-write layers).\nBecause it shares the host kernel, kernel exploits matter way more than on true VMs.\nSave this breakdown for your next Docker deep dive.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/container-namespaces-cgroups-unionfs",
     "hashtags": "#Docker #Linux #Containers #Kernel #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -241,7 +241,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Zombies burn zero RAM—yet each `<defunct>` entry holds a PID slot until its parent reaps it with `wait()`.\nWhen `pid_max` or cgroup `pids.max` fills, `fork()` dies with `Resource temporarily unavailable`. Find the parent PPID instead of running `kill -9` on zombies.\nComment \"ZOMBIE\" if you've hit this in prod.",
+    "instagram_caption": "Zombies burn zero RAM—yet each `<defunct>` entry holds a PID slot until its parent reaps it with `wait()`.\nWhen `pid_max` or cgroup `pids.max` fills, `fork()` dies with `Resource temporarily unavailable`. Find the parent PPID instead of running `kill -9` on zombies.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-zombie-processes-fork-fail",
     "hashtags": "#Linux #SRE #Processes #SysAdmin #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -381,7 +381,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "If you ever commit a secret and run `git rm`, it's still sitting in history for anyone to read.\nScan with `gitleaks`, scrub history via `git filter-repo` (re-add `origin` before coordinated force-push), and ALWAYS rotate/revoke the key.\nBookmark this emergency checklist before you ever need it.",
+    "instagram_caption": "If you ever commit a secret and run `git rm`, it's still sitting in history for anyone to read.\nScan with `gitleaks`, scrub history via `git filter-repo` (re-add `origin` before coordinated force-push), and ALWAYS rotate/revoke the key.\nBookmark this emergency checklist before you ever need it.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-git-secret-purge-filter-repo",
     "hashtags": "#Git #DevSecOps #Security #Secrets #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -512,7 +512,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Aug 1, 2012: a manual rollout skipped 1 of 8 SMARS servers, a repurposed flag woke dead Power Peg code across 154 stocks, and 45 minutes wiped out ~$440M (>$460M finalized by the SEC).\nAutomate deploys, verify fleet parity, and delete dead code instead of reusing flags.\nShare this with anyone still SSH-deploying by hand.",
+    "instagram_caption": "Aug 1, 2012: a manual rollout skipped 1 of 8 SMARS servers, a repurposed flag woke dead Power Peg code across 154 stocks, and 45 minutes wiped out ~$440M (>$460M finalized by the SEC).\nAutomate deploys, verify fleet parity, and delete dead code instead of reusing flags.\nShare this with anyone still SSH-deploying by hand.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-knight-capital-2012-8th-server",
     "hashtags": "#CICD #Postmortem #DevOps #SRE #SoftwareEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -635,7 +635,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Observability shouldn't outspend the compute it monitors.\nStrip unbounded tags (`user_id`, `request_id`) from custom metrics, push IDs into traces, and sample chatty `INFO` logs inside an OTel Collector.\nComment \"OTEL\" if your monitoring invoice has ever scared finance.",
+    "instagram_caption": "Observability shouldn't outspend the compute it monitors.\nStrip unbounded tags (`user_id`, `request_id`) from custom metrics, push IDs into traces, and sample chatty `INFO` logs inside an OTel Collector.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-observability-bill-exceeds-compute",
     "hashtags": "#Observability #OpenTelemetry #FinOps #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   }

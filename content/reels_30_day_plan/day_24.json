@@ -110,7 +110,7 @@
       "bgm_vibe": "Cyber minimalist dark pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Shared service-to-service API keys live too long and leak too easily.\nSPIFFE and SPIRE attest running workloads and auto-rotate short-lived X.509 SVID certs for mutual TLS—no static secrets required.\nSave this architecture if your team is moving toward real Zero Trust.",
+    "instagram_caption": "Shared service-to-service API keys live too long and leak too easily.\nSPIFFE and SPIRE attest running workloads and auto-rotate short-lived X.509 SVID certs for mutual TLS—no static secrets required.\nSave this architecture if your team is moving toward real Zero Trust.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/zero-trust-spiffe-svid-mtls-flow",
     "hashtags": "#ZeroTrust #SPIFFE #DevSecOps #Kubernetes #mTLS #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Crisp ticking hip-hop tech beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Alpine looks smaller on paper—until pip misses a musllinux wheel and compiles C extensions from scratch for 18 minutes.\nDefaulting Python containers to python:3.12-slim hits prebuilt glibc manylinux wheels in seconds and avoids subtle runtime bugs.\nComment SLIM if Alpine bit your CI before.",
+    "instagram_caption": "Alpine looks smaller on paper—until pip misses a musllinux wheel and compiles C extensions from scratch for 18 minutes.\nDefaulting Python containers to python:3.12-slim hits prebuilt glibc manylinux wheels in seconds and avoids subtle runtime bugs.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-docker-alpine-musl-wheel-stall",
     "hashtags": "#Docker #Python #Containers #DevOps #CICD #DeploySys",
     "media_type": "REELS"
   },
@@ -353,7 +353,7 @@
       "bgm_vibe": "Focused dark minimal electronic",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Blocking PRs on 412 noisy Low/unfixed CVEs only teaches engineers to ask for exceptions.\nGate CI with Trivy using --severity CRITICAL --ignore-unfixed --exit-code 1, and push the full noisy backlog to weekly reports.\nSave this flag combo for your pipeline template.",
+    "instagram_caption": "Blocking PRs on 412 noisy Low/unfixed CVEs only teaches engineers to ask for exceptions.\nGate CI with Trivy using --severity CRITICAL --ignore-unfixed --exit-code 1, and push the full noisy backlog to weekly reports.\nSave this flag combo for your pipeline template.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-trivy-critical-cve-ci-gate",
     "hashtags": "#Trivy #DevSecOps #ContainerSecurity #CICD #AppSec #DeploySys",
     "media_type": "REELS"
   },
@@ -476,7 +476,7 @@
       "bgm_vibe": "Low somber cinematic synth",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "Unpatched Apache Struts CVE-2017-5638 opened the door in 2017.\nWhat kept 147.9M exposed records hidden for ~76 days was an expired SSL/TLS inspection cert blinding outbound monitoring—renewal immediately flagged the exfiltration.\nSave this reminder to monitor your security tools, not just your apps.",
+    "instagram_caption": "Unpatched Apache Struts CVE-2017-5638 opened the door in 2017.\nWhat kept 147.9M exposed records hidden for ~76 days was an expired SSL/TLS inspection cert blinding outbound monitoring—renewal immediately flagged the exfiltration.\nSave this reminder to monitor your security tools, not just your apps.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-equifax-2017-expired-tls-tool",
     "hashtags": "#Equifax #CyberSecurity #DevSecOps #TLS #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -591,7 +591,7 @@
       "bgm_vibe": "Bright minimalist futuristic beat",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "No, Wasm is not killing Docker for stateful services or mature APIs.\nWhere Wasm + WASI shine is ~1ms cold starts and tight sandboxing for edge plugins and untrusted user code.\nRunning Wasm in production yet? Drop your real use case in the comments.",
+    "instagram_caption": "No, Wasm is not killing Docker for stateful services or mature APIs.\nWhere Wasm + WASI shine is ~1ms cold starts and tight sandboxing for edge plugins and untrusted user code.\nRunning Wasm in production yet?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-wasm-wasi-vs-containers-edge",
     "hashtags": "#WebAssembly #WASI #Docker #Containers #EdgeComputing #DeploySys",
     "media_type": "REELS"
   }

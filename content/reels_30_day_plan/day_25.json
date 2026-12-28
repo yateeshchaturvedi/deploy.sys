@@ -115,7 +115,7 @@
       "bgm_vibe": "Crisp dark synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Microsecond disk writes are usually Linux RAM page cache doing its magic—bytes sit flagged 'dirty' until kernel writeback flushes them to NVMe.\nCrash before fsync(), and those dirty RAM pages disappear completely.\nSave this before tuning vm.dirty_ratio on your next database host.",
+    "instagram_caption": "Microsecond disk writes are usually Linux RAM page cache doing its magic—bytes sit flagged 'dirty' until kernel writeback flushes them to NVMe.\nCrash before fsync(), and those dirty RAM pages disappear completely.\nSave this before tuning vm.dirty_ratio on your next database host.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/linux-page-cache-writeback-dirty-pages",
     "hashtags": "#Linux #Kernel #SystemsEngineering #Databases #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -235,7 +235,7 @@
       "bgm_vibe": "Subtle pulsing minimal breakbeat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Every other packet dropped, zero firewall rules, switch lights glowing calm green.\nA duplicate IPv4 on the same subnet makes the ARP cache flip between two MAC addresses—catch it immediately with arping -D.\nComment ARP if you nailed this networking quiz.",
+    "instagram_caption": "Every other packet dropped, zero firewall rules, switch lights glowing calm green.\nA duplicate IPv4 on the same subnet makes the ARP cache flip between two MAC addresses—catch it immediately with arping -D.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-networking-duplicate-ip-arp-flap",
     "hashtags": "#Networking #Linux #SysAdmin #Troubleshooting #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -367,7 +367,7 @@
       "bgm_vibe": "Fast crisp minimal techno",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Root disk at 98% on a quiet server? Check journalctl --disk-usage before deleting app files.\nVacuum instantly with --vacuum-size=500M, then lock SystemMaxUse=500M inside /etc/systemd/journald.conf.d/size.conf so it never balloons again.\nSave this fix for your next disk-full page.",
+    "instagram_caption": "Root disk at 98% on a quiet server? Check journalctl --disk-usage before deleting app files.\nVacuum instantly with --vacuum-size=500M, then lock SystemMaxUse=500M inside /etc/systemd/journald.conf.d/size.conf so it never balloons again.\nSave this fix for your next disk-full page.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-journald-disk-bloat-vacuum",
     "hashtags": "#Linux #systemd #SRE #SysAdmin #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -490,7 +490,7 @@
       "bgm_vibe": "Dark investigative ambient pulse",
       "bgm_volume_db": -22
     },
-    "instagram_caption": "In 2019, a misconfigured ModSecurity WAF let SSRF reach IMDSv1 (169.254.169.254), returning temp creds for an overprivileged IAM role reading S3 buckets—impacting >100M people.\nIt directly catalyzed AWS IMDSv2 session tokens. Audit your accounts today.\nSend this to a teammate who still leaves IMDSv1 optional.",
+    "instagram_caption": "In 2019, a misconfigured ModSecurity WAF let SSRF reach IMDSv1 (169.254.169.254), returning temp creds for an overprivileged IAM role reading S3 buckets—impacting >100M people.\nIt directly catalyzed AWS IMDSv2 session tokens. Audit your accounts today.\nSend this to a teammate who still leaves IMDSv1 optional.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-capital-one-2019-ssrf-imdsv1",
     "hashtags": "#CapitalOne #AWS #CloudSecurity #DevSecOps #IMDSv2 #DeploySys",
     "media_type": "REELS"
   },
@@ -605,7 +605,7 @@
       "bgm_vibe": "Sharp upbeat minimal synth",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "If a 90-day static key leaks on day 1, automated scanners abuse it before lunch—compliance rotation doesn't save you.\nMove CI to OIDC federation and clusters to SPIFFE/SPIRE so credentials die in minutes.\nStill storing AWS_ACCESS_KEY_ID in CI secrets? Comment OIDC if you want the trust policy.",
+    "instagram_caption": "If a 90-day static key leaks on day 1, automated scanners abuse it before lunch—compliance rotation doesn't save you.\nMove CI to OIDC federation and clusters to SPIFFE/SPIRE so credentials die in minutes.\nStill storing AWS_ACCESS_KEY_ID in CI secrets?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-workload-identity-kills-static-keys",
     "hashtags": "#DevSecOps #OIDC #SPIFFE #AWS #CloudSecurity #DeploySys",
     "media_type": "REELS"
   }

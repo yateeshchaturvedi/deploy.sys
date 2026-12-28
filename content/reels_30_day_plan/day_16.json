@@ -115,7 +115,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "10,000 idle sockets will choke a thread-per-request server with stack RAM and context-switch overhead.\nLinux epoll wakes a single non-blocking event loop only for sockets with real data ready.\nSave this before your next backend or SRE system design interview.",
+    "instagram_caption": "10,000 idle sockets will choke a thread-per-request server with stack RAM and context-switch overhead.\nLinux epoll wakes a single non-blocking event loop only for sockets with real data ready.\nSave this before your next backend or SRE system design interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/linux-epoll-vs-thread-per-request",
     "hashtags": "#Linux #SystemsEngineering #Backend #SRE #C10K #DeploySys",
     "media_type": "REELS"
   },
@@ -230,7 +230,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Growing a cloud disk does not always grow the ext4/xfs filesystem mounted inside your pod.\nCheck kubectl describe pvc for FileSystemResizePending, restart the pod to trigger NodeExpandVolume, then verify df -h.\nComment PVC if this trap ever bit your on-call shift!",
+    "instagram_caption": "Growing a cloud disk does not always grow the ext4/xfs filesystem mounted inside your pod.\nCheck kubectl describe pvc for FileSystemResizePending, restart the pod to trigger NodeExpandVolume, then verify df -h.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-pv-resize-pod-still-full",
     "hashtags": "#Kubernetes #DevOps #K8s #Storage #CloudNative #DeploySys",
     "media_type": "REELS"
   },
@@ -362,7 +362,7 @@
       "bgm_vibe": "Crisp minimalist techno",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Stop relying on calendar reminders for TLS renewals—openssl x509 -checkend 1209600 returns exit 1 whenever a cert expires within 14 days.\nAlways pass -servername so SNI pulls the real virtual-host certificate before alerting or renewing.\nSave this snippet for your production cron checks.",
+    "instagram_caption": "Stop relying on calendar reminders for TLS renewals—openssl x509 -checkend 1209600 returns exit 1 whenever a cert expires within 14 days.\nAlways pass -servername so SNI pulls the real virtual-host certificate before alerting or renewing.\nSave this snippet for your production cron checks.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-linux-cert-expiry-cron-audit",
     "hashtags": "#DevSecOps #OpenSSL #TLS #Linux #SRE #DeploySys",
     "media_type": "REELS"
   },
@@ -485,7 +485,7 @@
       "bgm_vibe": "Dark ambient tension pulse",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Oct 19-20, 2025, a delayed DynamoDB DNS Enactor overwrote a newer Route 53 plan, leaving dynamodb.us-east-1.amazonaws.com empty for 14h 32m.\nThat race triggered cleanup removal of active IPs and cascaded into EC2 and NLB retry storms.\nShare this with the engineer who designs your automation fencing tokens.",
+    "instagram_caption": "On Oct 19-20, 2025, a delayed DynamoDB DNS Enactor overwrote a newer Route 53 plan, leaving dynamodb.us-east-1.amazonaws.com empty for 14h 32m.\nThat race triggered cleanup removal of active IPs and cascaded into EC2 and NLB retry storms.\nShare this with the engineer who designs your automation fencing tokens.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-aws-dynamodb-2025-dns-race",
     "hashtags": "#AWS #DynamoDB #DNS #SRE #Postmortem #DeploySys",
     "media_type": "REELS"
   },
@@ -600,7 +600,7 @@
       "bgm_vibe": "Minimal dark synthwave",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Wrapping 400 lines of fragile Helm templates inside a shiny catalog UI does not remove developer cognitive load.\nReal golden paths take a small intent spec and generate manifests, RBAC, and alerts with safe defaults underneath.\nComment YAML if your internal portal still leaks templates.",
+    "instagram_caption": "Wrapping 400 lines of fragile Helm templates inside a shiny catalog UI does not remove developer cognitive load.\nReal golden paths take a small intent spec and generate manifests, RBAC, and alerts with safe defaults underneath.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-platform-eng-golden-paths-vs-yaml",
     "hashtags": "#PlatformEngineering #CICD #Kubernetes #Helm #DevOps #DeploySys",
     "media_type": "REELS"
   }

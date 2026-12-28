@@ -110,7 +110,7 @@
       "bgm_vibe": "Minimal dark synthwave pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Postgres protects readers and crash recovery by writing to WAL first and keeping old row versions as dead tuples.\nComment WAL and I will send the autovacuum tuning checklist I keep in prod runbooks.",
+    "instagram_caption": "Postgres protects readers and crash recovery by writing to WAL first and keeping old row versions as dead tuples.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/postgres-wal-mvcc-vacuum-flow",
     "hashtags": "#PostgreSQL #DatabaseInternals #SystemDesign #BackendEngineering #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -225,7 +225,7 @@
       "bgm_vibe": "Subtle ticking tension beat",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "Identical secrets and valid signatures still throw 401 when one node clock drifts behind and rejects fresh iat/nbf claims.\nSave this for your next SRE interview — and drop CLOCK if you guessed it before the reveal.",
+    "instagram_caption": "Identical secrets and valid signatures still throw 401 when one node clock drifts behind and rejects fresh iat/nbf claims.\nSave this for your next SRE interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-clock-skew-jwt-401",
     "hashtags": "#Linux #SRE #Kubernetes #Debugging #DevOpsInterview #DeploySys",
     "media_type": "REELS"
   },
@@ -357,7 +357,7 @@
       "bgm_vibe": "Crisp dark electronic pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Legacy CN is dead in modern TLS and mTLS — always inspect and verify Subject Alternative Name directly.\nSave this 4-command OpenSSL sequence for your next x509 mismatch incident.",
+    "instagram_caption": "Legacy CN is dead in modern TLS and mTLS — always inspect and verify Subject Alternative Name directly.\nSave this 4-command OpenSSL sequence for your next x509 mismatch incident.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-tls-mtls-openssl-verify-san",
     "hashtags": "#TLS #mTLS #OpenSSL #DevSecOps #Networking #DeploySys",
     "media_type": "REELS"
   },
@@ -480,7 +480,7 @@
       "bgm_vibe": "Tense low-frequency ambient underscore",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "On Dec 11, 2024, a telemetry rollout triggered cluster-scaled kube-apiserver load — and local DNS cache expiry collapsed CoreDNS for ~4 hours.\nSend this to your platform team before shipping your next node-level DaemonSet.",
+    "instagram_caption": "On Dec 11, 2024, a telemetry rollout triggered cluster-scaled kube-apiserver load — and local DNS cache expiry collapsed CoreDNS for ~4 hours.\nSend this to your platform team before shipping your next node-level DaemonSet.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-openai-2024-k8s-telemetry",
     "hashtags": "#Kubernetes #OutageStory #CoreDNS #SRE #PlatformEngineering #DeploySys",
     "media_type": "REELS"
   },
@@ -595,7 +595,7 @@
       "bgm_vibe": "Low-fi tech pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Serverless shines on spiky, idle-heavy jobs and loses fast once steady RPS keeps functions running 24/7.\nComment TEAM with your pick for hot APIs: serverless or containers?",
+    "instagram_caption": "Serverless shines on spiky, idle-heavy jobs and loses fast once steady RPS keeps functions running 24/7.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-serverless-cost-crossover-point",
     "hashtags": "#FinOps #Serverless #CloudCost #Containers #Architecture #DeploySys",
     "media_type": "REELS"
   }

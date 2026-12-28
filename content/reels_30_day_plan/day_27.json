@@ -102,7 +102,7 @@
       "bgm_vibe": "Crisp modular synth pulse",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "Every Pending pod is really a failed elimination tournament inside `kube-scheduler`.\nFilter kills unschedulable nodes with hard rules, Score ranks survivors 0–100 across spreading and locality, and Bind commits `spec.nodeName`. Save this architecture breakdown for your next scheduling bug.",
+    "instagram_caption": "Every Pending pod is really a failed elimination tournament inside `kube-scheduler`.\nFilter kills unschedulable nodes with hard rules, Score ranks survivors 0–100 across spreading and locality, and Bind commits `spec.nodeName`. Save this architecture breakdown for your next scheduling bug.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-scheduler-filter-score-binding",
     "hashtags": "#Kubernetes #K8s #CloudNative #PlatformEngineering #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -209,7 +209,7 @@
       "bgm_vibe": "Subtle pulsing minimal techno",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "`DESIRED: 48, READY: 48` looks totally green—until an incident hits and you realize your control planes had zero log agents running.\nAdd the `node-role.kubernetes.io/control-plane:NoSchedule` toleration when a DaemonSet truly belongs on every node. Comment `TAINT` if you got it before the countdown hit zero.",
+    "instagram_caption": "`DESIRED: 48, READY: 48` looks totally green—until an incident hits and you realize your control planes had zero log agents running.\nAdd the `node-role.kubernetes.io/control-plane:NoSchedule` toleration when a DaemonSet truly belongs on every node.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-daemonset-missing-control-plane",
     "hashtags": "#Kubernetes #DaemonSet #K8sInterview #SRE #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -333,7 +333,7 @@
       "bgm_vibe": "Tight industrial ambient groove",
       "bgm_volume_db": -24
     },
-    "instagram_caption": "`<unknown>/50%` means your HPA won't scale even when traffic doubles.\nCheck `apiservice v1beta1.metrics.k8s.io` and metrics-server logs first—it's usually kubelet TLS verification failing (use proper CA-signed serving certs in prod). Save these 4 commands before your next traffic surge.",
+    "instagram_caption": "`<unknown>/50%` means your HPA won't scale even when traffic doubles.\nCheck `apiservice v1beta1.metrics.k8s.io` and metrics-server logs first—it's usually kubelet TLS verification failing (use proper CA-signed serving certs in prod). Save these 4 commands before your next traffic surge.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-hpa-metrics-api-unavailable",
     "hashtags": "#Kubernetes #HPA #MetricsServer #Troubleshooting #DevOps #DeploySys",
     "media_type": "REELS"
   },
@@ -456,7 +456,7 @@
       "bgm_vibe": "Tense cinematic synth underscore",
       "bgm_volume_db": -25
     },
-    "instagram_caption": "On Sep 30, 2021, Let's Encrypt's DST Root CA X3 expired—and modern stacks silently hopped to ISRG Root X1.\nLegacy OpenSSL 1.0.2 clients couldn't evaluate the alternate chain and broke with `certificate has expired`. Tag an engineer who still remembers patching `ca-certificates` that week.",
+    "instagram_caption": "On Sep 30, 2021, Let's Encrypt's DST Root CA X3 expired—and modern stacks silently hopped to ISRG Root X1.\nLegacy OpenSSL 1.0.2 clients couldn't evaluate the alternate chain and broke with `certificate has expired`. Tag an engineer who still remembers patching `ca-certificates` that week.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-lets-encrypt-2021-dst-root",
     "hashtags": "#TLS #OpenSSL #LetsEncrypt #DevSecOps #CyberSecurity #DeploySys",
     "media_type": "REELS"
   },
@@ -563,7 +563,7 @@
       "bgm_vibe": "Minimalist electronic bass groove",
       "bgm_volume_db": -23
     },
-    "instagram_caption": "Comparing raw leased server boxes to unoptimized on-demand cloud pricing leaves out the most expensive line items.\nRepatriation only works when load is flat AND your team genuinely wants 3 AM hardware ops. Where's your break-even point—cloud or colo? Debate below.",
+    "instagram_caption": "Comparing raw leased server boxes to unoptimized on-demand cloud pricing leaves out the most expensive line items.\nRepatriation only works when load is flat AND your team genuinely wants 3 AM hardware ops. Where's your break-even point—cloud or colo? Debate below.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-cloud-exit-bare-metal-math",
     "hashtags": "#FinOps #BareMetal #CloudComputing #Infrastructure #DevOps #DeploySys",
     "media_type": "REELS"
   }
