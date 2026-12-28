@@ -46,6 +46,7 @@ def stage_remotion_day(
     post_date: str | None = None,
     push: bool = False,
     commit: bool = False,
+    url_branch: str | None = None,
 ) -> list[dict[str, Any]]:
     """Copy `<id>.mp4` into `media/<date>/<slug>_reel.mp4`, generate `<slug>_cover.jpg`, and return manifest."""
     topics = json.loads(day_json.read_text(encoding="utf-8"))
@@ -84,9 +85,12 @@ def stage_remotion_day(
         if commit or push:
             raw_url = stage_and_push_image(dest_mp4, repo_root, post_date=day, push=False)
             cover_raw_url = stage_and_push_image(dest_cover, repo_root, post_date=day, push=False)
+            if url_branch and owner and repo:
+                raw_url = build_raw_url(owner, repo, url_branch, rel_mp4)
+                cover_raw_url = build_raw_url(owner, repo, url_branch, rel_cover)
         elif owner and repo and branch:
-            raw_url = build_raw_url(owner, repo, branch, rel_mp4)
-            cover_raw_url = build_raw_url(owner, repo, branch, rel_cover)
+            raw_url = build_raw_url(owner, repo, url_branch or branch, rel_mp4)
+            cover_raw_url = build_raw_url(owner, repo, url_branch or branch, rel_cover)
         else:
             raw_url = rel_mp4
             cover_raw_url = rel_cover
@@ -125,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--commit", action="store_true", help="Commit staged media files to git")
     parser.add_argument("--push", action="store_true", help="Commit and push staged media files to origin")
     parser.add_argument("--manifest-out", type=Path, default=None, help="Optional JSON output path for the manifest")
+    parser.add_argument("--url-branch", default=None, help="Override branch name used in generated raw GitHub URLs (e.g. main)")
     args = parser.parse_args(argv)
 
     manifest = stage_remotion_day(
@@ -134,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         post_date=args.post_date,
         commit=args.commit,
         push=args.push,
+        url_branch=args.url_branch,
     )
     output_text = json.dumps(manifest, indent=2, ensure_ascii=False)
     if args.manifest_out:

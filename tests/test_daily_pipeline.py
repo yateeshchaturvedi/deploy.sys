@@ -44,8 +44,21 @@ class DailyPipelineTests(unittest.TestCase):
 
         posted_ids = {entry.get("topic_id") for entry in history.get("posted", [])}
         remaining = [t for t in topics if t["id"] not in posted_ids]
-        self.assertGreaterEqual(len(remaining), 30)
-        self.assertTrue(all(t.get("media_type") == "REELS" for t in remaining))
+        plan_path = REPO_ROOT / "content" / "reels_30_day_plan" / "all_150_reels.json"
+        plan_remaining: list[dict] = []
+        if plan_path.is_file():
+            plan_topics = json.loads(plan_path.read_text(encoding="utf-8"))
+            plan_ids = [t["id"] for t in plan_topics]
+            self.assertEqual(len(plan_ids), len(set(plan_ids)), "Duplicate IDs in all_150_reels.json")
+            self.assertEqual(len(set(ids) & set(plan_ids)), 0, "30-day plan must not duplicate legacy topics")
+            plan_remaining = [t for t in plan_topics if t["id"] not in posted_ids]
+            for topic in plan_topics:
+                self.assertEqual(topic.get("media_type"), "REELS")
+                self.assertEqual(len(topic["points"]), 3, f"Reel {topic['id']} must have 3 points")
+
+        combined_remaining = remaining + plan_remaining
+        self.assertGreaterEqual(len(combined_remaining), 30)
+        self.assertTrue(all(t.get("media_type") == "REELS" for t in combined_remaining))
 
         font_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=66)
         font_reel_h1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", size=76)

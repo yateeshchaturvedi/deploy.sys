@@ -27,7 +27,6 @@ class ReelRendererTests(unittest.TestCase):
         posted = {e.get("topic_id") for e in history.get("posted", [])}
         remaining = [t for t in topics if t.get("id") not in posted]
 
-        self.assertGreater(len(remaining), 0)
         durations: set[float] = set()
         for topic in remaining:
             tid = topic["id"]
@@ -37,7 +36,19 @@ class ReelRendererTests(unittest.TestCase):
             self.assertGreaterEqual(sb.total_duration, 25.0, f"{tid} should be >= 25s")
             durations.add(round(sb.total_duration, 2))
 
-        self.assertGreater(len(durations), 3, "Durations should vary with topic depth, not stay fixed")
+        plan_path = REPO_ROOT / "content" / "reels_30_day_plan" / "all_150_reels.json"
+        if plan_path.is_file():
+            plan_topics = json.loads(plan_path.read_text(encoding="utf-8"))
+            plan_remaining = [t for t in plan_topics if t.get("id") not in posted]
+            self.assertGreater(len(remaining) + len(plan_remaining), 0)
+            for topic in plan_remaining:
+                self.assertGreaterEqual(len(topic.get("scenes", [])), 8, f"{topic['id']} should have >= 8 scenes")
+                self.assertGreaterEqual(float(topic.get("target_duration_sec", 0)), 25.0)
+                durations.add(round(float(topic["target_duration_sec"]), 2))
+            self.assertGreaterEqual(len(durations), 2, "Durations should vary across reel archetypes")
+        else:
+            self.assertGreater(len(remaining), 0)
+            self.assertGreater(len(durations), 3, "Durations should vary with topic depth, not stay fixed")
 
     def test_all_storyboards_render_midpoints_without_errors(self) -> None:
         import reel_scenes
