@@ -788,6 +788,51 @@
       "permalink": "https://www.instagram.com/reel/Dhb_Mkaslm5/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-27/kafka_consumer_group_rebalance_storm_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/kafka-consumer-group-rebalance-storm"
+    },
+    {
+      "topic_id": "terraform-remote-state-locking",
+      "date": "2026-12-28",
+      "media_type": "REELS",
+      "ig_media_id": "17920382202657822",
+      "permalink": "https://www.instagram.com/reel/DhfHindiiKT/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/terraform_remote_state_locking_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/terraform-remote-state-locking"
+    },
+    {
+      "topic_id": "golden-signals-sre",
+      "date": "2026-12-28",
+      "media_type": "REELS",
+      "ig_media_id": "17908127874375413",
+      "permalink": "https://www.instagram.com/reel/DhfHdFxhUxv/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/golden_signals_sre_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/golden-signals-sre"
+    },
+    {
+      "topic_id": "kubernetes-resource-requests-limits",
+      "date": "2026-12-28",
+      "media_type": "REELS",
+      "ig_media_id": "18131546957516345",
+      "permalink": "https://www.instagram.com/reel/DhfHeAmItTL/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/kubernetes_resource_requests_limits_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/kubernetes-resource-requests-limits"
+    },
+    {
+      "topic_id": "gitops-pull-vs-push",
+      "date": "2026-12-28",
+      "media_type": "REELS",
+      "ig_media_id": "17924866287529719",
+      "permalink": "https://www.instagram.com/reel/DhfHd5Dizso/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/gitops_pull_vs_push_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/gitops-pull-vs-push"
+    },
+    {
+      "topic_id": "canary-deployments-explained",
+      "date": "2026-12-28",
+      "media_type": "REELS",
+      "ig_media_id": "18174351928464573",
+      "permalink": "https://www.instagram.com/reel/DhfHjaXiMcf/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/canary_deployments_explained_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/canary-deployments-explained"
     }
   ]
 }
