@@ -1,0 +1,71 @@
+<h2>The Contrarian Take</h2>
+<p>Kubernetes is extraordinary at what it was designed for: scheduling heterogeneous workloads across many teams, regions, and nodes with unified policy APIs. It is also <strong>massive dead weight</strong> when five engineers run three CRUD services and a background worker.</p>
+<p>Too many early-stage teams adopt EKS, Helm, Ingress controllers, cert-manager, External Secrets, Argo CD, and a service mesh before they have product-market fit—then wonder why deploying a single environment variable takes two pull requests and a dedicated DevOps hire.</p>
+
+<h2>The Hidden Complexity Tax</h2>
+<p>The cluster bill on your invoice is rarely the biggest cost. The real tax hits your team's velocity and incident response:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Concern</th>
+      <th>Simple VM / Compose / ECS</th>
+      <th>Early EKS / Kubernetes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cluster upgrades</td>
+      <td>Minimal / managed runtime</td>
+      <td>Breaking API removals 2–3x/year</td>
+    </tr>
+    <tr>
+      <td>Networking &amp; TLS</td>
+      <td>ALB / Caddy in ~20 lines</td>
+      <td>CNI IPAM, Ingress, NetworkPolicy, DNS</td>
+    </tr>
+    <tr>
+      <td>Deploy config</td>
+      <td>1 compact service manifest</td>
+      <td>Hundreds of lines of Helm YAML</td>
+    </tr>
+    <tr>
+      <td>On-call debugging</td>
+      <td><code>docker logs</code> / <code>systemctl status</code></td>
+      <td>RBAC, probes, cgroups, events, CNI</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>Kubernetes solves multi-team coordination problems. If everyone fits around one lunch table, you are paying the tax without collecting the dividend.</blockquote>
+
+<h2>What to Ship Instead Until You Earn K8s</h2>
+<p>Keep your application stateless, containerized, and 12-factor compliant so migrating later stays painless—without paying control-plane overhead on day one:</p>
+<pre><code># Lean production Compose stack (single hardened host or ECS/Fly/Cloud Run)
+services:
+  api:
+    image: ghcr.io/acme/api:1.8.3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]</code></pre>
+<p>On AWS, GCP, or managed PaaS platforms, ECS Fargate, Cloud Run, Render, or Fly.io deliver autoscaling, zero-downtime rolling deploys, and TLS termination with zero etcd upgrades, zero kube-proxy surprises, and far fewer YAML failure modes.</p>
+
+<h2>When You Actually Should Adopt Kubernetes</h2>
+<p>Kubernetes stops being premature and starts paying off immediately when <strong>at least two</strong> of these become true:</p>
+<ul>
+  <li>You operate <strong>15–20+ engineers across multiple teams</strong> who need standardized self-service deployment APIs and namespace isolation.</li>
+  <li>You need <strong>advanced scheduling</strong> such as GPU bin-packing, multi-tenant sandboxing, Spot consolidation with Karpenter, or custom operators.</li>
+  <li>You must deploy the exact same platform artifact across <strong>multiple clouds or on-prem clusters</strong>.</li>
+  <li>At least one engineer genuinely owns cluster lifecycle, upgrades, observability, and security patching.</li>
+</ul>
+
+<h2>Decision Checklist</h2>
+<ol>
+  <li>Containerize cleanly now so moving to K8s later takes days, not a rewrite.</li>
+  <li>Start on managed containers (Cloud Run / ECS / Fly) or a hardened Compose host.</li>
+  <li>Track real pain points—never resume-driven hype—to trigger your K8s migration.</li>
+  <li>Budget ongoing platform engineering time before launching your first production cluster.</li>
+</ol>

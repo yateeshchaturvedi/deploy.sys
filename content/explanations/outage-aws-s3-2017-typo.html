@@ -1,0 +1,39 @@
+<h2>What Happened (Verified Postmortem)</h2>
+<p>On <strong>February 28, 2017</strong>, Amazon S3 in the <strong>us-east-1</strong> region suffered a roughly <strong>4-hour major disruption</strong> (9:37 AM to ~1:54 PM PST) that rippled across dependent AWS services and much of the web. It was not caused by a cyberattack, hardware failure, or a traffic spike. It started with a <strong>single mistyped parameter</strong> inside a routine debugging command.</p>
+<p>An S3 engineer was investigating slow processing in the billing subsystem and followed an established internal playbook intended to remove a small set of servers. Because of a typo in the server-count parameter, the command removed a vastly larger pool of servers than intended.</p>
+
+<h2>Why the Blast Radius Exploded</h2>
+<p>The mistakenly removed servers did not just support billing. They also backed two foundational S3 subsystems in <code>us-east-1</code>:</p>
+<ul>
+  <li><strong>Index Subsystem:</strong> Tracks metadata and locations for every S3 object in the region—required for all <code>GET</code>, <code>LIST</code>, <code>PUT</code>, and <code>DELETE</code> operations.</li>
+  <li><strong>Placement Subsystem:</strong> Allocates new storage for incoming objects and depends directly on the index subsystem to operate.</li>
+</ul>
+<p>Losing too much capacity forced both subsystems below safety quorum and triggered a full stop. Engineers diagnosed the root cause within minutes, yet recovery stretched to nearly four hours because both core subsystems had <strong>not been fully cold-restarted in years</strong>—and S3 had grown exponentially larger since the last restart. Bringing metadata back online required painstaking sequential verification before traffic could safely resume.</p>
+
+<blockquote>The typo triggered the outage; untested cold-start recovery at current scale turned a mistake into four hours of downtime.</blockquote>
+
+<h2>Architectural Lessons for Your Team</h2>
+<p>Human typos are inevitable—destructive blast radius and unpracticed recovery are engineering choices. Apply the exact safeguards AWS highlighted in its postmortem:</p>
+<ul>
+  <li><strong>Enforce hard removal floors:</strong> Any operational CLI or automation script that drains or deletes capacity must reject batches exceeding strict percentage and count ceilings (for example, failing if removing &gt;10% of healthy quorum).</li>
+  <li><strong>Isolate blast domains (cells):</strong> Never co-locate critical metadata/index control planes with auxiliary subsystems like billing pipelines.</li>
+  <li><strong>Require dry-run diffs before mutation:</strong> Print the exact resolved host list and subsystem tags before prompting for confirmation.</li>
+  <li><strong>Drill cold restarts at real scale:</strong> A backup or restart procedure you ran three years ago at 10x smaller traffic is an assumption, not a recovery plan.</li>
+</ul>
+
+<h2>Postmortem Safeguard Pattern</h2>
+<p>Guard destructive fleet playbooks with explicit input bounds and quorum checks before mutating live capacity:</p>
+<pre><code># Fail fast if remove_count exceeds 5% of healthy fleet
+max_allowed=$(( healthy_count / 20 ))
+if (( remove_count &lt;= 0 || remove_count &gt; max_allowed )); then
+  echo "ABORT: requested ${remove_count} &gt; safety cap ${max_allowed}" &gt;&amp;2
+  exit 1
+fi</code></pre>
+
+<h2>Reliability Checklist</h2>
+<ol>
+  <li>Audit internal runbooks for CLI commands that accept raw counts, wildcards, or unvalidated IDs.</li>
+  <li>Block capacity-drain tooling from dropping below minimum quorum thresholds.</li>
+  <li>Separate billing/analytics compute from core data-path metadata infrastructure.</li>
+  <li>Measure cold-start recovery times on realistic production-scale snapshots every quarter.</li>
+</ol>

@@ -1,0 +1,42 @@
+<h2>Why This Breaks in Prod</h2>
+<p>Clients report sudden connection timeouts and stalled handshakes, yet your nginx, Go, or Node application logs look completely spotless. CPU is low, memory is free, and no <code>5xx</code> spikes appear on your HTTP dashboard. That happens because incoming TCP connections are being silently dropped <strong>inside the Linux kernel</strong> before your application's <code>accept()</code> syscall ever sees them.</p>
+<p>During a traffic burst, SYN flood, or slow application event loop, one of two hidden listening queues fills to capacity. Once either queue overflows, Linux stops creating sockets for new clients—leaving zero trace in application logs.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Every listening TCP socket maintains two distinct kernel queues before a connection reaches user space:</p>
+<ul>
+  <li><strong>SYN Queue (half-open):</strong> Stores incoming <code>SYN</code> packets while the kernel responds with <code>SYN-ACK</code> and waits for the client's final <code>ACK</code>. Sized primarily by <code>net.ipv4.tcp_max_syn_backlog</code>.</li>
+  <li><strong>Accept Queue (completed):</strong> Once the final <code>ACK</code> arrives, the socket moves into the accept queue waiting for your application process to call <code>accept()</code>. Its effective ceiling is <code>min(backlog, net.core.somaxconn)</code>.</li>
+  <li><strong>Silent drops on overflow:</strong> If the accept queue is full and <code>tcp_abort_on_overflow</code> is <code>0</code> (the Linux default), the kernel silently drops incoming final <code>ACK</code> packets so the client eventually retries or times out.</li>
+</ul>
+
+<blockquote>Your app can only log requests that survive the kernel's accept queue. Silent timeouts with empty logs always point below Layer 7.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Inspect current listen queue pressure and cumulative kernel drop counters before tuning anything:</p>
+<pre><code>ss -lnt '( sport = :443 or sport = :80 )'
+nstat -az TcpExtListenOverflows TcpExtListenDrops
+sysctl net.core.somaxconn net.ipv4.tcp_max_syn_backlog net.ipv4.tcp_syncookies</code></pre>
+<p>On a listening socket in <code>ss -lnt</code>, <code>Recv-Q</code> shows the current accept queue depth and <code>Send-Q</code> shows the maximum queue limit. If <code>Recv-Q</code> approaches or matches <code>Send-Q</code> while <code>TcpExtListenDrops</code> climbs, raise the kernel ceilings and verify your app's own <code>listen()</code> backlog (such as nginx's <code>backlog=4096</code>):</p>
+<pre><code>sudo tee /etc/sysctl.d/99-tcp-backlog.conf &lt;&lt;'EOF'
+net.core.somaxconn = 4096
+net.ipv4.tcp_max_syn_backlog = 4096
+net.ipv4.tcp_syncookies = 1
+EOF
+sudo sysctl --system</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Raising sysctl without updating app backlog:</strong> Setting <code>net.core.somaxconn = 4096</code> does nothing if nginx, Gunicorn, or Node still passes <code>listen(fd, 128)</code> or <code>511</code>.</li>
+  <li><strong>Treating queue size as a cure for slow workers:</strong> A deeper backlog absorbs short bursts, not chronic saturation. If workers are blocked on slow database queries, enlarging queues only adds queueing latency.</li>
+  <li><strong>Disabling SYN cookies on public listeners:</strong> Keeping <code>tcp_syncookies = 1</code> protects the SYN queue from spoofed half-open floods while leaving normal traffic untouched.</li>
+  <li><strong>Enabling <code>tcp_abort_on_overflow = 1</code> blindly:</strong> Switching to immediate <code>RST</code> packets makes failures loud instead of silent—useful for fast failover behind health checks, but harmful for retry-sensitive clients.</li>
+</ul>
+
+<h2>Pre-Incident Checklist</h2>
+<ol>
+  <li>Alert on <code>rate(node_netstat_TcpExt_ListenDrops[5m]) &gt; 0</code> in Prometheus.</li>
+  <li>Match <code>net.core.somaxconn</code> with your reverse proxy and runtime <code>listen()</code> backlog.</li>
+  <li>Verify <code>net.ipv4.tcp_syncookies = 1</code> on internet-facing ingress nodes.</li>
+  <li>Profile application worker saturation whenever <code>Recv-Q</code> stays elevated under load.</li>
+</ol>

@@ -1,0 +1,43 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A secondary background worker, log shipper, or cron daemon leaks memory on a shared Linux host—and suddenly <strong>PostgreSQL or your primary API gets killed</strong> by the Linux OOM killer. When you check the unit file afterward, you discover the real culprit: by default, systemd services run with <code>MemoryMax=infinity</code>.</p>
+<p>Without explicit cgroup memory ceilings, one noisy neighbor can consume all free RAM, push the entire kernel into memory pressure, and trigger the host-wide OOM killer to sacrifice whichever process scores worst—often your largest, most important database.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Modern Linux distributions mount systemd units inside <strong>cgroup v2</strong> hierarchies. Every service inherits resource controls from its parent slice (such as <code>system.slice</code>), letting the kernel meter and cap RAM per unit:</p>
+<ul>
+  <li><strong><code>MemoryHigh</code> (soft throttle):</strong> When memory crosses this threshold, the kernel aggressively reclaims page cache and throttles allocations from that unit instead of killing it immediately.</li>
+  <li><strong><code>MemoryMax</code> (hard ceiling):</strong> Stops the unit strictly from allocating beyond the cap. If memory cannot be reclaimed, the kernel OOM-kills <em>only</em> a process inside that offending unit's cgroup—sparing Postgres and neighboring services.</li>
+  <li><strong>Live enforcement without restarts:</strong> <code>systemctl set-property</code> writes a persistent drop-in override and updates the live cgroup v2 controller immediately, zero downtime required.</li>
+</ul>
+
+<blockquote>Default <code>MemoryMax=infinity</code> turns any sidecar leak into a host-wide roulette game with your database.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>First identify which unit is quietly eating host RAM, then inspect its active memory limit:</p>
+<pre><code>systemd-cgtop -b -n 1 -m
+systemctl show worker.service -p MemoryCurrent -p MemoryHigh -p MemoryMax</code></pre>
+<p>Apply a soft throttle and a hard ceiling live in production without restarting the service:</p>
+<pre><code>sudo systemctl set-property worker.service MemoryHigh=1536M MemoryMax=2G
+systemctl show worker.service -p MemoryHigh -p MemoryMax</code></pre>
+<p>Verify the generated persistent drop-in under <code>/etc/systemd/system.control/worker.service.d/</code>—or bake the exact keys into your Ansible/Packer unit template:</p>
+<pre><code>[Service]
+MemoryAccounting=yes
+MemoryHigh=1536M
+MemoryMax=2G</code></pre>
+<p>Check <code>dmesg -T | grep -i "killed process"</code> after containment to confirm neighboring critical units remained untouched.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Setting <code>MemoryMax</code> with no <code>MemoryHigh</code> headroom:</strong> Hard-only caps trigger abrupt kills on brief garbage-collection spikes. Adding <code>MemoryHigh</code> at 75–85% of <code>MemoryMax</code> absorbs bursts cleanly.</li>
+  <li><strong>Forgetting JVM, Go, or Python runtime limits:</strong> Pair cgroup caps with runtime memory hints (e.g., <code>GOMEMLIMIT</code> or <code>-Xmx</code>) so applications free heap gracefully before hitting the kernel ceiling.</li>
+  <li><strong>Capping databases too tightly:</strong> Account for Linux page cache and connection overhead before placing strict <code>MemoryMax</code> limits on PostgreSQL or Redis.</li>
+  <li><strong>Skipping <code>--runtime</code> awareness:</strong> Omit <code>--runtime</code> when you want limits to survive reboots; use <code>--runtime</code> only for temporary emergency containment.</li>
+</ul>
+
+<h2>Hardening Checklist</h2>
+<ol>
+  <li>Audit all non-database units with <code>systemd-cgtop -b -n 1 -m</code>.</li>
+  <li>Replace <code>MemoryMax=infinity</code> on workers, exporters, and batch daemons with explicit limits.</li>
+  <li>Set <code>MemoryHigh</code> slightly below <code>MemoryMax</code> for smooth reclaim before OOM kills.</li>
+  <li>Persist overrides in Infrastructure as Code so newly provisioned hosts stay protected.</li>
+</ol>

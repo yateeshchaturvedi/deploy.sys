@@ -840,7 +840,8 @@
       "media_type": "REELS",
       "ig_media_id": "18021376865756155",
       "permalink": "https://www.instagram.com/reel/DhfXB2mzuFK/",
-      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/tcp_three_way_handshake_syn_backlog_reel.mp4"
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/tcp_three_way_handshake_syn_backlog_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/tcp-three-way-handshake-syn-backlog"
     },
     {
       "topic_id": "quiz-k8s-image-pull-local-vs-cluster",
@@ -848,7 +849,8 @@
       "media_type": "REELS",
       "ig_media_id": "18120030910844963",
       "permalink": "https://www.instagram.com/reel/DhfW-VahTQX/",
-      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/quiz_k8s_image_pull_local_vs_cluster_reel.mp4"
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/quiz_k8s_image_pull_local_vs_cluster_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/quiz-k8s-image-pull-local-vs-cluster"
     },
     {
       "topic_id": "fix-linux-systemd-oom-slice-limit",
@@ -856,7 +858,8 @@
       "media_type": "REELS",
       "ig_media_id": "18117370901184713",
       "permalink": "https://www.instagram.com/reel/DhfXAXGKzuj/",
-      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/fix_linux_systemd_oom_slice_limit_reel.mp4"
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/fix_linux_systemd_oom_slice_limit_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/fix-linux-systemd-oom-slice-limit"
     },
     {
       "topic_id": "outage-aws-s3-2017-typo",
@@ -864,7 +867,8 @@
       "media_type": "REELS",
       "ig_media_id": "18085452020408997",
       "permalink": "https://www.instagram.com/reel/DhfW8SYvq1w/",
-      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/outage_aws_s3_2017_typo_reel.mp4"
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/outage_aws_s3_2017_typo_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/outage-aws-s3-2017-typo"
     },
     {
       "topic_id": "trend-you-dont-need-kubernetes",
@@ -872,7 +876,8 @@
       "media_type": "REELS",
       "ig_media_id": "18149357485592276",
       "permalink": "https://www.instagram.com/reel/DhfW8hYvrRM/",
-      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/trend_you_dont_need_kubernetes_reel.mp4"
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/trend_you_dont_need_kubernetes_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/trend-you-dont-need-kubernetes"
     }
   ]
 }

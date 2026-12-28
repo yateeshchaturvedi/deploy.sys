@@ -1,0 +1,42 @@
+<h2>Why This Breaks in Prod</h2>
+<p>You just built a container image locally, ran <code>docker images</code>, and verified the exact tag is sitting right there on disk. Seconds later you apply a Kubernetes Deployment, and the pod hangs in <code>ImagePullBackOff</code>—or fails immediately with <code>ErrImageNeverPull</code>. Nothing is wrong with your Dockerfile or tag spelling; the pod is simply looking inside a <strong>completely different image store</strong> than Docker.</p>
+<p>This trap catches engineers in CI runners, local kind/k3d clusters, air-gapped nodes, and even production incidents where someone tries to hot-load a patched tarball using Docker on a Kubernetes worker node.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Modern Kubernetes nodes run <code>containerd</code> or <code>CRI-O</code> directly via the Container Runtime Interface (CRI), not <code>dockerd</code>. Even when Docker is also installed on the same host, image storage is isolated across separate namespaces:</p>
+<ul>
+  <li><strong>Docker Engine store:</strong> Images created by <code>docker build</code> live in Docker's own graph driver or <code>moby</code> namespace in containerd.</li>
+  <li><strong>Kubernetes <code>k8s.io</code> namespace:</strong> <code>kubelet</code> instructs containerd to pull and read layers strictly from the <code>k8s.io</code> namespace.</li>
+  <li><strong>Default <code>imagePullPolicy</code> rule:</strong> Using the <code>:latest</code> tag—or omitting a tag entirely—forces Kubernetes to default to <code>imagePullPolicy: Always</code>, meaning kubelet attempts a remote registry pull even if the image already exists locally.</li>
+</ul>
+
+<blockquote>Building with <code>docker build</code> never populates Kubernetes' <code>k8s.io</code> image namespace automatically.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Confirm what kubelet can actually see inside containerd's <code>k8s.io</code> namespace, then inspect the pod's exact pull failure:</p>
+<pre><code>sudo ctr -n k8s.io images ls | grep payments-api
+kubectl describe pod payments-api-7f9d | grep -A 8 Events:</code></pre>
+<p>For local testing or emergency air-gapped loads, export the Docker image and import it directly into the <code>k8s.io</code> namespace (or use <code>kind load</code> / <code>k3d image import</code> for local clusters):</p>
+<pre><code>docker save payments-api:1.4.2 -o payments-api.tar
+sudo ctr -n k8s.io images import payments-api.tar
+# Or for kind clusters:
+kind load docker-image payments-api:1.4.2 --name dev</code></pre>
+<p>Pair immutable version tags with <code>IfNotPresent</code> so kubelet reuses cached layers instead of hitting the registry unnecessarily:</p>
+<pre><code>image: ghcr.io/acme/payments-api:1.4.2
+imagePullPolicy: IfNotPresent</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>:latest</code> for local tests:</strong> Even after importing into <code>k8s.io</code>, Kubernetes refuses to skip the remote pull unless the tag is pinned and <code>imagePullPolicy: IfNotPresent</code> or <code>Never</code> is set.</li>
+  <li><strong>Importing into containerd's <code>default</code> namespace:</strong> Running <code>ctr images import</code> without <code>-n k8s.io</code> leaves the image invisible to kubelet.</li>
+  <li><strong>Forgetting multi-node clusters:</strong> Importing an image onto one worker node only helps pods scheduled on that exact node; push to a real registry for production workloads.</li>
+  <li><strong>Missing <code>imagePullSecrets</code> on private registries:</strong> If the tag exists remotely but returns <code>401 Unauthorized</code> or <code>pull access denied</code>, verify the ServiceAccount or pod pull secret lives in the same namespace.</li>
+</ul>
+
+<h2>Pre-Deploy Checklist</h2>
+<ol>
+  <li>Pin every Deployment to an immutable tag or SHA-256 digest rather than <code>:latest</code>.</li>
+  <li>Verify local images via <code>ctr -n k8s.io images ls</code> (or <code>crictl images</code>) instead of <code>docker images</code>.</li>
+  <li>Use a private container registry for multi-node clusters—reserve manual imports for kind or air-gapped recovery.</li>
+  <li>Check <code>kubectl describe pod</code> events before debugging Docker build layers.</li>
+</ol>
