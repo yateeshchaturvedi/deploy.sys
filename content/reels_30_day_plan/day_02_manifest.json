@@ -9,7 +9,8 @@
     "cover_local_path": "D:\\Yateesh New\\instapost\\media\\2026-12-29\\k8s_kubectl_apply_request_lifecycle_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/k8s_kubectl_apply_request_lifecycle_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/k8s_kubectl_apply_request_lifecycle_cover.jpg",
-    "caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-kubectl-apply-request-lifecycle\n\n#Kubernetes #CloudNative #DevOps #SRE #SystemDesign #DeploySys"
+    "caption": "`kubectl apply` succeeds the instant etcd accepts the object—long before any container actually starts.\nDebug faster by pinpointing the failing hop: RBAC/Admission, Scheduler, Kubelet, or CRI.\nSave this architecture flow for your next cluster debug or interview.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/k8s-kubectl-apply-request-lifecycle\n\n#Kubernetes #CloudNative #DevOps #SRE #SystemDesign #DeploySys",
+    "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-kubectl-apply-request-lifecycle"
   },
   {
     "topic_id": "quiz-linux-ssh-slow-30s-login",
@@ -21,7 +22,8 @@
     "cover_local_path": "D:\\Yateesh New\\instapost\\media\\2026-12-29\\quiz_linux_ssh_slow_30s_login_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/quiz_linux_ssh_slow_30s_login_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/quiz_linux_ssh_slow_30s_login_cover.jpg",
-    "caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-ssh-slow-30s-login\n\n#Linux #SSH #SRE #SysAdmin #Networking #DeploySys"
+    "caption": "Instant ping plus a 30-second SSH stall almost always screams resolver timeout.\nWith `UseDNS yes` enabled, sshd blocks waiting on a reverse PTR lookup—set `UseDNS no` (and check GSSAPI) or repair DNS.\nDid you nail this Linux SRE classic?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/quiz-linux-ssh-slow-30s-login\n\n#Linux #SSH #SRE #SysAdmin #Networking #DeploySys",
+    "site_url": "https://devopstick.cloudplatformlabs.dev/reel/quiz-linux-ssh-slow-30s-login"
   },
   {
     "topic_id": "fix-k8s-rbac-auth-can-i-debug",
@@ -33,7 +35,8 @@
     "cover_local_path": "D:\\Yateesh New\\instapost\\media\\2026-12-29\\fix_k8s_rbac_auth_can_i_debug_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/fix_k8s_rbac_auth_can_i_debug_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/fix_k8s_rbac_auth_can_i_debug_cover.jpg",
-    "caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-rbac-auth-can-i-debug\n\n#Kubernetes #RBAC #DevSecOps #DevOps #K8s #DeploySys"
+    "caption": "You don't need to exec into a pod or attach `cluster-admin` to fix a Kubernetes 403.\nImpersonate the ServiceAccount with `kubectl auth can-i --as=...`, apply a tight namespaced RoleBinding, and verify `yes`.\nSave this RBAC workflow for your next deploy error.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/fix-k8s-rbac-auth-can-i-debug\n\n#Kubernetes #RBAC #DevSecOps #DevOps #K8s #DeploySys",
+    "site_url": "https://devopstick.cloudplatformlabs.dev/reel/fix-k8s-rbac-auth-can-i-debug"
   },
   {
     "topic_id": "outage-crowdstrike-2024-channel-291",
@@ -45,7 +48,8 @@
     "cover_local_path": "D:\\Yateesh New\\instapost\\media\\2026-12-29\\outage_crowdstrike_2024_channel_291_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/outage_crowdstrike_2024_channel_291_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/outage_crowdstrike_2024_channel_291_cover.jpg",
-    "caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-crowdstrike-2024-channel-291\n\n#CrowdStrike #SRE #Postmortem #Cybersecurity #Windows #DeploySys"
+    "caption": "Jul 19, 2024: CrowdStrike Channel File 291 passed 21 input fields where 20 were expected—crashing ~8.5M Windows machines into boot loops.\nConfig updates running in kernel space need the same schema checks and staged canary rings as code.\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/outage-crowdstrike-2024-channel-291\n\n#CrowdStrike #SRE #Postmortem #Cybersecurity #Windows #DeploySys",
+    "site_url": "https://devopstick.cloudplatformlabs.dev/reel/outage-crowdstrike-2024-channel-291"
   },
   {
     "topic_id": "trend-opentofu-vs-terraform-2026",
@@ -57,6 +61,7 @@
     "cover_local_path": "D:\\Yateesh New\\instapost\\media\\2026-12-29\\trend_opentofu_vs_terraform_2026_cover.jpg",
     "raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/trend_opentofu_vs_terraform_2026_reel.mp4",
     "cover_raw_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/trend_opentofu_vs_terraform_2026_cover.jpg",
-    "caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-opentofu-vs-terraform-2026\n\n#OpenTofu #Terraform #IaC #DevOps #PlatformEngineering #DeploySys"
+    "caption": "OpenTofu brings MPL-2.0 governance, native client-side state encryption, and early evaluation in backend/module blocks.\nStay on Terraform if Enterprise contracts tie your org down—pick OpenTofu for greenfield.\nTeam \"TOFU\" or Team \"TERRAFORM\"?\n\nFull deep-dive & code breakdown:\nhttps://devopstick.cloudplatformlabs.dev/reel/trend-opentofu-vs-terraform-2026\n\n#OpenTofu #Terraform #IaC #DevOps #PlatformEngineering #DeploySys",
+    "site_url": "https://devopstick.cloudplatformlabs.dev/reel/trend-opentofu-vs-terraform-2026"
   }
 ]

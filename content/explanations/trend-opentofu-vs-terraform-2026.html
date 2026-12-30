@@ -1,0 +1,84 @@
+<h2>The Contrarian Take</h2>
+<p>For years, Terraform was the unquestioned default for cloud Infrastructure as Code. Yet since HashiCorp moved Terraform to the Business Source License (BSL 1.1) and the Linux Foundation launched OpenTofu under the CNCF umbrella, <strong>OpenTofu has quietly solved three everyday pain points</strong> that Terraform still handles awkwardly—while remaining a near drop-in CLI replacement.</p>
+<p>That does not mean every team should rip out Terraform tomorrow. Knowing where OpenTofu clearly wins and where staying put still makes financial and operational sense saves weeks of pointless migration churn.</p>
+
+<h2>Where OpenTofu Pulls Ahead</h2>
+<p>Beyond keeping an open-source <strong>MPL-2.0</strong> license backed by multi-vendor Linux Foundation governance, OpenTofu ships practical capabilities directly in the core binary:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Capability</th>
+      <th>OpenTofu</th>
+      <th>Terraform (BSL)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>License &amp; Governance</td>
+      <td>MPL-2.0 (Linux Foundation / CNCF)</td>
+      <td>BSL 1.1 (Single-vendor controlled)</td>
+    </tr>
+    <tr>
+      <td>Client-Side State Encryption</td>
+      <td>Built-in AES-GCM via <code>encryption {}</code></td>
+      <td>Relies on backend SSE or external wrappers</td>
+    </tr>
+    <tr>
+      <td>Variables in <code>backend</code> / <code>module</code></td>
+      <td>Native early evaluation supported</td>
+      <td>Hardcoded static strings required</td>
+    </tr>
+    <tr>
+      <td>Enterprise Platform Ecosystem</td>
+      <td>Growing (Spacelift, env0, Scalr)</td>
+      <td>Deep native TFC / TFE integrations</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>If you store database passwords or TLS keys in remote state, relying solely on S3 server-side encryption still leaves plaintext state readable to anyone with bucket read access.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>In OpenTofu, you can encrypt both state files and plan files client-side before they ever hit S3, and even pass variables directly into your backend block without Terragrunt wrapper boilerplate:</p>
+<pre><code>terraform {
+  encryption {
+    key_provider "aws_kms" "state_key" {
+      kms_key_id = var.kms_key_arn
+      region     = var.aws_region
+    }
+    method "aes_gcm" "encrypted" {
+      keys = key_provider.aws_kms.state_key
+    }
+    state {
+      method   = method.aes_gcm.encrypted
+      enforced = true
+    }
+  }
+
+  backend "s3" {
+    bucket       = var.state_bucket
+    key          = "prod/network/terraform.tfstate"
+    region       = var.aws_region
+    use_lockfile = true
+  }
+}</code></pre>
+<p>Switching a compatible stack locally uses the familiar init-plan-apply loop:</p>
+<pre><code>tofu init
+tofu plan -out=tfplan
+tofu apply tfplan</code></pre>
+
+<h2>When Staying on Terraform Still Makes Sense</h2>
+<p>Engineering decisions should optimize for delivery risk, not open-source purity alone. Staying on Terraform remains the pragmatic call when:</p>
+<ul>
+  <li>You already pay for and depend heavily on <strong>Terraform Cloud / Terraform Enterprise</strong> workspaces, Sentinel policy sets, private module registries, and run tasks.</li>
+  <li>Your legacy repositories run pinned older HCL modules where migration delivers zero business ROI and risks state drift during cutover.</li>
+  <li>Your compliance team prefers single-vendor commercial support SLAs bundled into an existing HashiCorp agreement.</li>
+</ul>
+
+<h2>IaC Selection Checklist</h2>
+<ol>
+  <li>Default to OpenTofu for new greenfield stacks requiring MPL-2.0 licensing, client-side state encryption, or DRY backend variables.</li>
+  <li>Keep existing Terraform Enterprise estates put unless contract renewals or license restrictions force a move.</li>
+  <li>Test state compatibility on a non-production workspace with <code>tofu plan</code> before migrating live state.</li>
+  <li>Enable state locking and client-side or KMS encryption regardless of which binary you choose.</li>
+</ol>

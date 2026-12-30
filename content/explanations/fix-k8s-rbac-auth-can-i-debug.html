@@ -1,0 +1,63 @@
+<h2>Why This Breaks in Prod</h2>
+<p>A newly deployed microservice crashes at startup with <code>pods is forbidden: User "system:serviceaccount:prod:app-sa" cannot list resource "pods" in API group "" in the namespace "prod"</code>. Under pressure to restore service, an engineer temporarily binds <code>cluster-admin</code> to the pod's ServiceAccount—and forgets to revert it.</p>
+<p>One compromised container now holds unrestricted administrative control over every namespace, Secret, node, and workload in the cluster. Even worse, engineers often <code>kubectl exec</code> into running pods with debug images just to test whether RBAC changes worked—wasting time and risking production state.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Kubernetes RBAC is strictly <strong>additive and default-deny</strong>. When a pod calls the Kubernetes API using its mounted ServiceAccount token, <code>kube-apiserver</code> evaluates permissions against three principles:</p>
+<ul>
+  <li><strong>Identity format:</strong> Every pod ServiceAccount authenticates as <code>system:serviceaccount:&lt;namespace&gt;:&lt;serviceaccount-name&gt;</code>.</li>
+  <li><strong>Scope boundary:</strong> A <code>Role</code> + <code>RoleBinding</code> grants access only inside one namespace, whereas a <code>ClusterRoleBinding</code> opens resources across every namespace in the cluster.</li>
+  <li><strong>API impersonation:</strong> Because <code>kubectl auth can-i --as=...</code> hits the same API server SubjectAccessReview check that your pod hits, you can test exact permissions from your laptop with zero pod restarts or shell execs.</li>
+</ul>
+
+<blockquote>Attaching <code>cluster-admin</code> to silence a <code>403 Forbidden</code> error turns a single application vulnerability into a full cluster takeover.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Reproduce the exact denial and inspect existing namespace bindings before writing a single line of YAML:</p>
+<pre><code>kubectl auth can-i list pods -n prod --as=system:serviceaccount:prod:app-sa
+kubectl auth can-i --list -n prod --as=system:serviceaccount:prod:app-sa
+kubectl get rolebinding,clusterrolebinding -A -o wide | grep app-sa</code></pre>
+<p>Once <code>auth can-i</code> returns <code>no</code>, create a minimal namespaced <code>Role</code> and <code>RoleBinding</code> granting only the required API verbs and resources (never <code>verbs: ["*"]</code> or <code>resources: ["*"]</code>):</p>
+<pre><code>apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: prod
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: app-sa-pod-reader
+  namespace: prod
+subjects:
+  - kind: ServiceAccount
+    name: app-sa
+    namespace: prod
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io</code></pre>
+<p>Apply the manifest and immediately verify both the allowed verb and that sensitive resources like <code>secrets</code> stay denied:</p>
+<pre><code>kubectl apply -f app-rbac.yaml
+kubectl auth can-i list pods -n prod --as=system:serviceaccount:prod:app-sa
+kubectl auth can-i get secrets -n prod --as=system:serviceaccount:prod:app-sa</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>ClusterRoleBinding</code> for namespaced apps:</strong> Binding a <code>ClusterRole</code> with a <code>ClusterRoleBinding</code> grants read access across <code>kube-system</code> and every tenant namespace; use a namespaced <code>RoleBinding</code> instead.</li>
+  <li><strong>Wildcard verbs or resources:</strong> Granting <code>verbs: ["*"]</code> allows <code>delete</code> and <code>patch</code>, while <code>resources: ["*"]</code> exposes <code>secrets</code> and <code>pods/exec</code>.</li>
+  <li><strong>Forgetting the <code>default</code> ServiceAccount risk:</strong> Always create a dedicated <code>ServiceAccount</code> per workload and set <code>automountServiceAccountToken: false</code> when a pod never calls the Kubernetes API.</li>
+  <li><strong>Testing under your own admin kubeconfig:</strong> Always pass <code>--as=system:serviceaccount:&lt;ns&gt;:&lt;name&gt;</code>; otherwise <code>kubectl auth can-i</code> tests your personal admin identity.</li>
+</ul>
+
+<h2>Least-Privilege RBAC Checklist</h2>
+<ol>
+  <li>Assign a dedicated <code>ServiceAccount</code> to every workload instead of <code>default</code>.</li>
+  <li>Reproduce every <code>403</code> with <code>kubectl auth can-i --as=...</code> before changing manifests.</li>
+  <li>Scope permissions to exact <code>apiGroups</code>, <code>resources</code>, and <code>verbs</code> inside a single namespace.</li>
+  <li>Verify negative assertions (e.g., <code>get secrets</code> returns <code>no</code>) after applying bindings.</li>
+</ol>

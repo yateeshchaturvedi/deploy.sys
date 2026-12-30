@@ -1,0 +1,45 @@
+<h2>Why <code>kubectl apply</code> Succeeds Before Your Pod Runs</h2>
+<p>When you run <code>kubectl apply -f deploy.yaml</code> and immediately see <code>deployment.apps/api configured</code>, it feels like Kubernetes just scheduled and booted your container. In reality, <code>kubectl</code> never talks to a worker node at all. Every apply stops at the control plane first—passing through seven distinct hops before a single container starts.</p>
+<p>Understanding each hop is the fastest way to stop guessing when a rollout silently stalls in <code>Pending</code>, fails with <code>403 Forbidden</code>, or gets stuck in <code>ContainerCreating</code>.</p>
+
+<h2>How It Works Under the Hood</h2>
+<p>Each <code>kubectl apply</code> triggers an HTTP <code>PATCH</code> or <code>POST</code> request to <code>kube-apiserver</code>, which processes the request sequentially before any worker node hears about it:</p>
+<ol>
+  <li><strong>Client Preparation:</strong> <code>kubectl</code> resolves your kubeconfig context, merges the <code>last-applied-configuration</code> annotation (or prepares Server-Side Apply), and sends the payload over TLS to <code>kube-apiserver</code>.</li>
+  <li><strong>Gate 1 — AuthN (Authentication):</strong> The API server verifies who you are using TLS client certificates, OIDC bearer tokens, or ServiceAccount JWTs.</li>
+  <li><strong>Gate 2 — AuthZ (Authorization):</strong> RBAC checks whether your identity is bound to a <code>Role</code> or <code>ClusterRole</code> allowing that verb on that API resource and namespace.</li>
+  <li><strong>Gate 3 — Admission Control:</strong> Built-in plugins and webhook controllers run in two phases—<em>Mutating</em> webhooks inject defaults (like sidecars or limits), and <em>Validating</em> webhooks (such as Kyverno or OPA Gatekeeper) enforce policy or reject invalid specs.</li>
+  <li><strong>etcd Persistence:</strong> Only after all three gates pass does <code>kube-apiserver</code> write the desired state to <code>etcd</code> and immediately return success to <code>kubectl</code>.</li>
+  <li><strong>Informers &amp; Scheduler:</strong> Controllers and <code>kube-scheduler</code> watch <code>etcd</code> changes through API server informers. The scheduler filters nodes, scores capacity, and writes <code>spec.nodeName</code> back to <code>etcd</code>.</li>
+  <li><strong>Kubelet &amp; CRI:</strong> The target node's <code>kubelet</code> receives its watch event, prepares volumes, and calls the Container Runtime Interface (CRI) socket—handing the spec to <code>containerd</code> or <code>CRI-O</code> to pull image layers and launch Linux namespaces/cgroups.</li>
+</ol>
+
+<blockquote><code>kubectl apply</code> confirms that <code>etcd</code> accepted your desired state—not that a node has CPU, valid secrets, or a pullable container image.</blockquote>
+
+<h2>Production Config &amp; Command Walkthrough</h2>
+<p>Trace the exact API request path and server-side admission outcome before mutating production state:</p>
+<pre><code>kubectl apply -f deploy.yaml --dry-run=server -v=6
+kubectl get events -n prod --sort-by=.lastTimestamp</code></pre>
+<p>When a Deployment succeeds on apply yet pods never reach <code>Running</code>, inspect the exact hop where the chain broke:</p>
+<pre><code># Check scheduler placement, admission, and CRI pull errors
+kubectl describe pod -l app=api -n prod
+# Inspect mutating/validating webhooks blocking or modifying objects
+kubectl get mutatingwebhookconfigurations,validatingwebhookconfigurations
+# On the worker node, verify CRI runtime state directly
+sudo crictl pods --name api</code></pre>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Blaming worker nodes for apply errors:</strong> <code>401</code>, <code>403</code>, and webhook timeout errors happen inside <code>kube-apiserver</code> before <code>etcd</code> or any node is touched.</li>
+  <li><strong>Ignoring slow validating webhooks:</strong> A dead webhook service with <code>failurePolicy: Fail</code> can block every Deployment and ReplicaSet pod creation cluster-wide.</li>
+  <li><strong>Assuming <code>kubectl apply</code> validates container startup:</strong> Typos in <code>image:</code>, missing secrets, or unschedulable node affinity only surface asynchronously after <code>etcd</code> persistence.</li>
+  <li><strong>Forgetting controller reconciliation lag:</strong> Under heavy API server load, informer caches and work queues introduce seconds of delay between Deployment update and Pod creation.</li>
+</ul>
+
+<h2>Cluster Debug Checklist</h2>
+<ol>
+  <li>Test risky manifests with <code>kubectl apply --dry-run=server</code> before merging.</li>
+  <li>Map <code>403</code> errors to AuthZ/RBAC and webhook rejections to Admission controllers.</li>
+  <li>Check <code>Pending</code> pods for scheduler resource or taint constraints in <code>kubectl describe pod</code>.</li>
+  <li>Inspect node-level <code>kubelet</code> and <code>crictl</code> status whenever pods stall at <code>ContainerCreating</code>.</li>
+</ol>

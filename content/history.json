@@ -878,6 +878,51 @@
       "permalink": "https://www.instagram.com/reel/DhfW8hYvrRM/",
       "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-28/trend_you_dont_need_kubernetes_reel.mp4",
       "site_url": "https://devopstick.cloudplatformlabs.dev/reel/trend-you-dont-need-kubernetes"
+    },
+    {
+      "topic_id": "k8s-kubectl-apply-request-lifecycle",
+      "date": "2026-12-30",
+      "media_type": "REELS",
+      "ig_media_id": "18106732310655417",
+      "permalink": "https://www.instagram.com/reel/DhlNIDEB3PI/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/k8s_kubectl_apply_request_lifecycle_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/k8s-kubectl-apply-request-lifecycle"
+    },
+    {
+      "topic_id": "quiz-linux-ssh-slow-30s-login",
+      "date": "2026-12-30",
+      "media_type": "REELS",
+      "ig_media_id": "18208986970329057",
+      "permalink": "https://www.instagram.com/reel/DhlNDvYtKxZ/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/quiz_linux_ssh_slow_30s_login_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/quiz-linux-ssh-slow-30s-login"
+    },
+    {
+      "topic_id": "fix-k8s-rbac-auth-can-i-debug",
+      "date": "2026-12-30",
+      "media_type": "REELS",
+      "ig_media_id": "18028298921956754",
+      "permalink": "https://www.instagram.com/reel/DhlNEGWRpHg/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/fix_k8s_rbac_auth_can_i_debug_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/fix-k8s-rbac-auth-can-i-debug"
+    },
+    {
+      "topic_id": "outage-crowdstrike-2024-channel-291",
+      "date": "2026-12-30",
+      "media_type": "REELS",
+      "ig_media_id": "18111712685006065",
+      "permalink": "https://www.instagram.com/reel/DhlNEQ9s-Jh/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/outage_crowdstrike_2024_channel_291_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/outage-crowdstrike-2024-channel-291"
+    },
+    {
+      "topic_id": "trend-opentofu-vs-terraform-2026",
+      "date": "2026-12-30",
+      "media_type": "REELS",
+      "ig_media_id": "18086270741757607",
+      "permalink": "https://www.instagram.com/reel/DhlNEhtBQSv/",
+      "media_url": "https://raw.githubusercontent.com/yateeshchaturvedi/deploy.sys/main/media/2026-12-29/trend_opentofu_vs_terraform_2026_reel.mp4",
+      "site_url": "https://devopstick.cloudplatformlabs.dev/reel/trend-opentofu-vs-terraform-2026"
     }
   ]
 }
